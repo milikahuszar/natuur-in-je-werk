@@ -468,7 +468,61 @@
       </section>
     </section>
   </main>
+<script>
+  (function () {
+    function toonTechnischeFout(tekst) {
+      const melding = document.getElementById("message");
 
+      if (!melding) {
+        return;
+      }
+
+      melding.textContent = tekst;
+      melding.dataset.error = "true";
+    }
+
+    window.addEventListener("error", function (event) {
+      if (!event.message) {
+        return;
+      }
+
+      toonTechnischeFout(
+        "JavaScript-fout: " +
+        event.message +
+        (event.lineno ? "\nRegel: " + event.lineno : "")
+      );
+    });
+
+    window.addEventListener(
+      "unhandledrejection",
+      function (event) {
+        const reden = event.reason;
+
+        toonTechnischeFout(
+          "Onverwachte fout: " +
+          (reden && reden.message
+            ? reden.message
+            : String(reden))
+        );
+      }
+    );
+
+    window.setTimeout(function () {
+      const melding = document.getElementById("message");
+
+      if (
+        melding &&
+        melding.textContent.includes("Verbinding controleren")
+      ) {
+        toonTechnischeFout(
+          "Het starten duurt langer dan verwacht. " +
+          "Er is nog geen foutmelding ontvangen. " +
+          "Controleer je verbinding en vernieuw de pagina."
+        );
+      }
+    }, 15000);
+  })();
+</script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <script type="module">
