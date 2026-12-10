@@ -410,7 +410,38 @@ export function renderProjects() {
 
   filtersTitle.id = "projects-filters-title";
 
+  const filterDropdown = createElement(
+    "details",
+    "project-filter-dropdown"
+  );
+
+  const filterSummary = createElement(
+    "summary",
+    "project-filter-summary"
+  );
+
+  const filterSummaryText = createElement(
+    "span",
+    "",
+    "Zoeken en filteren"
+  );
+
+  const filterSummaryIcon = createElement(
+    "span",
+    "project-filter-icon",
+    "⌄"
+  );
+
+  filterSummaryIcon.setAttribute("aria-hidden", "true");
+
+  filterSummary.append(
+    filterSummaryText,
+    filterSummaryIcon
+  );
+
   const filtersGrid = createElement("div", "filters-grid");
+
+  filterDropdown.append(filterSummary, filtersGrid);
 
   /*
    * Resultatengebied
@@ -596,9 +627,9 @@ export function renderProjects() {
 
   filterActions.append(resultsCount, resetButton);
 
-  filters.append(
+ filters.append(
     filtersTitle,
-    filtersGrid,
+    filterDropdown,
     filterActions
   );
 
