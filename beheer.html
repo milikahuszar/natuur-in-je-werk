@@ -8,6 +8,17 @@
   <title>Projectbeheer | Natuur in je Werk</title>
 
   <style>
+    :root {
+      --background: #faf8f3;
+      --surface: #ffffff;
+      --text: #263d33;
+      --muted: #737b71;
+      --green: #285d38;
+      --teal: #287c70;
+      --border: #e7e7de;
+      --soft-green: #e5eedc;
+    }
+
     * {
       box-sizing: border-box;
     }
@@ -18,93 +29,188 @@
 
     body {
       margin: 0;
-      background: #f3f6f1;
-      color: #23392b;
-      font: 16px/1.6 system-ui, sans-serif;
+      background: var(--background);
+      color: var(--text);
+      font: 15px/1.6 system-ui, sans-serif;
     }
 
-    main {
-      max-width: 1120px;
-      margin: 32px auto;
-      padding: 20px;
+    a {
+      color: var(--green);
     }
 
-    .card {
-      margin: 20px 0;
-      padding: 24px;
-      background: white;
-      border: 1px solid #dce5d8;
-      border-radius: 16px;
-    }
-
-    h1, h2, h3 {
-      line-height: 1.25;
-    }
-
-    label {
-      display: block;
-      margin: 16px 0 6px;
-      font-weight: 600;
-    }
-
-    input:not([type="checkbox"]),
-    textarea,
-    select {
-      width: 100%;
-      padding: 11px;
-      border: 1px solid #afbdac;
-      border-radius: 7px;
-      font: inherit;
-    }
-
+    button,
+    input,
+    select,
     textarea {
-      min-height: 110px;
-      resize: vertical;
+      font: inherit;
     }
 
     button {
-      margin: 8px 8px 8px 0;
-      padding: 11px 16px;
-      background: #285d38;
-      color: white;
+      padding: 9px 14px;
       border: 0;
       border-radius: 7px;
-      font: inherit;
+      background: var(--teal);
+      color: white;
       cursor: pointer;
     }
 
     button.secondary {
-      background: #e8eee4;
-      color: #23392b;
+      background: #edf0e8;
+      color: var(--text);
     }
 
-    button:disabled {
+    button:disabled,
+    fieldset:disabled button {
       opacity: .5;
       cursor: wait;
     }
 
-    a {
-      color: #285d38;
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    a:focus-visible,
+    summary:focus-visible {
+      outline: 3px solid #99bb7d;
+      outline-offset: 3px;
     }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 18px;
+    input:not([type="checkbox"]),
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #bfc9b9;
+      border-radius: 7px;
+      background: white;
+      color: var(--text);
     }
 
-    .notice {
-      padding: 16px;
-      background: #eaf1e4;
-      border-radius: 9px;
+    textarea {
+      min-height: 115px;
+      resize: vertical;
+    }
+
+    label {
+      display: block;
+      margin: 15px 0 6px;
+      font-weight: 600;
+    }
+
+    small,
+    .muted {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    small {
+      display: block;
+    }
+
+    h1,
+    h2,
+    h3 {
+      line-height: 1.25;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: Georgia, serif;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(29px, 4vw, 38px);
+    }
+
+    h2 {
+      margin-top: 0;
+    }
+
+    h3 {
+      margin: 0 0 6px;
+      font-size: 19px;
+    }
+
+    p {
+      margin-top: 0;
+    }
+
+    fieldset {
+      min-width: 0;
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 24px;
+      border-bottom: 1px solid #dcded3;
+      background: var(--background);
+    }
+
+    .brand {
+      margin-right: 18px;
+      color: var(--green);
+      font-weight: 650;
+      text-decoration: none;
+    }
+
+    .navigation {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .navigation button {
+      background: transparent;
+      color: var(--text);
+    }
+
+    .navigation button[aria-current="page"] {
+      background: var(--soft-green);
+    }
+
+    .website-link {
+      margin-left: 8px;
+      text-decoration: none;
+    }
+
+    .account-area {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-left: auto;
+    }
+
+    #account {
+      max-width: 260px;
+      overflow-wrap: anywhere;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    main {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 26px;
     }
 
     #message {
       position: sticky;
-      top: 0;
-      z-index: 5;
-      padding: 14px;
-      background: #fff8df;
+      top: 10px;
+      z-index: 20;
+      margin-bottom: 20px;
+      padding: 13px 16px;
+      background: #fff4d5;
+      border-radius: 8px;
       white-space: pre-wrap;
     }
 
@@ -113,11 +219,256 @@
     }
 
     #message[data-error="true"] {
-      color: #932727;
+      color: #962e2e;
+      background: #fce9e3;
     }
 
-    .scroll {
+    .notice {
+      margin-bottom: 24px;
+      padding: 12px 16px;
+      border: 1px solid #dfe7d4;
+      border-radius: 9px;
+      background: #eef4e7;
+      font-size: 13px;
+    }
+
+    .card,
+    .panel,
+    .stat {
+      background: var(--surface);
+      border: 1px solid #efeee7;
+      border-radius: 12px;
+      box-shadow: 0 5px 12px #24372d06;
+    }
+
+    .card,
+    .panel {
+      padding: 24px;
+    }
+
+    .login-card {
+      max-width: 480px;
+      margin: 40px auto;
+    }
+
+    .login-card button {
+      margin-top: 20px;
+    }
+
+    .heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .heading p {
+      margin-bottom: 0;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .stat {
+      padding: 22px;
+    }
+
+    .stat-label {
+      color: #657062;
+      font-size: 14px;
+    }
+
+    .stat-number {
+      display: block;
+      margin: 20px 0 10px;
+      font-size: 34px;
+      font-weight: 650;
+      line-height: 1;
+    }
+
+    .stat-number.waiting {
+      color: #ba513e;
+    }
+
+    .columns {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .columns.equal {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .panel {
+      min-width: 0;
+    }
+
+    .full-panel {
+      margin-bottom: 18px;
+    }
+
+    .panel .muted {
+      margin-bottom: 0;
+    }
+
+    .chart {
+      margin-top: 24px;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: minmax(100px, 1fr) minmax(70px, 2fr) 30px;
+      align-items: center;
+      gap: 12px;
+      margin: 15px 0;
+      font-size: 13px;
+    }
+
+    .bar-track {
+      height: 23px;
+      overflow: hidden;
+      background: #f0f3ed;
+      border-radius: 3px;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: #234f38;
+    }
+
+    .donut-wrap {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin-top: 24px;
+    }
+
+    .donut {
+      display: grid;
+      place-items: center;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .donut-center {
+      display: grid;
+      place-items: center;
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      background: white;
+      font-size: 28px;
+      font-weight: 650;
+    }
+
+    .legend {
+      flex: 1;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .legend li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 8px 0;
+      font-size: 13px;
+    }
+
+    .legend-count {
+      margin-left: auto;
+      white-space: nowrap;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .project-list-item {
+      padding: 15px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .project-list-item:last-child {
+      border-bottom: 0;
+    }
+
+    .project-link {
+      margin: 0 0 5px;
+      padding: 0;
+      background: transparent;
+      color: var(--text);
+      text-align: left;
+      font-weight: 600;
+    }
+
+    .list-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin: 22px 0 12px;
+    }
+
+    .filters input[type="search"],
+    .filters select {
+      width: auto;
+      flex: 1 1 170px;
+      min-width: 0;
+      font-size: 14px;
+    }
+
+    .filters label,
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 400;
+    }
+
+    .filters label {
+      margin: 0;
+      font-size: 14px;
+    }
+
+    .table-wrap {
+      margin-top: 16px;
       overflow-x: auto;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
     }
 
     table {
@@ -125,24 +476,75 @@
       border-collapse: collapse;
     }
 
-    th, td {
-      padding: 12px;
-      border-bottom: 1px solid #e4e9e1;
+    th,
+    td {
+      padding: 16px 12px;
       text-align: left;
       vertical-align: top;
+      border-bottom: 1px solid var(--border);
     }
 
-    #preview {
-      display: block;
-      max-width: 100%;
-      max-height: 220px;
-      object-fit: contain;
-      margin: 12px 0;
+    th {
+      background: #f6f7f1;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 500;
     }
 
-    small {
-      display: block;
-      color: #52644f;
+    td {
+      font-size: 14px;
+    }
+
+    td:first-child {
+      min-width: 230px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 20px;
+      background: #edf0e9;
+      color: #465847;
+      white-space: nowrap;
+      font-size: 12px;
+    }
+
+    .badge[data-status="Gepubliceerd"] {
+      background: #e1f2eb;
+      color: #23755b;
+    }
+
+    .badge[data-status="Te beoordelen"] {
+      background: #fff2ce;
+      color: #8b6718;
+    }
+
+    .badge[data-status="Aanpassing nodig"] {
+      background: #fce8dd;
+      color: #9c5732;
+    }
+
+    .badge[data-status="Afgewezen"] {
+      background: #f8e1de;
+      color: #963d37;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      min-width: 180px;
+    }
+
+    .actions button {
+      padding: 5px 9px;
+      font-size: 12px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
     }
 
     .checks label {
@@ -154,44 +556,107 @@
     }
 
     summary {
-      font-weight: 650;
       cursor: pointer;
+      font-weight: 650;
     }
 
-    fieldset {
-      min-width: 0;
-      margin: 0;
-      padding: 0;
-      border: 0;
+    #photoPreview {
+      display: block;
+      max-width: 100%;
+      max-height: 240px;
+      margin: 16px 0;
+      object-fit: contain;
     }
 
-    input:focus-visible,
-    textarea:focus-visible,
-    button:focus-visible,
-    select:focus-visible,
-    a:focus-visible {
-      outline: 3px solid #9cbe80;
-      outline-offset: 2px;
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    @media (max-width: 1000px) {
+      .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .account-area {
+        margin-left: 0;
+      }
+    }
+
+    @media (max-width: 680px) {
+      main {
+        padding: 16px;
+      }
+
+      .topbar {
+        padding: 12px 16px;
+      }
+
+      .brand {
+        width: 100%;
+      }
+
+      .columns,
+      .columns.equal,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .card,
+      .panel,
+      .stat {
+        padding: 17px;
+      }
+
+      .stat-number {
+        font-size: 29px;
+      }
     }
   </style>
 </head>
 
 <body>
+  <header class="topbar">
+    <a class="brand" href="./index.html">
+      Van voorbeeld naar actie
+    </a>
+
+    <nav id="adminNav" class="navigation" aria-label="Beheermenu" hidden>
+      <button id="dashboardTab" type="button" aria-current="page">
+        Dashboard
+      </button>
+
+      <button id="projectsTab" type="button">
+        Projecten beheren
+      </button>
+    </nav>
+
+    <a class="website-link" href="./index.html">
+      Naar de website
+    </a>
+
+    <div id="accountArea" class="account-area" hidden>
+      <span id="account"></span>
+      <button id="logoutButton" type="button" class="secondary">
+        Uitloggen
+      </button>
+    </div>
+  </header>
+
   <main>
-    <a href="./index.html">Terug naar de website</a>
-
-    <h1>Projectbeheer</h1>
-
     <p id="message" role="status" aria-live="polite">
       Beheerpagina starten…
     </p>
 
     <noscript>
-      JavaScript moet ingeschakeld zijn om deze beheerpagina te gebruiken.
+      Schakel JavaScript in om deze beheerpagina te gebruiken.
     </noscript>
 
-    <section id="login" class="card" hidden>
-      <h2>Inloggen als beheerder</h2>
+    <section id="loginView" class="card login-card" hidden>
+      <h1>Inloggen</h1>
+      <p class="muted">Log in met je beheerdersaccount.</p>
 
       <form id="loginForm">
         <fieldset id="loginFields">
@@ -216,65 +681,131 @@
       </form>
     </section>
 
-    <section id="app" hidden>
+    <div id="adminApp" hidden>
       <div class="notice">
-        Projecten worden opgeslagen in Supabase.
+        De gegevens hieronder komen uit Supabase.
         De publieke website leest voorlopig nog
         <code>js/data.js</code>.
-        Wijzigingen hier zijn daarom nog niet zichtbaar op de publieke site.
-        Nieuwe foto's worden privé opgeslagen.
+        Wijzigingen en publicatiestatussen hier veranderen dus nog
+        niet de publieke website.
+        Foto-opslag blijft privé.
         Indienersgegevens en interne notities worden hier niet bewerkt.
       </div>
 
-      <p id="account"></p>
-
-      <button id="logout" type="button" class="secondary">
-        Uitloggen
-      </button>
-
-      <section id="overview" class="card">
-        <h2>Projecten</h2>
-
-        <fieldset id="overviewFields">
-          <button id="new" type="button">Project toevoegen</button>
-          <button id="reload" type="button" class="secondary">
-            Vernieuwen
-          </button>
-          <button id="import" type="button" class="secondary">
-            Bestaande projecten importeren
-          </button>
-
-          <small>
-            Import leest de gepubliceerde projecten uit js/data.js.
-            Bestaande projecten met dezelfde ID worden niet overschreven.
-            De projectinformatie wordt niet onafhankelijk gecontroleerd.
-          </small>
-
-          <div class="scroll">
-            <table>
-              <thead>
-                <tr>
-                  <th scope="col">Project</th>
-                  <th scope="col">Organisatie</th>
-                  <th scope="col">Status</th>
-                  <th scope="col">Actie</th>
-                </tr>
-              </thead>
-              <tbody id="rows"></tbody>
-            </table>
+      <section id="dashboardView">
+        <div class="heading">
+          <div>
+            <h1>Overzicht van inzendingen</h1>
+            <p id="dashboardDate" class="muted"></p>
           </div>
-        </fieldset>
+
+          <button id="reviewButton" type="button">
+            Naar te beoordelen
+          </button>
+        </div>
+
+        <div id="stats" class="stats"></div>
+
+        <div class="columns">
+          <section id="statusPanel" class="panel"></section>
+          <section id="themePanel" class="panel"></section>
+        </div>
+
+        <section id="phasePanel" class="panel full-panel"></section>
+
+        <div class="columns equal">
+          <section id="waitingPanel" class="panel"></section>
+          <section id="newestPanel" class="panel"></section>
+        </div>
       </section>
 
-      <section id="editor" class="card" hidden>
-        <h2 id="editorTitle">Project bewerken</h2>
+      <section id="projectsView" hidden>
+        <div class="heading">
+          <div>
+            <h1>Projecten</h1>
+            <p class="muted">Zoeken, beoordelen en bewerken.</p>
+          </div>
+
+          <button id="newProjectButton" type="button">
+            Project toevoegen
+          </button>
+        </div>
+
+        <div class="toolbar">
+          <button id="reloadButton" class="secondary" type="button">
+            Vernieuwen
+          </button>
+
+          <button id="importButton" class="secondary" type="button">
+            Bestaande projecten importeren
+          </button>
+        </div>
+
+        <small>
+          Import leest de gepubliceerde projecten uit js/data.js.
+          Bestaande IDs worden overgeslagen.
+          Projectteksten worden niet onafhankelijk gecontroleerd.
+        </small>
+
+        <div class="filters">
+          <input
+            id="searchFilter"
+            type="search"
+            placeholder="Zoek projecten"
+            aria-label="Zoek projecten"
+          >
+
+          <select
+            id="statusFilter"
+            aria-label="Filter op publicatiestatus"
+          ></select>
+
+          <select
+            id="themeFilter"
+            aria-label="Filter op thema"
+          ></select>
+
+          <select
+            id="phaseFilter"
+            aria-label="Filter op projectfase"
+          ></select>
+
+          <label>
+            <input id="featuredFilter" type="checkbox">
+            Alleen uitgelicht
+          </label>
+        </div>
+
+        <p id="resultCount" class="muted"></p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Titel</th>
+                <th scope="col">Publicatiestatus</th>
+                <th scope="col">ID</th>
+                <th scope="col">Nummer</th>
+                <th scope="col">Organisatie</th>
+                <th scope="col">Acties</th>
+              </tr>
+            </thead>
+
+            <tbody id="projectRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="editorView" class="card" hidden>
+        <h1 id="editorTitle">Project bewerken</h1>
 
         <form id="projectForm">
-          <fieldset id="fields">
-            <div class="grid">
+          <fieldset id="projectFields">
+            <div class="form-grid">
               <div>
                 <label for="projectId">Vaste project-ID</label>
                 <input id="projectId" required>
+
                 <small>
                   Kleine letters, cijfers en verbindingsstreepjes.
                   Bijvoorbeeld: groen-bedrijfsterrein.
@@ -283,8 +814,9 @@
               </div>
 
               <div>
-                <label for="status">Publicatiestatus</label>
-                <select id="status">
+                <label for="publicationStatus">Publicatiestatus</label>
+
+                <select id="publicationStatus">
                   <option>Concept</option>
                   <option>Te beoordelen</option>
                   <option>Aanpassing nodig</option>
@@ -294,21 +826,22 @@
               </div>
             </div>
 
-            <label>
+            <label class="checkbox-label">
               <input id="featured" type="checkbox">
               Uitgelicht
             </label>
 
-            <div id="basic"></div>
-            <div id="choices" class="grid"></div>
+            <div id="basicFields" class="form-grid"></div>
+
+            <div id="choiceFields" class="form-grid"></div>
 
             <details open>
               <summary>Inhoud en resultaten</summary>
-              <div id="texts"></div>
+              <div id="textFields"></div>
             </details>
 
             <details>
-              <summary>Bronnen en extra beeldmateriaal</summary>
+              <summary>Bronnen en extra afbeeldingen</summary>
 
               <label for="sources">Bronnen als JSON-lijst</label>
               <textarea id="sources" spellcheck="false"></textarea>
@@ -319,12 +852,14 @@
                 Gebruik [] als er geen bronnen zijn.
               </small>
 
-              <label for="gallery">Extra afbeeldingen als JSON-lijst</label>
+              <label for="gallery">
+                Extra afbeeldingen als JSON-lijst
+              </label>
+
               <textarea id="gallery" spellcheck="false"></textarea>
 
               <small>
                 Gebruik [] als er geen extra afbeeldingen zijn.
-                Nieuwe uploads worden bij opslaan toegevoegd.
                 Per afbeelding zijn alt en onderschrift bewerkbaar.
               </small>
 
@@ -337,9 +872,10 @@
               >
             </details>
 
-            <h3>Hoofdfoto</h3>
+            <h2>Hoofdfoto</h2>
 
-            <img id="preview" alt="Voorbeeld hoofdfoto" hidden>
+            <img id="photoPreview" alt="Voorbeeld hoofdfoto" hidden>
+            <p id="photoPreviewMessage" class="muted"></p>
 
             <label for="photoUrl">Bestaand fotopad of URL</label>
             <input id="photoUrl">
@@ -363,33 +899,39 @@
             >
 
             <small>
-              JPEG, PNG of WebP. Maximaal 10 MiB per foto.
+              JPEG, PNG of WebP, maximaal 10 MiB per foto.
             </small>
 
-            <label>
+            <label class="checkbox-label">
               <input id="removePhoto" type="checkbox">
-              Huidige hoofdfoto loskoppelen van dit project
+              Huidige hoofdfoto loskoppelen
             </label>
 
             <small>
-              Het opgeslagen bestand zelf wordt hiermee niet verwijderd.
+              Het opgeslagen bestand wordt niet verwijderd.
               Een nieuwe hoofdfoto-upload krijgt voorrang.
             </small>
 
-            <label>
-              <input id="rights" type="checkbox">
+            <label class="checkbox-label">
+              <input id="photoRights" type="checkbox">
               Ik mag de geselecteerde nieuwe foto's voor dit project gebruiken.
             </label>
 
-            <button type="submit">Project opslaan</button>
+            <div class="form-actions">
+              <button type="submit">Project opslaan</button>
 
-            <button id="cancel" type="button" class="secondary">
-              Terug naar overzicht
-            </button>
+              <button
+                id="cancelButton"
+                class="secondary"
+                type="button"
+              >
+                Terug naar projecten
+              </button>
+            </div>
           </fieldset>
         </form>
       </section>
-    </section>
+    </div>
   </main>
 
   <script>
@@ -411,14 +953,32 @@
 
       box.textContent =
         "Onverwachte fout: " +
-        (reason && reason.message ? reason.message : String(reason));
+        (reason && reason.message
+          ? reason.message
+          : String(reason));
 
       box.dataset.error = "true";
     });
   </script>
 
   <script>
+    "use strict";
+
     const $ = selector => document.querySelector(selector);
+
+    const SUPABASE_URL =
+      "https://hwbuuzenyokppkkonbsc.supabase.co";
+
+    const SUPABASE_KEY =
+      "sb_publishable_sjRigXpxUQ3CF4-yu1fkoA_Abwns_AN";
+
+    const STATUS_COLORS = {
+      "Concept": "#a7b49b",
+      "Te beoordelen": "#f0b52c",
+      "Aanpassing nodig": "#d68b55",
+      "Gepubliceerd": "#239875",
+      "Afgewezen": "#bd655c"
+    };
 
     const BASIC_FIELDS = [
       ["titel", "Titel"],
@@ -431,7 +991,10 @@
       ["doorlooptijd", "Doorlooptijd"],
       ["budgetcategorie", "Budgetcategorie"],
       ["projectwebsite", "Projectwebsite"],
-      ["laatstInhoudelijkBijgewerkt", "Inhoudelijk bijgewerkt (JJJJ-MM-DD of leeg)"],
+      [
+        "laatstInhoudelijkBijgewerkt",
+        "Inhoudelijk bijgewerkt (JJJJ-MM-DD of leeg)"
+      ],
       ["inhoudscontrole", "Inhoudscontrole"]
     ];
 
@@ -441,7 +1004,10 @@
       ["regelsSubsidieOfKader", "Regels, subsidie of kader"],
       ["aanleiding", "Aanleiding"],
       ["aanpak", "Aanpak"],
-      ["benodigdeKennisMaterialenEnPartners", "Benodigde kennis, materialen en partners"],
+      [
+        "benodigdeKennisMaterialenEnPartners",
+        "Benodigde kennis, materialen en partners"
+      ],
       ["geschikteSituatie", "Geschikte situatie"],
       ["randvoorwaarden", "Randvoorwaarden"],
       ["actiestappen", "Actiestappen — één per regel"],
@@ -452,7 +1018,7 @@
       ["watWerkteNietOfAnders", "Wat werkte niet of anders?"]
     ];
 
-    const OPTIONS = {
+    const CHOICES = {
       ankers: [
         "bodem als vertrekpunt",
         "natuurlijke bouwstenen & materialen",
@@ -478,27 +1044,41 @@
       "bronnen"
     ];
 
-    let db = null;
-    let currentProject = null;
-    let dirty = false;
-    let busy = false;
-    let uploadedFiles = new Map();
-    let previewVersion = 0;
+    const state = {
+      db: null,
+      projects: [],
+      currentProject: null,
+      view: "dashboard",
+      busy: false,
+      dirty: false,
+      authenticated: false,
+      uploadedFiles: new Map(),
+      previewVersion: 0
+    };
 
-    function showMessage(text = "", isError = false) {
+    function node(tag, className = "", text) {
+      const result = document.createElement(tag);
+
+      if (className) result.className = className;
+      if (text !== undefined) result.textContent = text;
+
+      return result;
+    }
+
+    function message(text = "", isError = false) {
       $("#message").textContent = text;
       $("#message").dataset.error = String(isError);
     }
 
-    function showError(error) {
-      showMessage(error.message || String(error), true);
+    function reportError(error) {
+      message(error.message || String(error), true);
     }
 
     function withTimeout(promise, step, milliseconds = 12000) {
       let timer;
 
       const timeout = new Promise((resolve, reject) => {
-        timer = window.setTimeout(() => {
+        timer = setTimeout(() => {
           reject(new Error(
             "Geen antwoord binnen " +
             Math.round(milliseconds / 1000) +
@@ -508,7 +1088,34 @@
       });
 
       return Promise.race([promise, timeout])
-        .finally(() => window.clearTimeout(timer));
+        .finally(() => clearTimeout(timer));
+    }
+
+    function setBusy(value) {
+      state.busy = value;
+
+      document.querySelectorAll("button").forEach(button => {
+        button.disabled = value;
+      });
+
+      $("#projectFields").disabled = value;
+
+      $("#loginFields").disabled =
+        value || !state.db;
+    }
+
+    async function runAction(action) {
+      if (state.busy) return;
+
+      setBusy(true);
+
+      try {
+        await action();
+      } catch (error) {
+        reportError(error);
+      } finally {
+        setBusy(false);
+      }
     }
 
     function loadLibrary() {
@@ -519,8 +1126,10 @@
         }
 
         const script = document.createElement("script");
+
         script.src =
           "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
+
         script.async = true;
 
         script.onload = () => {
@@ -528,7 +1137,7 @@
             resolve();
           } else {
             reject(new Error(
-              "Bibliotheek gedownload, maar Supabase is niet beschikbaar."
+              "Supabase-bibliotheek niet beschikbaar na downloaden."
             ));
           }
         };
@@ -537,85 +1146,13 @@
           "De Supabase-bibliotheek kon niet worden gedownload."
         ));
 
-        document.head.appendChild(script);
+        document.head.append(script);
       });
-    }
-
-    function buildFields() {
-      const groups = [
-        [BASIC_FIELDS, "#basic", false],
-        [TEXT_FIELDS, "#texts", true]
-      ];
-
-      for (const [fields, container, multiline] of groups) {
-        for (const [key, title] of fields) {
-          const label = document.createElement("label");
-          label.htmlFor = "f-" + key;
-          label.textContent = title;
-
-          const input = document.createElement(
-            multiline ? "textarea" : "input"
-          );
-
-          input.id = "f-" + key;
-          input.required = key === "titel";
-
-          $(container).append(label, input);
-        }
-      }
-
-      for (const [key, values] of Object.entries(OPTIONS)) {
-        const container = document.createElement("div");
-        container.className = "checks";
-
-        const heading = document.createElement("h3");
-        heading.textContent =
-          key === "ankers" ? "Praktijkankers" : "Omgevingstypen";
-
-        container.append(heading);
-
-        for (const value of values) {
-          const label = document.createElement("label");
-          const input = document.createElement("input");
-
-          input.type = "checkbox";
-          input.name = key;
-          input.value = value;
-
-          label.append(input, document.createTextNode(" " + value));
-          container.append(label);
-        }
-
-        $("#choices").append(container);
-      }
-    }
-
-    function setBusy(value) {
-      busy = value;
-
-      $("#fields").disabled = value;
-      $("#overviewFields").disabled = value;
-      $("#loginFields").disabled = value || !db;
-      $("#logout").disabled = value;
-    }
-
-    async function runAction(action) {
-      if (busy) return;
-
-      setBusy(true);
-
-      try {
-        await action();
-      } catch (error) {
-        showError(error);
-      } finally {
-        setBusy(false);
-      }
     }
 
     async function checkAdmin() {
       const { data, error } = await withTimeout(
-        db.rpc("is_site_admin"),
+        state.db.rpc("is_site_admin"),
         "beheerdersrechten controleren"
       );
 
@@ -628,100 +1165,668 @@
       }
     }
 
-    async function loadProjects() {
-      await checkAdmin();
+    function showLogin() {
+      state.authenticated = false;
+      state.projects = [];
+      state.currentProject = null;
+      state.dirty = false;
+      state.view = "dashboard";
+      state.uploadedFiles = new Map();
+      state.previewVersion++;
 
-      const { data, error } = await withTimeout(
-        db.from("projects").select("*").order("number"),
-        "projecten uit de database laden"
-      );
+      $("#adminApp").hidden = true;
+      $("#adminNav").hidden = true;
+      $("#accountArea").hidden = true;
+      $("#loginView").hidden = false;
 
-      if (error) throw error;
+      $("#account").textContent = "";
+      $("#password").value = "";
+      $("#projectForm").reset();
 
-      const body = $("#rows");
-      body.replaceChildren();
+      $("#projectRows").replaceChildren();
+      $("#stats").replaceChildren();
 
-      if (!data.length) {
-        const row = document.createElement("tr");
-        const cell = document.createElement("td");
-
-        cell.colSpan = 4;
-        cell.textContent =
-          "Nog geen projecten. Gebruik de importknop of voeg een project toe.";
-
-        row.append(cell);
-        body.append(row);
+      for (const selector of [
+        "#statusPanel",
+        "#themePanel",
+        "#phasePanel",
+        "#waitingPanel",
+        "#newestPanel"
+      ]) {
+        $(selector).replaceChildren();
       }
 
-      for (const project of data) {
-        const row = document.createElement("tr");
+      $("#photoPreview").hidden = true;
+      $("#photoPreview").removeAttribute("src");
+      $("#photoPreviewMessage").textContent = "";
 
-        for (const value of [
-          project.title,
-          project.organisation,
-          project.publication_status
-        ]) {
-          const cell = document.createElement("td");
-          cell.textContent = value;
-          row.append(cell);
-        }
+      $("#searchFilter").value = "";
+      $("#featuredFilter").checked = false;
 
-        const cell = document.createElement("td");
-        const button = document.createElement("button");
-
-        button.type = "button";
-        button.textContent = "Bewerken";
-        button.onclick = () => openEditor(project);
-
-        cell.append(button);
-        row.append(cell);
-        body.append(row);
+      for (const selector of [
+        "#statusFilter",
+        "#themeFilter",
+        "#phaseFilter"
+      ]) {
+        $(selector).value = "";
       }
     }
 
-    async function showPreview(photo) {
-      const version = ++previewVersion;
+    function displayView(view) {
+      state.view = view;
 
-      $("#preview").hidden = true;
-      $("#preview").removeAttribute("src");
+      $("#dashboardView").hidden = view !== "dashboard";
+      $("#projectsView").hidden = view !== "projects";
+      $("#editorView").hidden = view !== "editor";
 
-      if (!photo) return;
+      $("#dashboardTab").removeAttribute("aria-current");
+      $("#projectsTab").removeAttribute("aria-current");
+
+      if (view === "dashboard") {
+        $("#dashboardTab").setAttribute("aria-current", "page");
+      } else {
+        $("#projectsTab").setAttribute("aria-current", "page");
+      }
+    }
+
+    function navigate(view) {
+      if (state.busy) return;
+
+      if (
+        state.dirty &&
+        !confirm("Niet-opgeslagen wijzigingen verlaten?")
+      ) return;
+
+      state.dirty = false;
+      state.previewVersion++;
+
+      displayView(view);
+      message("");
+    }
+
+    async function enterAdmin(user) {
+      await checkAdmin();
+
+      state.authenticated = true;
+
+      $("#loginView").hidden = true;
+      $("#adminApp").hidden = false;
+      $("#adminNav").hidden = false;
+      $("#accountArea").hidden = false;
+      $("#account").textContent = user.email || "";
+
+      displayView("dashboard");
+
+      message("Projectoverzicht laden…");
+      await loadProjects();
+      message("");
+    }
+
+    async function loadProjects() {
+      await checkAdmin();
+
+      const projects = [];
+      const pageSize = 500;
+      let offset = 0;
+
+      while (true) {
+        const { data, error } = await withTimeout(
+          state.db
+            .from("projects")
+            .select("*")
+            .order("number", { ascending: false })
+            .range(offset, offset + pageSize - 1),
+          "projecten uit de database laden"
+        );
+
+        if (error) throw error;
+
+        projects.push(...data);
+
+        if (data.length < pageSize) break;
+        offset += pageSize;
+      }
+
+      state.projects = projects;
+
+      updateFilters();
+      renderDashboard();
+      renderProjectTable();
+    }
+
+    function fillSelect(selector, placeholder, values) {
+      const select = $(selector);
+      const previous = select.value;
+
+      select.replaceChildren();
+
+      const all = node("option", "", placeholder);
+      all.value = "";
+      select.append(all);
+
+      const unique = [...new Set(
+        values.filter(value => (
+          typeof value === "string" && value.trim() !== ""
+        ))
+      )].sort((a, b) => a.localeCompare(b, "nl"));
+
+      for (const value of unique) {
+        const option = node("option", "", value);
+        option.value = value;
+        select.append(option);
+      }
+
+      if ([...select.options].some(option => option.value === previous)) {
+        select.value = previous;
+      }
+    }
+
+    function updateFilters() {
+      fillSelect(
+        "#statusFilter",
+        "Alle publicatiestatussen",
+        Object.keys(STATUS_COLORS)
+      );
+
+      fillSelect(
+        "#themeFilter",
+        "Alle thema's",
+        state.projects.map(project => project.content?.thema)
+      );
+
+      fillSelect(
+        "#phaseFilter",
+        "Alle projectfasen",
+        state.projects.map(project => project.content?.projectfase)
+      );
+    }
+
+    function statusBadge(status) {
+      const badge = node("span", "badge", status);
+      badge.dataset.status = status;
+      return badge;
+    }
+
+    function panelHeading(container, title, description) {
+      container.replaceChildren();
+
+      container.append(
+        node("h3", "", title),
+        node("p", "muted", description)
+      );
+    }
+
+    function groupedCounts(getValue) {
+      const counts = new Map();
+
+      for (const project of state.projects) {
+        const value = getValue(project) || "Niet ingevuld";
+        counts.set(value, (counts.get(value) || 0) + 1);
+      }
+
+      return [...counts.entries()]
+        .sort((a, b) => b[1] - a[1]);
+    }
+
+    function renderBars(selector, title, description, values) {
+      const container = $(selector);
+
+      panelHeading(container, title, description);
+
+      const chart = node("div", "chart");
+
+      if (!values.length) {
+        chart.append(node("p", "muted", "Nog geen projecten."));
+      }
+
+      const max = Math.max(1, ...values.map(item => item[1]));
+
+      for (const [label, count] of values) {
+        const row = node("div", "bar-row");
+        const track = node("div", "bar-track");
+        const fill = node("div", "bar-fill");
+
+        fill.style.width = (count / max * 100) + "%";
+        track.setAttribute("aria-hidden", "true");
+        track.append(fill);
+
+        row.append(
+          node("span", "", label),
+          track,
+          node("span", "", String(count))
+        );
+
+        chart.append(row);
+      }
+
+      container.append(chart);
+    }
+
+    function renderStatusChart() {
+      const container = $("#statusPanel");
+
+      panelHeading(
+        container,
+        "Projecten per publicatiestatus",
+        "Hoeveel projecten in elke publicatiestatus staan."
+      );
+
+      const wrap = node("div", "donut-wrap");
+      const donut = node("div", "donut");
+
+      donut.setAttribute("aria-hidden", "true");
+
+      donut.append(
+        node("div", "donut-center", String(state.projects.length))
+      );
+
+      const legend = node("ul", "legend");
+      const segments = [];
+      let position = 0;
+
+      for (const [status, color] of Object.entries(STATUS_COLORS)) {
+        const count = state.projects.filter(
+          project => project.publication_status === status
+        ).length;
+
+        if (!count) continue;
+
+        const percentage = count / state.projects.length * 100;
+
+        segments.push(
+          color + " " + position + "% " +
+          (position + percentage) + "%"
+        );
+
+        position += percentage;
+
+        const item = node("li");
+        const dot = node("span", "dot");
+
+        dot.style.background = color;
+
+        item.append(
+          dot,
+          node("span", "", status),
+          node(
+            "span",
+            "legend-count",
+            count + " · " + Math.round(percentage) + "%"
+          )
+        );
+
+        legend.append(item);
+      }
+
+      donut.style.background = segments.length
+        ? "conic-gradient(" + segments.join(",") + ")"
+        : "#edf0e9";
+
+      if (!state.projects.length) {
+        legend.append(node("li", "", "Nog geen projecten."));
+      }
+
+      wrap.append(donut, legend);
+      container.append(wrap);
+    }
+
+    function newestFirst(projects) {
+      return [...projects].sort((a, b) =>
+        String(b.created_at).localeCompare(String(a.created_at))
+      );
+    }
+
+    function renderProjectList(selector, title, description, projects) {
+      const container = $(selector);
+
+      panelHeading(container, title, description);
+
+      if (!projects.length) {
+        container.append(
+          node("p", "muted", "Geen projecten in deze lijst.")
+        );
+      }
+
+      for (const project of projects.slice(0, 5)) {
+        const item = node("div", "project-list-item");
+        const button = node("button", "project-link", project.title);
+
+        button.type = "button";
+        button.onclick = () => openEditor(project);
+
+        const meta = node("div", "list-meta");
+
+        meta.append(
+          node("span", "", project.organisation || "Geen organisatie"),
+          statusBadge(project.publication_status)
+        );
+
+        item.append(button, meta);
+        container.append(item);
+      }
+    }
+
+    function renderDashboard() {
+      $("#dashboardDate").textContent =
+        new Intl.DateTimeFormat("nl-NL", {
+          weekday: "long",
+          day: "numeric",
+          month: "long",
+          year: "numeric"
+        }).format(new Date()) +
+        " · Overzicht van de projecten in Supabase.";
+
+      const waiting = state.projects.filter(
+        project => project.publication_status === "Te beoordelen"
+      );
+
+      const published = state.projects.filter(
+        project => project.publication_status === "Gepubliceerd"
+      );
+
+      const featured = published.filter(
+        project => project.featured === true
+      );
+
+      const now = new Date();
+      const monday = new Date(now);
+
+      monday.setHours(0, 0, 0, 0);
+      monday.setDate(
+        monday.getDate() - ((monday.getDay() + 6) % 7)
+      );
+
+      const newThisWeek = state.projects.filter(project => {
+        const created = new Date(project.created_at);
+        return created >= monday && created <= now;
+      });
+
+      const cards = [
+        [
+          "Wachten op beoordeling",
+          waiting.length,
+          "Projecten met status Te beoordelen",
+          true
+        ],
+        [
+          "Gepubliceerd",
+          published.length,
+          "Publicatiestatus in Supabase",
+          false
+        ],
+        [
+          "Uitgelicht",
+          featured.length,
+          "Gepubliceerde projecten gemarkeerd als uitgelicht",
+          false
+        ],
+        [
+          "Nieuw deze week",
+          newThisWeek.length,
+          "Sinds maandag toegevoegd, inclusief import",
+          false
+        ]
+      ];
+
+      $("#stats").replaceChildren();
+
+      for (const [label, count, description, waitingCard] of cards) {
+        const card = node("div", "stat");
+
+        card.append(
+          node("span", "stat-label", label),
+          node(
+            "span",
+            "stat-number" + (waitingCard ? " waiting" : ""),
+            String(count)
+          ),
+          node("small", "", description)
+        );
+
+        $("#stats").append(card);
+      }
+
+      renderStatusChart();
+
+      renderBars(
+        "#themePanel",
+        "Projecten per thema",
+        "Hoe de projecten over thema's verdeeld zijn.",
+        groupedCounts(project => project.content?.thema)
+      );
+
+      renderBars(
+        "#phasePanel",
+        "Projecten per projectfase",
+        "Waar de projecten staan, van idee tot afgerond.",
+        groupedCounts(project => project.content?.projectfase)
+      );
+
+      renderProjectList(
+        "#waitingPanel",
+        "Te beoordelen",
+        "De nieuwste projecten die op beoordeling wachten.",
+        newestFirst(waiting)
+      );
+
+      renderProjectList(
+        "#newestPanel",
+        "Nieuwste projecten",
+        "De laatst aan Supabase toegevoegde projecten.",
+        newestFirst(state.projects)
+      );
+    }
+
+    function renderProjectTable() {
+      const query = $("#searchFilter").value
+        .trim()
+        .toLocaleLowerCase("nl");
+
+      const projects = state.projects.filter(project => {
+        const content = project.content || {};
+
+        const searchable = [
+          project.title,
+          project.organisation,
+          project.id,
+          project.number
+        ].join(" ").toLocaleLowerCase("nl");
+
+        return (
+          (!query || searchable.includes(query)) &&
+          (
+            !$("#statusFilter").value ||
+            project.publication_status === $("#statusFilter").value
+          ) &&
+          (
+            !$("#themeFilter").value ||
+            content.thema === $("#themeFilter").value
+          ) &&
+          (
+            !$("#phaseFilter").value ||
+            content.projectfase === $("#phaseFilter").value
+          ) &&
+          (
+            !$("#featuredFilter").checked ||
+            project.featured === true
+          )
+        );
+      });
+
+      $("#resultCount").textContent =
+        projects.length + " van " + state.projects.length + " projecten";
+
+      const body = $("#projectRows");
+      body.replaceChildren();
+
+      for (const project of projects) {
+        const row = node("tr");
+        const titleCell = node("td");
+        const titleButton = node(
+          "button",
+          "project-link",
+          project.title
+        );
+
+        titleButton.type = "button";
+        titleButton.onclick = () => openEditor(project);
+        titleCell.append(titleButton);
+
+        const statusCell = node("td");
+        statusCell.append(statusBadge(project.publication_status));
+
+        const actionCell = node("td");
+        const actions = node("div", "actions");
+        const editButton = node("button", "", "Bewerken");
+
+        editButton.type = "button";
+        editButton.onclick = () => openEditor(project);
+        actions.append(editButton);
+
+        const statusActions = [
+          ["Gepubliceerd", "Publiceren"],
+          ["Aanpassing nodig", "Aanpassing nodig"],
+          ["Afgewezen", "Afwijzen"],
+          ["Concept", "Naar concept"]
+        ];
+
+        for (const [status, label] of statusActions) {
+          if (project.publication_status === status) continue;
+
+          const button = node("button", "secondary", label);
+          button.type = "button";
+
+          button.onclick = () => runAction(
+            () => changeStatus(project, status)
+          );
+
+          actions.append(button);
+        }
+
+        actionCell.append(actions);
+
+        row.append(
+          titleCell,
+          statusCell,
+          node("td", "", project.id),
+          node("td", "", String(project.number ?? "")),
+          node("td", "", project.organisation || ""),
+          actionCell
+        );
+
+        body.append(row);
+      }
+
+      if (!projects.length) {
+        const row = node("tr");
+        const cell = node("td", "", "Geen projecten gevonden.");
+
+        cell.colSpan = 6;
+        row.append(cell);
+        body.append(row);
+      }
+
+      if (state.busy) {
+        body.querySelectorAll("button").forEach(button => {
+          button.disabled = true;
+        });
+      }
+    }
+
+    async function changeStatus(project, status) {
+      if (!confirm(
+        '"' + project.title + '" op "' + status + '" zetten?\n\n' +
+        "Dit verandert de status in Supabase. " +
+        "De publieke website is nog niet gekoppeld."
+      )) return;
+
+      await checkAdmin();
+      message("Status opslaan…");
+
+      const { data, error } = await state.db
+        .from("projects")
+        .update({ publication_status: status })
+        .eq("id", project.id)
+        .eq("updated_at", project.updated_at)
+        .select("id");
+
+      if (error) throw error;
+
+      if (!data.length) {
+        throw new Error(
+          "Niet gewijzigd: dit project is elders aangepast of niet meer beschikbaar. " +
+          "Vernieuw het overzicht."
+        );
+      }
 
       try {
-        let url = photo.url;
+        await loadProjects();
 
-        if (photo.storagePath) {
-          const { data, error } = await withTimeout(
-            db.storage
-              .from("project-images")
-              .createSignedUrl(photo.storagePath, 600),
-            "fotovoorbeeld laden"
-          );
-
-          if (error) throw error;
-          url = data.signedUrl;
-        }
-
-        if (version !== previewVersion) return;
-
-        if (url && isSafeUrl(url)) {
-          $("#preview").src = url;
-          $("#preview").hidden = false;
-        }
+        message(
+          "Status opgeslagen in Supabase. " +
+          "De publieke website is nog niet gekoppeld."
+        );
       } catch (error) {
-        if (version === previewVersion) {
-          showMessage(
-            "Project geopend, maar fotovoorbeeld niet beschikbaar: " +
-            error.message,
-            true
-          );
+        message(
+          "Status is opgeslagen, maar het overzicht kon niet vernieuwen: " +
+          error.message,
+          true
+        );
+      }
+    }
+
+    function buildForm() {
+      const groups = [
+        [BASIC_FIELDS, "#basicFields", false],
+        [TEXT_FIELDS, "#textFields", true]
+      ];
+
+      for (const [fields, selector, multiline] of groups) {
+        for (const [key, title] of fields) {
+          const wrapper = node("div");
+          const label = node("label", "", title);
+
+          label.htmlFor = "field-" + key;
+
+          const input = node(multiline ? "textarea" : "input");
+          input.id = "field-" + key;
+          input.required = key === "titel";
+
+          wrapper.append(label, input);
+          $(selector).append(wrapper);
         }
+      }
+
+      for (const [key, values] of Object.entries(CHOICES)) {
+        const wrapper = node("div", "checks");
+
+        wrapper.append(node(
+          "h3",
+          "",
+          key === "ankers" ? "Praktijkankers" : "Omgevingstypen"
+        ));
+
+        for (const value of values) {
+          const label = node("label", "checkbox-label");
+          const input = node("input");
+
+          input.type = "checkbox";
+          input.name = key;
+          input.value = value;
+
+          label.append(input, document.createTextNode(value));
+          wrapper.append(label);
+        }
+
+        $("#choiceFields").append(wrapper);
       }
     }
 
     function openEditor(project = null) {
-      currentProject = project;
-      uploadedFiles = new Map();
+      if (state.busy) return;
+
+      state.currentProject = project;
+      state.uploadedFiles = new Map();
 
       $("#projectForm").reset();
 
@@ -729,29 +1834,33 @@
 
       $("#projectId").value = project?.id || "";
       $("#projectId").readOnly = Boolean(project);
-      $("#status").value = project?.publication_status || "Concept";
-      $("#featured").checked = Boolean(project?.featured);
+
+      $("#publicationStatus").value =
+        project?.publication_status || "Concept";
+
+      $("#featured").checked = project?.featured === true;
 
       for (const [key] of [...BASIC_FIELDS, ...TEXT_FIELDS]) {
         let value = content[key] || "";
 
         if (key === "titel") value = project?.title || "";
         if (key === "organisatie") value = project?.organisation || "";
+
         if (key === "actiestappen") {
           value = Array.isArray(content[key])
             ? content[key].join("\n")
             : "";
         }
 
-        $("#f-" + key).value = value;
+        $("#field-" + key).value = value;
       }
 
       if (!project) {
-        $("#f-inhoudscontrole").value =
+        $("#field-inhoudscontrole").value =
           "Nog niet onafhankelijk gecontroleerd";
       }
 
-      for (const key of Object.keys(OPTIONS)) {
+      for (const key of Object.keys(CHOICES)) {
         document.querySelectorAll(
           'input[name="' + key + '"]'
         ).forEach(input => {
@@ -773,52 +1882,16 @@
       $("#editorTitle").textContent =
         project ? "Project bewerken" : "Project toevoegen";
 
-      $("#overview").hidden = true;
-      $("#editor").hidden = false;
+      state.dirty = false;
 
-      dirty = false;
-      showMessage("");
-      showPreview(content.hoofdfoto);
-      $("#editor").scrollIntoView();
+      displayView("editor");
+      message("");
+      showPhotoPreview(content.hoofdfoto);
+
+      $("#editorView").scrollIntoView();
     }
 
-    function returnToOverview() {
-      if (
-        dirty &&
-        !confirm("Niet-opgeslagen wijzigingen verlaten?")
-      ) return;
-
-      previewVersion++;
-      dirty = false;
-
-      $("#editor").hidden = true;
-      $("#overview").hidden = false;
-
-      showMessage("");
-    }
-
-    function readJsonList(selector) {
-      let value;
-
-      try {
-        value = JSON.parse($(selector).value);
-      } catch {
-        throw new Error(
-          "Ongeldige JSON bij " +
-          (selector === "#sources" ? "bronnen." : "extra afbeeldingen.")
-        );
-      }
-
-      if (!Array.isArray(value)) {
-        throw new Error(
-          "Gebruik een JSON-lijst met vierkante haakjes, bijvoorbeeld []."
-        );
-      }
-
-      return value;
-    }
-
-    function isSafeUrl(value) {
+    function safeUrl(value) {
       if (!value) return true;
       if (typeof value !== "string") return false;
 
@@ -828,6 +1901,62 @@
       } catch {
         return false;
       }
+    }
+
+    async function showPhotoPreview(photo) {
+      const version = ++state.previewVersion;
+
+      $("#photoPreview").hidden = true;
+      $("#photoPreview").removeAttribute("src");
+      $("#photoPreviewMessage").textContent = "";
+
+      if (!photo) return;
+
+      try {
+        let url = photo.url;
+
+        if (photo.storagePath) {
+          const { data, error } = await withTimeout(
+            state.db.storage
+              .from("project-images")
+              .createSignedUrl(photo.storagePath, 600),
+            "fotovoorbeeld laden"
+          );
+
+          if (error) throw error;
+          url = data.signedUrl;
+        }
+
+        if (version !== state.previewVersion) return;
+
+        if (url && safeUrl(url)) {
+          $("#photoPreview").src = url;
+          $("#photoPreview").hidden = false;
+        }
+      } catch (error) {
+        if (version === state.previewVersion) {
+          $("#photoPreviewMessage").textContent =
+            "Fotovoorbeeld niet beschikbaar: " + error.message;
+        }
+      }
+    }
+
+    function readJsonList(selector, name) {
+      let value;
+
+      try {
+        value = JSON.parse($(selector).value);
+      } catch {
+        throw new Error("Ongeldige JSON bij " + name + ".");
+      }
+
+      if (!Array.isArray(value)) {
+        throw new Error(
+          "Gebruik bij " + name + " een lijst, bijvoorbeeld []."
+        );
+      }
+
+      return value;
     }
 
     function validateFile(file) {
@@ -842,8 +1971,8 @@
     }
 
     async function uploadPhoto(file, projectId) {
-      if (uploadedFiles.has(file)) {
-        return uploadedFiles.get(file);
+      if (state.uploadedFiles.has(file)) {
+        return state.uploadedFiles.get(file);
       }
 
       const extension = {
@@ -855,7 +1984,7 @@
       const path =
         projectId + "/" + crypto.randomUUID() + "." + extension;
 
-      const { error } = await db.storage
+      const { error } = await state.db.storage
         .from("project-images")
         .upload(path, file, {
           contentType: file.type,
@@ -871,7 +2000,7 @@
         onderschrift: ""
       };
 
-      uploadedFiles.set(file, photo);
+      state.uploadedFiles.set(file, photo);
       return photo;
     }
 
@@ -879,11 +2008,11 @@
       await checkAdmin();
 
       const id = $("#projectId").value.trim();
-      const title = $("#f-titel").value.trim();
+      const title = $("#field-titel").value.trim();
 
       if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id)) {
         throw new Error(
-          "Gebruik voor de project-ID kleine letters, cijfers en verbindingsstreepjes."
+          "Gebruik voor de ID kleine letters, cijfers en verbindingsstreepjes."
         );
       }
 
@@ -895,11 +2024,11 @@
         if (["titel", "organisatie"].includes(key)) continue;
 
         content[key] = key === "actiestappen"
-          ? $("#f-" + key).value
+          ? $("#field-" + key).value
               .split("\n")
               .map(value => value.trim())
               .filter(Boolean)
-          : $("#f-" + key).value;
+          : $("#field-" + key).value;
       }
 
       const date = content.laatstInhoudelijkBijgewerkt;
@@ -920,62 +2049,80 @@
       const photoUrl = $("#photoUrl").value.trim();
 
       if (
-        !isSafeUrl(content.projectwebsite) ||
-        !isSafeUrl(photoUrl)
+        !safeUrl(content.projectwebsite) ||
+        !safeUrl(photoUrl)
       ) {
         throw new Error("Ongeldige website- of foto-URL.");
       }
 
-      for (const key of Object.keys(OPTIONS)) {
+      for (const key of Object.keys(CHOICES)) {
         content[key] = [
           ...document.querySelectorAll(
             'input[name="' + key + '"]:checked'
           )
         ].map(input => input.value);
+
+        const oldValues = state.currentProject?.content?.[key];
+
+        if (Array.isArray(oldValues)) {
+          for (const value of oldValues) {
+            if (
+              !CHOICES[key].includes(value) &&
+              !content[key].includes(value)
+            ) {
+              content[key].push(value);
+            }
+          }
+        }
       }
 
-      content.bronnen = readJsonList("#sources").map(source => {
-        if (
-          !source ||
-          typeof source.titel !== "string" ||
-          typeof source.url !== "string" ||
-          !/^https?:\/\//i.test(source.url) ||
-          !isSafeUrl(source.url)
-        ) {
-          throw new Error(
-            "Elke bron moet een titel en geldige http(s)-URL hebben."
-          );
-        }
+      content.bronnen = readJsonList("#sources", "bronnen")
+        .map(source => {
+          if (
+            !source ||
+            typeof source.titel !== "string" ||
+            typeof source.url !== "string" ||
+            !/^https?:\/\//i.test(source.url) ||
+            !safeUrl(source.url)
+          ) {
+            throw new Error(
+              "Elke bron moet een titel en geldige http(s)-URL hebben."
+            );
+          }
 
-        return { titel: source.titel, url: source.url };
-      });
+          return {
+            titel: source.titel,
+            url: source.url
+          };
+        });
 
-      content.beeldmateriaal = readJsonList("#gallery").map(image => {
-        if (
-          !image ||
-          typeof image.url !== "string" ||
-          !isSafeUrl(image.url) ||
-          (
-            image.storagePath !== undefined &&
-            typeof image.storagePath !== "string"
-          )
-        ) {
-          throw new Error(
-            "Controleer de JSON van de extra afbeeldingen."
-          );
-        }
+      content.beeldmateriaal = readJsonList("#gallery", "extra afbeeldingen")
+        .map(image => {
+          if (
+            !image ||
+            typeof image.url !== "string" ||
+            !safeUrl(image.url) ||
+            (
+              image.storagePath !== undefined &&
+              typeof image.storagePath !== "string"
+            )
+          ) {
+            throw new Error(
+              "Controleer de structuur van de extra afbeeldingen."
+            );
+          }
 
-        return {
-          url: image.url,
-          alt: String(image.alt || ""),
-          onderschrift: String(image.onderschrift || ""),
-          ...(image.storagePath
-            ? { storagePath: image.storagePath }
-            : {})
-        };
-      });
+          return {
+            url: image.url,
+            alt: String(image.alt || ""),
+            onderschrift: String(image.onderschrift || ""),
+            ...(image.storagePath
+              ? { storagePath: image.storagePath }
+              : {})
+          };
+        });
 
-      const oldPhoto = currentProject?.content?.hoofdfoto;
+      const oldPhoto = state.currentProject?.content?.hoofdfoto;
 
       const keepStoragePath =
         oldPhoto?.storagePath &&
@@ -1007,13 +2154,13 @@
 
       files.forEach(validateFile);
 
-      if (files.length && !$("#rights").checked) {
+      if (files.length && !$("#photoRights").checked) {
         throw new Error(
           "Bevestig de gebruiksrechten van de nieuwe foto's."
         );
       }
 
-      showMessage("Foto's uploaden en project opslaan…");
+      message("Foto's uploaden en project opslaan…");
 
       if (mainPhoto) {
         content.hoofdfoto = {
@@ -1032,18 +2179,21 @@
       const row = {
         id,
         title,
-        organisation: $("#f-organisatie").value,
-        publication_status: $("#status").value,
+        organisation: $("#field-organisatie").value,
+        publication_status: $("#publicationStatus").value,
         featured: $("#featured").checked,
         content
       };
 
-      const query = currentProject
-        ? db.from("projects")
+      const query = state.currentProject
+        ? state.db
+            .from("projects")
             .update(row)
             .eq("id", id)
-            .eq("updated_at", currentProject.updated_at)
-        : db.from("projects").insert(row);
+            .eq("updated_at", state.currentProject.updated_at)
+        : state.db
+            .from("projects")
+            .insert(row);
 
       const { data, error } = await query.select("id");
 
@@ -1056,20 +2206,21 @@
         );
       }
 
-      dirty = false;
-      previewVersion++;
-      currentProject = null;
+      state.dirty = false;
+      state.currentProject = null;
+      state.previewVersion++;
 
-      $("#editor").hidden = true;
-      $("#overview").hidden = false;
+      displayView("projects");
 
       try {
         await loadProjects();
-        showMessage(
-          "Project opgeslagen in Supabase. De publieke site is nog niet gekoppeld."
+
+        message(
+          "Project opgeslagen in Supabase. " +
+          "De publieke site is nog niet gekoppeld."
         );
       } catch (error) {
-        showMessage(
+        message(
           "Project is opgeslagen, maar het overzicht kon niet vernieuwen: " +
           error.message,
           true
@@ -1079,17 +2230,23 @@
 
     async function importProjects() {
       if (!confirm(
-        "Projecten uit js/data.js importeren? Bestaande IDs worden overgeslagen."
+        "De gepubliceerde projecten uit js/data.js importeren?\n\n" +
+        "Bestaande IDs worden overgeslagen."
       )) return;
 
       await checkAdmin();
-
-      showMessage("Bestaande projecten lezen…");
+      message("Bestaande projecten lezen…");
 
       const legacy = await withTimeout(
         import("./js/data.js"),
         "js/data.js laden"
       );
+
+      if (typeof legacy.getPublishedProjects !== "function") {
+        throw new Error(
+          "js/data.js bevat geen functie getPublishedProjects."
+        );
+      }
 
       const projects = legacy.getPublishedProjects();
 
@@ -1121,20 +2278,23 @@
         };
       });
 
-      const { error } = await db.from("projects").upsert(rows, {
-        onConflict: "id",
-        ignoreDuplicates: true
-      });
+      const { error } = await state.db
+        .from("projects")
+        .upsert(rows, {
+          onConflict: "id",
+          ignoreDuplicates: true
+        });
 
       if (error) throw error;
 
       try {
         await loadProjects();
-        showMessage(
+
+        message(
           "Import afgerond. Bestaande IDs zijn niet overschreven."
         );
       } catch (error) {
-        showMessage(
+        message(
           "Import uitgevoerd, maar het overzicht kon niet vernieuwen: " +
           error.message,
           true
@@ -1142,44 +2302,54 @@
       }
     }
 
-    function showLogin() {
-      previewVersion++;
-      currentProject = null;
-      uploadedFiles = new Map();
-      dirty = false;
-
-      $("#rows").replaceChildren();
-      $("#projectForm").reset();
-      $("#account").textContent = "";
-
-      $("#preview").hidden = true;
-      $("#preview").removeAttribute("src");
-
-      $("#app").hidden = true;
-      $("#editor").hidden = true;
-      $("#overview").hidden = false;
-      $("#login").hidden = false;
-    }
-
-    async function showApp(user) {
-      await checkAdmin();
-
-      $("#account").textContent = "Ingelogd als " + user.email;
-      $("#login").hidden = true;
-      $("#app").hidden = false;
-
-      showMessage("Projectoverzicht laden…");
-      await loadProjects();
-      showMessage("");
-    }
-
     function bindEvents() {
+      $("#dashboardTab").onclick = () => navigate("dashboard");
+      $("#projectsTab").onclick = () => navigate("projects");
+      $("#cancelButton").onclick = () => navigate("projects");
+
+      $("#newProjectButton").onclick = () => openEditor();
+
+      $("#reviewButton").onclick = () => {
+        if (state.busy) return;
+
+        $("#searchFilter").value = "";
+        $("#themeFilter").value = "";
+        $("#phaseFilter").value = "";
+        $("#featuredFilter").checked = false;
+        $("#statusFilter").value = "Te beoordelen";
+
+        displayView("projects");
+        renderProjectTable();
+      };
+
+      $("#reloadButton").onclick = () => runAction(async () => {
+        message("Projecten vernieuwen…");
+        await loadProjects();
+        message("");
+      });
+
+      $("#importButton").onclick = () => runAction(importProjects);
+
+      $("#searchFilter").addEventListener(
+        "input",
+        renderProjectTable
+      );
+
+      for (const selector of [
+        "#statusFilter",
+        "#themeFilter",
+        "#phaseFilter",
+        "#featuredFilter"
+      ]) {
+        $(selector).addEventListener("change", renderProjectTable);
+      }
+
       $("#projectForm").addEventListener("input", () => {
-        dirty = true;
+        state.dirty = true;
       });
 
       $("#projectForm").addEventListener("change", () => {
-        dirty = true;
+        state.dirty = true;
       });
 
       $("#projectForm").addEventListener("submit", event => {
@@ -1187,31 +2357,26 @@
         runAction(saveProject);
       });
 
-      $("#cancel").onclick = returnToOverview;
-      $("#new").onclick = () => openEditor();
-
-      $("#reload").onclick = () => runAction(async () => {
-        showMessage("Projecten vernieuwen…");
-        await loadProjects();
-        showMessage("");
+      $("#photoPreview").addEventListener("error", () => {
+        $("#photoPreview").hidden = true;
+        $("#photoPreviewMessage").textContent =
+          "Het fotovoorbeeld kon niet worden geladen.";
       });
-
-      $("#import").onclick = () => runAction(importProjects);
 
       $("#loginForm").addEventListener("submit", event => {
         event.preventDefault();
 
         runAction(async () => {
-          if (!db) {
+          if (!state.db) {
             throw new Error(
-              "De verbinding is niet ingesteld. Vernieuw de pagina."
+              "Verbinding niet ingesteld. Vernieuw de pagina."
             );
           }
 
-          showMessage("Inloggen bij Supabase…");
+          message("Inloggen bij Supabase…");
 
           const { data, error } = await withTimeout(
-            db.auth.signInWithPassword({
+            state.db.auth.signInWithPassword({
               email: $("#email").value.trim(),
               password: $("#password").value
             }),
@@ -1221,31 +2386,32 @@
           if (error) throw error;
 
           $("#password").value = "";
-          await showApp(data.user);
+
+          await enterAdmin(data.user);
         });
       });
 
-      $("#logout").onclick = () => runAction(async () => {
+      $("#logoutButton").onclick = () => runAction(async () => {
         if (
-          dirty &&
+          state.dirty &&
           !confirm("Uitloggen zonder wijzigingen op te slaan?")
         ) return;
 
-        showMessage("Uitloggen…");
+        message("Uitloggen…");
 
         const { error } = await withTimeout(
-          db.auth.signOut(),
+          state.db.auth.signOut(),
           "uitloggen"
         );
 
         if (error) throw error;
 
         showLogin();
-        showMessage("Je bent uitgelogd.");
+        message("Je bent uitgelogd.");
       });
 
       window.addEventListener("beforeunload", event => {
-        if (dirty || busy) {
+        if (state.dirty || state.busy) {
           event.preventDefault();
           event.returnValue = "";
         }
@@ -1256,30 +2422,30 @@
       setBusy(true);
 
       try {
-        showMessage("Stap 1 van 5: inlogbibliotheek laden…");
+        message("Stap 1 van 5: inlogbibliotheek laden…");
 
         await withTimeout(
           loadLibrary(),
           "Supabase-bibliotheek downloaden"
         );
 
-        showMessage("Stap 2 van 5: verbinding instellen…");
+        message("Stap 2 van 5: verbinding instellen…");
 
-        db = window.supabase.createClient(
-          "https://hwbuuzenyokppkkonbsc.supabase.co",
-          "sb_publishable_sjRigXpxUQ3CF4-yu1fkoA_Abwns_AN"
+        state.db = window.supabase.createClient(
+          SUPABASE_URL,
+          SUPABASE_KEY
         );
 
-        db.auth.onAuthStateChange(event => {
+        state.db.auth.onAuthStateChange(event => {
           if (event === "SIGNED_OUT") {
             showLogin();
           }
         });
 
-        showMessage("Stap 3 van 5: bestaande inlogsessie controleren…");
+        message("Stap 3 van 5: bestaande inlogsessie controleren…");
 
         const sessionResult = await withTimeout(
-          db.auth.getSession(),
+          state.db.auth.getSession(),
           "bestaande inlogsessie controleren"
         );
 
@@ -1287,824 +2453,33 @@
 
         if (!sessionResult.data.session) {
           showLogin();
-          showMessage("Je kunt nu inloggen.");
+          message("Je kunt nu inloggen.");
           return;
         }
 
-        showMessage("Stap 4 van 5: account controleren…");
+        message("Stap 4 van 5: account controleren…");
 
         const userResult = await withTimeout(
-          db.auth.getUser(),
+          state.db.auth.getUser(),
           "account bij Supabase controleren"
         );
 
         if (userResult.error) throw userResult.error;
 
-        showMessage("Stap 5 van 5: beheerdersrechten controleren…");
+        message("Stap 5 van 5: beheerdersrechten controleren…");
 
-        await showApp(userResult.data.user);
+        await enterAdmin(userResult.data.user);
       } catch (error) {
         showLogin();
-        showError(error);
+        reportError(error);
       } finally {
         setBusy(false);
       }
     }
 
-    buildFields();
+    buildForm();
     bindEvents();
     start();
   </script>
-  html
-<style>
-  body {
-    background: #faf8f3;
-    color: #263d33;
-  }
-
-  main {
-    max-width: 1440px;
-    margin: 0 auto;
-    padding: 26px;
-  }
-
-  main > h1 {
-    font-family: Georgia, serif;
-  }
-
-  .beheer-nav {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-    padding: 12px 0 18px;
-    margin-bottom: 24px;
-    border-bottom: 1px solid #deded5;
-  }
-
-  .beheer-brand {
-    margin-right: 20px;
-    font-weight: 650;
-    color: #285d38;
-  }
-
-  .beheer-nav button {
-    margin: 0;
-    padding: 8px 13px;
-    background: transparent;
-    color: #304b3d;
-  }
-
-  .beheer-nav button[aria-current="page"] {
-    background: #e4eedb;
-  }
-
-  .beheer-nav a {
-    padding: 8px 12px;
-    text-decoration: none;
-  }
-
-  .beheer-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 16px;
-    margin-bottom: 24px;
-  }
-
-  .beheer-heading h2 {
-    margin: 0 0 5px;
-    font: 700 clamp(26px, 4vw, 36px)/1.2 Georgia, serif;
-  }
-
-  .beheer-muted {
-    margin: 0;
-    color: #72786f;
-    font-size: 14px;
-  }
-
-  .beheer-stats {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 16px;
-    margin-bottom: 18px;
-  }
-
-  .beheer-stat,
-  .beheer-panel {
-    background: #fff;
-    border: 1px solid #efeee7;
-    border-radius: 12px;
-    box-shadow: 0 5px 12px #24372d06;
-    padding: 22px;
-  }
-
-  .beheer-stat-label {
-    color: #656f65;
-    font-size: 14px;
-  }
-
-  .beheer-stat-number {
-    display: block;
-    margin: 18px 0 8px;
-    font-size: 34px;
-    font-weight: 650;
-    line-height: 1;
-  }
-
-  .beheer-stat-number.waiting {
-    color: #b94d3c;
-  }
-
-  .beheer-stat small {
-    font-size: 12px;
-    color: #7b8178;
-  }
-
-  .beheer-columns {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
-    gap: 18px;
-    margin-bottom: 18px;
-  }
-
-  .beheer-columns.equal {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .beheer-panel {
-    min-width: 0;
-    margin-bottom: 18px;
-  }
-
-  .beheer-columns .beheer-panel {
-    margin-bottom: 0;
-  }
-
-  .beheer-panel h3 {
-    margin: 0 0 6px;
-    font-family: Georgia, serif;
-    font-size: 19px;
-  }
-
-  .beheer-chart {
-    margin-top: 24px;
-  }
-
-  .beheer-bar-row {
-    display: grid;
-    grid-template-columns: minmax(110px, 1fr) minmax(80px, 2fr) 32px;
-    align-items: center;
-    gap: 12px;
-    margin: 14px 0;
-    font-size: 13px;
-  }
-
-  .beheer-bar-track {
-    background: #f0f3ed;
-    border-radius: 3px;
-    overflow: hidden;
-    height: 22px;
-  }
-
-  .beheer-bar-fill {
-    height: 100%;
-    background: #234f38;
-    min-width: 2px;
-  }
-
-  .beheer-donut-wrap {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 24px;
-    margin-top: 24px;
-  }
-
-  .beheer-donut {
-    width: 150px;
-    height: 150px;
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
-    flex-shrink: 0;
-  }
-
-  .beheer-donut-center {
-    width: 112px;
-    height: 112px;
-    border-radius: 50%;
-    background: white;
-    display: grid;
-    place-items: center;
-    font-size: 28px;
-    font-weight: 650;
-  }
-
-  .beheer-legend {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    flex: 1;
-  }
-
-  .beheer-legend li {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin: 8px 0;
-    font-size: 13px;
-  }
-
-  .beheer-dot {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    display: inline-block;
-    flex-shrink: 0;
-  }
-
-  .beheer-legend strong {
-    margin-left: auto;
-  }
-
-  .beheer-filters {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin: 22px 0;
-  }
-
-  .beheer-filters input,
-  .beheer-filters select {
-    width: auto !important;
-    flex: 1 1 160px;
-    min-width: 0;
-    padding: 9px 11px !important;
-    background: #fff;
-    font-size: 14px !important;
-  }
-
-  .beheer-filters label {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    margin: 0;
-    font-size: 14px;
-    font-weight: 400;
-  }
-
-  .beheer-badge {
-    display: inline-block;
-    padding: 3px 9px;
-    border-radius: 20px;
-    background: #edf0e9;
-    color: #465847;
-    white-space: nowrap;
-    font-size: 12px;
-  }
-
-  .beheer-badge[data-status="Gepubliceerd"] {
-    background: #e1f2eb;
-    color: #23755b;
-  }
-
-  .beheer-badge[data-status="Te beoordelen"] {
-    background: #fff2ce;
-    color: #8b6718;
-  }
-
-  .beheer-badge[data-status="Aanpassing nodig"] {
-    background: #fce8dd;
-    color: #9c5732;
-  }
-
-  .beheer-badge[data-status="Afgewezen"] {
-    background: #f8e1de;
-    color: #963d37;
-  }
-
-  .beheer-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 5px;
-    min-width: 170px;
-  }
-
-  .beheer-actions button {
-    margin: 0;
-    padding: 5px 9px;
-    font-size: 12px;
-  }
-
-  .beheer-list-item {
-    padding: 15px 0;
-    border-bottom: 1px solid #ededE5;
-  }
-
-  .beheer-list-item:last-child {
-    border-bottom: 0;
-  }
-
-  .beheer-project-link {
-    display: block;
-    border: 0;
-    padding: 0;
-    margin: 0 0 5px;
-    background: transparent;
-    color: #304b3d;
-    text-align: left;
-    font-weight: 600;
-  }
-
-  .beheer-list-meta {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 8px;
-    font-size: 12px;
-    color: #7b8178;
-  }
-
-  #overview {
-    background: transparent;
-    border: 0;
-    padding: 0;
-  }
-
-  #overview .scroll {
-    background: white;
-    border: 1px solid #efeee7;
-    border-radius: 12px;
-  }
-
-  #overview th {
-    font-size: 12px;
-    font-weight: 500;
-    color: #72786f;
-    background: #f8f8f3;
-  }
-
-  #overview td {
-    font-size: 14px;
-    padding: 18px 12px;
-  }
-
-  #overview td:first-child {
-    min-width: 230px;
-  }
-
-  @media (max-width: 950px) {
-    .beheer-stats {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  @media (max-width: 680px) {
-    main {
-      padding: 16px;
-    }
-
-    .beheer-columns,
-    .beheer-columns.equal {
-      grid-template-columns: 1fr;
-    }
-
-    .beheer-stat,
-    .beheer-panel {
-      padding: 17px;
-    }
-
-    .beheer-brand {
-      width: 100%;
-      margin-bottom: 5px;
-    }
-  }
-</style>
-
-<script>
-(function () {
-  const app = document.getElementById("app");
-  const overview = document.getElementById("overview");
-  const editor = document.getElementById("editor");
-
-  let dashboardProjects = [];
-  let activeTab = "dashboard";
-
-  const STATUS_COLORS = {
-    "Concept": "#a7b49b",
-    "Te beoordelen": "#f0b52c",
-    "Aanpassing nodig": "#d68b55",
-    "Gepubliceerd": "#239875",
-    "Afgewezen": "#bd655c"
-  };
-
-  function element(tag, className, text) {
-    const node = document.createElement(tag);
-
-    if (className) {
-      node.className = className;
-    }
-
-    if (text !== undefined) {
-      node.textContent = text;
-    }
-
-    return node;
-  }
-
-  const nav = element("nav", "beheer-nav");
-  nav.setAttribute("aria-label", "Beheermenu");
-
-  nav.append(
-    element("span", "beheer-brand", "Van voorbeeld naar actie")
-  );
-
-  const dashboardButton = element("button", "", "Dashboard");
-  dashboardButton.type = "button";
-
-  const projectsButton = element("button", "", "Projecten beheren");
-  projectsButton.type = "button";
-
-  const websiteLink = element("a", "", "Naar de website");
-  websiteLink.href = "./index.html";
-
-  nav.append(dashboardButton, projectsButton, websiteLink);
-  app.prepend(nav);
-
-  const dashboard = element("section");
-  dashboard.id = "beheerDashboard";
-  nav.after(dashboard);
-
-  const filters = element("div", "beheer-filters");
-
-  const search = element("input");
-  search.type = "search";
-  search.placeholder = "Zoek projecten";
-  search.setAttribute("aria-label", "Zoek projecten");
-
-  const statusFilter = element("select");
-  statusFilter.setAttribute("aria-label", "Filter op publicatiestatus");
-
-  const themeFilter = element("select");
-  themeFilter.setAttribute("aria-label", "Filter op thema");
-
-  const phaseFilter = element("select");
-  phaseFilter.setAttribute("aria-label", "Filter op projectfase");
-
-  const featuredLabel = element("label");
-  const featuredFilter = element("input");
-  featuredFilter.type = "checkbox";
-
-  featuredLabel.append(
-    featuredFilter,
-    document.createTextNode("Alleen uitgelicht")
-  );
-
-  filters.append(
-    search,
-    statusFilter,
-    themeFilter,
-    phaseFilter,
-    featuredLabel
-  );
-
-  const overviewFields = document.getElementById("overviewFields");
-
-  if (overviewFields) {
-    overviewFields.insertBefore(
-      filters,
-      overviewFields.querySelector(".scroll")
-    );
-  } else {
-    overview.insertBefore(filters, overview.querySelector(".scroll"));
-  }
-
-  const resultCount = element("p", "beheer-muted");
-  filters.after(resultCount);
-
-  function switchTab(tab) {
-    if (!editor.hidden) {
-      returnToOverview();
-
-      if (!editor.hidden) {
-        return;
-      }
-    }
-
-    activeTab = tab;
-
-    dashboard.hidden = tab !== "dashboard";
-    overview.hidden = tab !== "projects";
-
-    dashboardButton.removeAttribute("aria-current");
-    projectsButton.removeAttribute("aria-current");
-
-    if (tab === "dashboard") {
-      dashboardButton.setAttribute("aria-current", "page");
-    } else {
-      projectsButton.setAttribute("aria-current", "page");
-    }
-  }
-
-  dashboardButton.onclick = () => switchTab("dashboard");
-  projectsButton.onclick = () => switchTab("projects");
-
-  function badge(status) {
-    const node = element("span", "beheer-badge", status);
-    node.dataset.status = status;
-    return node;
-  }
-
-  function fillSelect(select, placeholder, values) {
-    const previous = select.value;
-
-    select.replaceChildren();
-
-    const all = element("option", "", placeholder);
-    all.value = "";
-    select.append(all);
-
-    for (const value of [...new Set(values.filter(Boolean))]
-      .sort((a, b) => a.localeCompare(b, "nl"))) {
-      const option = element("option", "", value);
-      option.value = value;
-      select.append(option);
-    }
-
-    if ([...select.options].some(option => option.value === previous)) {
-      select.value = previous;
-    }
-  }
-
-  function countBy(getValue) {
-    const counts = new Map();
-
-    for (const project of dashboardProjects) {
-      const value = getValue(project) || "Niet ingevuld";
-      counts.set(value, (counts.get(value) || 0) + 1);
-    }
-
-    return [...counts.entries()]
-      .sort((a, b) => b[1] - a[1]);
-  }
-
-  function createPanel(title, description) {
-    const panel = element("section", "beheer-panel");
-
-    panel.append(
-      element("h3", "", title),
-      element("p", "beheer-muted", description)
-    );
-
-    return panel;
-  }
-
-  function createBars(title, description, values) {
-    const panel = createPanel(title, description);
-    const chart = element("div", "beheer-chart");
-
-    if (!values.length) {
-      chart.append(element("p", "beheer-muted", "Nog geen projecten."));
-    }
-
-    const max = Math.max(1, ...values.map(item => item[1]));
-
-    for (const [label, count] of values) {
-      const row = element("div", "beheer-bar-row");
-      const track = element("div", "beheer-bar-track");
-      const fill = element("div", "beheer-bar-fill");
-
-      fill.style.width = (count / max * 100) + "%";
-      track.setAttribute("aria-hidden", "true");
-      track.append(fill);
-
-      row.append(
-        element("span", "", label),
-        track,
-        element("span", "", String(count))
-      );
-
-      chart.append(row);
-    }
-
-    panel.append(chart);
-    return panel;
-  }
-
-  function createStatusChart() {
-    const panel = createPanel(
-      "Projecten per publicatiestatus",
-      "Hoeveel projecten in elke publicatiestatus staan."
-    );
-
-    const wrap = element("div", "beheer-donut-wrap");
-    const donut = element("div", "beheer-donut");
-    const center = element(
-      "div",
-      "beheer-donut-center",
-      String(dashboardProjects.length)
-    );
-
-    donut.setAttribute("aria-hidden", "true");
-    donut.append(center);
-
-    const legend = element("ul", "beheer-legend");
-    const segments = [];
-    let position = 0;
-
-    for (const [status, color] of Object.entries(STATUS_COLORS)) {
-      const count = dashboardProjects.filter(
-        project => project.publication_status === status
-      ).length;
-
-      if (!count) {
-        continue;
-      }
-
-      const percentage = count / dashboardProjects.length * 100;
-
-      segments.push(
-        color + " " + position + "% " +
-        (position + percentage) + "%"
-      );
-
-      position += percentage;
-
-      const item = element("li");
-      const dot = element("span", "beheer-dot");
-      dot.style.background = color;
-
-      item.append(
-        dot,
-        element("span", "", status),
-        element(
-          "strong",
-          "",
-          count + " · " + Math.round(percentage) + "%"
-        )
-      );
-
-      legend.append(item);
-    }
-
-    donut.style.background = segments.length
-      ? "conic-gradient(" + segments.join(",") + ")"
-      : "#edf0e9";
-
-    if (!dashboardProjects.length) {
-      legend.append(
-        element("li", "", "Nog geen projecten.")
-      );
-    }
-
-    wrap.append(donut, legend);
-    panel.append(wrap);
-
-    return panel;
-  }
-
-  function newestFirst(projects) {
-    return [...projects].sort((a, b) =>
-      String(b.created_at).localeCompare(String(a.created_at))
-    );
-  }
-
-  function createProjectList(title, description, projects) {
-    const panel = createPanel(title, description);
-
-    if (!projects.length) {
-      panel.append(
-        element("p", "beheer-muted", "Geen projecten in deze lijst.")
-      );
-    }
-
-    for (const project of projects.slice(0, 5)) {
-      const item = element("div", "beheer-list-item");
-      const button = element(
-        "button",
-        "beheer-project-link",
-        project.title
-      );
-
-      button.type = "button";
-      button.onclick = () => openEditor(project);
-
-      const meta = element("div", "beheer-list-meta");
-
-      meta.append(
-        element("span", "", project.organisation || "Geen organisatie"),
-        badge(project.publication_status)
-      );
-
-      item.append(button, meta);
-      panel.append(item);
-    }
-
-    return panel;
-  }
-
-  function renderDashboard() {
-    dashboard.replaceChildren();
-
-    const heading = element("div", "beheer-heading");
-    const titleBlock = element("div");
-
-    titleBlock.append(
-      element("h2", "", "Overzicht van inzendingen"),
-      element(
-        "p",
-        "beheer-muted",
-        new Intl.DateTimeFormat("nl-NL", {
-          weekday: "long",
-          day: "numeric",
-          month: "long",
-          year: "numeric"
-        }).format(new Date()) +
-        " · Overzicht van de projecten in Supabase."
-      )
-    );
-
-    const reviewButton = element("button", "", "Naar te beoordelen");
-    reviewButton.type = "button";
-
-    reviewButton.onclick = () => {
-      search.value = "";
-      themeFilter.value = "";
-      phaseFilter.value = "";
-      featuredFilter.checked = false;
-      statusFilter.value = "Te beoordelen";
-
-      switchTab("projects");
-      renderProjectTable();
-    };
-
-    heading.append(titleBlock, reviewButton);
-    dashboard.append(heading);
-
-    const now = new Date();
-    const monday = new Date(now);
-    monday.setHours(0, 0, 0, 0);
-    monday.setDate(
-      monday.getDate() - ((monday.getDay() + 6) % 7)
-    );
-
-    const waiting = dashboardProjects.filter(
-      project => project.publication_status === "Te beoordelen"
-    );
-
-    const published = dashboardProjects.filter(
-      project => project.publication_status === "Gepubliceerd"
-    );
-
-    const featured = published.filter(
-      project => project.featured === true
-    );
-
-    const newThisWeek = dashboardProjects.filter(project => {
-      const created = new Date(project.created_at);
-      return created >= monday && created <= now;
-    });
-
-    const stats = element("div", "beheer-stats");
-
-    const cards = [
-      [
-        "Wachten op beoordeling",
-        waiting.length,
-        "Projecten met status Te beoordelen",
-        true
-      ],
-      [
-        "Gepubliceerd",
-        published.length,
-        "Publicatiestatus in Supabase",
-        false
-      ],
-      [
-        "Uitgelicht",
-        featured.length,
-        "Gepubliceerde projecten gemarkeerd als uitgelicht",
-        false
-      ],
-      [
-        "Nieuw deze week",
-        newThisWeek.length,
-        "Sinds maandag aan Supabase toegevoegd, inclusief import",
-        false
-      ]
-    ];
-
-    for (const [label, value, description, isWaiting] of cards) {
-      const card = element("div", "beheer-stat");
-
-      card.append(
-        element("span", "beheer-stat-label", label),
-        element(
-          "span",
-          "beheer-stat-number" + (isWaiting ? " waiting" : ""),
-          St
 </body>
 </html>
