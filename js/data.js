@@ -192,8 +192,11 @@ const PROJECT_DATA = [
       "Dataverzameling leidt niet vanzelf tot actie; " +
       "borging in projectoverleggen is cruciaal.",
 
-    hoofdfoto: null,
-
+    hoofdfoto: {
+      url: "./images/biobuddy.jpg",
+      alt: "Meetopstelling met zonnepaneel naast een hoge kast in een grasberm.",
+      onderschrift: ""
+    },
     beeldmateriaal: [],
 
     projectwebsite: "",
