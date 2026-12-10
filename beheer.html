@@ -972,13 +972,13 @@
     const SUPABASE_KEY =
       "sb_publishable_sjRigXpxUQ3CF4-yu1fkoA_Abwns_AN";
 
-    const STATUS_COLORS = {
-      "Concept": "#a7b49b",
-      "Te beoordelen": "#f0b52c",
-      "Aanpassing nodig": "#d68b55",
-      "Gepubliceerd": "#239875",
-      "Afgewezen": "#bd655c"
-    };
+   const STATUS_COLORS = {
+  "Concept": "#94a3b8",
+  "Te beoordelen": "#eab308",
+  "Aanpassing nodig": "#f97316",
+  "Gepubliceerd": "#239875",
+  "Afgewezen": "#dc2626"
+};
 
     const BASIC_FIELDS = [
       ["titel", "Titel"],
@@ -1369,38 +1369,100 @@
     }
 
     function renderBars(selector, title, description, values) {
-      const container = $(selector);
+  const container = $(selector);
 
-      panelHeading(container, title, description);
+  panelHeading(container, title, description);
 
-      const chart = node("div", "chart");
+  const chart = node("div", "chart");
 
-      if (!values.length) {
-        chart.append(node("p", "muted", "Nog geen projecten."));
-      }
+  if (!values.length) {
+    chart.append(
+      node("p", "muted", "Nog geen projecten.")
+    );
 
-      const max = Math.max(1, ...values.map(item => item[1]));
+    container.append(chart);
+    return;
+  }
 
-      for (const [label, count] of values) {
-        const row = node("div", "bar-row");
-        const track = node("div", "bar-track");
-        const fill = node("div", "bar-fill");
+  const normalize = value =>
+    String(value).trim().toLocaleLowerCase("nl");
 
-        fill.style.width = (count / max * 100) + "%";
-        track.setAttribute("aria-hidden", "true");
-        track.append(fill);
+  // Vaste kleuren voor de bestaande thema's.
+  const themeColors = new Map([
+    ["biodiversiteit op eigen terrein", "#239875"],
+    ["medewerkers en bewustwording", "#8b5cf6"]
+  ]);
 
-        row.append(
-          node("span", "", label),
-          track,
-          node("span", "", String(count))
-        );
+  // Extra thema's krijgen automatisch een eigen kleur.
+  const extraThemeNames = [...new Set(
+    values
+      .map(item => normalize(item[0]))
+      .filter(name => (
+        name !== "niet ingevuld" &&
+        !themeColors.has(name)
+      ))
+  )].sort((a, b) => a.localeCompare(b, "nl"));
 
-        chart.append(row);
-      }
+  extraThemeNames.forEach((name, index) => {
+    const hue = Math.round(
+      (index * 137.508 + 25) % 360
+    );
 
-      container.append(chart);
+    themeColors.set(
+      name,
+      "hsl(" + hue + ", 62%, 46%)"
+    );
+  });
+
+  const phaseColors = new Map([
+    ["afgerond", "#239875"],
+    ["in uitvoering", "#eab308"],
+    ["idee", "#3b82f6"],
+    ["pilot", "#8b5cf6"],
+    ["niet ingevuld", "#9ca3af"]
+  ]);
+
+  const max = Math.max(
+    1,
+    ...values.map(item => item[1])
+  );
+
+  for (const [label, count] of values) {
+    const key = normalize(label);
+
+    let color = "#64748b";
+
+    if (selector === "#themePanel") {
+      color = key === "niet ingevuld"
+        ? "#9ca3af"
+        : themeColors.get(key) || "#64748b";
     }
+
+    if (selector === "#phasePanel") {
+      color = phaseColors.get(key) || "#64748b";
+    }
+
+    const row = node("div", "bar-row");
+    const track = node("div", "bar-track");
+    const fill = node("div", "bar-fill");
+
+    fill.style.width = (count / max * 100) + "%";
+    fill.style.backgroundColor = color;
+
+    track.setAttribute("aria-hidden", "true");
+    track.append(fill);
+
+    row.append(
+      node("span", "", label),
+      track,
+      node("span", "", String(count))
+    );
+
+    chart.append(row);
+  }
+
+  container.append(chart);
+}
 
     function renderStatusChart() {
       const container = $("#statusPanel");
