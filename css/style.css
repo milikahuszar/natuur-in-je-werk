@@ -1571,3 +1571,100 @@ progress::-moz-progress-bar {
     color: inherit;
   }
 }
+
+/* Uitklapbaar filterpaneel in de projectenbibliotheek */
+
+#view-projects .project-filter-dropdown {
+  width: 100%;
+}
+
+#view-projects .project-filter-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0;
+  color: #233a32;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+
+#view-projects .project-filter-summary::-webkit-details-marker {
+  display: none;
+}
+
+#view-projects .project-filter-summary::marker {
+  content: "";
+}
+
+#view-projects .project-filter-summary:focus-visible {
+  outline: 3px solid #227b68;
+  outline-offset: 6px;
+  border-radius: 4px;
+}
+
+#view-projects .project-filter-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border: 1px solid #d6dfd8;
+  border-radius: 50%;
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+#view-projects .project-filter-dropdown[open]
+  .project-filter-icon {
+  transform: rotate(180deg);
+}
+
+#view-projects .project-filter-dropdown > .filters-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px 16px;
+  padding-top: 24px;
+}
+
+#view-projects .project-filter-dropdown .filter-field {
+  min-width: 0;
+}
+
+#view-projects .project-filter-dropdown input,
+#view-projects .project-filter-dropdown select {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+}
+
+#view-projects .filters > .filter-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #d6dfd8;
+}
+
+#view-projects .filter-actions .results-count {
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  #view-projects .project-filter-dropdown > .filters-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  #view-projects .project-filter-dropdown > .filters-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
