@@ -1,4 +1,4 @@
-js
+
 /*
  * NATUUR IN JE WERK — PROJECTGEGEVENS
  *
