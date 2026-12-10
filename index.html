@@ -2,498 +2,235 @@
 <html lang="nl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Natuur in je Werk — Praktijkvoorbeelden voor biodiversiteit</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            bglight: '#FAF8F3',
-            darktext: '#24352F',
-            brand: '#287568',
-            brandhover: '#1F5E53',
-            softgreen: '#E4EEDB',
-            softgreenDark: '#294A37',
-            mutedgray: '#62665F',
-            bordercol: '#DADDD3',
-            accentyellow: '#F6E5AC'
-          }
-        }
-      }
-    }
-  </script>
-  <style>
-    body { background-color: #FAF8F3; color: #24352F; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    .serif-title { font-family: Georgia, Cambria, "Times New Roman", serif; }
-  </style>
-</head>
-<body class="min-h-screen flex flex-col">
 
-  <!-- Navigatiebalk -->
-  <header class="border-b border-bordercol bg-white/90 backdrop-blur sticky top-0 z-50">
-    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
-      <a href="#" onclick="showView('home')" class="flex items-center gap-2 font-bold text-lg text-brand tracking-tight">
-        <span class="text-2xl">🌱</span> Natuur in je Werk
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <meta
+    name="description"
+    content="Ontdek praktijkvoorbeelden voor biodiversiteit en duurzaamheid op en rond de werkvloer. Leer van de aanpak en vind aanknopingspunten voor jouw eigen situatie."
+  >
+
+  <meta name="theme-color" content="#287568">
+
+  <title>Natuur in je Werk — Praktijkvoorbeelden voor biodiversiteit</title>
+
+  <!--
+    Relatieve paden houden rekening met de map /natuur-in-je-werk/.
+    De vormgeving komt volledig in css/style.css.
+  -->
+  <link rel="stylesheet" href="./css/style.css">
+
+  <!--
+    app.js wordt het centrale startpunt.
+    Dat bestand importeert de overige JavaScript-modules.
+  -->
+  <script type="module" src="./js/app.js"></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main-content">
+    Direct naar de inhoud
+  </a>
+
+  <!-- Navigatie -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a
+        class="site-logo"
+        href="#home"
+        aria-label="Natuur in je Werk — naar de homepage"
+      >
+        <svg
+          class="site-logo-icon"
+          viewBox="0 0 32 32"
+          width="32"
+          height="32"
+          fill="none"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path
+            d="M16 28V15"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+
+          <path
+            d="M16 19C8 19 4 14 4 7C11 7 16 11 16 19Z"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linejoin="round"
+          />
+
+          <path
+            d="M16 15C16 7 21 3 28 3C28 10 24 15 16 15Z"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linejoin="round"
+          />
+        </svg>
+
+        <span>Natuur in je Werk</span>
       </a>
-      <nav class="flex items-center gap-3 text-sm">
-        <button onclick="showView('projects')" class="px-3 py-2 rounded-lg font-medium hover:bg-softgreen transition">Projecten</button>
-        <button onclick="showView('submit')" class="px-4 py-2 bg-brand text-white font-medium rounded-lg hover:bg-brandhover transition">Project indienen</button>
+
+      <nav class="main-nav" aria-label="Hoofdnavigatie">
+        <a
+          class="nav-link"
+          href="#home"
+          data-nav="home"
+          aria-current="page"
+        >
+          Home
+        </a>
+
+        <a
+          class="nav-link"
+          href="#projects"
+          data-nav="projects"
+        >
+          Projecten
+        </a>
+
+        <a
+          class="button button-primary button-small"
+          href="#submit"
+          data-nav="submit"
+        >
+          Project indienen
+        </a>
       </nav>
     </div>
   </header>
 
-  <main class="flex-grow max-w-6xl mx-auto px-4 py-8 w-full">
+  <!-- Hoofdinhoud -->
+  <main
+    id="main-content"
+    class="container main-content"
+    tabindex="-1"
+  >
+    <!--
+      De JavaScript-modules plaatsen hier de pagina-inhoud.
+      De IDs blijven gelijk aan de afgesproken schermen.
+    -->
 
-    <!-- 1. HOMEPAGE VIEW -->
-    <section id="view-home" class="space-y-16">
-      <!-- Hero -->
-      <div class="py-12 md:py-16 max-w-3xl">
-        <h1 class="serif-title text-4xl md:text-5xl font-bold leading-tight text-darktext mb-6">
-          Ontdek wat anderen doen. Zet zelf de volgende stap.
-        </h1>
-        <p class="text-lg md:text-xl text-mutedgray leading-relaxed mb-8">
-          Vind praktijkvoorbeelden voor biodiversiteit en duurzaamheid op en rond de werkvloer. Ontdek hoe ze zijn aangepakt, wat ervoor nodig is en hoe je zelf kunt beginnen.
+    <!-- Homepage: ingevuld door js/home.js -->
+    <section
+      id="view-home"
+      class="view"
+      data-view="home"
+      aria-label="Homepage"
+    >
+      <div class="loading-state" role="status">
+        <p>De homepage wordt geladen.</p>
+      </div>
+    </section>
+
+    <!-- Projectenbibliotheek: ingevuld door js/projecten.js -->
+    <section
+      id="view-projects"
+      class="view"
+      data-view="projects"
+      aria-label="Projectenbibliotheek"
+      hidden
+    ></section>
+
+    <!-- Projectdetail: ingevuld door js/projectdetail.js -->
+    <section
+      id="view-detail"
+      class="view view-detail"
+      data-view="detail"
+      aria-label="Projectdetails"
+      hidden
+    ></section>
+
+    <!-- Indienformulier: ingevuld door js/indienen.js -->
+    <section
+      id="view-submit"
+      class="view view-submit"
+      data-view="submit"
+      aria-label="Project indienen"
+      hidden
+    ></section>
+
+    <!-- Onbekende pagina: afgehandeld door js/app.js -->
+    <section
+      id="view-not-found"
+      class="view"
+      data-view="not-found"
+      aria-labelledby="not-found-title"
+      hidden
+    >
+      <div class="empty-state">
+        <h1 id="not-found-title">Pagina niet gevonden</h1>
+
+        <p>
+          Deze pagina bestaat niet of het project is niet beschikbaar.
         </p>
-        <div class="flex flex-wrap gap-4">
-          <button onclick="showView('projects')" class="px-6 py-3 bg-brand text-white font-medium rounded-lg hover:bg-brandhover transition shadow-sm">
-            Ontdek projecten →
-          </button>
-          <button onclick="showView('submit')" class="px-6 py-3 bg-softgreen text-softgreenDark font-medium rounded-lg hover:opacity-90 transition">
-            Deel jouw project
-          </button>
-        </div>
-      </div>
 
-      <!-- Uitgelichte projecten -->
-      <div>
-        <div class="flex justify-between items-end mb-6">
-          <h2 class="serif-title text-2xl md:text-3xl font-bold">Uitgelichte projecten</h2>
-          <button onclick="showView('projects')" class="text-brand font-medium hover:underline text-sm">Alle projecten bekijken →</button>
-        </div>
-        <div id="featured-cards" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+        <a class="button button-primary" href="#projects">
+          Naar de projectenbibliotheek
+        </a>
       </div>
+    </section>
 
-      <!-- Zo werkt het -->
-      <div class="border-t border-bordercol pt-12">
-        <h2 class="serif-title text-2xl md:text-3xl font-bold mb-8">Zo werkt het</h2>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div class="bg-white p-6 rounded-xl border border-bordercol shadow-sm">
-            <span class="text-xs font-bold uppercase tracking-wider text-brand">Stap 1</span>
-            <h3 class="serif-title text-xl font-bold mt-2 mb-2">Ontdek een voorbeeld</h3>
-            <p class="text-mutedgray text-sm leading-relaxed">Zoek op bodem, werkomgeving of schaal en vind een casus die aansluit bij jouw invloedssfeer.</p>
-          </div>
-          <div class="bg-white p-6 rounded-xl border border-bordercol shadow-sm">
-            <span class="text-xs font-bold uppercase tracking-wider text-brand">Stap 2</span>
-            <h3 class="serif-title text-xl font-bold mt-2 mb-2">Leer van de aanpak</h3>
-            <p class="text-mutedgray text-sm leading-relaxed">Lees wat er nodig was, welke randvoorwaarden golden en wat het team achteraf anders zou doen.</p>
-          </div>
-          <div class="bg-white p-6 rounded-xl border border-bordercol shadow-sm">
-            <span class="text-xs font-bold uppercase tracking-wider text-brand">Stap 3</span>
-            <h3 class="serif-title text-xl font-bold mt-2 mb-2">Pas het toe in jouw situatie</h3>
-            <p class="text-mutedgray text-sm leading-relaxed">Elk project sluit af met drie concrete eerste actiestappen waarmee je direct morgen kunt starten.</p>
-          </div>
-        </div>
-      </div>
+    <!--
+      app.js kan hier een zichtbare foutmelding plaatsen
+      als het opbouwen van een pagina mislukt.
+    -->
+    <div
+      id="app-error"
+      class="notice notice-error"
+      role="alert"
+      hidden
+    ></div>
 
-      <!-- Call to Action blok -->
-      <div class="bg-softgreen border border-bordercol rounded-2xl p-8 md:p-10 text-softgreenDark">
-        <h2 class="serif-title text-2xl md:text-3xl font-bold mb-3">Deel jouw project, ook wat lastig was</h2>
-        <p class="text-darktext/80 max-w-2xl text-base md:text-lg mb-6 leading-relaxed">
-          Heb je een project waar anderen van kunnen leren? Het hoeft geen vlekkeloos succesverhaal te zijn: eerlijke leerpunten helpen anderen juist verder. Elke inzending wordt eerst redactioneel gecontroleerd.
+    <noscript>
+      <div class="notice">
+        <h1>JavaScript is nodig voor deze website</h1>
+
+        <p>
+          Schakel JavaScript in om de projectenbibliotheek,
+          de filters en het formulier te gebruiken.
         </p>
-        <button onclick="showView('submit')" class="px-6 py-3 bg-brand text-white font-medium rounded-lg hover:bg-brandhover transition">
-          Deel jouw project →
-        </button>
       </div>
-    </section>
-
-    <!-- 2. PROJECTENOVERZICHT VIEW -->
-    <section id="view-projects" class="hidden space-y-8">
-      <div>
-        <h1 class="serif-title text-3xl md:text-4xl font-bold mb-2">Projectenbibliotheek</h1>
-        <p class="text-mutedgray">Blader door praktijkprojecten en filter op wat relevant is voor jouw situatie.</p>
-      </div>
-
-      <!-- Zoekbalk en filters -->
-      <div class="bg-white p-6 rounded-xl border border-bordercol space-y-4 shadow-sm">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <input type="text" id="filter-search" oninput="renderProjects()" placeholder="Zoek op titel, organisatie of trefwoord..." class="w-full px-4 py-2 border border-bordercol rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand">
-          
-          <select id="filter-anker" onchange="renderProjects()" class="w-full px-4 py-2 border border-bordercol rounded-lg text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand">
-            <option value="">Alle ecologische praktijkankers</option>
-            <option value="bodem als vertrekpunt">Bodem als vertrekpunt</option>
-            <option value="natuurlijke bouwstenen & materialen">Natuurlijke bouwstenen & materialen</option>
-            <option value="restruimte & groen als leefgebied">Restruimte & groen als leefgebied</option>
-            <option value="water vasthouden in het landschap">Water vasthouden in het landschap</option>
-          </select>
-
-          <select id="filter-omgeving" onchange="renderProjects()" class="w-full px-4 py-2 border border-bordercol rounded-lg text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand">
-            <option value="">Alle omgevingstypen</option>
-            <option value="bedrijventerrein">Bedrijventerrein</option>
-            <option value="agrarisch erf">Agrarisch erf</option>
-            <option value="infrastructuur">Infrastructuur</option>
-            <option value="stedelijke omgeving">Stedelijke omgeving</option>
-            <option value="natuur/overgangszone">Natuur/overgangszone</option>
-          </select>
-        </div>
-      </div>
-
-      <!-- Kaartjes Grid -->
-      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
-      <div id="no-results" class="hidden text-center py-12 text-mutedgray">Geen projecten gevonden die aan deze filters voldoen.</div>
-    </section>
-
-    <!-- 3. PROJECT DETAIL VIEW -->
-    <section id="view-detail" class="hidden space-y-8 max-w-4xl mx-auto">
-      <button onclick="showView('projects')" class="text-sm font-medium text-brand hover:underline">← Terug naar alle projecten</button>
-      <div id="detail-content" class="bg-white border border-bordercol rounded-2xl p-6 md:p-10 shadow-sm space-y-8"></div>
-    </section>
-
-    <!-- 4. PROJECT INDIENEN VIEW -->
-    <section id="view-submit" class="hidden space-y-8 max-w-3xl mx-auto">
-      <div>
-        <h1 class="serif-title text-3xl md:text-4xl font-bold mb-2">Deel jouw project</h1>
-        <p class="text-mutedgray">Vul onderstaand formulier zo compleet mogelijk in. Na redactionele beoordeling publiceren we het project in de bibliotheek.</p>
-      </div>
-
-      <form id="project-form" onsubmit="handleFormSubmit(event)" class="bg-white border border-bordercol rounded-2xl p-6 md:p-10 space-y-6 shadow-sm">
-        
-        <div>
-          <label class="block text-sm font-semibold mb-1">Projecttitel *</label>
-          <input required type="text" id="form-titel" class="w-full px-4 py-2 border border-bordercol rounded-lg text-sm focus:ring-2 focus:ring-brand focus:outline-none" placeholder="Bijv. BioBuddy bij bouwlocaties">
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-sm font-semibold mb-1">Organisatienaam *</label>
-            <input required type="text" id="form-organisatie" class="w-full px-4 py-2 border border-bordercol rounded-lg text-sm focus:ring-2 focus:ring-brand focus:outline-none">
-          </div>
-          <div>
-            <label class="block text-sm font-semibold mb-1">Type organisatie *</label>
-            <select required id="form-type" class="w-full px-4 py-2 border border-bordercol rounded-lg text-sm bg-white focus:ring-2 focus:ring-brand focus:outline-none">
-              <option value="bedrijf">Bedrijf</option>
-              <option value="overheid">Overheid</option>
-              <option value="onderwijs en onderzoek">Onderwijs en onderzoek</option>
-              <option value="maatschappelijke organisaties">Maatschappelijke organisaties</option>
-              <option value="bewonersinitiatief">Bewonersinitiatief</option>
-              <option value="anders">Anders</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-sm font-semibold mb-1">Ecologisch praktijkanker *</label>
-            <select required id="form-anker" class="w-full px-4 py-2 border border-bordercol rounded-lg text-sm bg-white focus:ring-2 focus:ring-brand focus:outline-none">
-              <option value="bodem als vertrekpunt">Bodem als vertrekpunt</option>
-              <option value="natuurlijke bouwstenen & materialen">Natuurlijke bouwstenen & materialen</option>
-              <option value="restruimte & groen als leefgebied">Restruimte & groen als leefgebied</option>
-              <option value="water vasthouden in het landschap">Water vasthouden in het landschap</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-sm font-semibold mb-1">Omgevingstype *</label>
-            <select required id="form-omgeving" class="w-full px-4 py-2 border border-bordercol rounded-lg text-sm bg-white focus:ring-2 focus:ring-brand focus:outline-none">
-              <option value="bedrijventerrein">Bedrijventerrein</option>
-              <option value="agrarisch erf">Agrarisch erf</option>
-              <option value="infrastructuur">Infrastructuur</option>
-              <option value="stedelijke omgeving">Stedelijke omgeving</option>
-              <option value="natuur/overgangszone">Natuur/overgangszone</option>
-            </select>
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-sm font-semibold mb-1">Waar is het projectteam het meest trots op? *</label>
-          <input required type="text" id="form-trots" class="w-full px-4 py-2 border border-bordercol rounded-lg text-sm focus:ring-2 focus:ring-brand focus:outline-none" placeholder="De belangrijkste natuurwinst in 1 zin">
-        </div>
-
-        <div>
-          <label class="block text-sm font-semibold mb-1">Korte samenvatting *</label>
-          <textarea required id="form-samenvatting" rows="3" class="w-full px-4 py-2 border border-bordercol rounded-lg text-sm focus:ring-2 focus:ring-brand focus:outline-none"></textarea>
-        </div>
-
-        <div>
-          <label class="block text-sm font-semibold mb-1">Aanleiding of probleem *</label>
-          <textarea required id="form-aanleiding" rows="2" class="w-full px-4 py-2 border border-bordercol rounded-lg text-sm focus:ring-2 focus:ring-brand focus:outline-none"></textarea>
-        </div>
-
-        <div>
-          <label class="block text-sm font-semibold mb-1">Aanpak in concrete stappen *</label>
-          <textarea required id="form-aanpak" rows="3" class="w-full px-4 py-2 border border-bordercol rounded-lg text-sm focus:ring-2 focus:ring-brand focus:outline-none" placeholder="1. ... 2. ... 3. ..."></textarea>
-        </div>
-
-        <div class="border-t border-bordercol pt-4">
-          <h3 class="font-bold text-base mb-3">Zelf aan de slag (drie stappen voor een ander)</h3>
-          <div class="space-y-3">
-            <input required type="text" id="form-stap1" placeholder="Eerste concrete stap *" class="w-full px-4 py-2 border border-bordercol rounded-lg text-sm focus:ring-2 focus:ring-brand focus:outline-none">
-            <input required type="text" id="form-stap2" placeholder="Tweede concrete stap *" class="w-full px-4 py-2 border border-bordercol rounded-lg text-sm focus:ring-2 focus:ring-brand focus:outline-none">
-            <input required type="text" id="form-stap3" placeholder="Derde concrete stap *" class="w-full px-4 py-2 border border-bordercol rounded-lg text-sm focus:ring-2 focus:ring-brand focus:outline-none">
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 border-t border-bordercol pt-4">
-          <div>
-            <label class="block text-sm font-semibold mb-1">Wat werkte goed? *</label>
-            <textarea required id="form-werktgoed" rows="2" class="w-full px-4 py-2 border border-bordercol rounded-lg text-sm focus:ring-2 focus:ring-brand focus:outline-none"></textarea>
-          </div>
-          <div>
-            <label class="block text-sm font-semibold mb-1">Wat werkte niet / anders doen? *</label>
-            <textarea required id="form-anders" rows="2" class="w-full px-4 py-2 border border-bordercol rounded-lg text-sm focus:ring-2 focus:ring-brand focus:outline-none"></textarea>
-          </div>
-        </div>
-
-        <button type="submit" class="w-full py-3 bg-brand text-white font-medium rounded-lg hover:bg-brandhover transition">
-          Project indienen voor beoordeling
-        </button>
-      </form>
-    </section>
-
+    </noscript>
   </main>
 
-  <footer class="border-t border-bordercol bg-white py-8 text-center text-xs text-mutedgray">
-    Natuur in je Werk &copy; 2026 — Onderzoek & Praktijkbibliotheek Biodiversiteit
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-title">Natuur in je Werk</p>
+
+        <p class="footer-description">
+          Praktijkvoorbeelden voor biodiversiteit en duurzaamheid
+          op en rond de werkvloer.
+        </p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footernavigatie">
+        <a href="#home">Home</a>
+        <a href="#projects">Projecten bekijken</a>
+        <a href="#submit">Project indienen</a>
+      </nav>
+
+      <p class="footer-copyright">
+        &copy; 2026 Natuur in je Werk
+      </p>
+    </div>
   </footer>
 
-  <!-- DATA & SCRIPT LOGICA -->
-  <script>
-    const INITIAL_PROJECTS = [
-      {
-        id: "biobuddy",
-        titel: "BioBuddy: biodiversiteit monitoren op projectlocaties",
-        organisatie: "Heijmans",
-        type: "bedrijf",
-        anker: "restruimte & groen als leefgebied",
-        thema: "biodiversiteit op eigen terrein",
-        omgeving: "infrastructuur",
-        trots: "Automatische monitoring maakt vogelsoorten en leefgebiedontwikkeling direct inzichtelijk voor projectteams.",
-        samenvatting: "BioBuddy is een meetbox waarmee Heijmans biodiversiteit op projectlocaties volgt met sensoren en AI-analyse.",
-        locatie: "Nederland (o.a. Soesterberg en TU Eindhoven)",
-        fase: "in uitvoering",
-        schaal: "middelgroot",
-        aanleiding: "Noodzaak om natuurontwikkeling op bouw- en infraprojecten over langere tijd objectief en geautomatiseerd te volgen.",
-        aanpak: "1. Plaatsen van meetboxen met akoestische en optische sensoren.\n2. Continue automatische dataverzameling naar centrale opslag.\n3. AI-herkenning van soorten (startend met vogelgeluiden via BirdBuddy).\n4. Terugkoppeling naar projectleiders en ecologen.",
-        kennis: "Ecologische vakkennis, sensorhardware, cloud-database en getrainde AI-herkenningsmodellen.",
-        situatie: "Bouw- en infraprojecten waar langdurige effecten van inrichting en beheer gevolgd moeten worden.",
-        randvoorwaarden: "Vooraf bepalen welke soortgroepen relevant zijn en wie de data vertaalt naar maatregelen.",
-        stap1: "Kies 1 projectlocatie en formuleer een gerichte monitoringvraag.",
-        stap2: "Toets met een ecoloog welke sensoren en soortgroepen geschikt zijn.",
-        stap3: "Spreek af op welke beslismomenten de meetdata besproken worden.",
-        werktgoed: "Vogelherkenning op basis van geluid werkt betrouwbaar en levert doorlopend inzicht.",
-        anders: "Dataverzameling leidt niet vanzelf tot actie; borging in projectoverleggen is cruciaal."
-      },
-      {
-        id: "groene-daken",
-        titel: "Het verbeteren van biodiversiteit op groene daken",
-        organisatie: "Naturalis Biodiversity Center & Universal Greenfields",
-        type: "onderwijs en onderzoek",
-        anker: "bodem als vertrekpunt",
-        thema: "biodiversiteit op eigen terrein",
-        omgeving: "stedelijke omgeving",
-        trots: "Toevoeging van minerale wol leidde in proefopstellingen tot significant meer bloemen, zaden en plantensoorten.",
-        samenvatting: "Onderzoek naar hoe waterbergende lagen en voedingsstoffen sedumdaken aantrekkelijker maken voor bestuivers.",
-        locatie: "Nederland",
-        fase: "afgerond",
-        schaal: "middelgroot",
-        aanleiding: "Standaard sedumdaken bloeien kort; onderzoekers zochten naar manieren om de bloeiperiode en diversiteit te verruimen.",
-        aanpak: "1. Aanleg van experimentele groendakmodellen op grondniveau.\n2. Toevoegen van minerale wol (waterretentie) en compost (voeding).\n3. Tellen van bloemen, zaden en soortenrijkdom over het seizoen.",
-        kennis: "Botanische ecologie, kennis van substraat en dakdraagkracht.",
-        situatie: "Ontwerp van nieuwe of renovatie van bestaande sedumdaken.",
-        randvoorwaarden: "Draagkracht van het dak moet geschikt zijn voor extra substraatgewicht.",
-        stap1: "Onderzoek de dakconstructie en het draagvermogen van het gebouw.",
-        stap2: "Kies samen met een groendakleverancier voor een substraat met waterbergende component.",
-        stap3: "Zaai een inheems kruidenmengsel in dat de bloeiboog verlengt.",
-        werktgoed: "Minerale wol als waterbergende onderlaag versterkte de bloei en vestiging aanzienlijk.",
-        anders: "Compost toevoegen had in deze proef geen meetbaar effect op de indicatoren."
-      },
-      {
-        id: "arise",
-        titel: "ARISE: Soortenherkenning en monitoringinfrastructuur",
-        organisatie: "Naturalis, UvA, UTwente, Westerdijk Instituut",
-        type: "onderwijs en onderzoek",
-        anker: "restruimte & groen als leefgebied",
-        thema: "medewerkers en bewustwording",
-        omgeving: "natuur/overgangszone",
-        trots: "Een nationale infrastructuur met tienduizenden referentiemonsters voor snelle soortidentificatie.",
-        samenvatting: "Combinatie van DNA-barcoding, beeldherkenning en geluidsmodellen om alle Nederlandse soorten traceerbaar te maken.",
-        locatie: "Nederland",
-        fase: "in uitvoering",
-        schaal: "langjarig & complex",
-        aanleiding: "Handmatige soortdeterminatie kost veel specialistische tijd; behoefte aan schaalbare monitoring.",
-        aanpak: "1. Opbouwen van een DNA-referentiebibliotheek met experts.\n2. Ontwikkelen van open access tools (zoals ADA en dnabarcoder).\n3. Koppelen van veldwaarnemingen aan data-infrastructuur.",
-        kennis: "Moleculaire biologie, bio-informatica en AI.",
-        situatie: "Onderzoeks- en monitoringprogramma's door overheden, ecologen en terreinbeheerders.",
-        randvoorwaarden: "Controleer vooraf of de gezochte soortgroep al gedekt is in de referentielijst.",
-        stap1: "Bekijk de Target List om te zien welke soorten gedekt zijn.",
-        stap2: "Kies de juiste tool (DNA, geluid of beeld) voor jouw vraag.",
-        stap3: "Bespreek bij complexe monitoring vooraf de protocollen met het ARISE-team.",
-        werktgoed: "Enorme kenniswinst door nauwe samenwerking met soortenexperts.",
-        anders: "Tools moeten continu gebruiksvriendelijker worden gemaakt voor niet-technische gebruikers."
-      }
-    ];
-
-    let projects = JSON.parse(localStorage.getItem('natuur_projects')) || INITIAL_PROJECTS;
-
-    function showView(viewId) {
-      ['home', 'projects', 'detail', 'submit'].forEach(v => {
-        document.getElementById(`view-${v}`).classList.add('hidden');
-      });
-      document.getElementById(`view-${viewId}`).classList.remove('hidden');
-      window.scrollTo(0, 0);
-      if (viewId === 'home') renderFeatured();
-      if (viewId === 'projects') renderProjects();
-    }
-
-    function renderFeatured() {
-      const container = document.getElementById('featured-cards');
-      container.innerHTML = projects.slice(0, 3).map(p => `
-        <div class="bg-white border border-bordercol rounded-xl p-6 shadow-sm flex flex-col justify-between">
-          <div>
-            <div class="flex flex-wrap gap-2 mb-3">
-              <span class="text-xs bg-softgreen text-softgreenDark font-medium px-2 py-1 rounded">${p.anker}</span>
-            </div>
-            <h3 class="serif-title font-bold text-xl mb-2">${p.titel}</h3>
-            <p class="text-xs text-mutedgray font-medium mb-3">${p.organisatie} · ${p.omgeving}</p>
-            <p class="text-sm text-darktext/80 line-clamp-3 mb-4">${p.samenvatting}</p>
-          </div>
-          <button onclick="openDetail('${p.id}')" class="text-sm font-semibold text-brand hover:underline self-start">
-            Bekijk de aanpak →
-          </button>
-        </div>
-      `).join('');
-    }
-
-    function renderProjects() {
-      const search = document.getElementById('filter-search').value.toLowerCase();
-      const anker = document.getElementById('filter-anker').value;
-      const omgeving = document.getElementById('filter-omgeving').value;
-
-      const filtered = projects.filter(p => {
-        const matchesSearch = p.titel.toLowerCase().includes(search) || 
-                              p.organisatie.toLowerCase().includes(search) || 
-                              p.samenvatting.toLowerCase().includes(search);
-        const matchesAnker = !anker || p.anker === anker;
-        const matchesOmgeving = !omgeving || p.omgeving === omgeving;
-        return matchesSearch && matchesAnker && matchesOmgeving;
-      });
-
-      const container = document.getElementById('projects-grid');
-      const noRes = document.getElementById('no-results');
-
-      if (filtered.length === 0) {
-        container.innerHTML = '';
-        noRes.classList.remove('hidden');
-      } else {
-        noRes.classList.add('hidden');
-        container.innerHTML = filtered.map(p => `
-          <div class="bg-white border border-bordercol rounded-xl p-6 shadow-sm flex flex-col justify-between">
-            <div>
-              <div class="flex flex-wrap gap-2 mb-3">
-                <span class="text-xs bg-softgreen text-softgreenDark font-medium px-2 py-1 rounded">${p.anker}</span>
-                <span class="text-xs bg-bglight text-mutedgray font-medium px-2 py-1 rounded border border-bordercol">${p.fase}</span>
-              </div>
-              <h3 class="serif-title font-bold text-lg mb-2">${p.titel}</h3>
-              <p class="text-xs text-mutedgray font-medium mb-2">${p.organisatie}</p>
-              <p class="text-sm text-darktext/80 line-clamp-3 mb-4">${p.samenvatting}</p>
-            </div>
-            <button onclick="openDetail('${p.id}')" class="text-sm font-semibold text-brand hover:underline self-start">
-              Bekijk de aanpak →
-            </button>
-          </div>
-        `).join('');
-      }
-    }
-
-    function openDetail(projectId) {
-      const p = projects.find(item => item.id === projectId);
-      if (!p) return;
-
-      const content = document.getElementById('detail-content');
-      content.innerHTML = `
-        <div class="border-b border-bordercol pb-6">
-          <div class="flex flex-wrap gap-2 mb-3">
-            <span class="text-xs bg-softgreen text-softgreenDark font-medium px-2.5 py-1 rounded">${p.anker}</span>
-            <span class="text-xs bg-bglight text-mutedgray font-medium px-2.5 py-1 rounded border border-bordercol">${p.omgeving}</span>
-            <span class="text-xs bg-bglight text-mutedgray font-medium px-2.5 py-1 rounded border border-bordercol">${p.fase}</span>
-          </div>
-          <h1 class="serif-title text-3xl md:text-4xl font-bold mb-2">${p.titel}</h1>
-          <p class="text-sm text-mutedgray font-medium">${p.organisatie} · ${p.locatie}</p>
-        </div>
-
-        <div class="bg-accentyellow/30 border-l-4 border-accentyellow p-4 rounded-r-lg">
-          <h4 class="text-xs uppercase font-bold text-darktext/70 tracking-wider">Waar het team het meest trots op is</h4>
-          <p class="text-base font-medium text-darktext mt-1">"${p.trots}"</p>
-        </div>
-
-        <div>
-          <h3 class="serif-title text-xl font-bold mb-2">Aanleiding & probleem</h3>
-          <p class="text-mutedgray text-base leading-relaxed">${p.aanleiding}</p>
-        </div>
-
-        <div>
-          <h3 class="serif-title text-xl font-bold mb-2">Aanpak in concrete stappen</h3>
-          <div class="text-mutedgray text-base leading-relaxed whitespace-pre-line">${p.aanpak}</div>
-        </div>
-
-        <div class="bg-softgreen/50 border border-softgreen rounded-xl p-6">
-          <h3 class="serif-title text-xl font-bold text-softgreenDark mb-4">Zelf aan de slag</h3>
-          <ol class="space-y-3">
-            <li class="flex gap-3 text-sm md:text-base"><strong class="text-brand">1.</strong> <span>${p.stap1}</span></li>
-            <li class="flex gap-3 text-sm md:text-base"><strong class="text-brand">2.</strong> <span>${p.stap2}</span></li>
-            <li class="flex gap-3 text-sm md:text-base"><strong class="text-brand">3.</strong> <span>${p.stap3}</span></li>
-          </ol>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 border-t border-bordercol pt-6">
-          <div class="bg-bglight p-4 rounded-lg border border-bordercol">
-            <h4 class="font-bold text-sm text-brand mb-1">Wat werkte goed?</h4>
-            <p class="text-sm text-mutedgray">${p.werktgoed}</p>
-          </div>
-          <div class="bg-bglight p-4 rounded-lg border border-bordercol">
-            <h4 class="font-bold text-sm text-darktext mb-1">Wat werkte niet / anders doen?</h4>
-            <p class="text-sm text-mutedgray">${p.anders}</p>
-          </div>
-        </div>
-      `;
-
-      showView('detail');
-    }
-
-    function handleFormSubmit(e) {
-      e.preventDefault();
-      const newProj = {
-        id: "proj-" + Date.now(),
-        titel: document.getElementById('form-titel').value,
-        organisatie: document.getElementById('form-organisatie').value,
-        type: document.getElementById('form-type').value,
-        anker: document.getElementById('form-anker').value,
-        thema: "biodiversiteit op eigen terrein",
-        omgeving: document.getElementById('form-omgeving').value,
-        trots: document.getElementById('form-trots').value,
-        samenvatting: document.getElementById('form-samenvatting').value,
-        locatie: "Nederland",
-        fase: "ingediend",
-        schaal: "middelgroot",
-        aanleiding: document.getElementById('form-aanleiding').value,
-        aanpak: document.getElementById('form-aanpak').value,
-        stap1: document.getElementById('form-stap1').value,
-        stap2: document.getElementById('form-stap2').value,
-        stap3: document.getElementById('form-stap3').value,
-        werktgoed: document.getElementById('form-werktgoed').value,
-        anders: document.getElementById('form-anders').value
-      };
-
-      projects.unshift(newProj);
-      localStorage.setItem('natuur_projects', JSON.stringify(projects));
-      alert('Bedankt! Je project is succesvol ingediend en direct toegevoegd aan de lokale weergave.');
-      document.getElementById('project-form').reset();
-      showView('projects');
-    }
-
-    // Start op de homepage
-    showView('home');
-  </script>
+  <!-- Voor korte, niet-dringende meldingen vanuit de app -->
+  <div
+    id="app-status"
+    class="sr-only"
+    role="status"
+    aria-live="polite"
+    aria-atomic="true"
+  ></div>
 </body>
 </html>
