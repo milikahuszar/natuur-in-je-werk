@@ -1315,5 +1315,796 @@
     bindEvents();
     start();
   </script>
+  html
+<style>
+  body {
+    background: #faf8f3;
+    color: #263d33;
+  }
+
+  main {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 26px;
+  }
+
+  main > h1 {
+    font-family: Georgia, serif;
+  }
+
+  .beheer-nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px 0 18px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid #deded5;
+  }
+
+  .beheer-brand {
+    margin-right: 20px;
+    font-weight: 650;
+    color: #285d38;
+  }
+
+  .beheer-nav button {
+    margin: 0;
+    padding: 8px 13px;
+    background: transparent;
+    color: #304b3d;
+  }
+
+  .beheer-nav button[aria-current="page"] {
+    background: #e4eedb;
+  }
+
+  .beheer-nav a {
+    padding: 8px 12px;
+    text-decoration: none;
+  }
+
+  .beheer-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .beheer-heading h2 {
+    margin: 0 0 5px;
+    font: 700 clamp(26px, 4vw, 36px)/1.2 Georgia, serif;
+  }
+
+  .beheer-muted {
+    margin: 0;
+    color: #72786f;
+    font-size: 14px;
+  }
+
+  .beheer-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+
+  .beheer-stat,
+  .beheer-panel {
+    background: #fff;
+    border: 1px solid #efeee7;
+    border-radius: 12px;
+    box-shadow: 0 5px 12px #24372d06;
+    padding: 22px;
+  }
+
+  .beheer-stat-label {
+    color: #656f65;
+    font-size: 14px;
+  }
+
+  .beheer-stat-number {
+    display: block;
+    margin: 18px 0 8px;
+    font-size: 34px;
+    font-weight: 650;
+    line-height: 1;
+  }
+
+  .beheer-stat-number.waiting {
+    color: #b94d3c;
+  }
+
+  .beheer-stat small {
+    font-size: 12px;
+    color: #7b8178;
+  }
+
+  .beheer-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    gap: 18px;
+    margin-bottom: 18px;
+  }
+
+  .beheer-columns.equal {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .beheer-panel {
+    min-width: 0;
+    margin-bottom: 18px;
+  }
+
+  .beheer-columns .beheer-panel {
+    margin-bottom: 0;
+  }
+
+  .beheer-panel h3 {
+    margin: 0 0 6px;
+    font-family: Georgia, serif;
+    font-size: 19px;
+  }
+
+  .beheer-chart {
+    margin-top: 24px;
+  }
+
+  .beheer-bar-row {
+    display: grid;
+    grid-template-columns: minmax(110px, 1fr) minmax(80px, 2fr) 32px;
+    align-items: center;
+    gap: 12px;
+    margin: 14px 0;
+    font-size: 13px;
+  }
+
+  .beheer-bar-track {
+    background: #f0f3ed;
+    border-radius: 3px;
+    overflow: hidden;
+    height: 22px;
+  }
+
+  .beheer-bar-fill {
+    height: 100%;
+    background: #234f38;
+    min-width: 2px;
+  }
+
+  .beheer-donut-wrap {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-top: 24px;
+  }
+
+  .beheer-donut {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+
+  .beheer-donut-center {
+    width: 112px;
+    height: 112px;
+    border-radius: 50%;
+    background: white;
+    display: grid;
+    place-items: center;
+    font-size: 28px;
+    font-weight: 650;
+  }
+
+  .beheer-legend {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    flex: 1;
+  }
+
+  .beheer-legend li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 8px 0;
+    font-size: 13px;
+  }
+
+  .beheer-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  .beheer-legend strong {
+    margin-left: auto;
+  }
+
+  .beheer-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 22px 0;
+  }
+
+  .beheer-filters input,
+  .beheer-filters select {
+    width: auto !important;
+    flex: 1 1 160px;
+    min-width: 0;
+    padding: 9px 11px !important;
+    background: #fff;
+    font-size: 14px !important;
+  }
+
+  .beheer-filters label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin: 0;
+    font-size: 14px;
+    font-weight: 400;
+  }
+
+  .beheer-badge {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 20px;
+    background: #edf0e9;
+    color: #465847;
+    white-space: nowrap;
+    font-size: 12px;
+  }
+
+  .beheer-badge[data-status="Gepubliceerd"] {
+    background: #e1f2eb;
+    color: #23755b;
+  }
+
+  .beheer-badge[data-status="Te beoordelen"] {
+    background: #fff2ce;
+    color: #8b6718;
+  }
+
+  .beheer-badge[data-status="Aanpassing nodig"] {
+    background: #fce8dd;
+    color: #9c5732;
+  }
+
+  .beheer-badge[data-status="Afgewezen"] {
+    background: #f8e1de;
+    color: #963d37;
+  }
+
+  .beheer-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    min-width: 170px;
+  }
+
+  .beheer-actions button {
+    margin: 0;
+    padding: 5px 9px;
+    font-size: 12px;
+  }
+
+  .beheer-list-item {
+    padding: 15px 0;
+    border-bottom: 1px solid #ededE5;
+  }
+
+  .beheer-list-item:last-child {
+    border-bottom: 0;
+  }
+
+  .beheer-project-link {
+    display: block;
+    border: 0;
+    padding: 0;
+    margin: 0 0 5px;
+    background: transparent;
+    color: #304b3d;
+    text-align: left;
+    font-weight: 600;
+  }
+
+  .beheer-list-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 12px;
+    color: #7b8178;
+  }
+
+  #overview {
+    background: transparent;
+    border: 0;
+    padding: 0;
+  }
+
+  #overview .scroll {
+    background: white;
+    border: 1px solid #efeee7;
+    border-radius: 12px;
+  }
+
+  #overview th {
+    font-size: 12px;
+    font-weight: 500;
+    color: #72786f;
+    background: #f8f8f3;
+  }
+
+  #overview td {
+    font-size: 14px;
+    padding: 18px 12px;
+  }
+
+  #overview td:first-child {
+    min-width: 230px;
+  }
+
+  @media (max-width: 950px) {
+    .beheer-stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 680px) {
+    main {
+      padding: 16px;
+    }
+
+    .beheer-columns,
+    .beheer-columns.equal {
+      grid-template-columns: 1fr;
+    }
+
+    .beheer-stat,
+    .beheer-panel {
+      padding: 17px;
+    }
+
+    .beheer-brand {
+      width: 100%;
+      margin-bottom: 5px;
+    }
+  }
+</style>
+
+<script>
+(function () {
+  const app = document.getElementById("app");
+  const overview = document.getElementById("overview");
+  const editor = document.getElementById("editor");
+
+  let dashboardProjects = [];
+  let activeTab = "dashboard";
+
+  const STATUS_COLORS = {
+    "Concept": "#a7b49b",
+    "Te beoordelen": "#f0b52c",
+    "Aanpassing nodig": "#d68b55",
+    "Gepubliceerd": "#239875",
+    "Afgewezen": "#bd655c"
+  };
+
+  function element(tag, className, text) {
+    const node = document.createElement(tag);
+
+    if (className) {
+      node.className = className;
+    }
+
+    if (text !== undefined) {
+      node.textContent = text;
+    }
+
+    return node;
+  }
+
+  const nav = element("nav", "beheer-nav");
+  nav.setAttribute("aria-label", "Beheermenu");
+
+  nav.append(
+    element("span", "beheer-brand", "Van voorbeeld naar actie")
+  );
+
+  const dashboardButton = element("button", "", "Dashboard");
+  dashboardButton.type = "button";
+
+  const projectsButton = element("button", "", "Projecten beheren");
+  projectsButton.type = "button";
+
+  const websiteLink = element("a", "", "Naar de website");
+  websiteLink.href = "./index.html";
+
+  nav.append(dashboardButton, projectsButton, websiteLink);
+  app.prepend(nav);
+
+  const dashboard = element("section");
+  dashboard.id = "beheerDashboard";
+  nav.after(dashboard);
+
+  const filters = element("div", "beheer-filters");
+
+  const search = element("input");
+  search.type = "search";
+  search.placeholder = "Zoek projecten";
+  search.setAttribute("aria-label", "Zoek projecten");
+
+  const statusFilter = element("select");
+  statusFilter.setAttribute("aria-label", "Filter op publicatiestatus");
+
+  const themeFilter = element("select");
+  themeFilter.setAttribute("aria-label", "Filter op thema");
+
+  const phaseFilter = element("select");
+  phaseFilter.setAttribute("aria-label", "Filter op projectfase");
+
+  const featuredLabel = element("label");
+  const featuredFilter = element("input");
+  featuredFilter.type = "checkbox";
+
+  featuredLabel.append(
+    featuredFilter,
+    document.createTextNode("Alleen uitgelicht")
+  );
+
+  filters.append(
+    search,
+    statusFilter,
+    themeFilter,
+    phaseFilter,
+    featuredLabel
+  );
+
+  const overviewFields = document.getElementById("overviewFields");
+
+  if (overviewFields) {
+    overviewFields.insertBefore(
+      filters,
+      overviewFields.querySelector(".scroll")
+    );
+  } else {
+    overview.insertBefore(filters, overview.querySelector(".scroll"));
+  }
+
+  const resultCount = element("p", "beheer-muted");
+  filters.after(resultCount);
+
+  function switchTab(tab) {
+    if (!editor.hidden) {
+      returnToOverview();
+
+      if (!editor.hidden) {
+        return;
+      }
+    }
+
+    activeTab = tab;
+
+    dashboard.hidden = tab !== "dashboard";
+    overview.hidden = tab !== "projects";
+
+    dashboardButton.removeAttribute("aria-current");
+    projectsButton.removeAttribute("aria-current");
+
+    if (tab === "dashboard") {
+      dashboardButton.setAttribute("aria-current", "page");
+    } else {
+      projectsButton.setAttribute("aria-current", "page");
+    }
+  }
+
+  dashboardButton.onclick = () => switchTab("dashboard");
+  projectsButton.onclick = () => switchTab("projects");
+
+  function badge(status) {
+    const node = element("span", "beheer-badge", status);
+    node.dataset.status = status;
+    return node;
+  }
+
+  function fillSelect(select, placeholder, values) {
+    const previous = select.value;
+
+    select.replaceChildren();
+
+    const all = element("option", "", placeholder);
+    all.value = "";
+    select.append(all);
+
+    for (const value of [...new Set(values.filter(Boolean))]
+      .sort((a, b) => a.localeCompare(b, "nl"))) {
+      const option = element("option", "", value);
+      option.value = value;
+      select.append(option);
+    }
+
+    if ([...select.options].some(option => option.value === previous)) {
+      select.value = previous;
+    }
+  }
+
+  function countBy(getValue) {
+    const counts = new Map();
+
+    for (const project of dashboardProjects) {
+      const value = getValue(project) || "Niet ingevuld";
+      counts.set(value, (counts.get(value) || 0) + 1);
+    }
+
+    return [...counts.entries()]
+      .sort((a, b) => b[1] - a[1]);
+  }
+
+  function createPanel(title, description) {
+    const panel = element("section", "beheer-panel");
+
+    panel.append(
+      element("h3", "", title),
+      element("p", "beheer-muted", description)
+    );
+
+    return panel;
+  }
+
+  function createBars(title, description, values) {
+    const panel = createPanel(title, description);
+    const chart = element("div", "beheer-chart");
+
+    if (!values.length) {
+      chart.append(element("p", "beheer-muted", "Nog geen projecten."));
+    }
+
+    const max = Math.max(1, ...values.map(item => item[1]));
+
+    for (const [label, count] of values) {
+      const row = element("div", "beheer-bar-row");
+      const track = element("div", "beheer-bar-track");
+      const fill = element("div", "beheer-bar-fill");
+
+      fill.style.width = (count / max * 100) + "%";
+      track.setAttribute("aria-hidden", "true");
+      track.append(fill);
+
+      row.append(
+        element("span", "", label),
+        track,
+        element("span", "", String(count))
+      );
+
+      chart.append(row);
+    }
+
+    panel.append(chart);
+    return panel;
+  }
+
+  function createStatusChart() {
+    const panel = createPanel(
+      "Projecten per publicatiestatus",
+      "Hoeveel projecten in elke publicatiestatus staan."
+    );
+
+    const wrap = element("div", "beheer-donut-wrap");
+    const donut = element("div", "beheer-donut");
+    const center = element(
+      "div",
+      "beheer-donut-center",
+      String(dashboardProjects.length)
+    );
+
+    donut.setAttribute("aria-hidden", "true");
+    donut.append(center);
+
+    const legend = element("ul", "beheer-legend");
+    const segments = [];
+    let position = 0;
+
+    for (const [status, color] of Object.entries(STATUS_COLORS)) {
+      const count = dashboardProjects.filter(
+        project => project.publication_status === status
+      ).length;
+
+      if (!count) {
+        continue;
+      }
+
+      const percentage = count / dashboardProjects.length * 100;
+
+      segments.push(
+        color + " " + position + "% " +
+        (position + percentage) + "%"
+      );
+
+      position += percentage;
+
+      const item = element("li");
+      const dot = element("span", "beheer-dot");
+      dot.style.background = color;
+
+      item.append(
+        dot,
+        element("span", "", status),
+        element(
+          "strong",
+          "",
+          count + " · " + Math.round(percentage) + "%"
+        )
+      );
+
+      legend.append(item);
+    }
+
+    donut.style.background = segments.length
+      ? "conic-gradient(" + segments.join(",") + ")"
+      : "#edf0e9";
+
+    if (!dashboardProjects.length) {
+      legend.append(
+        element("li", "", "Nog geen projecten.")
+      );
+    }
+
+    wrap.append(donut, legend);
+    panel.append(wrap);
+
+    return panel;
+  }
+
+  function newestFirst(projects) {
+    return [...projects].sort((a, b) =>
+      String(b.created_at).localeCompare(String(a.created_at))
+    );
+  }
+
+  function createProjectList(title, description, projects) {
+    const panel = createPanel(title, description);
+
+    if (!projects.length) {
+      panel.append(
+        element("p", "beheer-muted", "Geen projecten in deze lijst.")
+      );
+    }
+
+    for (const project of projects.slice(0, 5)) {
+      const item = element("div", "beheer-list-item");
+      const button = element(
+        "button",
+        "beheer-project-link",
+        project.title
+      );
+
+      button.type = "button";
+      button.onclick = () => openEditor(project);
+
+      const meta = element("div", "beheer-list-meta");
+
+      meta.append(
+        element("span", "", project.organisation || "Geen organisatie"),
+        badge(project.publication_status)
+      );
+
+      item.append(button, meta);
+      panel.append(item);
+    }
+
+    return panel;
+  }
+
+  function renderDashboard() {
+    dashboard.replaceChildren();
+
+    const heading = element("div", "beheer-heading");
+    const titleBlock = element("div");
+
+    titleBlock.append(
+      element("h2", "", "Overzicht van inzendingen"),
+      element(
+        "p",
+        "beheer-muted",
+        new Intl.DateTimeFormat("nl-NL", {
+          weekday: "long",
+          day: "numeric",
+          month: "long",
+          year: "numeric"
+        }).format(new Date()) +
+        " · Overzicht van de projecten in Supabase."
+      )
+    );
+
+    const reviewButton = element("button", "", "Naar te beoordelen");
+    reviewButton.type = "button";
+
+    reviewButton.onclick = () => {
+      search.value = "";
+      themeFilter.value = "";
+      phaseFilter.value = "";
+      featuredFilter.checked = false;
+      statusFilter.value = "Te beoordelen";
+
+      switchTab("projects");
+      renderProjectTable();
+    };
+
+    heading.append(titleBlock, reviewButton);
+    dashboard.append(heading);
+
+    const now = new Date();
+    const monday = new Date(now);
+    monday.setHours(0, 0, 0, 0);
+    monday.setDate(
+      monday.getDate() - ((monday.getDay() + 6) % 7)
+    );
+
+    const waiting = dashboardProjects.filter(
+      project => project.publication_status === "Te beoordelen"
+    );
+
+    const published = dashboardProjects.filter(
+      project => project.publication_status === "Gepubliceerd"
+    );
+
+    const featured = published.filter(
+      project => project.featured === true
+    );
+
+    const newThisWeek = dashboardProjects.filter(project => {
+      const created = new Date(project.created_at);
+      return created >= monday && created <= now;
+    });
+
+    const stats = element("div", "beheer-stats");
+
+    const cards = [
+      [
+        "Wachten op beoordeling",
+        waiting.length,
+        "Projecten met status Te beoordelen",
+        true
+      ],
+      [
+        "Gepubliceerd",
+        published.length,
+        "Publicatiestatus in Supabase",
+        false
+      ],
+      [
+        "Uitgelicht",
+        featured.length,
+        "Gepubliceerde projecten gemarkeerd als uitgelicht",
+        false
+      ],
+      [
+        "Nieuw deze week",
+        newThisWeek.length,
+        "Sinds maandag aan Supabase toegevoegd, inclusief import",
+        false
+      ]
+    ];
+
+    for (const [label, value, description, isWaiting] of cards) {
+      const card = element("div", "beheer-stat");
+
+      card.append(
+        element("span", "beheer-stat-label", label),
+        element(
+          "span",
+          "beheer-stat-number" + (isWaiting ? " waiting" : ""),
+          St
 </body>
 </html>
