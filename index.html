@@ -1,3 +1,4 @@
+html
 <!DOCTYPE html>
 <html lang="nl">
 <head>
@@ -20,6 +21,166 @@
   <link rel="stylesheet" href="./css/style.css">
 
   <script type="module" src="./js/app.js"></script>
+
+  <!-- Vormgeving van het inklapbare navigatiemenu -->
+  <style>
+    .site-header .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: nowrap;
+      gap: 16px;
+      overflow: visible;
+    }
+
+    .site-header .site-logo {
+      min-width: 0;
+    }
+
+    .site-header .site-menu {
+      position: relative;
+      flex-shrink: 0;
+      margin: 0 0 0 auto;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      overflow: visible;
+    }
+
+    .site-header .site-menu-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 44px;
+      margin: 0;
+      padding: 10px 16px;
+      border: 1px solid #287568;
+      border-radius: 9px;
+      background: #287568;
+      color: #ffffff;
+      font: inherit;
+      font-weight: 600;
+      line-height: 1.4;
+      list-style: none;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .site-header .site-menu-toggle::-webkit-details-marker {
+      display: none;
+    }
+
+    .site-header .site-menu-toggle::marker {
+      content: "";
+    }
+
+    .site-header .site-menu-toggle::after {
+      content: none;
+    }
+
+    .site-header .site-menu-toggle svg {
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .site-header .site-menu[open] .site-menu-toggle {
+      background: #205e54;
+      border-color: #205e54;
+    }
+
+    .site-header .site-menu-toggle:hover {
+      background: #205e54;
+    }
+
+    .site-header .site-menu-toggle:focus-visible {
+      outline: 3px solid #a4bf8b;
+      outline-offset: 3px;
+    }
+
+    .site-header .site-menu > .site-menu-links {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      left: auto;
+      z-index: 1000;
+
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-start;
+      gap: 4px;
+
+      width: min(250px, calc(100vw - 32px));
+      min-width: 0;
+      margin: 0;
+      padding: 9px;
+
+      border: 1px solid #dfe5da;
+      border-radius: 12px;
+      background: #ffffff;
+      box-shadow: 0 12px 30px rgb(25 55 42 / 14%);
+    }
+
+    .site-header .site-menu:not([open]) > .site-menu-links {
+      display: none;
+    }
+
+    .site-header .site-menu-links .nav-link {
+      display: block;
+      width: 100%;
+      margin: 0;
+      padding: 12px 14px;
+      border: 0;
+      border-radius: 7px;
+      background: transparent;
+      color: #263d33;
+      font: inherit;
+      text-align: left;
+      text-decoration: none;
+      white-space: normal;
+    }
+
+    .site-header .site-menu-links .nav-link:hover {
+      background: #edf3e6;
+    }
+
+    .site-header .site-menu-links .nav-link:focus-visible {
+      outline: 2px solid #287568;
+      outline-offset: -2px;
+      background: #edf3e6;
+    }
+
+    .site-header .site-menu-links .nav-link[aria-current="page"] {
+      background: #e4eedb;
+      font-weight: 650;
+    }
+
+    @media (max-width: 480px) {
+      .site-header .header-inner {
+        gap: 10px;
+      }
+
+      .site-header .site-logo {
+        gap: 7px;
+      }
+
+      .site-header .site-logo span {
+        font-size: 15px;
+        white-space: normal;
+      }
+
+      .site-header .site-logo-icon {
+        flex-shrink: 0;
+        width: 28px;
+        height: 28px;
+      }
+
+      .site-header .site-menu-toggle {
+        padding: 10px 12px;
+      }
+    }
+  </style>
 </head>
 
 <body>
@@ -69,39 +230,65 @@
         <span>Natuur in je Werk</span>
       </a>
 
-      <nav class="main-nav" aria-label="Hoofdnavigatie">
-        <a
-          class="nav-link"
-          href="#home"
-          data-nav="home"
-          aria-current="page"
-        >
-          Home
-        </a>
+      <!-- Inklapbaar menu: standaard gesloten -->
+      <details class="site-menu" id="site-menu">
+        <summary class="site-menu-toggle">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path
+              d="M4 6H20M4 12H20M4 18H20"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+          </svg>
 
-        <a
-          class="nav-link"
-          href="#projects"
-          data-nav="projects"
-        >
-          Projecten
-        </a>
+          <span>Menu</span>
+        </summary>
 
-        <a
-          class="button button-primary button-small"
-          href="#submit"
-          data-nav="submit"
+        <nav
+          class="main-nav site-menu-links"
+          aria-label="Hoofdnavigatie"
         >
-          Project indienen
-        </a>
+          <a
+            class="nav-link"
+            href="#home"
+            data-nav="home"
+            aria-current="page"
+          >
+            Home
+          </a>
 
-        <a
-          class="nav-link"
-          href="./beheer.html"
-        >
-          Inloggen
-        </a>
-      </nav>
+          <a
+            class="nav-link"
+            href="#projects"
+            data-nav="projects"
+          >
+            Projecten
+          </a>
+
+          <a
+            class="nav-link"
+            href="#submit"
+            data-nav="submit"
+          >
+            Project indienen
+          </a>
+
+          <a
+            class="nav-link"
+            href="./beheer.html"
+          >
+            Inloggen
+          </a>
+        </nav>
+      </details>
     </div>
   </header>
 
@@ -224,5 +411,71 @@
     aria-live="polite"
     aria-atomic="true"
   ></div>
+
+  <!-- Sluit het menu na een keuze, buitenklik of Escape -->
+  <script>
+    (function () {
+      const menu = document.getElementById("site-menu");
+
+      if (!menu) return;
+
+      const toggle = menu.querySelector("summary");
+
+      menu.querySelectorAll("nav a").forEach(function (link) {
+        link.addEventListener("click", function (event) {
+          if (
+            event.ctrlKey ||
+            event.metaKey ||
+            event.shiftKey ||
+            event.altKey
+          ) {
+            return;
+          }
+
+          const focusWasInside =
+            menu.contains(document.activeElement);
+
+          menu.open = false;
+
+          if (
+            focusWasInside &&
+            link.getAttribute("href").startsWith("#")
+          ) {
+            toggle.focus();
+          }
+        });
+      });
+
+      document.addEventListener("click", function (event) {
+        if (menu.open && !menu.contains(event.target)) {
+          menu.open = false;
+        }
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && menu.open) {
+          const focusWasInside =
+            menu.contains(document.activeElement);
+
+          menu.open = false;
+
+          if (focusWasInside) {
+            toggle.focus();
+          }
+        }
+      });
+
+      window.addEventListener("hashchange", function () {
+        const focusWasInside =
+          menu.contains(document.activeElement);
+
+        menu.open = false;
+
+        if (focusWasInside) {
+          toggle.focus();
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
