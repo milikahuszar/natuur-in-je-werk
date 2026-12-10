@@ -101,6 +101,47 @@ function createHero() {
  */
 function createFeaturedCard(project) {
   const article = createElement("article", "project-card");
+    // Toon alleen een afbeelding als het project een foto heeft.
+  if (project.hoofdfoto && project.hoofdfoto.url) {
+    const figure = createElement("figure", "project-card-figure");
+
+    figure.style.margin = "0";
+
+    const image = createElement("img", "project-card-image");
+
+    image.alt = project.hoofdfoto.alt || "";
+    image.loading = "lazy";
+    image.decoding = "async";
+
+    image.style.display = "block";
+    image.style.width = "100%";
+    image.style.aspectRatio = "16 / 9";
+    image.style.objectFit = "cover";
+
+    // Verberg het fotoblok als het bestand niet geladen kan worden.
+    image.addEventListener("error", () => {
+      figure.remove();
+    }, { once: true });
+
+    image.src = project.hoofdfoto.url;
+
+    figure.append(image);
+
+    if (project.hoofdfoto.onderschrift) {
+      const caption = createElement(
+        "figcaption",
+        "project-card-caption",
+        project.hoofdfoto.onderschrift
+      );
+
+      caption.style.padding = "8px 16px";
+      caption.style.fontSize = "0.875rem";
+
+      figure.append(caption);
+    }
+
+    article.append(figure);
+  }
 
   const body = createElement("div", "project-card-body");
 
