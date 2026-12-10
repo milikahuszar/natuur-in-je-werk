@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Beheer | Natuur in je werk</title>
+
+  <style>
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    body {
+      margin: 0;
+      background: #f3f6f1;
+      color: #23392b;
+      font-family: system-ui, sans-serif;
+      line-height: 1.6;
+    }
+
+    main {
+      width: min(100% - 32px, 620px);
+      margin: 64px auto;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid #dce5d8;
+      border-radius: 20px;
+      padding: clamp(24px, 5vw, 40px);
+      box-shadow: 0 12px 40px #23392b0a;
+    }
+
+    h1 { margin: 0 0 12px; line-height: 1.2; }
+    h2 { margin-top: 0; }
+    p { margin: 0 0 20px; }
+
+    .label {
+      color: #5d715f;
+      font-size: .85rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    label {
+      display: block;
+      margin: 20px 0 6px;
+      font-weight: 600;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px;
+      font: inherit;
+      border: 1px solid #aebdab;
+      border-radius: 9px;
+    }
+
+    button {
+      margin-top: 24px;
+      padding: 13px 22px;
+      border: 0;
+      border-radius: 9px;
+      background: #285d38;
+      color: white;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button:disabled { opacity: .6; cursor: wait; }
+
+    input:focus-visible, button:focus-visible, a:focus-visible {
+      outline: 3px solid #93bc70;
+      outline-offset: 3px;
+    }
+
+    #melding {
+      margin-top: 20px;
+      white-space: pre-wrap;
+    }
+
+    #melding[data-type="error"] { color: #9c2525; }
+
+    .info {
+      background: #edf4e9;
+      padding: 16px;
+      border-radius: 10px;
+    }
+
+    a { color: #285d38; }
+    footer { margin-top: 24px; }
+  </style>
+</head>
+
+<body>
+  <main>
+    <section class="card">
+      <p class="label">Natuur in je werk</p>
+      <h1>Projectbeheer</h1>
+
+      <div id="login-paneel" hidden>
+        <p>Log in met je beheerdersaccount.</p>
+
+        <form id="login-formulier">
+          <label for="email">E-mailadres</label>
+          <input
+            id="email"
+            type="email"
+            autocomplete="username"
+            required
+          >
+
+          <label for="wachtwoord">Wachtwoord</label>
+          <input
+            id="wachtwoord"
+            type="password"
+            autocomplete="current-password"
+            required
+          >
+
+          <button id="inloggen" type="submit">Inloggen</button>
+        </form>
+      </div>
+
+      <div id="beheer-paneel" hidden>
+        <h2>Je bent ingelogd als beheerder</h2>
+        <p id="account"></p>
+
+        <div class="info">
+          De inlogverbinding en beheerderscontrole werken.
+          Het projectoverzicht en de bewerkformulieren
+          worden in de volgende stap toegevoegd.
+        </div>
+
+        <button id="uitloggen" type="button">Uitloggen</button>
+      </div>
+
+      <p id="melding" role="status" aria-live="polite">
+        Verbinding controleren…
+      </p>
+    </section>
+
+    <footer>
+      <a href="./index.html">Terug naar de website</a>
+    </footer>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script>
+    const loginPaneel = document.querySelector('#login-paneel');
+    const beheerPaneel = document.querySelector('#beheer-paneel');
+    const formulier = document.querySelector('#login-formulier');
+    const loginKnop = document.querySelector('#inloggen');
+    const logoutKnop = document.querySelector('#uitloggen');
+    const melding = document.querySelector('#melding');
+    const account = document.querySelector('#account');
+
+    let client;
+
+    function bericht(tekst, type = '') {
+      melding.textContent = tekst;
+      melding.dataset.type = type;
+    }
+
+    function toonLogin() {
+      loginPaneel.hidden = false;
+      beheerPaneel.hidden = true;
+      account.textContent = '';
+    }
+
+    async function controleerBeheerder(user) {
+      const { data: isAdmin, error } =
+        await client.rpc('is_site_admin');
+
+      if (error) {
+        throw new Error(
+          'De beheerderscontrole is mislukt: ' + error.message
+        );
+      }
+
+      if (isAdmin !== true) {
+        await client.auth.signOut();
+        throw new Error(
+          'Dit account heeft geen beheerdersrechten.'
+        );
+      }
+
+      loginPaneel.hidden = true;
+      beheerPaneel.hidden = false;
+      account.textContent = 'Account: ' + user.email;
+      bericht('');
+    }
+
+    formulier.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      loginKnop.disabled = true;
+      bericht('Bezig met inloggen…');
+
+      try {
+        const { data, error } =
+          await client.auth.signInWithPassword({
+            email: document.querySelector('#email').value.trim(),
+            password: document.querySelector('#wachtwoord').value
+          });
+
+        if (error) {
+          throw new Error('Inloggen mislukt: ' + error.message);
+        }
+
+        document.querySelector('#wachtwoord').value = '';
+        await controleerBeheerder(data.user);
+      } catch (error) {
+        toonLogin();
+        bericht(error.message, 'error');
+      } finally {
+        loginKnop.disabled = false;
+      }
+    });
+
+    logoutKnop.addEventListener('click', async () => {
+      logoutKnop.disabled = true;
+
+      try {
+        const { error } = await client.auth.signOut();
+        if (error) throw error;
+
+        toonLogin();
+        bericht('Je bent uitgelogd.');
+      } catch (error) {
+        bericht('Uitloggen mislukt: ' + error.message, 'error');
+      } finally {
+        logoutKnop.disabled = false;
+      }
+    });
+
+    async function starten() {
+      try {
+        if (!window.supabase) {
+          throw new Error(
+            'De Supabase-bibliotheek kon niet laden. ' +
+            'Controleer je internetverbinding en vernieuw de pagina.'
+          );
+        }
+
+        client = window.supabase.createClient(
+          'https://hwbuuzenyokppkkonbsc.supabase.co',
+          'sb_publishable_sjRigXpxUQ3CF4-yu1fkoA_Abwns_AN'
+        );
+
+        const { data: sessie, error: sessieFout } =
+          await client.auth.getSession();
+
+        if (sessieFout) throw sessieFout;
+
+        if (!sessie.session) {
+          toonLogin();
+          bericht('');
+          return;
+        }
+
+        const { data, error } = await client.auth.getUser();
+        if (error) throw error;
+
+        await controleerBeheerder(data.user);
+      } catch (error) {
+        if (client) {
+          toonLogin();
+        }
+        bericht(error.message, 'error');
+      }
+    }
+
+    starten();
+  </script>
+</body>
+</html>
