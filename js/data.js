@@ -295,8 +295,12 @@ const PROJECT_DATA = [
       "Compost toevoegen had in deze proef geen meetbaar " +
       "effect op de indicatoren.",
 
-    hoofdfoto: null,
-
+    hoofdfoto: {
+      url: "./images/groene-daken.jpg",
+      alt: "",
+      onderschrift: ""
+    },
+    
     beeldmateriaal: [],
 
     projectwebsite: "",
@@ -396,7 +400,11 @@ const PROJECT_DATA = [
       "Tools moeten continu gebruiksvriendelijker worden gemaakt " +
       "voor niet-technische gebruikers.",
 
-    hoofdfoto: null,
+   hoofdfoto: {
+      url: "./images/arise.jpg",
+      alt: "",
+      onderschrift: ""
+    },
 
     beeldmateriaal: [],
 
