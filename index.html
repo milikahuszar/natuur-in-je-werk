@@ -17,16 +17,8 @@
 
   <title>Natuur in je Werk — Praktijkvoorbeelden voor biodiversiteit</title>
 
-  <!--
-    Relatieve paden houden rekening met de map /natuur-in-je-werk/.
-    De vormgeving komt volledig in css/style.css.
-  -->
   <link rel="stylesheet" href="./css/style.css">
 
-  <!--
-    app.js wordt het centrale startpunt.
-    Dat bestand importeert de overige JavaScript-modules.
-  -->
   <script type="module" src="./js/app.js"></script>
 </head>
 
@@ -102,6 +94,13 @@
         >
           Project indienen
         </a>
+
+        <a
+          class="nav-link"
+          href="./beheer.html"
+        >
+          Inloggen
+        </a>
       </nav>
     </div>
   </header>
@@ -112,11 +111,6 @@
     class="container main-content"
     tabindex="-1"
   >
-    <!--
-      De JavaScript-modules plaatsen hier de pagina-inhoud.
-      De IDs blijven gelijk aan de afgesproken schermen.
-    -->
-
     <!-- Homepage: ingevuld door js/home.js -->
     <section
       id="view-home"
@@ -156,7 +150,7 @@
       hidden
     ></section>
 
-    <!-- Onbekende pagina: afgehandeld door js/app.js -->
+    <!-- Onbekende pagina -->
     <section
       id="view-not-found"
       class="view"
@@ -177,10 +171,7 @@
       </div>
     </section>
 
-    <!--
-      app.js kan hier een zichtbare foutmelding plaatsen
-      als het opbouwen van een pagina mislukt.
-    -->
+    <!-- Zichtbare foutmelding vanuit app.js -->
     <div
       id="app-error"
       class="notice notice-error"
@@ -216,6 +207,7 @@
         <a href="#home">Home</a>
         <a href="#projects">Projecten bekijken</a>
         <a href="#submit">Project indienen</a>
+        <a href="./beheer.html">Inloggen</a>
       </nav>
 
       <p class="footer-copyright">
@@ -224,7 +216,7 @@
     </div>
   </footer>
 
-  <!-- Voor korte, niet-dringende meldingen vanuit de app -->
+  <!-- Voor korte meldingen vanuit de app -->
   <div
     id="app-status"
     class="sr-only"
@@ -232,11 +224,5 @@
     aria-live="polite"
     aria-atomic="true"
   ></div>
-  <div style="padding: 20px; text-align: center;">
-  <a href="./beheer.html"
-     style="color: #285d38; font-family: system-ui, sans-serif;">
-    Inloggen beheer
-  </a>
-</div>
 </body>
 </html>
