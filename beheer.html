@@ -2,277 +2,1365 @@
 <html lang="nl">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  >
+
   <meta name="robots" content="noindex, nofollow">
-  <title>Beheer | Natuur in je werk</title>
+
+  <title>Projectbeheer | Natuur in je Werk</title>
 
   <style>
-    * { box-sizing: border-box; }
-    [hidden] { display: none !important; }
+    * {
+      box-sizing: border-box;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
 
     body {
       margin: 0;
       background: #f3f6f1;
       color: #23392b;
-      font-family: system-ui, sans-serif;
-      line-height: 1.6;
+      font: 16px/1.6 system-ui, sans-serif;
     }
 
     main {
-      width: min(100% - 32px, 620px);
-      margin: 64px auto;
+      max-width: 1120px;
+      margin: 32px auto;
+      padding: 20px;
     }
 
     .card {
+      margin: 18px 0;
+      padding: 24px;
       background: white;
       border: 1px solid #dce5d8;
-      border-radius: 20px;
-      padding: clamp(24px, 5vw, 40px);
-      box-shadow: 0 12px 40px #23392b0a;
+      border-radius: 16px;
     }
 
-    h1 { margin: 0 0 12px; line-height: 1.2; }
-    h2 { margin-top: 0; }
-    p { margin: 0 0 20px; }
-
-    .label {
-      color: #5d715f;
-      font-size: .85rem;
-      letter-spacing: .08em;
-      text-transform: uppercase;
+    h1,
+    h2,
+    h3 {
+      line-height: 1.25;
     }
 
     label {
       display: block;
-      margin: 20px 0 6px;
+      margin: 16px 0 5px;
       font-weight: 600;
     }
 
-    input {
+    input:not([type="checkbox"]),
+    textarea,
+    select {
       width: 100%;
-      padding: 13px;
+      padding: 11px;
+      border: 1px solid #afbdac;
+      border-radius: 7px;
       font: inherit;
-      border: 1px solid #aebdab;
-      border-radius: 9px;
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
     }
 
     button {
-      margin-top: 24px;
-      padding: 13px 22px;
-      border: 0;
-      border-radius: 9px;
+      margin: 8px 8px 8px 0;
+      padding: 11px 16px;
       background: #285d38;
       color: white;
+      border: 0;
+      border-radius: 7px;
       font: inherit;
-      font-weight: 600;
       cursor: pointer;
     }
 
-    button:disabled { opacity: .6; cursor: wait; }
-
-    input:focus-visible, button:focus-visible, a:focus-visible {
-      outline: 3px solid #93bc70;
-      outline-offset: 3px;
+    button.secondary {
+      background: #e8eee4;
+      color: #23392b;
     }
 
-    #melding {
-      margin-top: 20px;
+    button:disabled {
+      opacity: 0.5;
+      cursor: wait;
+    }
+
+    a {
+      color: #285d38;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(
+        auto-fit,
+        minmax(240px, 1fr)
+      );
+      gap: 18px;
+    }
+
+    .notice {
+      padding: 16px;
+      background: #eaf1e4;
+      border-radius: 9px;
+    }
+
+    #message {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      padding: 14px;
+      background: #fff8df;
       white-space: pre-wrap;
     }
 
-    #melding[data-type="error"] { color: #9c2525; }
-
-    .info {
-      background: #edf4e9;
-      padding: 16px;
-      border-radius: 10px;
+    #message:empty {
+      display: none;
     }
 
-    a { color: #285d38; }
-    footer { margin-top: 24px; }
+    #message[data-error="true"] {
+      color: #932727;
+    }
+
+    .scroll {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    td,
+    th {
+      padding: 12px;
+      border-bottom: 1px solid #e4e9e1;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    img {
+      max-width: 220px;
+      max-height: 180px;
+      object-fit: contain;
+    }
+
+    small {
+      display: block;
+      color: #52644f;
+    }
+
+    .checks label {
+      font-weight: 400;
+    }
+
+    details {
+      margin: 20px 0;
+    }
+
+    summary {
+      font-weight: 650;
+      cursor: pointer;
+    }
+
+    fieldset {
+      margin: 0;
+      padding: 0;
+      border: 0;
+      min-width: 0;
+    }
+
+    input:focus-visible,
+    textarea:focus-visible,
+    button:focus-visible,
+    select:focus-visible,
+    a:focus-visible {
+      outline: 3px solid #9cbe80;
+      outline-offset: 2px;
+    }
   </style>
 </head>
 
 <body>
   <main>
-    <section class="card">
-      <p class="label">Natuur in je werk</p>
-      <h1>Projectbeheer</h1>
+    <a href="./index.html">Terug naar de website</a>
 
-      <div id="login-paneel" hidden>
-        <p>Log in met je beheerdersaccount.</p>
+    <h1>Projectbeheer</h1>
 
-        <form id="login-formulier">
-          <label for="email">E-mailadres</label>
-          <input
-            id="email"
-            type="email"
-            autocomplete="username"
-            required
-          >
+    <p
+      id="message"
+      role="status"
+      aria-live="polite"
+    >
+      Verbinding controleren…
+    </p>
 
-          <label for="wachtwoord">Wachtwoord</label>
-          <input
-            id="wachtwoord"
-            type="password"
-            autocomplete="current-password"
-            required
-          >
+    <!-- Inloggen -->
+    <section id="login" class="card" hidden>
+      <h2>Inloggen</h2>
 
-          <button id="inloggen" type="submit">Inloggen</button>
-        </form>
-      </div>
+      <form id="loginForm">
+        <label for="email">E-mailadres</label>
 
-      <div id="beheer-paneel" hidden>
-        <h2>Je bent ingelogd als beheerder</h2>
-        <p id="account"></p>
+        <input
+          id="email"
+          type="email"
+          autocomplete="username"
+          required
+        >
 
-        <div class="info">
-          De inlogverbinding en beheerderscontrole werken.
-          Het projectoverzicht en de bewerkformulieren
-          worden in de volgende stap toegevoegd.
-        </div>
+        <label for="password">Wachtwoord</label>
 
-        <button id="uitloggen" type="button">Uitloggen</button>
-      </div>
+        <input
+          id="password"
+          type="password"
+          autocomplete="current-password"
+          required
+        >
 
-      <p id="melding" role="status" aria-live="polite">
-        Verbinding controleren…
-      </p>
+        <button type="submit">Inloggen</button>
+      </form>
     </section>
 
-    <footer>
-      <a href="./index.html">Terug naar de website</a>
-    </footer>
+    <!-- Beheeromgeving -->
+    <section id="app" hidden>
+      <div class="notice">
+        Dit scherm slaat projecten echt op in Supabase.
+        De publieke website leest voorlopig nog
+        <code>js/data.js</code>: een statuswijziging hier
+        is dus nog niet zichtbaar op de website.
+
+        Foto-opslag blijft privé.
+
+        Interne notities en indienersgegevens worden
+        in deze versie niet bewerkt.
+      </div>
+
+      <p id="account"></p>
+
+      <button
+        id="logout"
+        class="secondary"
+        type="button"
+      >
+        Uitloggen
+      </button>
+
+      <!-- Projectoverzicht -->
+      <section id="overview" class="card">
+        <h2>Projecten</h2>
+
+        <button id="new" type="button">
+          Project toevoegen
+        </button>
+
+        <button
+          id="reload"
+          class="secondary"
+          type="button"
+        >
+          Vernieuwen
+        </button>
+
+        <button
+          id="import"
+          class="secondary"
+          type="button"
+        >
+          Bestaande projecten importeren
+        </button>
+
+        <small>
+          Import leest de gepubliceerde projecten uit je
+          huidige js/data.js.
+
+          Bestaande databaseprojecten met dezelfde ID worden
+          niet overschreven.
+
+          De teksten worden niet onafhankelijk gecontroleerd.
+        </small>
+
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Project</th>
+                <th scope="col">Organisatie</th>
+                <th scope="col">Status</th>
+                <th scope="col">Actie</th>
+              </tr>
+            </thead>
+
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Projectformulier -->
+      <section id="editor" class="card" hidden>
+        <h2 id="editorTitle">Project bewerken</h2>
+
+        <form id="projectForm">
+          <fieldset id="fields">
+            <div class="grid">
+              <div>
+                <label for="projectId">
+                  Vaste project-ID
+                </label>
+
+                <input
+                  id="projectId"
+                  pattern="[a-z0-9]+(-[a-z0-9]+)*"
+                  required
+                >
+
+                <small>
+                  Bijvoorbeeld: groen-bedrijfsterrein.
+                  Na opslaan niet meer wijzigen.
+                </small>
+              </div>
+
+              <div>
+                <label for="status">
+                  Publicatiestatus
+                </label>
+
+                <select id="status">
+                  <option>Concept</option>
+                  <option>Te beoordelen</option>
+                  <option>Aanpassing nodig</option>
+                  <option>Gepubliceerd</option>
+                  <option>Afgewezen</option>
+                </select>
+              </div>
+            </div>
+
+            <label>
+              <input id="featured" type="checkbox">
+              Uitgelicht
+            </label>
+
+            <div id="basic"></div>
+
+            <div id="choices" class="grid"></div>
+
+            <details open>
+              <summary>Inhoud en resultaten</summary>
+
+              <div id="texts"></div>
+            </details>
+
+            <details>
+              <summary>
+                Bronnen en extra beeldmateriaal
+              </summary>
+
+              <label for="sources">
+                Bronnen (JSON-lijst)
+              </label>
+
+              <textarea
+                id="sources"
+                spellcheck="false"
+              ></textarea>
+
+              <small>
+                Voorbeeld:
+                [{"titel":"Onderzoek","url":"https://voorbeeld.nl"}].
+                Gebruik [] als er geen bronnen zijn.
+              </small>
+
+              <label for="gallery">
+                Extra afbeeldingen (JSON-lijst)
+              </label>
+
+              <textarea
+                id="gallery"
+                spellcheck="false"
+              ></textarea>
+
+              <small>
+                Wordt automatisch aangevuld bij uploaden.
+                Bestaande fotobijschriften blijven bewerkbaar.
+              </small>
+
+              <label for="galleryFiles">
+                Extra foto's uploaden
+              </label>
+
+              <input
+                id="galleryFiles"
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                multiple
+              >
+            </details>
+
+            <h3>Hoofdfoto</h3>
+
+            <img
+              id="preview"
+              alt="Voorbeeld hoofdfoto"
+              hidden
+            >
+
+            <label for="photoUrl">
+              Bestaand fotopad of URL
+            </label>
+
+            <input id="photoUrl">
+
+            <small>
+              Laat dit ongewijzigd om de bestaande foto te behouden.
+              Een nieuwe upload vervangt de hoofdfoto bij opslaan.
+            </small>
+
+            <label for="photoAlt">
+              Beschrijving voor schermlezers
+            </label>
+
+            <input id="photoAlt">
+
+            <label for="photoCaption">
+              Bijschrift
+            </label>
+
+            <input id="photoCaption">
+
+            <label for="photoFile">
+              Nieuwe hoofdfoto uploaden
+            </label>
+
+            <input
+              id="photoFile"
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+            >
+
+            <small>
+              JPEG, PNG of WebP, maximaal 10 MiB per foto.
+              Upload alleen beeld waarvoor je publicatierechten hebt.
+            </small>
+
+            <label>
+              <input id="rights" type="checkbox">
+              Ik mag de geselecteerde nieuwe foto's voor dit
+              project gebruiken.
+            </label>
+
+            <button type="submit">
+              Project opslaan
+            </button>
+
+            <button
+              type="button"
+              id="cancel"
+              class="secondary"
+            >
+              Terug naar overzicht
+            </button>
+          </fieldset>
+        </form>
+      </section>
+    </section>
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-  <script>
-    const loginPaneel = document.querySelector('#login-paneel');
-    const beheerPaneel = document.querySelector('#beheer-paneel');
-    const formulier = document.querySelector('#login-formulier');
-    const loginKnop = document.querySelector('#inloggen');
-    const logoutKnop = document.querySelector('#uitloggen');
-    const melding = document.querySelector('#melding');
-    const account = document.querySelector('#account');
+  <script type="module">
+    const $ = selector => document.querySelector(selector);
 
-    let client;
+    const BASIC_FIELDS = [
+      ["titel", "Titel"],
+      ["organisatie", "Organisatie"],
+      ["typeOrganisatie", "Type organisatie"],
+      ["locatie", "Locatie"],
+      ["thema", "Thema"],
+      ["projectfase", "Projectfase"],
+      ["startdrempelEnSchaal", "Startdrempel en schaal"],
+      ["doorlooptijd", "Doorlooptijd"],
+      ["budgetcategorie", "Budgetcategorie"],
+      ["projectwebsite", "Projectwebsite"],
+      [
+        "laatstInhoudelijkBijgewerkt",
+        "Inhoudelijk bijgewerkt (JJJJ-MM-DD of leeg)"
+      ],
+      ["inhoudscontrole", "Inhoudscontrole"]
+    ];
 
-    function bericht(tekst, type = '') {
-      melding.textContent = tekst;
-      melding.dataset.type = type;
+    const TEXT_FIELDS = [
+      ["trots", "Waar ben je trots op?"],
+      ["samenvatting", "Samenvatting"],
+      [
+        "regelsSubsidieOfKader",
+        "Regels, subsidie of kader"
+      ],
+      ["aanleiding", "Aanleiding"],
+      ["aanpak", "Aanpak"],
+      [
+        "benodigdeKennisMaterialenEnPartners",
+        "Benodigde kennis, materialen en partners"
+      ],
+      ["geschikteSituatie", "Geschikte situatie"],
+      ["randvoorwaarden", "Randvoorwaarden"],
+      [
+        "actiestappen",
+        "Actiestappen — één per regel"
+      ],
+      ["beoogdeResultaten", "Beoogde resultaten"],
+      ["gemetenResultaten", "Gemeten resultaten"],
+      [
+        "onderbouwingOfMeetmethode",
+        "Onderbouwing of meetmethode"
+      ],
+      ["watWerkteGoed", "Wat werkte goed?"],
+      [
+        "watWerkteNietOfAnders",
+        "Wat werkte niet of anders?"
+      ]
+    ];
+
+    const OPTIONS = {
+      ankers: [
+        "bodem als vertrekpunt",
+        "natuurlijke bouwstenen & materialen",
+        "restruimte & groen als leefgebied",
+        "water vasthouden in het landschap"
+      ],
+
+      omgevingen: [
+        "bedrijventerrein",
+        "agrarisch erf",
+        "infrastructuur",
+        "stedelijke omgeving",
+        "natuur/overgangszone"
+      ]
+    };
+
+    const PUBLIC_FIELDS = [
+      ...BASIC_FIELDS,
+      ...TEXT_FIELDS
+    ]
+      .map(item => item[0])
+      .concat([
+        "ankers",
+        "omgevingen",
+        "hoofdfoto",
+        "beeldmateriaal",
+        "bronnen"
+      ]);
+
+    let db;
+    let currentProject = null;
+    let dirty = false;
+    let busy = false;
+    let uploadedFiles = new Map();
+
+    function showMessage(text = "", isError = false) {
+      $("#message").textContent = text;
+      $("#message").dataset.error = String(isError);
     }
 
-    function toonLogin() {
-      loginPaneel.hidden = false;
-      beheerPaneel.hidden = true;
-      account.textContent = '';
+    function showError(error) {
+      showMessage(
+        error.message || String(error),
+        true
+      );
     }
 
-    async function controleerBeheerder(user) {
-      const { data: isAdmin, error } =
-        await client.rpc('is_site_admin');
+    function buildFields() {
+      const groups = [
+        [BASIC_FIELDS, "#basic", false],
+        [TEXT_FIELDS, "#texts", true]
+      ];
 
-      if (error) {
-        throw new Error(
-          'De beheerderscontrole is mislukt: ' + error.message
-        );
+      for (const [fields, container, multiline] of groups) {
+        for (const [key, title] of fields) {
+          const label = document.createElement("label");
+          label.htmlFor = "f-" + key;
+          label.textContent = title;
+
+          const input = document.createElement(
+            multiline ? "textarea" : "input"
+          );
+
+          input.id = "f-" + key;
+
+          if (key === "titel") {
+            input.required = true;
+          }
+
+          $(container).append(label, input);
+        }
       }
 
-      if (isAdmin !== true) {
-        await client.auth.signOut();
-        throw new Error(
-          'Dit account heeft geen beheerdersrechten.'
-        );
-      }
+      for (const [key, values] of Object.entries(OPTIONS)) {
+        const container = document.createElement("div");
+        container.className = "checks";
 
-      loginPaneel.hidden = true;
-      beheerPaneel.hidden = false;
-      account.textContent = 'Account: ' + user.email;
-      bericht('');
-    }
+        const heading = document.createElement("h3");
 
-    formulier.addEventListener('submit', async (event) => {
-      event.preventDefault();
-      loginKnop.disabled = true;
-      bericht('Bezig met inloggen…');
+        heading.textContent = key === "ankers"
+          ? "Praktijkankers"
+          : "Omgevingstypen";
 
-      try {
-        const { data, error } =
-          await client.auth.signInWithPassword({
-            email: document.querySelector('#email').value.trim(),
-            password: document.querySelector('#wachtwoord').value
-          });
+        container.append(heading);
 
-        if (error) {
-          throw new Error('Inloggen mislukt: ' + error.message);
+        for (const value of values) {
+          const label = document.createElement("label");
+          const input = document.createElement("input");
+
+          input.type = "checkbox";
+          input.name = key;
+          input.value = value;
+
+          label.append(
+            input,
+            document.createTextNode(" " + value)
+          );
+
+          container.append(label);
         }
 
-        document.querySelector('#wachtwoord').value = '';
-        await controleerBeheerder(data.user);
-      } catch (error) {
-        toonLogin();
-        bericht(error.message, 'error');
-      } finally {
-        loginKnop.disabled = false;
+        $("#choices").append(container);
       }
-    });
+    }
 
-    logoutKnop.addEventListener('click', async () => {
-      logoutKnop.disabled = true;
+    async function checkAdmin() {
+      const { data, error } = await db.rpc("is_site_admin");
+
+      if (error) {
+        throw error;
+      }
+
+      if (data !== true) {
+        throw new Error(
+          "Geen beheerdersrechten voor dit account."
+        );
+      }
+    }
+
+    async function loadProjects() {
+      await checkAdmin();
+
+      const { data, error } = await db
+        .from("projects")
+        .select("*")
+        .order("number");
+
+      if (error) {
+        throw error;
+      }
+
+      const body = $("#rows");
+      body.replaceChildren();
+
+      if (!data.length) {
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+
+        cell.colSpan = 4;
+        cell.textContent =
+          "Nog geen projecten. Importeer de bestaande " +
+          "projecten of voeg een nieuw project toe.";
+
+        row.append(cell);
+        body.append(row);
+      }
+
+      for (const project of data) {
+        const row = document.createElement("tr");
+
+        const values = [
+          project.title,
+          project.organisation,
+          project.publication_status
+        ];
+
+        for (const value of values) {
+          const cell = document.createElement("td");
+          cell.textContent = value;
+          row.append(cell);
+        }
+
+        const actionCell = document.createElement("td");
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.textContent = "Bewerken";
+        button.addEventListener(
+          "click",
+          () => openEditor(project)
+        );
+
+        actionCell.append(button);
+        row.append(actionCell);
+        body.append(row);
+      }
+    }
+
+    async function showPreview(photo) {
+      $("#preview").hidden = true;
+      $("#preview").removeAttribute("src");
+
+      if (!photo) {
+        return;
+      }
 
       try {
-        const { error } = await client.auth.signOut();
-        if (error) throw error;
+        let url = photo.url;
 
-        toonLogin();
-        bericht('Je bent uitgelogd.');
+        if (photo.storagePath) {
+          const { data, error } = await db.storage
+            .from("project-images")
+            .createSignedUrl(photo.storagePath, 600);
+
+          if (error) {
+            throw error;
+          }
+
+          url = data.signedUrl;
+        }
+
+        if (
+          url &&
+          /^(https?:\/\/|\.\/images\/)/.test(url)
+        ) {
+          $("#preview").src = url;
+          $("#preview").hidden = false;
+        }
       } catch (error) {
-        bericht('Uitloggen mislukt: ' + error.message, 'error');
-      } finally {
-        logoutKnop.disabled = false;
+        showMessage(
+          "Project geopend, maar fotovoorbeeld niet " +
+          "beschikbaar: " + error.message,
+          true
+        );
       }
-    });
+    }
 
-    async function starten() {
+    function openEditor(project = null) {
+      currentProject = project;
+      uploadedFiles = new Map();
+
+      $("#projectForm").reset();
+
+      const content = project?.content || {};
+
+      $("#projectId").value = project?.id || "";
+      $("#projectId").readOnly = Boolean(project);
+
+      $("#status").value =
+        project?.publication_status || "Concept";
+
+      $("#featured").checked =
+        Boolean(project?.featured);
+
+      for (const [key] of [...BASIC_FIELDS, ...TEXT_FIELDS]) {
+        let value;
+
+        if (key === "titel") {
+          value = project?.title || "";
+        } else if (key === "organisatie") {
+          value = project?.organisation || "";
+        } else if (key === "actiestappen") {
+          value = (content[key] || []).join("\n");
+        } else {
+          value = content[key] || "";
+        }
+
+        $("#f-" + key).value = value;
+      }
+
+      if (!project) {
+        $("#f-inhoudscontrole").value =
+          "Nog niet onafhankelijk gecontroleerd";
+      }
+
+      for (const key of Object.keys(OPTIONS)) {
+        document
+          .querySelectorAll('input[name="' + key + '"]')
+          .forEach(input => {
+            input.checked =
+              (content[key] || []).includes(input.value);
+          });
+      }
+
+      $("#sources").value = JSON.stringify(
+        content.bronnen || [],
+        null,
+        2
+      );
+
+      $("#gallery").value = JSON.stringify(
+        content.beeldmateriaal || [],
+        null,
+        2
+      );
+
+      $("#photoUrl").value =
+        content.hoofdfoto?.url || "";
+
+      $("#photoAlt").value =
+        content.hoofdfoto?.alt || "";
+
+      $("#photoCaption").value =
+        content.hoofdfoto?.onderschrift || "";
+
+      $("#editorTitle").textContent = project
+        ? "Project bewerken"
+        : "Project toevoegen";
+
+      $("#overview").hidden = true;
+      $("#editor").hidden = false;
+
+      dirty = false;
+
+      showMessage("");
+      showPreview(content.hoofdfoto);
+
+      $("#editor").scrollIntoView();
+    }
+
+    function returnToOverview() {
+      if (
+        dirty &&
+        !window.confirm(
+          "Niet-opgeslagen wijzigingen verlaten?"
+        )
+      ) {
+        return;
+      }
+
+      dirty = false;
+
+      $("#editor").hidden = true;
+      $("#overview").hidden = false;
+
+      showMessage("");
+    }
+
+    function readJsonList(selector) {
+      let value;
+
       try {
-        if (!window.supabase) {
+        value = JSON.parse($(selector).value);
+      } catch {
+        const name = selector === "#sources"
+          ? "bronnen"
+          : "extra afbeeldingen";
+
+        throw new Error(
+          "Ongeldige JSON bij " + name + "."
+        );
+      }
+
+      if (!Array.isArray(value)) {
+        throw new Error(
+          "Gebruik een JSON-lijst met vierkante haakjes."
+        );
+      }
+
+      return value;
+    }
+
+    function isSafeUrl(value) {
+      if (!value) {
+        return true;
+      }
+
+      try {
+        const url = new URL(value, window.location.href);
+
+        return ["http:", "https:"].includes(url.protocol);
+      } catch {
+        return false;
+      }
+    }
+
+    function validateFile(file) {
+      const allowedTypes = [
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+      ];
+
+      if (
+        !allowedTypes.includes(file.type) ||
+        file.size > 10485760
+      ) {
+        throw new Error(
+          "Foto " + file.name + ": kies JPEG, PNG of " +
+          "WebP van maximaal 10 MiB."
+        );
+      }
+    }
+
+    async function uploadPhoto(file, projectId) {
+      if (uploadedFiles.has(file)) {
+        return uploadedFiles.get(file);
+      }
+
+      const extensions = {
+        "image/jpeg": "jpg",
+        "image/png": "png",
+        "image/webp": "webp"
+      };
+
+      const extension = extensions[file.type];
+
+      const path =
+        projectId + "/" +
+        crypto.randomUUID() + "." +
+        extension;
+
+      const { error } = await db.storage
+        .from("project-images")
+        .upload(path, file, {
+          contentType: file.type,
+          upsert: false
+        });
+
+      if (error) {
+        throw error;
+      }
+
+      const photo = {
+        url: "",
+        storagePath: path,
+        alt: "",
+        onderschrift: ""
+      };
+
+      uploadedFiles.set(file, photo);
+
+      return photo;
+    }
+
+    async function saveProject(event) {
+      event.preventDefault();
+
+      if (busy) {
+        return;
+      }
+
+      busy = true;
+      $("#fields").disabled = true;
+
+      try {
+        await checkAdmin();
+
+        const id = $("#projectId").value.trim();
+
+        if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id)) {
           throw new Error(
-            'De Supabase-bibliotheek kon niet laden. ' +
-            'Controleer je internetverbinding en vernieuw de pagina.'
+            "Gebruik voor de ID alleen kleine letters, " +
+            "cijfers en verbindingsstreepjes."
           );
         }
 
-        client = window.supabase.createClient(
-          'https://hwbuuzenyokppkkonbsc.supabase.co',
-          'sb_publishable_sjRigXpxUQ3CF4-yu1fkoA_Abwns_AN'
+        const content = {};
+
+        for (const [key] of [...BASIC_FIELDS, ...TEXT_FIELDS]) {
+          if (["titel", "organisatie"].includes(key)) {
+            continue;
+          }
+
+          if (key === "actiestappen") {
+            content[key] = $("#f-" + key).value
+              .split("\n")
+              .map(value => value.trim())
+              .filter(Boolean);
+          } else {
+            content[key] = $("#f-" + key).value;
+          }
+        }
+
+        const date = content.laatstInhoudelijkBijgewerkt;
+
+        if (
+          date &&
+          !/^\d{4}-\d{2}-\d{2}$/.test(date)
+        ) {
+          throw new Error(
+            "Gebruik JJJJ-MM-DD voor de inhoudelijke datum."
+          );
+        }
+
+        const photoUrl = $("#photoUrl").value.trim();
+
+        if (
+          !isSafeUrl(content.projectwebsite) ||
+          !isSafeUrl(photoUrl)
+        ) {
+          throw new Error(
+            "Ongeldige website- of foto-URL."
+          );
+        }
+
+        for (const key of Object.keys(OPTIONS)) {
+          content[key] = [
+            ...document.querySelectorAll(
+              'input[name="' + key + '"]:checked'
+            )
+          ].map(input => input.value);
+        }
+
+        content.bronnen = readJsonList("#sources")
+          .map(source => {
+            if (
+              !source ||
+              typeof source.titel !== "string" ||
+              typeof source.url !== "string" ||
+              !/^https?:\/\//i.test(source.url) ||
+              !isSafeUrl(source.url)
+            ) {
+              throw new Error(
+                "Elke bron heeft een titel en geldige " +
+                "http(s)-URL nodig."
+              );
+            }
+
+            return {
+              titel: source.titel,
+              url: source.url
+            };
+          });
+
+        content.beeldmateriaal = readJsonList("#gallery")
+          .map(image => {
+            if (
+              !image ||
+              typeof image.url !== "string" ||
+              !isSafeUrl(image.url) ||
+              (
+                image.storagePath &&
+                typeof image.storagePath !== "string"
+              )
+            ) {
+              throw new Error(
+                "Controleer de structuur van extra afbeeldingen."
+              );
+            }
+
+            return {
+              url: image.url,
+              alt: String(image.alt || ""),
+              onderschrift: String(image.onderschrift || ""),
+
+              ...(image.storagePath
+                ? { storagePath: image.storagePath }
+                : {})
+            };
+          });
+
+        const oldPhoto =
+          currentProject?.content?.hoofdfoto;
+
+        if (photoUrl || oldPhoto?.storagePath) {
+          content.hoofdfoto = {
+            url: photoUrl,
+            alt: $("#photoAlt").value,
+            onderschrift: $("#photoCaption").value,
+
+            ...(
+              oldPhoto?.storagePath &&
+              photoUrl === (oldPhoto.url || "")
+                ? { storagePath: oldPhoto.storagePath }
+                : {}
+            )
+          };
+        } else {
+          content.hoofdfoto = null;
+        }
+
+        const mainPhoto = $("#photoFile").files[0];
+
+        const extraPhotos = [
+          ...$("#galleryFiles").files
+        ];
+
+        const files = [
+          ...(mainPhoto ? [mainPhoto] : []),
+          ...extraPhotos
+        ];
+
+        files.forEach(validateFile);
+
+        if (files.length && !$("#rights").checked) {
+          throw new Error(
+            "Bevestig eerst de gebruiksrechten van de nieuwe foto's."
+          );
+        }
+
+        const title = $("#f-titel").value.trim();
+
+        if (!title) {
+          throw new Error("Vul een titel in.");
+        }
+
+        showMessage("Opslaan…");
+
+        if (mainPhoto) {
+          content.hoofdfoto = {
+            ...await uploadPhoto(mainPhoto, id),
+            alt: $("#photoAlt").value,
+            onderschrift: $("#photoCaption").value
+          };
+        }
+
+        for (const file of extraPhotos) {
+          content.beeldmateriaal.push({
+            ...await uploadPhoto(file, id)
+          });
+        }
+
+        const row = {
+          id,
+          title,
+          organisation: $("#f-organisatie").value,
+          publication_status: $("#status").value,
+          featured: $("#featured").checked,
+          content
+        };
+
+        let query;
+
+        if (currentProject) {
+          query = db
+            .from("projects")
+            .update(row)
+            .eq("id", id)
+            .eq(
+              "updated_at",
+              currentProject.updated_at
+            );
+        } else {
+          query = db
+            .from("projects")
+            .insert(row);
+        }
+
+        const { data, error } = await query.select("id");
+
+        if (error) {
+          throw error;
+        }
+
+        if (!data.length) {
+          throw new Error(
+            "Niet opgeslagen: het project is elders gewijzigd. " +
+            "Ga terug naar het overzicht, klik op Vernieuwen " +
+            "en open het project opnieuw."
+          );
+        }
+
+        dirty = false;
+
+        $("#editor").hidden = true;
+        $("#overview").hidden = false;
+
+        await loadProjects();
+
+        showMessage(
+          "Project opgeslagen in Supabase. " +
+          "De publieke site is nog niet gekoppeld."
         );
-
-        const { data: sessie, error: sessieFout } =
-          await client.auth.getSession();
-
-        if (sessieFout) throw sessieFout;
-
-        if (!sessie.session) {
-          toonLogin();
-          bericht('');
-          return;
-        }
-
-        const { data, error } = await client.auth.getUser();
-        if (error) throw error;
-
-        await controleerBeheerder(data.user);
       } catch (error) {
-        if (client) {
-          toonLogin();
-        }
-        bericht(error.message, 'error');
+        showError(error);
+      } finally {
+        busy = false;
+        $("#fields").disabled = false;
       }
     }
 
-    starten();
-  </script>
-</body>
-</html>
+    async function importProjects() {
+      const confirmed = window.confirm(
+        "De gepubliceerde projecten uit js/data.js importeren? " +
+        "Bestaande IDs worden overgeslagen."
+      );
+
+      if (!confirmed) {
+        return;
+      }
+
+      await checkAdmin();
+
+      const legacy = await import("./js/data.js");
+
+      const projects = legacy.getPublishedProjects();
+
+      const rows = projects.map(project => {
+        const content = {};
+
+        for (const key of PUBLIC_FIELDS) {
+          if (
+            !["titel", "organisatie"].includes(key) &&
+            project[key] !== undefined
+          ) {
+            content[key] = project[key];
+          }
+        }
+
+        return {
+          id: project.id,
+          title: project.titel,
+          organisation: project.organisatie || "",
+          publication_status: project.publicatiestatus,
+          featured: project.uitgelicht === true,
+          content
+        };
+      });
+
+      if (!rows.length) {
+        throw new Error(
+          "Geen gepubliceerde projecten gevonden in js/data.js."
+        );
+      }
+
+      const { error } = await db
+        .from("projects")
+        .upsert(rows, {
+          onConflict: "id",
+          ignoreDuplicates: true
+        });
+
+      if (error) {
+        throw error;
+      }
+
+      await loadProjects();
+
+      showMessage(
+        "Import afgerond. Bestaande IDs zijn niet " +
+        "overschreven. Controleer het overzicht."
+      );
+    }
+
+    async function showApp(user) {
+      await checkAdmin();
+
+      $("#login").hidden = true;
+      $("#app").hidden = false;
+
+      $("#account").textContent =
+        "Ingelogd als " + user.email;
+
+      await loadProjects();
+
+      showMessage("");
+    }
+
+    function showLogin() {
+      currentProject = null;
+
+      $("#rows").replaceChildren();
+      $("#projectForm").reset();
+
+      $("#editor").hidden = true;
+      $("#overview").hidden = false;
+      $("#app").hidden = true;
+      $("#login").hidden = false;
+
+      $("#account").textContent = "";
+      $("#preview").hidden = true;
+      $("#preview").removeAttribute("src");
+
+      uploadedFiles = new Map();
+      dirty = false;
+    }
+
+    async function runAction(button, action) {
+      button.disabled = true;
+
+      try {
+        await action();
+      } catch (error) {
+        showError(error);
+      } finally {
+        button.disabled = false;
+      }
+    }
+
+    buildFields();
+
+    $("#projectForm").addEventListener("input", () => {
+      dirty = true;
+    });
+
+    $("#projectForm").addEventListener("change", () => {
+      dirty = true;
+    });
+
+    $("#projectForm").addEventListener(
+      "submit",
+      saveProject
+    );
+
+    $("#cancel").addEventListener(
+      "click",
+      returnToOverview
+    );
+
+    $("#new").addEventListener("click", () => {
+      openEditor();
+    });
+
+    $("#reload").addEventListener("click", () => {
+      runAction(
+        $("#reload"),
+        loadProjects
+      );
+    });
+
+    $("#import").addEventListener("click", () => {
+      runAction(
+        $("#import"),
+        importProjects
+      );
+    });
+
+    window.addEventListener("beforeunload", event => {
+      if (dirty || busy) {
+        event.preventDefault();
+        event.returnValue = "";
+      }
+    });
+
+    $("#loginForm").addEventListener("submit", event => {
+      event.preventDefault();
+
+      runAction(
+        $("#loginForm button"),
+        async () => {
+          if (!db) {
+            throw new Error(
+              "Verbinding niet geladen. Vernieuw de pagina."
+            );
+          }
+
+          showMessage("Bezig met inloggen…");
+
+          const { data, error } = await db.auth
+            .signInWithPassword({
+              email: $("#email").value.trim(),
+              password: $("#password").value
+            });
+
+          if (error) {
+            throw error;
+          }
+
+          $("#password").value = "";
+
+          try {
+            await showApp(data.user);
+          } catch (error) {
+            await db.auth.signOut();
+            showLogin();
+            throw error;
+          }
+        }
