@@ -2740,3 +2740,407 @@ progress::-moz-progress-bar {
 }
 
 /* EINDE STYLESHEET */
+/* ==========================================================
+   STIJLCORRECTIE — ÉÉN RUSTIG PALET
+   ========================================================== */
+
+:root {
+  /* Vast basispalet */
+  --color-navy: #1b324b;
+  --color-navy-hover: #294762;
+
+  --color-background: #f7f5f0;
+  --color-surface: #ffffff;
+
+  --color-text: #1b324b;
+  --color-muted: #59666b;
+  --color-border: #d7ddda;
+
+  /* Alle primaire acties gebruiken dezelfde kleur */
+  --color-brand: #1b324b;
+  --color-brand-hover: #294762;
+
+  /* Eén rustige accentfamilie */
+  --color-soft-green: #e8eeea;
+  --color-soft-green-dark: #1b324b;
+  --color-sage: #e8eeea;
+
+  /*
+   * De eerdere lime-variabelen worden opnieuw gekoppeld,
+   * zodat het felle geelgroen overal verdwijnt.
+   */
+  --color-lime: #e8eeea;
+  --color-lime-hover: #d7e2db;
+
+  --shadow-small: 0 2px 8px rgb(27 50 75 / 4%);
+  --shadow-medium: 0 8px 24px rgb(27 50 75 / 8%);
+}
+
+/*
+ * Bestaande rood/groene fout- en succesmeldingen behouden
+ * hun functionele betekenis. Ze zijn geen decoratieve accenten.
+ */
+
+@media screen {
+
+  /* ========================================================
+     DONKERBLAUWE HEADER
+     ======================================================== */
+
+  body .site-header {
+    border-bottom: 1px solid rgb(255 255 255 / 14%);
+    background: var(--color-navy);
+
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  body .site-header .site-logo,
+  body .site-header .site-logo:hover {
+    color: #ffffff;
+  }
+
+  body .site-header .site-menu-toggle {
+    border-color: rgb(255 255 255 / 45%);
+    background: transparent;
+    color: #ffffff;
+  }
+
+  body .site-header .site-menu-toggle:hover,
+  body .site-header .site-menu[open] .site-menu-toggle {
+    border-color: rgb(255 255 255 / 75%);
+    background: rgb(255 255 255 / 10%);
+    color: #ffffff;
+  }
+
+  body .site-header .site-menu-toggle:focus-visible {
+    outline-color: #ffffff;
+  }
+
+  /* Het geopende menu blijft een licht, leesbaar paneel. */
+
+  body .site-header .site-menu > .site-menu-links {
+    border-color: var(--color-border);
+    background: var(--color-background);
+    box-shadow: 0 12px 30px rgb(27 50 75 / 18%);
+  }
+
+  body .site-header .site-menu-links .nav-link {
+    color: var(--color-navy);
+  }
+
+  body .site-header .site-menu-links .nav-link:hover,
+  body .site-header .site-menu-links .nav-link:focus-visible,
+  body .site-header .site-menu-links .nav-link[aria-current="page"] {
+    background: var(--color-sage);
+    color: var(--color-navy);
+  }
+
+  body .site-header .site-menu-links .projectstart-menu-link {
+    background: var(--color-navy);
+    color: #ffffff;
+  }
+
+  body .site-header .site-menu-links .projectstart-menu-link:hover,
+  body .site-header .site-menu-links .projectstart-menu-link:focus-visible {
+    background: var(--color-navy-hover);
+    color: #ffffff;
+  }
+
+  body .site-header .projectstart-menu-heading,
+  body .site-header .projectstart-menu-description {
+    color: var(--color-muted);
+  }
+
+
+  /* ========================================================
+     VIDEO: LAGER EN RUSTIGER
+     ======================================================== */
+
+  #view-home {
+    --home-navy: var(--color-navy);
+    --home-lime: var(--color-sage);
+    --home-lime-hover: #d7e2db;
+    --home-sage: var(--color-sage);
+    --home-muted: var(--color-muted);
+  }
+
+  #view-home .home-video-hero {
+    min-height: 500px;
+  }
+
+  #view-home .home-video-content {
+    padding-block: 72px;
+  }
+
+  #view-home .home-video-content h1 {
+    max-width: 760px;
+    margin-bottom: 22px;
+
+    font-size: clamp(2.5rem, 4.5vw, 4rem);
+    line-height: 1.08;
+    letter-spacing: -0.045em;
+  }
+
+  #view-home .home-video-content .home-eyebrow {
+    margin-bottom: 20px;
+    border-left-color: #b7c9bc;
+    color: #ffffff;
+  }
+
+  #view-home .home-video-intro {
+    max-width: 610px;
+    margin-bottom: 28px;
+
+    color: #ffffff;
+    font-size: 1.05rem;
+    line-height: 1.7;
+  }
+
+  #view-home .home-video-overlay {
+    background:
+      linear-gradient(
+        90deg,
+        rgb(10 23 35 / 74%) 0%,
+        rgb(10 23 35 / 65%) 55%,
+        rgb(10 23 35 / 55%) 100%
+      );
+  }
+
+
+  /* ========================================================
+     HOMEPAGEKNOPPEN: GEEN FEL GEELGROEN
+     ======================================================== */
+
+  #view-home .home-button-lime {
+    border-color: var(--color-sage);
+    background: var(--color-sage);
+    color: var(--color-navy);
+  }
+
+  #view-home .home-button-lime:hover {
+    border-color: #d7e2db;
+    background: #d7e2db;
+    color: var(--color-navy);
+  }
+
+  #view-home .home-button-navy {
+    border-color: var(--color-navy);
+    background: var(--color-navy);
+    color: #ffffff;
+  }
+
+  #view-home .home-button-navy:hover {
+    border-color: var(--color-navy-hover);
+    background: var(--color-navy-hover);
+    color: #ffffff;
+  }
+
+  .button-secondary:hover {
+    background: #d7e2db;
+    color: var(--color-navy);
+  }
+
+
+  /* ========================================================
+     HOMEPAGEBLOKKEN: DEZELFDE KLEURFAMILIE
+     ======================================================== */
+
+  #view-home > * + * {
+    margin-top: 64px;
+  }
+
+  #view-home .home-eyebrow,
+  #view-home .home-project-phase {
+    color: var(--color-muted);
+  }
+
+  #view-home .home-start {
+    padding: 44px;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+
+    background: var(--color-sage);
+    color: var(--color-navy);
+  }
+
+  #view-home .home-start h2,
+  #view-home .home-share h2 {
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+  }
+
+  #view-home .home-start .home-eyebrow,
+  #view-home .home-start-note,
+  #view-home .home-start-steps p,
+  #view-home .home-start-content > p:not(.home-eyebrow):not(.home-start-note) {
+    color: var(--color-muted);
+  }
+
+  #view-home .home-start-steps li {
+    border-bottom-color: #cbd6ce;
+  }
+
+  #view-home .home-start-number {
+    border-color: #aebfb3;
+    color: var(--color-navy);
+  }
+
+  #view-home .home-how .step-card {
+    border-top-color: #aebfb3;
+  }
+
+  #view-home .home-how .step-number {
+    color: var(--color-navy);
+  }
+
+  #view-home .home-how .step-card p,
+  #view-home .project-card-description {
+    color: var(--color-muted);
+  }
+
+  #view-home .home-share {
+    border-color: var(--color-border);
+    border-radius: 12px;
+    background: var(--color-surface);
+  }
+
+  #view-home .home-share p {
+    color: var(--color-muted);
+  }
+
+  #view-home .home-project-anchors .badge {
+    background: var(--color-sage);
+    color: var(--color-navy);
+  }
+
+
+  /* ========================================================
+     PROJECTDETAILS EN FILTERS
+     ======================================================== */
+
+  .action-steps {
+    border-color: var(--color-border);
+    background: var(--color-sage);
+  }
+
+  .action-steps h2 {
+    color: var(--color-navy);
+  }
+
+  .pride-block {
+    border-left-color: #9eb3a2;
+    background: var(--color-sage);
+  }
+
+  #view-projects .project-filter-summary {
+    color: var(--color-navy);
+  }
+
+  #view-projects .project-filter-summary:focus-visible {
+    outline-color: var(--color-navy);
+  }
+
+
+  /* ========================================================
+     VIDEOBEDIENING IN HET MENU
+     ======================================================== */
+
+  body .site-header .menu-video-controls {
+    position: static;
+
+    width: 100%;
+    margin-top: 10px;
+    padding-top: 10px;
+
+    border-top: 1px solid var(--color-border);
+  }
+
+  body .site-header .menu-video-controls .home-video-toggle {
+    width: 100%;
+    min-height: 44px;
+    padding: 12px 14px;
+
+    border: 0;
+    border-radius: 7px;
+
+    background: transparent;
+    color: var(--color-navy);
+
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  body .site-header .menu-video-controls .home-video-toggle:hover {
+    background: var(--color-sage);
+  }
+
+  body .site-header .menu-video-controls .home-video-toggle:focus-visible {
+    outline: 2px solid var(--color-navy);
+    outline-offset: -2px;
+  }
+
+
+  /* ========================================================
+     FOOTER
+     ======================================================== */
+
+  body .site-footer .footer-title,
+  body .site-footer .footer-projectstart-link {
+    color: var(--color-navy);
+  }
+
+  body .site-footer .footer-projectstart {
+    border-color: var(--color-border);
+    background: var(--color-sage);
+    color: var(--color-navy);
+  }
+
+  body .site-footer .footer-projectstart-heading,
+  body .site-footer .footer-projectstart-description {
+    color: var(--color-muted);
+  }
+}
+
+
+/* Mobiele correcties */
+
+@media screen and (max-width: 760px) {
+  #view-home .home-video-hero {
+    min-height: 460px;
+  }
+
+  #view-home .home-video-content {
+    padding-block: 56px;
+  }
+
+  #view-home .home-video-content h1 {
+    font-size: clamp(2.3rem, 6.5vw, 3.3rem);
+  }
+
+  #view-home .home-start {
+    padding: 30px 26px;
+  }
+}
+
+@media screen and (max-width: 640px) {
+  #view-home .home-video-hero {
+    min-height: 0;
+  }
+
+  #view-home .home-video-content {
+    padding-block: 48px;
+  }
+
+  #view-home .home-video-content h1 {
+    font-size: clamp(2.2rem, 8.5vw, 3rem);
+  }
+
+  #view-home .home-video-intro {
+    font-size: 1rem;
+  }
+
+  #view-home > * + * {
+    margin-top: 44px;
+  }
+}
