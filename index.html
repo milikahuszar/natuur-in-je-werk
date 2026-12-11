@@ -13,285 +13,17 @@
     content="Ontdek praktijkvoorbeelden voor biodiversiteit en duurzaamheid op en rond de werkvloer. Leer van de aanpak en vind aanknopingspunten voor jouw eigen situatie."
   >
 
-  <meta name="theme-color" content="#287568">
+  <meta name="theme-color" content="#1B324B">
 
   <title>Natuur in je Werk — Praktijkvoorbeelden voor biodiversiteit</title>
 
-  <link rel="stylesheet" href="./css/style.css">
+  <!-- Alle vormgeving staat in css/style.css -->
+  <link
+    rel="stylesheet"
+    href="./css/style.css?v=20261211-1134"
+  >
 
   <script type="module" src="./js/app.js"></script>
-
-  <style>
-    /* Header */
-    .site-header .header-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: nowrap;
-      gap: 16px;
-      overflow: visible;
-    }
-
-    .site-header .site-logo {
-      min-width: 0;
-    }
-
-    /* Inklapbaar navigatiemenu */
-    .site-header .site-menu {
-      position: relative;
-      flex-shrink: 0;
-      margin: 0 0 0 auto;
-      padding: 0;
-      border: 0;
-      background: transparent;
-      overflow: visible;
-    }
-
-    .site-header .site-menu-toggle {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      min-height: 44px;
-      margin: 0;
-      padding: 10px 16px;
-      border: 1px solid #287568;
-      border-radius: 9px;
-      background: #287568;
-      color: #ffffff;
-      font: inherit;
-      font-weight: 600;
-      line-height: 1.4;
-      list-style: none;
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .site-header .site-menu-toggle::-webkit-details-marker {
-      display: none;
-    }
-
-    .site-header .site-menu-toggle::marker {
-      content: "";
-    }
-
-    .site-header .site-menu-toggle::after {
-      content: none;
-    }
-
-    .site-header .site-menu-toggle svg {
-      display: block;
-      flex-shrink: 0;
-    }
-
-    .site-header .site-menu[open] .site-menu-toggle {
-      background: #205e54;
-      border-color: #205e54;
-    }
-
-    .site-header .site-menu-toggle:hover {
-      background: #205e54;
-    }
-
-    .site-header .site-menu-toggle:focus-visible {
-      outline: 3px solid #a4bf8b;
-      outline-offset: 3px;
-    }
-
-    .site-header .site-menu > .site-menu-links {
-      position: absolute;
-      top: calc(100% + 10px);
-      right: 0;
-      left: auto;
-      z-index: 1000;
-
-      display: flex;
-      flex-direction: column;
-      align-items: stretch;
-      justify-content: flex-start;
-      gap: 4px;
-
-      width: min(300px, calc(100vw - 32px));
-      min-width: 0;
-      max-height: calc(100dvh - 100px);
-      overflow-y: auto;
-      margin: 0;
-      padding: 9px;
-
-      border: 1px solid #dfe5da;
-      border-radius: 12px;
-      background: #ffffff;
-      box-shadow: 0 12px 30px rgb(25 55 42 / 14%);
-    }
-
-    .site-header .site-menu:not([open]) > .site-menu-links {
-      display: none;
-    }
-
-    .site-header .site-menu-links .nav-link {
-      display: block;
-      width: 100%;
-      margin: 0;
-      padding: 12px 14px;
-      border: 0;
-      border-radius: 7px;
-      background: transparent;
-      color: #263d33;
-      font: inherit;
-      text-align: left;
-      text-decoration: none;
-      white-space: normal;
-    }
-
-    .site-header .site-menu-links .nav-link:hover {
-      background: #edf3e6;
-    }
-
-    .site-header .site-menu-links .nav-link:focus-visible {
-      outline: 2px solid #287568;
-      outline-offset: -2px;
-      background: #edf3e6;
-    }
-
-    .site-header .site-menu-links .nav-link[aria-current="page"] {
-      background: #e4eedb;
-      font-weight: 650;
-    }
-
-    /* Projectstart: apart blok, los van project indienen */
-    .site-header .projectstart-menu-section {
-      margin-top: 10px;
-      padding: 16px 4px 4px;
-      border-top: 1px solid #dfe5da;
-    }
-
-    .site-header .projectstart-menu-heading {
-      display: block;
-      margin: 0 5px 9px;
-      color: #647568;
-      font-size: 12px;
-      font-weight: 650;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-
-    .site-header .site-menu-links .projectstart-menu-link {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin: 0;
-      background: #1b324b;
-      color: #ffffff;
-      font-weight: 650;
-    }
-
-    .site-header .site-menu-links .projectstart-menu-link:hover {
-      background: #294762;
-      color: #ffffff;
-    }
-
-    .site-header .site-menu-links .projectstart-menu-link:focus-visible {
-      outline: 2px solid #9eb3a2;
-      outline-offset: 2px;
-      background: #294762;
-      color: #ffffff;
-    }
-
-    .site-header .projectstart-menu-label {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-    }
-
-    .site-header .projectstart-menu-label svg {
-      display: block;
-      flex-shrink: 0;
-    }
-
-    .site-header .projectstart-menu-time {
-      flex-shrink: 0;
-      padding: 2px 7px;
-      border: 1px solid rgb(255 255 255 / 30%);
-      border-radius: 20px;
-      color: #ffffff;
-      font-size: 11px;
-      font-weight: 400;
-      white-space: nowrap;
-    }
-
-    .site-header .projectstart-menu-description {
-      margin: 10px 5px 4px;
-      color: #647568;
-      font-size: 12px;
-      line-height: 1.5;
-    }
-
-    /* Los Projectstart-blok in de footer */
-    .site-footer .footer-projectstart {
-      flex: 0 1 270px;
-      max-width: 300px;
-      padding: 16px;
-      border: 1px solid #9eb3a2;
-      border-radius: 10px;
-      background: #ebf1ec;
-      color: #1b324b;
-    }
-
-    .site-footer .footer-projectstart-heading {
-      margin: 0 0 8px;
-      color: #4c6255;
-      font-size: 12px;
-      font-weight: 650;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-
-    .site-footer .footer-projectstart-link {
-      display: inline-block;
-      color: #1b324b;
-      font-weight: 650;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    .site-footer .footer-projectstart-description {
-      margin: 8px 0 0;
-      color: #4c6255;
-      font-size: 13px;
-      line-height: 1.5;
-    }
-
-    @media (max-width: 480px) {
-      .site-header .header-inner {
-        gap: 10px;
-      }
-
-      .site-header .site-logo {
-        gap: 7px;
-      }
-
-      .site-header .site-logo span {
-        font-size: 15px;
-        white-space: normal;
-      }
-
-      .site-header .site-logo-icon {
-        flex-shrink: 0;
-        width: 28px;
-        height: 28px;
-      }
-
-      .site-header .site-menu-toggle {
-        padding: 10px 12px;
-      }
-
-      .site-footer .footer-projectstart {
-        width: 100%;
-        max-width: none;
-      }
-    }
-  </style>
 </head>
 
 <body>
@@ -438,7 +170,9 @@
                 <span>Projectstart</span>
               </span>
 
-              <span class="projectstart-menu-time">5–10 min</span>
+              <span class="projectstart-menu-time">
+                5–10 min
+              </span>
             </a>
 
             <p
@@ -508,13 +242,18 @@
       hidden
     >
       <div class="empty-state">
-        <h1 id="not-found-title">Pagina niet gevonden</h1>
+        <h1 id="not-found-title">
+          Pagina niet gevonden
+        </h1>
 
         <p>
           Deze pagina bestaat niet of het project is niet beschikbaar.
         </p>
 
-        <a class="button button-primary" href="#projects">
+        <a
+          class="button button-primary"
+          href="#projects"
+        >
           Naar de projectenbibliotheek
         </a>
       </div>
@@ -544,7 +283,9 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
-        <p class="footer-title">Natuur in je Werk</p>
+        <p class="footer-title">
+          Natuur in je Werk
+        </p>
 
         <p class="footer-description">
           Praktijkvoorbeelden voor biodiversiteit en duurzaamheid
@@ -552,7 +293,10 @@
         </p>
       </div>
 
-      <nav class="footer-nav" aria-label="Footernavigatie">
+      <nav
+        class="footer-nav"
+        aria-label="Footernavigatie"
+      >
         <a href="#home">Home</a>
         <a href="#projects">Projecten bekijken</a>
         <a href="#submit">Project indienen</a>
