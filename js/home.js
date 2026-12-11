@@ -742,7 +742,8 @@ function createFeaturedSection(projects) {
 /*
  * Projectstart is een los werkinstrument.
  *
- * Ongewijzigd.
+ * Teksten en knoptekst aangepast.
+ * De bestaande opbouw en CSS-klassen blijven behouden.
  */
 function createProjectStartSection() {
   const section = createElement(
@@ -763,7 +764,7 @@ function createProjectStartSection() {
   const title = createElement(
     "h2",
     "",
-    "Een eerste idee? Geef natuur meteen een plek."
+    "Nieuw plan? Vergeet de natuur niet!"
   );
 
   title.id = "home-start-title";
@@ -772,26 +773,25 @@ function createProjectStartSection() {
     createElement(
       "p",
       "home-eyebrow",
-      "Samen verkennen · 5–10 minuten"
+      "EVEN SAMEN KLETSEN · 5 MINUTEN"
     ),
     title,
     createElement(
       "p",
       "",
-      "Verken samen welke natuurmeerwaarde mogelijk is, " +
-      "vóórdat plannen, kaders en budgetten vastliggen. " +
-      "Gebruik de Projectstart aan tafel of tijdens een online overleg."
+      "Praat er 5 minuten over vóórdat alles al vaststaat. " +
+      "Pak dit kaartje erbij aan tafel of tijdens jullie overleg."
     ),
     createLink(
-      "Open Projectstart ↗",
+      "Start in 5 minuten ↗",
       "./projectstart.html",
       "button home-button-navy"
     ),
     createElement(
       "p",
       "home-start-note",
-      "Een gespreksstarter, geen aanmeldformulier. " +
-      "Je notities worden niet openbaar gepubliceerd."
+      "Gewoon een hulpje voor jullie gesprek. " +
+      "Niemand anders kan meelezen."
     )
   );
 
@@ -802,16 +802,16 @@ function createProjectStartSection() {
 
   [
     {
-      title: "Verken de kansen",
-      text: "Welke extra ruimte zien jullie voor natuur?"
+      title: "Kijk om je heen",
+      text: "Waar is hier nog ruimte voor groen, water of beestjes?"
     },
     {
-      title: "Kies jullie ambitie",
-      text: "Op welke concrete natuurwinst willen jullie trots zijn?"
+      title: "Kies iets om trots op te zijn",
+      text: "Wat gaan we maken waar we straks blij van worden?"
     },
     {
-      title: "Spreek een vervolg af",
-      text: "Wat doen jullie zelf en wat is nog nodig?"
+      title: "Spreek af wie wat doet",
+      text: "Wat pakken we meteen op en wie helpt ons daarbij?"
     }
   ].forEach((step, index) => {
     const item = createElement("li");
