@@ -59,6 +59,8 @@ function createLink(text, href, className = "") {
 /*
  * Grote video-opening.
  *
+ * Ongewijzigd.
+ *
  * De donkere laag krijgt vormgeving in style.css.
  * De tekst blijft echte HTML boven de video.
  *
@@ -453,12 +455,19 @@ function createHero(projects) {
 
 /*
  * Uitgelichte projectkaart.
+ *
+ * Aangepast:
+ * - Eigen klasse voor de open kaartopbouw.
+ * - Bestaande projectinformatie blijft behouden.
+ * - Geen inline stijlen of nieuwe kleuren.
  */
 function createFeaturedCard(project) {
   const article = createElement(
     "article",
-    "project-card"
+    "project-card home-featured-card"
   );
+
+  const projectTitle = project.titel || "Project";
 
   const detailUrl =
     `#detail/${encodeURIComponent(project.id)}`;
@@ -523,7 +532,7 @@ function createFeaturedCard(project) {
 
   title.append(
     createLink(
-      project.titel || "Project",
+      projectTitle,
       detailUrl
     )
   );
@@ -585,7 +594,7 @@ function createFeaturedCard(project) {
 
   detailLink.setAttribute(
     "aria-label",
-    `Ontdek de aanpak van ${project.titel || "dit project"}`
+    `Ontdek de aanpak van ${projectTitle}`
   );
 
   body.append(detailLink);
@@ -597,11 +606,16 @@ function createFeaturedCard(project) {
 
 /*
  * Uitgelichte projecten.
+ *
+ * Aangepast:
+ * - Eigen klasse voor de vormgeving van dit onderdeel.
+ * - Uitnodigende bovenregel en korte introductie.
+ * - Bestaande meldingen en lege toestand blijven behouden.
  */
 function createFeaturedSection(projects) {
   const section = createElement(
     "section",
-    "home-featured"
+    "home-featured home-featured-editorial"
   );
 
   section.setAttribute(
@@ -614,7 +628,10 @@ function createFeaturedSection(projects) {
     "section-heading"
   );
 
-  const headingText = createElement("div");
+  const headingText = createElement(
+    "div",
+    "home-featured-heading-text"
+  );
 
   const title = createElement(
     "h2",
@@ -628,21 +645,21 @@ function createFeaturedSection(projects) {
     createElement(
       "p",
       "home-eyebrow",
-      "Praktijkvoorbeelden"
+      "Ontdek de praktijk"
     ),
     title,
     createElement(
       "p",
       "home-section-intro",
-      "Bekijk de aanpak, ontdek de mogelijkheden " +
-      "en leer van de ervaringen van anderen."
+      "Ontdek hoe organisaties ruimte maken voor natuur. " +
+      "Lees wat zij doen, wat zij leren en wat jij kunt meenemen."
     )
   );
 
   heading.append(
     headingText,
     createLink(
-      "Alle projecten bekijken →",
+      "Bekijk alle projecten →",
       "#projects",
       "section-link"
     )
@@ -701,6 +718,8 @@ function createFeaturedSection(projects) {
 
 /*
  * Projectstart is een los werkinstrument.
+ *
+ * Ongewijzigd.
  */
 function createProjectStartSection() {
   const section = createElement(
@@ -801,6 +820,8 @@ function createProjectStartSection() {
 
 /*
  * Leren van de projectenbibliotheek.
+ *
+ * Ongewijzigd.
  */
 function createHowItWorks() {
   const section = createElement(
@@ -892,6 +913,8 @@ function createHowItWorks() {
 /*
  * Bestaande projecten beschrijven.
  * Geen verzending of publicatie vanuit deze homepage.
+ *
+ * Ongewijzigd.
  */
 function createSubmissionSection() {
   const section = createElement(
