@@ -110,7 +110,7 @@
       justify-content: flex-start;
       gap: 4px;
 
-      width: min(250px, calc(100vw - 32px));
+      width: min(280px, calc(100vw - 32px));
       min-width: 0;
       margin: 0;
       padding: 9px;
@@ -153,6 +153,52 @@
     .site-header .site-menu-links .nav-link[aria-current="page"] {
       background: #e4eedb;
       font-weight: 650;
+    }
+
+    /* Opvallende startknop voor Projectstart */
+    .site-header .site-menu-links .projectstart-menu-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 4px 0;
+      background: #1b324b;
+      color: #ffffff;
+      font-weight: 650;
+    }
+
+    .site-header .site-menu-links .projectstart-menu-link:hover {
+      background: #294762;
+      color: #ffffff;
+    }
+
+    .site-header .site-menu-links .projectstart-menu-link:focus-visible {
+      outline: 2px solid #9eb3a2;
+      outline-offset: 2px;
+      background: #294762;
+      color: #ffffff;
+    }
+
+    .projectstart-menu-label {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .projectstart-menu-label svg {
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .projectstart-menu-time {
+      flex-shrink: 0;
+      padding: 2px 7px;
+      border: 1px solid rgb(255 255 255 / 30%);
+      border-radius: 20px;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 400;
+      white-space: nowrap;
     }
 
     @media (max-width: 480px) {
@@ -270,6 +316,35 @@
             data-nav="projects"
           >
             Projecten
+          </a>
+
+          <!-- Nieuwe pagina: Projectstart -->
+          <a
+            class="nav-link projectstart-menu-link"
+            href="./projectstart.html"
+          >
+            <span class="projectstart-menu-label">
+              <svg
+                width="19"
+                height="19"
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path
+                  d="M8 3H5A2 2 0 0 0 3 5V19A2 2 0 0 0 5 21H19A2 2 0 0 0 21 19V16M13 3H21V11M21 3L10 14"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+
+              <span>Projectstart</span>
+            </span>
+
+            <span class="projectstart-menu-time">5–10 min</span>
           </a>
 
           <a
@@ -392,6 +467,7 @@
       <nav class="footer-nav" aria-label="Footernavigatie">
         <a href="#home">Home</a>
         <a href="#projects">Projecten bekijken</a>
+        <a href="./projectstart.html">Projectstart · 5–10 min</a>
         <a href="#submit">Project indienen</a>
         <a href="./beheer.html">Inloggen</a>
       </nav>
