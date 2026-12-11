@@ -3181,3 +3181,55 @@ progress::-moz-progress-bar {
   }
 }
 /* EINDE STIJLCORRECTIE */
+/* PROJECTENBIBLIOTHEEK — HELE FILTERBLOK LIMOENGROEN */
+
+@media screen {
+  #view-projects .filters {
+    background: #d8ec78;
+    border-color: #d8ec78;
+    color: #1b324b;
+  }
+
+  #view-projects .filters .project-filter-dropdown,
+  #view-projects .filters .project-filter-summary,
+  #view-projects .filters .filters-grid,
+  #view-projects .filters .filter-field,
+  #view-projects .filters .filter-actions {
+    background: transparent;
+    color: #1b324b;
+  }
+
+  #view-projects .filters .project-filter-summary:hover,
+  #view-projects .filters .project-filter-dropdown[open]
+    > .project-filter-summary {
+    background: transparent;
+    color: #1b324b;
+  }
+
+  #view-projects .filters label,
+  #view-projects .filters .results-count,
+  #view-projects .filters .link-button,
+  #view-projects .filters .project-filter-icon {
+    color: #1b324b;
+  }
+
+  #view-projects .filters .filter-actions {
+    border-top-color: rgb(27 50 75 / 25%);
+  }
+
+  #view-projects .filters input,
+  #view-projects .filters select {
+    background: #ffffff;
+    color: #263b32;
+    border-color: #9baa76;
+  }
+
+  #view-projects .filters .link-button:hover {
+    color: #294762;
+  }
+
+  #view-projects .filters :focus-visible {
+    outline: 3px solid #1b324b;
+    outline-offset: 3px;
+  }
+}
