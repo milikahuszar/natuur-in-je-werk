@@ -59,9 +59,6 @@ function createLink(text, href, className = "") {
 /*
  * Grote video-opening.
  *
- * Alleen de labeltekst, titel, introductie en knopteksten
- * zijn aangepast.
- *
  * De donkere laag krijgt vormgeving in style.css.
  * De tekst blijft echte HTML boven de video.
  *
@@ -457,10 +454,8 @@ function createHero(projects) {
 /*
  * Uitgelichte projectkaart.
  *
- * Aangepast:
- * - Eigen klasse voor de open kaartopbouw.
- * - Bestaande projectinformatie blijft behouden.
- * - Geen inline stijlen of nieuwe kleuren.
+ * Alleen de zichtbare ankernamen en actielink zijn aangepast.
+ * De oorspronkelijke projectgegevens blijven behouden.
  */
 function createFeaturedCard(project) {
   const article = createElement(
@@ -569,17 +564,46 @@ function createFeaturedCard(project) {
     Array.isArray(project.ankers) &&
     project.ankers.length > 0
   ) {
+    const anchorLabels = {
+      "restruimte & groen als leefgebied":
+        "Groene hoekjes voor dieren",
+
+      "bodem als vertrekpunt":
+        "Gezonde grond onder je voeten",
+
+      "natuurlijke bouwstenen & materialen":
+        "Natuurvriendelijk bouwen",
+
+      "water vasthouden in het landschap":
+        "Water opvangen in het groen"
+    };
+
     const badges = createElement(
       "div",
       "badges home-project-anchors"
     );
 
     project.ankers.forEach(anchor => {
+      const originalLabel = String(anchor);
+
+      const normalizedLabel = originalLabel
+        .trim()
+        .replace(/\s+/g, " ")
+        .toLowerCase();
+
+      const displayLabel =
+        Object.prototype.hasOwnProperty.call(
+          anchorLabels,
+          normalizedLabel
+        )
+          ? anchorLabels[normalizedLabel]
+          : originalLabel;
+
       badges.append(
         createElement(
           "span",
           "badge",
-          anchor
+          displayLabel
         )
       );
     });
@@ -588,14 +612,14 @@ function createFeaturedCard(project) {
   }
 
   const detailLink = createLink(
-    "Ontdek de aanpak →",
+    "Hoe deden ze dat? →",
     detailUrl,
     "project-card-link"
   );
 
   detailLink.setAttribute(
     "aria-label",
-    `Ontdek de aanpak van ${projectTitle}`
+    `Hoe deden ze dat? Bekijk het project: ${projectTitle}`
   );
 
   body.append(detailLink);
@@ -608,10 +632,7 @@ function createFeaturedCard(project) {
 /*
  * Uitgelichte projecten.
  *
- * Aangepast:
- * - Eigen klasse voor de vormgeving van dit onderdeel.
- * - Uitnodigende bovenregel en korte introductie.
- * - Bestaande meldingen en lege toestand blijven behouden.
+ * Teksten aangepast; opbouw en CSS-klassen behouden.
  */
 function createFeaturedSection(projects) {
   const section = createElement(
@@ -637,7 +658,7 @@ function createFeaturedSection(projects) {
   const title = createElement(
     "h2",
     "",
-    "Zo krijgt natuur de ruimte."
+    "Kijk eens wat anderen al hebben gemaakt!"
   );
 
   title.id = "featured-projects-title";
@@ -646,21 +667,21 @@ function createFeaturedSection(projects) {
     createElement(
       "p",
       "home-eyebrow",
-      "Ontdek de praktijk"
+      "KIJK EN DOE MEE"
     ),
     title,
     createElement(
       "p",
       "home-section-intro",
-      "Ontdek hoe organisaties ruimte maken voor natuur. " +
-      "Lees wat zij doen, wat zij leren en wat jij kunt meenemen."
+      "Geen dikke plannen, maar echte voorbeelden. " +
+      "Wat werkte goed, wat ging er mis en wat kun jij meteen nadoen?"
     )
   );
 
   heading.append(
     headingText,
     createLink(
-      "Bekijk alle projecten →",
+      "Bekijk alle voorbeelden →",
       "#projects",
       "section-link"
     )
@@ -673,7 +694,8 @@ function createFeaturedSection(projects) {
       createElement(
         "p",
         "notice",
-        SITE_CONFIG.contentNotice
+        "Dit zijn de eerste 3 voorbeelden om je op weg te helpen. " +
+        "Binnenkort komen er meer bij!"
       )
     );
   }
