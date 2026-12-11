@@ -2763,20 +2763,19 @@ progress::-moz-progress-bar {
 
   /*
    * De bestaande variabelenamen blijven behouden,
-   * maar krijgen frisse mintkleuren in plaats van grijs salie.
-   */
-  --color-sage: #a8e6cf;
-  --color-sage-light: #edf9f4;
-  --color-sage-hover: #8ddbbf;
+/* Fris limoengroen zoals in het voorbeeld */
+--color-sage: #d8ec78;
+--color-sage-light: #f2f7df;
+--color-sage-hover: #c9df62;
 
-  --color-soft-green: #edf9f4;
-  --color-soft-green-dark: #1b324b;
+--color-soft-green: #f2f7df;
+--color-soft-green-dark: #1b324b;
 
-  --color-lime: #a8e6cf;
-  --color-lime-hover: #8ddbbf;
+--color-lime: #d8ec78;
+--color-lime-hover: #c9df62;
 
-  /* Eén extra accent binnen dezelfde kleurfamilie */
-  --color-accent: #36b6a0;
+/* Rustige groene lijnen, passend bij het voorbeeld */
+--color-accent: #a9beb0;
 
   --shadow-small: 0 2px 8px rgb(27 50 75 / 4%);
   --shadow-medium: 0 8px 24px rgb(27 50 75 / 8%);
