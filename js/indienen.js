@@ -1,60 +1,44 @@
 /*
  * NATUUR IN JE WERK — PROJECT INDIENEN
  *
- * Drie formulierstappen met:
- * - automatische lokale opslag van de projectbeschrijving;
- * - behoud van bestaande opgeslagen concepten;
- * - JSON-export;
- * - contactgegevens en publicatietoestemming;
- * - verzending via een configureerbaar ontvangstpunt;
- * - een configureerbare e-mailfallback.
+ * - Formulier met drie stappen.
+ * - Automatische lokale opslag van projectantwoorden.
+ * - Behoud van bestaande opgeslagen concepten.
+ * - JSON-export van projectbeschrijvingen.
+ * - Contactgegevens en toestemming voor verzending.
+ * - Rechtstreekse verzending naar Supabase.
+ * - E-mailfallback naar de beheerder.
  *
- * Contactgegevens worden niet in lokale concepten opgeslagen.
- * Ze blijven tijdens deze paginasessie in het formulier staan.
+ * Vereist de eerder aangemaakte Supabase-functie:
+ * public.submit_project(p_payload jsonb)
  *
- * Centrale verzending werkt pas nadat submissionEndpoint is
- * ingesteld én het bijbehorende ontvangstpunt is geïmplementeerd.
- *
- * Verwacht antwoord van dat ontvangstpunt:
- * {
- *   "received": true,
- *   "submissionId": "een-uniek-ontvangstnummer"
- * }
- *
- * Geef dit antwoord pas nadat de inzending duurzaam en privé
- * is opgeslagen in de beheer-wachtrij.
+ * Contactgegevens en toestemming worden niet in
+ * lokale concepten of projectexports opgeslagen.
  */
 
 import {
-  SITE_CONFIG,
   PRAKTIJKANKERS,
   OMGEVINGSTYPEN,
   ORGANISATIETYPEN
 } from "./data.js";
 
 
+/* ==========================================================
+   VERBINDING EN OPSLAG
+   ========================================================== */
+
+const SUBMISSION_SUPABASE = {
+  url: "https://hwbuuzenyokppkkonbsc.supabase.co",
+  publishableKey: "sb_publishable_sjRigXpxUQ3CF4-yu1fkoA_Abwns_AN"
+};
+
+const ADMIN_EMAIL = "milikahuszar@icloud.com";
+
 const STORAGE_KEY = "natuur_concepten_v3";
 const WORKING_KEY = "natuur_project_invoer_v1";
 
 const MAX_DRAFTS = 30;
 const MAX_TEXT_LENGTH = 10000;
-
-/*
- * Deze waarden kunnen aan SITE_CONFIG in data.js worden toegevoegd.
- * Geen wachtwoorden of geheime sleutels in de browsercode plaatsen.
- */
-const SUBMISSION_CONFIG = {
-  endpoint:
-    typeof SITE_CONFIG.submissionEndpoint === "string"
-      ? SITE_CONFIG.submissionEndpoint.trim()
-      : "",
-
-  adminEmail:
-    typeof SITE_CONFIG.adminEmail === "string"
-      ? SITE_CONFIG.adminEmail.trim()
-      : ""
-};
-
 
 const PROJECT_PHASES = [
   "in uitvoering",
@@ -69,6 +53,11 @@ const LEGACY_PROJECT_PHASES = [
 
 let activeDraftId = null;
 
+
+/* ==========================================================
+   FORMULIERSTAPPEN
+   De bestaande veldsleutels en keuzelijsten blijven behouden.
+   ========================================================== */
 
 const FORM_STEPS = [
   {
@@ -108,7 +97,8 @@ const FORM_STEPS = [
         key: "locatie",
         label: "Locatie",
         type: "text",
-        placeholder: "In welke plaats of regio gebeurde het?",
+        placeholder:
+          "In welke plaats of regio gebeurde het?",
         maxLength: 250
       },
       {
@@ -351,9 +341,12 @@ const FORM_STEPS = [
   }
 ];
 
-
 const ALL_FIELDS = FORM_STEPS.flatMap(step => step.fields);
 
+
+/* ==========================================================
+   HULPFUNCTIES
+   ========================================================== */
 
 function createElement(tag, className = "", text = "") {
   const element = document.createElement(tag);
@@ -369,29 +362,34 @@ function createElement(tag, className = "", text = "") {
   return element;
 }
 
-
-function createButton(text, className = "button button-outline") {
+function createButton(
+  text,
+  className = "button button-outline"
+) {
   const button = createElement("button", className, text);
   button.type = "button";
   return button;
 }
 
-
 function createEmptyValues() {
   const values = {};
 
   ALL_FIELDS.forEach(field => {
-    values[field.key] = field.type === "checkboxes" ? [] : "";
+    values[field.key] =
+      field.type === "checkboxes" ? [] : "";
   });
 
   return values;
 }
 
-
 function normalizeValues(input) {
   const values = createEmptyValues();
 
-  if (!input || typeof input !== "object" || Array.isArray(input)) {
+  if (
+    !input ||
+    typeof input !== "object" ||
+    Array.isArray(input)
+  ) {
     return values;
   }
 
@@ -421,7 +419,9 @@ function normalizeValues(input) {
         LEGACY_PROJECT_PHASES.includes(text);
 
       values[field.key] =
-        field.options.includes(text) || isLegacyPhase ? text : "";
+        field.options.includes(text) || isLegacyPhase
+          ? text
+          : "";
     } else {
       values[field.key] = text;
     }
@@ -430,16 +430,19 @@ function normalizeValues(input) {
   return values;
 }
 
-
 function readDrafts() {
   const raw = localStorage.getItem(STORAGE_KEY);
 
-  if (!raw) return [];
+  if (!raw) {
+    return [];
+  }
 
   const parsed = JSON.parse(raw);
 
   if (!Array.isArray(parsed)) {
-    throw new Error("De opgeslagen concepten hebben een onjuist formaat.");
+    throw new Error(
+      "De opgeslagen concepten hebben een onjuist formaat."
+    );
   }
 
   return parsed
@@ -454,27 +457,31 @@ function readDrafts() {
     .map(item => ({
       id: item.id,
       updatedAt:
-        typeof item.updatedAt === "string" ? item.updatedAt : "",
+        typeof item.updatedAt === "string"
+          ? item.updatedAt
+          : "",
       values: normalizeValues(item.values)
     }));
 }
 
-
 function writeDrafts(drafts) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(drafts));
+  localStorage.setItem(
+    STORAGE_KEY,
+    JSON.stringify(drafts)
+  );
 }
-
 
 function newId() {
   return globalThis.crypto?.randomUUID?.() ||
     `concept-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
 }
 
-
 function downloadJson(value, filename) {
   const blob = new Blob(
     [JSON.stringify(value, null, 2)],
-    { type: "application/json;charset=utf-8" }
+    {
+      type: "application/json;charset=utf-8"
+    }
   );
 
   const url = URL.createObjectURL(blob);
@@ -487,9 +494,11 @@ function downloadJson(value, filename) {
   link.click();
   link.remove();
 
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  setTimeout(
+    () => URL.revokeObjectURL(url),
+    1000
+  );
 }
-
 
 function exportConcept(values) {
   downloadJson(
@@ -504,16 +513,23 @@ function exportConcept(values) {
 }
 
 
+/* ==========================================================
+   PAGINA OPBOUWEN
+   ========================================================== */
+
 export function renderSubmit() {
   const container = document.getElementById("view-submit");
 
   if (!container) {
     throw new Error(
-      "Het formulier kan niet worden opgebouwd: #view-submit ontbreekt."
+      "Het formulier kan niet worden opgebouwd: " +
+      "#view-submit ontbreekt."
     );
   }
 
-  if (container.dataset.initialized === "true") return;
+  if (container.dataset.initialized === "true") {
+    return;
+  }
 
   let currentStep = 0;
   let dirty = false;
@@ -521,17 +537,13 @@ export function renderSubmit() {
   let completed = false;
   let autoSaveTimer = null;
 
-  /*
-   * Dezelfde poging houdt hetzelfde nummer bij opnieuw proberen.
-   * Het ontvangstpunt moet dit nummer gebruiken om dubbele
-   * inzendingen bij een herhaalde aanvraag te voorkomen.
-   */
   let attemptId = null;
   let attemptFingerprint = "";
 
   const controls = new Map();
 
   const header = createElement("header", "page-header");
+
   const title = createElement(
     "h1",
     "",
@@ -551,9 +563,15 @@ export function renderSubmit() {
     )
   );
 
-  container.setAttribute("aria-labelledby", title.id);
+  container.setAttribute(
+    "aria-labelledby",
+    title.id
+  );
 
-  const notice = createElement("aside", "notice submit-tip");
+  const notice = createElement(
+    "aside",
+    "notice submit-tip"
+  );
 
   notice.append(
     createElement(
@@ -567,21 +585,41 @@ export function renderSubmit() {
   const form = createElement("form", "project-form");
   form.noValidate = true;
 
-  const progressWrapper = createElement("div", "form-progress");
-  const progressLabel = createElement("p", "form-progress-label");
+  const progressWrapper = createElement(
+    "div",
+    "form-progress"
+  );
+
+  const progressLabel = createElement(
+    "p",
+    "form-progress-label"
+  );
+
   const progress = document.createElement("progress");
 
   progress.max = FORM_STEPS.length;
+
   progress.setAttribute(
     "aria-label",
     "Voortgang van de projectbeschrijving"
   );
 
-  progressWrapper.append(progressLabel, progress);
+  progressWrapper.append(
+    progressLabel,
+    progress
+  );
 
   const panels = FORM_STEPS.map((step, index) => {
-    const panel = createElement("fieldset", "form-section");
-    const legend = createElement("legend", "", step.title);
+    const panel = createElement(
+      "fieldset",
+      "form-section"
+    );
+
+    const legend = createElement(
+      "legend",
+      "",
+      step.title
+    );
 
     legend.tabIndex = -1;
 
@@ -598,7 +636,10 @@ export function renderSubmit() {
       const id = `concept-${field.key}`;
 
       if (field.type === "checkboxes") {
-        const group = createElement("fieldset", "form-field");
+        const group = createElement(
+          "fieldset",
+          "form-field"
+        );
 
         group.style.border = "0";
         group.style.padding = "0";
@@ -610,14 +651,24 @@ export function renderSubmit() {
           field.label
         );
 
-        groupLegend.style.fontFamily = "var(--font-body)";
+        groupLegend.style.fontFamily =
+          "var(--font-body)";
+
         groupLegend.style.fontSize = "0.9rem";
 
-        const options = createElement("div", "checkbox-group");
+        const options = createElement(
+          "div",
+          "checkbox-group"
+        );
+
         const inputs = [];
 
         field.options.forEach((option, optionIndex) => {
-          const label = createElement("label", "checkbox-label");
+          const label = createElement(
+            "label",
+            "checkbox-label"
+          );
+
           const input = document.createElement("input");
 
           input.type = "checkbox";
@@ -626,28 +677,49 @@ export function renderSubmit() {
           input.value = option;
 
           label.htmlFor = input.id;
-          label.append(input, createElement("span", "", option));
+
+          label.append(
+            input,
+            createElement("span", "", option)
+          );
 
           inputs.push(input);
           options.append(label);
         });
 
-        group.append(groupLegend, options);
+        group.append(
+          groupLegend,
+          options
+        );
 
         if (field.help) {
-          const help = createElement("p", "field-help", field.help);
+          const help = createElement(
+            "p",
+            "field-help",
+            field.help
+          );
+
           help.id = `${id}-help`;
 
           group.append(help);
-          group.setAttribute("aria-describedby", help.id);
+
+          group.setAttribute(
+            "aria-describedby",
+            help.id
+          );
         }
 
         controls.set(field.key, inputs);
         panel.append(group);
+
         return;
       }
 
-      const wrapper = createElement("div", "form-field");
+      const wrapper = createElement(
+        "div",
+        "form-field"
+      );
+
       const label = createElement(
         "label",
         "",
@@ -663,10 +735,15 @@ export function renderSubmit() {
         input.rows = 4;
       } else if (field.type === "select") {
         input = document.createElement("select");
-        input.add(new Option("Maak een keuze", ""));
+
+        input.add(
+          new Option("Maak een keuze", "")
+        );
 
         field.options.forEach(option => {
-          input.add(new Option(option, option));
+          input.add(
+            new Option(option, option)
+          );
         });
       } else {
         input = document.createElement("input");
@@ -682,16 +759,29 @@ export function renderSubmit() {
       }
 
       if ("maxLength" in input) {
-        input.maxLength = field.maxLength || MAX_TEXT_LENGTH;
+        input.maxLength =
+          field.maxLength || MAX_TEXT_LENGTH;
       }
 
-      wrapper.append(label, input);
+      wrapper.append(
+        label,
+        input
+      );
 
       if (field.help) {
-        const help = createElement("p", "field-help", field.help);
+        const help = createElement(
+          "p",
+          "field-help",
+          field.help
+        );
+
         help.id = `${id}-help`;
 
-        input.setAttribute("aria-describedby", help.id);
+        input.setAttribute(
+          "aria-describedby",
+          help.id
+        );
+
         wrapper.append(help);
       }
 
@@ -700,24 +790,37 @@ export function renderSubmit() {
     });
 
     panel.hidden = index !== 0;
+
     return panel;
   });
 
   const message = createElement("p", "notice");
+
   message.hidden = true;
   message.setAttribute("role", "status");
   message.setAttribute("aria-live", "polite");
   message.setAttribute("aria-atomic", "true");
 
-  const storageStatus = createElement("p", "field-help");
+  const storageStatus = createElement(
+    "p",
+    "field-help"
+  );
+
   storageStatus.setAttribute("role", "status");
   storageStatus.setAttribute("aria-live", "polite");
 
+
+  /* ========================================================
+     INVOER EN MELDINGEN
+     ======================================================== */
+
   function showMessage(text, isError = false) {
     message.textContent = text;
+
     message.className = isError
       ? "notice notice-error"
       : "notice";
+
     message.hidden = false;
   }
 
@@ -728,7 +831,9 @@ export function renderSubmit() {
       const control = controls.get(field.key);
 
       values[field.key] = Array.isArray(control)
-        ? control.filter(input => input.checked).map(input => input.value)
+        ? control
+            .filter(input => input.checked)
+            .map(input => input.value)
         : control.value.trim();
     });
 
@@ -737,13 +842,18 @@ export function renderSubmit() {
 
   function setValues(input) {
     const values = normalizeValues(input);
+
     const phaseControl = controls.get("projectfase");
 
     phaseControl
       .querySelectorAll("[data-legacy-phase]")
       .forEach(option => option.remove());
 
-    if (LEGACY_PROJECT_PHASES.includes(values.projectfase)) {
+    if (
+      LEGACY_PROJECT_PHASES.includes(
+        values.projectfase
+      )
+    ) {
       const legacyOption = new Option(
         `${values.projectfase} — oude conceptwaarde`,
         values.projectfase
@@ -751,6 +861,7 @@ export function renderSubmit() {
 
       legacyOption.disabled = true;
       legacyOption.dataset.legacyPhase = "true";
+
       phaseControl.add(legacyOption);
     }
 
@@ -759,7 +870,10 @@ export function renderSubmit() {
 
       if (Array.isArray(control)) {
         control.forEach(checkbox => {
-          checkbox.checked = values[field.key].includes(checkbox.value);
+          checkbox.checked =
+            values[field.key].includes(
+              checkbox.value
+            );
         });
       } else {
         control.value = values[field.key];
@@ -768,12 +882,11 @@ export function renderSubmit() {
     });
   }
 
-  /*
-   * Automatisch opgeslagen werkinvoer staat apart van de
-   * lijst met bewust opgeslagen concepten.
-   *
-   * Bestaande concepten worden hierdoor niet automatisch overschreven.
-   */
+
+  /* ========================================================
+     AUTOMATISCHE LOKALE OPSLAG
+     ======================================================== */
+
   function saveWorkingCopy() {
     clearTimeout(autoSaveTimer);
 
@@ -792,6 +905,7 @@ export function renderSubmit() {
       dirty = false;
 
       storageStatus.className = "field-help";
+
       storageStatus.textContent =
         "Je projectantwoorden zijn automatisch bewaard in deze browser. " +
         "Contactgegevens en toestemming worden niet lokaal opgeslagen.";
@@ -801,6 +915,7 @@ export function renderSubmit() {
       dirty = true;
 
       storageStatus.className = "field-error";
+
       storageStatus.textContent =
         "Automatisch bewaren lukt niet. Je invoer blijft nu op het scherm staan. " +
         "Gebruik ‘Exporteer huidige invoer’ voor een eigen kopie.";
@@ -817,6 +932,7 @@ export function renderSubmit() {
         storageStatus.textContent =
           "Je projectantwoorden worden tijdens het typen automatisch bewaard. " +
           "Contactgegevens en toestemming niet.";
+
         return;
       }
 
@@ -840,7 +956,13 @@ export function renderSubmit() {
           : null;
 
       currentStep = Number.isInteger(saved.step)
-        ? Math.max(0, Math.min(saved.step, FORM_STEPS.length - 1))
+        ? Math.max(
+            0,
+            Math.min(
+              saved.step,
+              FORM_STEPS.length - 1
+            )
+          )
         : 0;
 
       storageStatus.textContent =
@@ -848,16 +970,25 @@ export function renderSubmit() {
         "Contactgegevens en toestemming vul je opnieuw in.";
     } catch {
       storageStatus.className = "field-error";
+
       storageStatus.textContent =
         "De laatste werkinvoer kon niet worden teruggezet. " +
         "Je opgeslagen concepten kun je hieronder nog openen.";
     }
   }
 
+
+  /* ========================================================
+     STAPPEN EN VALIDATIE
+     ======================================================== */
+
   function showStep(index, focus = true) {
     currentStep = Math.max(
       0,
-      Math.min(index, FORM_STEPS.length - 1)
+      Math.min(
+        index,
+        FORM_STEPS.length - 1
+      )
     );
 
     panels.forEach((panel, panelIndex) => {
@@ -865,14 +996,19 @@ export function renderSubmit() {
     });
 
     progress.value = currentStep + 1;
+
     progressLabel.textContent =
       `Blok ${currentStep + 1} van ${FORM_STEPS.length}`;
 
     previousButton.hidden = currentStep === 0;
-    nextButton.hidden = currentStep === FORM_STEPS.length - 1;
+
+    nextButton.hidden =
+      currentStep === FORM_STEPS.length - 1;
 
     if (focus) {
-      panels[currentStep].querySelector("legend").focus();
+      panels[currentStep]
+        .querySelector("legend")
+        .focus();
     }
   }
 
@@ -880,11 +1016,16 @@ export function renderSubmit() {
     for (const field of FORM_STEPS[index].fields) {
       const control = controls.get(field.key);
 
-      if (Array.isArray(control)) continue;
+      if (Array.isArray(control)) {
+        continue;
+      }
 
       control.setCustomValidity("");
 
-      if (field.required && !control.value.trim()) {
+      if (
+        field.required &&
+        !control.value.trim()
+      ) {
         control.setCustomValidity(
           "Geef jullie project nog even een naam."
         );
@@ -892,7 +1033,9 @@ export function renderSubmit() {
 
       if (
         field.key === "projectfase" &&
-        LEGACY_PROJECT_PHASES.includes(control.value)
+        LEGACY_PROJECT_PHASES.includes(
+          control.value
+        )
       ) {
         control.setCustomValidity(
           "Dit oudere concept heeft nog een oude projectfase. " +
@@ -901,12 +1044,19 @@ export function renderSubmit() {
         );
       }
 
-      if (field.type === "url" && control.value.trim()) {
+      if (
+        field.type === "url" &&
+        control.value.trim()
+      ) {
         try {
-          const url = new URL(control.value.trim());
+          const url = new URL(
+            control.value.trim()
+          );
 
           if (
-            !["http:", "https:"].includes(url.protocol) ||
+            !["http:", "https:"].includes(
+              url.protocol
+            ) ||
             url.username ||
             url.password
           ) {
@@ -919,12 +1069,9 @@ export function renderSubmit() {
         }
       }
 
-      /*
-       * Ook bij verzending blijven de oorspronkelijke
-       * projectveldcontroles van toepassing.
-       */
       if (!control.checkValidity()) {
         showStep(index, false);
+
         control.reportValidity();
         control.focus();
 
@@ -945,15 +1092,19 @@ export function renderSubmit() {
 
   function validateDraftTitle() {
     const input = controls.get("titel");
+
     input.setCustomValidity("");
 
     if (!input.value.trim()) {
       showStep(0, false);
+
       input.setCustomValidity(
         "Geef je concept een naam. Dan vind je het straks makkelijk terug."
       );
+
       input.reportValidity();
       input.focus();
+
       return false;
     }
 
@@ -961,20 +1112,27 @@ export function renderSubmit() {
   }
 
   function saveCurrentDraft() {
-    if (!validateDraftTitle()) return;
+    if (!validateDraftTitle()) {
+      return;
+    }
 
     try {
       const drafts = readDrafts();
+
       const existingIndex = drafts.findIndex(
         draft => draft.id === activeDraftId
       );
 
-      if (existingIndex < 0 && drafts.length >= MAX_DRAFTS) {
+      if (
+        existingIndex < 0 &&
+        drafts.length >= MAX_DRAFTS
+      ) {
         showMessage(
           `Er staan al ${MAX_DRAFTS} concepten in deze browser. ` +
           "Exporteer en verwijder eerst een oud concept.",
           true
         );
+
         return;
       }
 
@@ -993,6 +1151,7 @@ export function renderSubmit() {
       writeDrafts(drafts);
 
       activeDraftId = draft.id;
+
       saveWorkingCopy();
       renderDraftList();
 
@@ -1009,9 +1168,11 @@ export function renderSubmit() {
     }
   }
 
-  /*
-   * Nieuw contact- en verzendblok.
-   */
+
+  /* ========================================================
+     CONTACT- EN VERZENDBLOK
+     ======================================================== */
+
   const sendBlock = createElement(
     "section",
     "submit-send-block"
@@ -1024,7 +1185,11 @@ export function renderSubmit() {
   );
 
   sendHeading.id = "submit-send-title";
-  sendBlock.setAttribute("aria-labelledby", sendHeading.id);
+
+  sendBlock.setAttribute(
+    "aria-labelledby",
+    sendHeading.id
+  );
 
   sendBlock.append(
     sendHeading,
@@ -1049,8 +1214,13 @@ export function renderSubmit() {
     autocomplete,
     maxLength
   }) {
-    const wrapper = createElement("div", "form-field");
+    const wrapper = createElement(
+      "div",
+      "form-field"
+    );
+
     const id = `submit-contact-${key}`;
+
     const labelElement = createElement(
       "label",
       "",
@@ -1069,7 +1239,11 @@ export function renderSubmit() {
     input.autocomplete = autocomplete;
     input.maxLength = maxLength;
 
-    wrapper.append(labelElement, input);
+    wrapper.append(
+      labelElement,
+      input
+    );
+
     sendBlock.append(wrapper);
     contactControls.set(key, input);
   }
@@ -1104,8 +1278,16 @@ export function renderSubmit() {
     maxLength: 60
   });
 
-  const consentWrapper = createElement("div", "form-field");
-  const consentLabel = createElement("label", "checkbox-label");
+  const consentWrapper = createElement(
+    "div",
+    "form-field"
+  );
+
+  const consentLabel = createElement(
+    "label",
+    "checkbox-label"
+  );
+
   const consentInput = document.createElement("input");
 
   consentInput.type = "checkbox";
@@ -1115,6 +1297,7 @@ export function renderSubmit() {
   consentInput.checked = false;
 
   consentLabel.htmlFor = consentInput.id;
+
   consentLabel.append(
     consentInput,
     createElement(
@@ -1143,6 +1326,11 @@ export function renderSubmit() {
     "button button-primary"
   );
 
+
+  /* ========================================================
+     E-MAILFALLBACK
+     ======================================================== */
+
   const fallbackPanel = createElement(
     "div",
     "submit-fallback"
@@ -1163,10 +1351,12 @@ export function renderSubmit() {
   );
 
   const manualEmail = document.createElement("textarea");
+
   manualEmail.id = "submit-manual-email";
   manualEmail.readOnly = true;
   manualEmail.rows = 12;
   manualEmail.hidden = true;
+
   manualEmail.setAttribute(
     "aria-label",
     "Tekst om handmatig naar de beheerder te mailen"
@@ -1179,14 +1369,21 @@ export function renderSubmit() {
     manualEmail
   );
 
-  sendBlock.append(sendButton, fallbackPanel);
+  sendBlock.append(
+    sendButton,
+    fallbackPanel
+  );
+
   panels[2].append(sendBlock);
 
   function getContact() {
     return {
-      naam: contactControls.get("naam").value.trim(),
-      email: contactControls.get("email").value.trim(),
-      telefoon: contactControls.get("telefoon").value.trim()
+      naam:
+        contactControls.get("naam").value.trim(),
+      email:
+        contactControls.get("email").value.trim(),
+      telefoon:
+        contactControls.get("telefoon").value.trim()
     };
   }
 
@@ -1198,28 +1395,42 @@ export function renderSubmit() {
 
     consentInput.checked = false;
     consentInput.setCustomValidity("");
+
     fallbackPanel.hidden = true;
     manualEmail.hidden = true;
     manualEmail.value = "";
   }
 
   function validateSubmission() {
-    for (let index = 0; index < FORM_STEPS.length; index++) {
-      if (!validateStep(index, true)) return false;
+    for (
+      let index = 0;
+      index < FORM_STEPS.length;
+      index++
+    ) {
+      if (!validateStep(index, true)) {
+        return false;
+      }
     }
 
     showStep(2, false);
 
     const messages = {
-      naam: "Hoe heet je? Vul je naam nog even in.",
-      email: "Op welk e-mailadres kan de redactie je bereiken?"
+      naam:
+        "Hoe heet je? Vul je naam nog even in.",
+      email:
+        "Op welk e-mailadres kan de redactie je bereiken?"
     };
 
     for (const [key, input] of contactControls) {
       input.setCustomValidity("");
 
-      if (input.required && !input.value.trim()) {
-        input.setCustomValidity(messages[key]);
+      if (
+        input.required &&
+        !input.value.trim()
+      ) {
+        input.setCustomValidity(
+          messages[key]
+        );
       } else if (key === "email") {
         input.value = input.value.trim();
 
@@ -1231,9 +1442,14 @@ export function renderSubmit() {
       }
 
       if (!input.checkValidity()) {
-        showMessage(input.validationMessage, true);
+        showMessage(
+          input.validationMessage,
+          true
+        );
+
         input.reportValidity();
         input.focus();
+
         return false;
       }
     }
@@ -1246,9 +1462,14 @@ export function renderSubmit() {
         "Vink de toestemming aan als je daarmee akkoord gaat."
       );
 
-      showMessage(consentInput.validationMessage, true);
+      showMessage(
+        consentInput.validationMessage,
+        true
+      );
+
       consentInput.reportValidity();
       consentInput.focus();
+
       return false;
     }
 
@@ -1262,26 +1483,32 @@ export function renderSubmit() {
     const lines = [
       "PROJECTINZENDING — NATUUR IN JE WERK",
       "",
+
       ...FORM_STEPS.flatMap(step => [
         step.title,
         "",
+
         ...step.fields.flatMap(field => {
           const value = project[field.key];
 
           return [
             field.label,
+
             Array.isArray(value)
               ? value.join(", ") || "Niet ingevuld"
               : value || "Niet ingevuld",
+
             ""
           ];
         })
       ]),
+
       "CONTACT — ALLEEN VOOR DE REDACTIE",
       `Naam: ${contact.naam}`,
       `E-mailadres: ${contact.email}`,
       `Telefoonnummer: ${contact.telefoon || "Niet ingevuld"}`,
       "",
+
       "Toestemming voor publicatie na beoordeling: " +
       (consentInput.checked ? "Ja" : "Nee")
     ];
@@ -1289,54 +1516,41 @@ export function renderSubmit() {
     return lines.join("\n");
   }
 
-  function hasAdminEmail() {
-    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(
-      SUBMISSION_CONFIG.adminEmail
-    );
-  }
-
   function showFallback(uncertain = false) {
     fallbackPanel.hidden = false;
-    emailButton.hidden = !hasAdminEmail();
 
     fallbackText.textContent = uncertain
       ? "We konden de ontvangst niet bevestigen. Mogelijk is je inzending " +
         "wel aangekomen. Je invoer blijft staan. Je kunt opnieuw proberen " +
         "of de redactie mailen; vermeld dan dat je al een verzendpoging deed."
-      : hasAdminEmail()
-        ? "Rechtstreeks versturen is nog niet aangesloten. " +
-          "Je kunt wel een e-mail klaarzetten. " +
-          "Klik daarna in je e-mailprogramma zelf op Verzenden."
-        : "Rechtstreeks versturen en het beheerdersadres zijn nog niet " +
-          "ingesteld. Er is niets verstuurd. Je kunt je project exporteren " +
-          "of de e-mailtekst kopiëren om die zelf aan de beheerder te sturen.";
+      : "Je kunt je verhaal ook via e-mail sturen. " +
+        "Klik daarna in je e-mailprogramma zelf op Verzenden.";
   }
 
   emailButton.addEventListener("click", () => {
-    if (!validateSubmission() || !hasAdminEmail()) return;
+    if (!validateSubmission()) {
+      return;
+    }
 
     const subject = encodeURIComponent(
       `Projectinzending: ${getValues().titel}`
     );
 
-    const body = encodeURIComponent(emailText());
+    const text = emailText();
+    const body = encodeURIComponent(text);
 
-    /*
-     * Een lang verhaal kan te groot zijn voor een mailto-link.
-     * Bied dan de volledige tekst handmatig aan.
-     */
     const href =
-      `mailto:${SUBMISSION_CONFIG.adminEmail}` +
+      `mailto:${ADMIN_EMAIL}` +
       `?subject=${subject}&body=${body}`;
 
-    manualEmail.value = emailText();
+    manualEmail.value = text;
     manualEmail.hidden = false;
 
     if (href.length <= 1800) {
       window.location.href = href;
     } else {
       window.location.href =
-        `mailto:${SUBMISSION_CONFIG.adminEmail}?subject=${subject}`;
+        `mailto:${ADMIN_EMAIL}?subject=${subject}`;
     }
 
     showMessage(
@@ -1348,7 +1562,9 @@ export function renderSubmit() {
   });
 
   copyEmailButton.addEventListener("click", async () => {
-    if (!validateSubmission()) return;
+    if (!validateSubmission()) {
+      return;
+    }
 
     const text = emailText();
 
@@ -1356,12 +1572,14 @@ export function renderSubmit() {
       await navigator.clipboard.writeText(text);
 
       showMessage(
-        "De e-mailtekst is gekopieerd. Plak hem in een e-mail aan de beheerder. " +
-        "Er is nog niets verstuurd."
+        "De e-mailtekst is gekopieerd. Plak hem in een e-mail aan " +
+        ADMIN_EMAIL +
+        ". Er is met deze kopieerknop niets verstuurd."
       );
     } catch {
       manualEmail.value = text;
       manualEmail.hidden = false;
+
       manualEmail.focus();
       manualEmail.select();
 
@@ -1371,6 +1589,11 @@ export function renderSubmit() {
       );
     }
   });
+
+
+  /* ========================================================
+     BEVESTIGINGSSCHERM
+     ======================================================== */
 
   const confirmation = createElement(
     "section",
@@ -1387,7 +1610,11 @@ export function renderSubmit() {
   );
 
   const confirmationText = createElement("p");
-  const confirmationReference = createElement("p", "field-help");
+
+  const confirmationReference = createElement(
+    "p",
+    "field-help"
+  );
 
   const confirmationBack = createButton(
     "Terug naar mijn ingevulde project",
@@ -1397,6 +1624,7 @@ export function renderSubmit() {
   confirmationBack.addEventListener("click", () => {
     confirmation.hidden = true;
     form.hidden = false;
+
     showStep(2);
   });
 
@@ -1407,14 +1635,19 @@ export function renderSubmit() {
     confirmationBack
   );
 
+
+  /* ========================================================
+     VERZENDING NAAR SUPABASE
+     ======================================================== */
+
   function setSending(value) {
     sending = value;
-    form.setAttribute("aria-busy", String(value));
 
-    /*
-     * Tijdens de aanvraag kan de bezoeker niet ongemerkt
-     * andere inhoud invullen dan de inhoud die wordt verstuurd.
-     */
+    form.setAttribute(
+      "aria-busy",
+      String(value)
+    );
+
     panels.forEach(panel => {
       panel.disabled = value;
     });
@@ -1442,47 +1675,15 @@ export function renderSubmit() {
   }
 
   async function submitProject() {
-    if (sending || completed || !validateSubmission()) return;
+    if (
+      sending ||
+      completed ||
+      !validateSubmission()
+    ) {
+      return;
+    }
 
     saveWorkingCopy();
-
-    if (!SUBMISSION_CONFIG.endpoint) {
-      showMessage(
-        "Je verhaal is klaar, maar de directe verzending is nog niet " +
-        "aangesloten. Er is niets naar de beheerder verstuurd.",
-        true
-      );
-
-      showFallback(false);
-      return;
-    }
-
-    let endpoint;
-
-    try {
-      endpoint = new URL(
-        SUBMISSION_CONFIG.endpoint,
-        window.location.href
-      );
-
-      if (
-        endpoint.origin !== window.location.origin ||
-        !["http:", "https:"].includes(endpoint.protocol) ||
-        endpoint.username ||
-        endpoint.password
-      ) {
-        throw new Error("Ongeldig ontvangstpunt");
-      }
-    } catch {
-      showMessage(
-        "De verzendkoppeling is niet goed ingesteld. " +
-        "Je invoer blijft staan. Gebruik voorlopig de e-mailmogelijkheid.",
-        true
-      );
-
-      showFallback(false);
-      return;
-    }
 
     const project = getValues();
     const contact = getContact();
@@ -1490,14 +1691,20 @@ export function renderSubmit() {
     const content = {
       project,
       contact,
+
       toestemming: {
         publicatieNaBeoordeling: true,
+
         tekst:
           "Ja, jullie mogen dit project op het platform zetten " +
           "zodat anderen ervan kunnen leren!"
       }
     };
 
+    /*
+     * Binnen deze paginasessie houdt dezelfde inhoud hetzelfde
+     * verzendnummer bij opnieuw proberen.
+     */
     const fingerprint = JSON.stringify(content);
 
     if (fingerprint !== attemptFingerprint) {
@@ -1511,80 +1718,139 @@ export function renderSubmit() {
       ...content
     };
 
-    const abortController = new AbortController();
+    const controller = new AbortController();
+
     const timeout = setTimeout(
-      () => abortController.abort(),
+      () => controller.abort(),
       20000
     );
+
+    let serverMessage = "";
 
     setSending(true);
     fallbackPanel.hidden = true;
 
     try {
-      const response = await fetch(endpoint.href, {
-        method: "POST",
-        credentials: "same-origin",
-        headers: {
-          "Content-Type": "application/json",
-          "Accept": "application/json"
-        },
-        body: JSON.stringify(payload),
-        signal: abortController.signal
-      });
+      const response = await fetch(
+        SUBMISSION_SUPABASE.url +
+        "/rest/v1/rpc/submit_project",
+        {
+          method: "POST",
+
+          headers: {
+            "apikey":
+              SUBMISSION_SUPABASE.publishableKey,
+
+            "Content-Type":
+              "application/json",
+
+            "Accept":
+              "application/json"
+          },
+
+          body: JSON.stringify({
+            p_payload: payload
+          }),
+
+          signal: controller.signal
+        }
+      );
 
       const result = await response.json();
 
+      if (!response.ok) {
+        /*
+         * P0001 wordt gebruikt voor de vriendelijke
+         * invoermeldingen uit onze ontvangstfunctie.
+         */
+        if (
+          result?.code === "P0001" &&
+          typeof result.message === "string"
+        ) {
+          serverMessage = result.message;
+        }
+
+        throw new Error(
+          "De server heeft de inzending niet bevestigd."
+        );
+      }
+
       if (
-        !response.ok ||
-        result.received !== true ||
+        result?.received !== true ||
         typeof result.submissionId !== "string" ||
         !result.submissionId.trim()
       ) {
-        throw new Error("Ontvangst niet bevestigd");
+        throw new Error(
+          "Geen geldig ontvangstbewijs."
+        );
       }
 
       completed = true;
       dirty = false;
 
       confirmationText.textContent =
-        `Bedankt ${contact.naam}! We gaan je verhaal bekijken. ` +
-        "Na goedkeuring krijgt het een plek tussen de spiekbriefjes " +
-        "op het platform.";
+        `Bedankt ${contact.naam}! Je project staat klaar ` +
+        "voor beoordeling door de beheerder. Na goedkeuring " +
+        "kan het tussen de spiekbriefjes op het platform komen.";
 
       confirmationReference.textContent =
         `Ontvangstnummer: ${result.submissionId}`;
 
       form.hidden = true;
       confirmation.hidden = false;
+
       confirmation.focus();
 
       /*
-       * De projectbeschrijving en opgeslagen concepten
-       * worden niet verwijderd na verzending.
+       * Bestaande concepten en de lokale projectbeschrijving
+       * blijven bewaard na verzending.
        */
     } catch {
-      showMessage(
-        "We konden niet bevestigen dat de beheerder je project heeft ontvangen. " +
-        "Je invoer is blijven staan. Probeer opnieuw of gebruik de e-mailmogelijkheid.",
-        true
-      );
+      if (serverMessage) {
+        showMessage(
+          serverMessage,
+          true
+        );
+      } else {
+        showMessage(
+          "We konden de ontvangst niet bevestigen. " +
+          "Je invoer is blijven staan. Probeer opnieuw " +
+          "of gebruik de e-mailmogelijkheid. " +
+          "Mogelijk is een eerdere poging wel aangekomen.",
+          true
+        );
 
-      showFallback(true);
+        showFallback(true);
+      }
     } finally {
       clearTimeout(timeout);
       setSending(false);
     }
   }
 
-  sendButton.addEventListener("click", submitProject);
+  sendButton.addEventListener(
+    "click",
+    submitProject
+  );
 
-  /*
-   * Navigatie en conceptacties.
-   */
-  const actions = createElement("div", "form-actions");
-  const navigation = createElement("div", "button-row");
 
-  const previousButton = createButton("← Vorige");
+  /* ========================================================
+     NAVIGATIE EN CONCEPTACTIES
+     ======================================================== */
+
+  const actions = createElement(
+    "div",
+    "form-actions"
+  );
+
+  const navigation = createElement(
+    "div",
+    "button-row"
+  );
+
+  const previousButton = createButton(
+    "← Vorige"
+  );
 
   const nextButton = createButton(
     "Volgende →",
@@ -1608,12 +1874,25 @@ export function renderSubmit() {
     }
   });
 
-  saveButton.addEventListener("click", saveCurrentDraft);
+  saveButton.addEventListener(
+    "click",
+    saveCurrentDraft
+  );
 
-  navigation.append(previousButton, nextButton);
-  actions.append(navigation, saveButton);
+  navigation.append(
+    previousButton,
+    nextButton
+  );
 
-  const extraActions = createElement("div", "button-row");
+  actions.append(
+    navigation,
+    saveButton
+  );
+
+  const extraActions = createElement(
+    "div",
+    "button-row"
+  );
 
   const exportButton = createButton(
     "Exporteer huidige invoer"
@@ -1628,7 +1907,9 @@ export function renderSubmit() {
     );
   });
 
-  const newButton = createButton("Nieuw leeg projectconcept");
+  const newButton = createButton(
+    "Nieuw leeg projectconcept"
+  );
 
   newButton.addEventListener("click", () => {
     if (
@@ -1643,6 +1924,7 @@ export function renderSubmit() {
     }
 
     clearTimeout(autoSaveTimer);
+
     setValues(createEmptyValues());
     clearContact();
 
@@ -1656,13 +1938,18 @@ export function renderSubmit() {
     message.hidden = true;
 
     sendButton.disabled = false;
-    sendButton.textContent = "Verstuur project naar de beheerder 🚀";
+
+    sendButton.textContent =
+      "Verstuur project naar de beheerder 🚀";
 
     showStep(0);
     saveWorkingCopy();
   });
 
-  extraActions.append(exportButton, newButton);
+  extraActions.append(
+    exportButton,
+    newButton
+  );
 
   const submissionNote = createElement(
     "p",
@@ -1683,10 +1970,19 @@ export function renderSubmit() {
     submissionNote
   );
 
-  function handleChange(event) {
-    if (sending) return;
 
-    if (typeof event.target.setCustomValidity === "function") {
+  /* ========================================================
+     WIJZIGINGEN EN PAGINA VERLATEN
+     ======================================================== */
+
+  function handleChange(event) {
+    if (sending) {
+      return;
+    }
+
+    if (
+      typeof event.target.setCustomValidity === "function"
+    ) {
       event.target.setCustomValidity("");
     }
 
@@ -1694,74 +1990,128 @@ export function renderSubmit() {
     completed = false;
 
     sendButton.disabled = false;
-    sendButton.textContent = "Verstuur project naar de beheerder 🚀";
+
+    sendButton.textContent =
+      "Verstuur project naar de beheerder 🚀";
 
     fallbackPanel.hidden = true;
     manualEmail.hidden = true;
     manualEmail.value = "";
 
     /*
-     * Contactgegevens worden bewust niet automatisch
-     * naar localStorage geschreven.
+     * Contactgegevens en toestemming niet
+     * naar lokale opslag schrijven.
      */
-    if (!controls.has(event.target.name)) return;
+    if (!controls.has(event.target.name)) {
+      return;
+    }
 
     dirty = true;
-    storageStatus.textContent = "Je projectantwoorden worden bewaard…";
+
+    storageStatus.textContent =
+      "Je projectantwoorden worden bewaard…";
 
     clearTimeout(autoSaveTimer);
-    autoSaveTimer = setTimeout(saveWorkingCopy, 400);
+
+    autoSaveTimer = setTimeout(
+      saveWorkingCopy,
+      400
+    );
   }
 
-  form.addEventListener("input", handleChange);
-  form.addEventListener("change", handleChange);
+  form.addEventListener(
+    "input",
+    handleChange
+  );
+
+  form.addEventListener(
+    "change",
+    handleChange
+  );
 
   form.addEventListener("submit", event => {
     event.preventDefault();
 
-    if (sending) return;
+    if (sending) {
+      return;
+    }
 
-    if (currentStep < FORM_STEPS.length - 1) {
+    if (
+      currentStep < FORM_STEPS.length - 1
+    ) {
       if (validateStep(currentStep)) {
         showStep(currentStep + 1);
         saveWorkingCopy();
       }
     } else {
       /*
-       * Enter slaat op; werkelijk verzenden gebeurt
-       * via de expliciete verzendknop.
+       * Enter slaat als concept op.
+       * Werkelijk verzenden gebeurt met de verzendknop.
        */
       saveCurrentDraft();
     }
   });
 
-  window.addEventListener("beforeunload", event => {
-    if (dirty) saveWorkingCopy();
+  window.addEventListener(
+    "beforeunload",
+    event => {
+      if (dirty) {
+        saveWorkingCopy();
+      }
 
-    const hasUnsentContact =
-      !completed &&
-      [...contactControls.values()].some(input => input.value.trim());
+      const hasUnsentContact =
+        !completed &&
+        [...contactControls.values()].some(
+          input => input.value.trim()
+        );
 
-    if (!dirty && !sending && !hasUnsentContact) return;
+      if (
+        !dirty &&
+        !sending &&
+        !hasUnsentContact
+      ) {
+        return;
+      }
 
-    event.preventDefault();
-    event.returnValue = "";
-  });
-
-  document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "hidden" && dirty) {
-      saveWorkingCopy();
+      event.preventDefault();
+      event.returnValue = "";
     }
-  });
+  );
 
-  /*
-   * Bestaande opgeslagen concepten.
-   */
-  const draftPanel = createElement("section", "draft-panel");
-  const draftList = createElement("div", "draft-list");
+  document.addEventListener(
+    "visibilitychange",
+    () => {
+      if (
+        document.visibilityState === "hidden" &&
+        dirty
+      ) {
+        saveWorkingCopy();
+      }
+    }
+  );
+
+
+  /* ========================================================
+     OPGESLAGEN CONCEPTEN
+     ======================================================== */
+
+  const draftPanel = createElement(
+    "section",
+    "draft-panel"
+  );
+
+  const draftList = createElement(
+    "div",
+    "draft-list"
+  );
 
   draftPanel.append(
-    createElement("h2", "", "Jouw opgeslagen projectconcepten"),
+    createElement(
+      "h2",
+      "",
+      "Jouw opgeslagen projectconcepten"
+    ),
+
     createElement(
       "p",
       "text-muted",
@@ -1769,6 +2119,7 @@ export function renderSubmit() {
       "Open er één om verder te werken of exporteer een eigen kopie. " +
       "Deze lijst houdt niet bij of een project al is verstuurd."
     ),
+
     draftList
   );
 
@@ -1788,6 +2139,7 @@ export function renderSubmit() {
           "Er zijn geen opgeslagen gegevens door deze melding verwijderd."
         )
       );
+
       return;
     }
 
@@ -1799,19 +2151,31 @@ export function renderSubmit() {
           "Nog geen opgeslagen concepten. Je eerste groene verhaal is welkom!"
         )
       );
+
       return;
     }
 
     drafts.forEach(draft => {
-      const row = createElement("div", "draft-item");
+      const row = createElement(
+        "div",
+        "draft-item"
+      );
+
       const name = createElement(
         "p",
         "draft-item-title",
         draft.values.titel || "Naamloos projectconcept"
       );
 
-      const buttons = createElement("div", "draft-actions");
-      const openButton = createButton("Openen", "link-button");
+      const buttons = createElement(
+        "div",
+        "draft-actions"
+      );
+
+      const openButton = createButton(
+        "Openen",
+        "link-button"
+      );
 
       openButton.addEventListener("click", () => {
         if (
@@ -1825,6 +2189,7 @@ export function renderSubmit() {
         }
 
         clearTimeout(autoSaveTimer);
+
         setValues(draft.values);
         clearContact();
 
@@ -1834,7 +2199,9 @@ export function renderSubmit() {
         attemptFingerprint = "";
 
         sendButton.disabled = false;
-        sendButton.textContent = "Verstuur project naar de beheerder 🚀";
+
+        sendButton.textContent =
+          "Verstuur project naar de beheerder 🚀";
 
         form.hidden = false;
         confirmation.hidden = true;
@@ -1843,7 +2210,11 @@ export function renderSubmit() {
         showStep(0);
         saveWorkingCopy();
 
-        if (LEGACY_PROJECT_PHASES.includes(draft.values.projectfase)) {
+        if (
+          LEGACY_PROJECT_PHASES.includes(
+            draft.values.projectfase
+          )
+        ) {
           showMessage(
             "Dit oudere concept heeft de projectfase ‘" +
             draft.values.projectfase +
@@ -1859,9 +2230,12 @@ export function renderSubmit() {
         "link-button"
       );
 
-      exportSavedButton.addEventListener("click", () => {
-        exportConcept(draft.values);
-      });
+      exportSavedButton.addEventListener(
+        "click",
+        () => {
+          exportConcept(draft.values);
+        }
+      );
 
       const deleteButton = createButton(
         "Verwijderen",
@@ -1869,13 +2243,19 @@ export function renderSubmit() {
       );
 
       deleteButton.addEventListener("click", () => {
-        if (!confirm("Dit opgeslagen lokale projectconcept verwijderen?")) {
+        if (
+          !confirm(
+            "Dit opgeslagen lokale projectconcept verwijderen?"
+          )
+        ) {
           return;
         }
 
         try {
           writeDrafts(
-            readDrafts().filter(item => item.id !== draft.id)
+            readDrafts().filter(
+              item => item.id !== draft.id
+            )
           );
 
           if (activeDraftId === draft.id) {
@@ -1898,19 +2278,38 @@ export function renderSubmit() {
         }
       });
 
-      buttons.append(openButton, exportSavedButton, deleteButton);
-      row.append(name, buttons);
+      buttons.append(
+        openButton,
+        exportSavedButton,
+        deleteButton
+      );
+
+      row.append(
+        name,
+        buttons
+      );
+
       draftList.append(row);
     });
   }
 
-  /*
-   * Export van oudere browsergegevens blijft beschikbaar.
-   */
-  const legacyPanel = createElement("aside", "notice");
+
+  /* ========================================================
+     OUDERE BROWSERGEGEVENS EXPORTEREN
+     ======================================================== */
+
+  const legacyPanel = createElement(
+    "aside",
+    "notice"
+  );
 
   legacyPanel.append(
-    createElement("h2", "", "Gegevens uit een eerdere versie"),
+    createElement(
+      "h2",
+      "",
+      "Gegevens uit een eerdere versie"
+    ),
+
     createElement(
       "p",
       "",
@@ -1927,7 +2326,10 @@ export function renderSubmit() {
     try {
       const oldData = {};
 
-      ["natuur_projects", "natuur_concepten_v2"].forEach(key => {
+      [
+        "natuur_projects",
+        "natuur_concepten_v2"
+      ].forEach(key => {
         const raw = localStorage.getItem(key);
 
         if (raw !== null) {
@@ -1943,6 +2345,7 @@ export function renderSubmit() {
         showMessage(
           "In deze browser zijn geen gegevens van die eerdere versies gevonden."
         );
+
         return;
       }
 
@@ -1963,6 +2366,11 @@ export function renderSubmit() {
   });
 
   legacyPanel.append(legacyButton);
+
+
+  /* ========================================================
+     PAGINA PLAATSEN EN EERDERE INVOER TERUGZETTEN
+     ======================================================== */
 
   container.replaceChildren(
     header,
