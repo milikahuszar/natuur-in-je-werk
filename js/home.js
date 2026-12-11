@@ -454,7 +454,6 @@ function createHero(projects) {
 /*
  * Uitgelichte projectkaart.
  *
- * Alleen de zichtbare ankernamen en actielink zijn aangepast.
  * De oorspronkelijke projectgegevens blijven behouden.
  */
 function createFeaturedCard(project) {
@@ -631,8 +630,6 @@ function createFeaturedCard(project) {
 
 /*
  * Uitgelichte projecten.
- *
- * Teksten aangepast; opbouw en CSS-klassen behouden.
  */
 function createFeaturedSection(projects) {
   const section = createElement(
@@ -741,9 +738,6 @@ function createFeaturedSection(projects) {
 
 /*
  * Projectstart is een los werkinstrument.
- *
- * Teksten en knoptekst aangepast.
- * De bestaande opbouw en CSS-klassen blijven behouden.
  */
 function createProjectStartSection() {
   const section = createElement(
@@ -843,9 +837,6 @@ function createProjectStartSection() {
 
 /*
  * Leren van de projectenbibliotheek.
- *
- * Alleen de teksten zijn aangepast.
- * De bestaande opbouw en CSS-klassen blijven behouden.
  */
 function createHowItWorks() {
   const section = createElement(
@@ -935,7 +926,7 @@ function createHowItWorks() {
  * Bestaande projecten beschrijven.
  * Geen verzending of publicatie vanuit deze homepage.
  *
- * Ongewijzigd.
+ * Alleen de teksten en knoptekst zijn aangepast.
  */
 function createSubmissionSection() {
   const section = createElement(
@@ -953,7 +944,7 @@ function createSubmissionSection() {
   const title = createElement(
     "h2",
     "",
-    "Jullie ervaring kan anderen verder helpen."
+    "Heb jij al iets groens gemaakt? Laat het zien!"
   );
 
   title.id = "share-project-title";
@@ -962,15 +953,14 @@ function createSubmissionSection() {
     createElement(
       "p",
       "home-eyebrow",
-      "Voor lopende en afgeronde projecten"
+      "HEB JIJ OOK EEN MOOI VOORBEELD?"
     ),
     title,
     createElement(
       "p",
       "",
-      "Werk je aan een project voor natuur en biodiversiteit, " +
-      "of is het al afgerond? Beschrijf jullie aanpak, " +
-      "resultaten en lessen. Ook wat lastig was, is waardevol."
+      "Vertel hoe jullie het hebben aangepakt. " +
+      "Ook als het nog een klein begin is — of als er iets mislukte!"
     )
   );
 
@@ -981,15 +971,14 @@ function createSubmissionSection() {
 
   actions.append(
     createLink(
-      "Bereid je projectbeschrijving voor →",
+      "Zet jouw project erbij →",
       "#submit",
       "button home-button-navy"
     ),
     createElement(
       "p",
       "home-share-note",
-      "Je bewaart voorlopig een lokaal concept. " +
-      "Verzending naar de redactie is nog niet aangesloten."
+      "Je tekst wordt eerst veilig op je eigen computer bewaard."
     )
   );
 
