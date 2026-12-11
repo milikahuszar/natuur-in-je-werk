@@ -1,17 +1,21 @@
 /*
- * NATUUR IN JE WERK — HOMEPAGE
+ * NATUUR IN JE WERK — HOMEPAGE MET VIDEO
  *
  * Gebruikt:
  * - ./data.js
  * - ../css/style.css, geladen vanuit index.html
  *
- * Wordt straks gestart vanuit app.js via renderHome().
+ * Video:
+ * ./videos/hero-natuur.mp4.mov
  *
- * Navigatieafspraak voor de overige modules:
+ * Navigatie:
  * #home
  * #projects
  * #submit
  * #detail/PROJECT-ID
+ *
+ * Los werkinstrument:
+ * ./projectstart.html
  */
 
 import {
@@ -20,9 +24,13 @@ import {
 } from "./data.js";
 
 
+const HERO_VIDEO_URL = "./videos/hero-natuur.mp4.mov";
+
+let cleanupHero = null;
+
+
 /*
- * Maak een HTML-element.
- * Tekst wordt via textContent geplaatst en niet als HTML uitgevoerd.
+ * Tekst wordt als tekst geplaatst, niet als HTML.
  */
 function createElement(tag, className = "", text = "") {
   const element = document.createElement(tag);
@@ -41,6 +49,7 @@ function createElement(tag, className = "", text = "") {
 
 function createLink(text, href, className = "") {
   const link = createElement("a", className, text);
+
   link.setAttribute("href", href);
 
   return link;
@@ -48,168 +57,538 @@ function createLink(text, href, className = "") {
 
 
 /*
- * Introductie bovenaan de homepage.
+ * Grote video-opening.
+ *
+ * De donkere laag krijgt vormgeving in style.css.
+ * De tekst blijft echte HTML boven de video.
+ *
+ * Als terugvalbeeld wordt een bestaande projectfoto gebruikt.
  */
-function createHero() {
-  const section = createElement("section", "hero");
+function createHero(projects) {
+  const section = createElement(
+    "section",
+    "home-video-hero"
+  );
 
-  section.setAttribute("aria-labelledby", "home-title");
+  section.setAttribute(
+    "aria-labelledby",
+    "home-title"
+  );
+
+  const media = createElement(
+    "div",
+    "home-video-media"
+  );
+
+  media.setAttribute("aria-hidden", "true");
+
+  const fallbackProject = projects.find(project => (
+    project.hoofdfoto &&
+    typeof project.hoofdfoto.url === "string" &&
+    project.hoofdfoto.url.trim()
+  ));
+
+  let fallbackImage = null;
+
+  if (fallbackProject) {
+    fallbackImage = createElement(
+      "img",
+      "home-video-fallback"
+    );
+
+    /*
+     * De foto is hier een decoratieve achtergrond.
+     */
+    fallbackImage.alt = "";
+    fallbackImage.decoding = "async";
+    fallbackImage.loading = "eager";
+
+    fallbackImage.addEventListener(
+      "error",
+      () => {
+        fallbackImage.hidden = true;
+      },
+      { once: true }
+    );
+
+    fallbackImage.src = fallbackProject.hoofdfoto.url;
+
+    media.append(fallbackImage);
+  }
+
+  const video = createElement(
+    "video",
+    "home-video-background"
+  );
+
+  video.muted = true;
+  video.defaultMuted = true;
+  video.loop = true;
+  video.playsInline = true;
+  video.preload = "metadata";
+
+  video.setAttribute("muted", "");
+  video.setAttribute("playsinline", "");
+  video.setAttribute("aria-hidden", "true");
+  video.setAttribute("tabindex", "-1");
+
+  if (fallbackProject) {
+    video.poster = fallbackProject.hoofdfoto.url;
+  }
+
+  /*
+   * Geen geforceerd MIME-type:
+   * de huidige bestandsnaam eindigt op .mov.
+   */
+  video.src = HERO_VIDEO_URL;
+
+  const overlay = createElement(
+    "div",
+    "home-video-overlay"
+  );
+
+  media.append(video, overlay);
+
+  const content = createElement(
+    "div",
+    "home-video-content"
+  );
+
+  const eyebrow = createElement(
+    "p",
+    "home-eyebrow",
+    "Natuur in je Werk"
+  );
 
   const title = createElement(
     "h1",
     "",
-    "Ontdek wat anderen doen. Zet zelf de volgende stap."
+    "Meer natuur begint ook op jouw werk."
   );
 
   title.id = "home-title";
 
   const introduction = createElement(
     "p",
-    "lead",
-    "Vind praktijkvoorbeelden voor biodiversiteit en duurzaamheid " +
-    "op en rond de werkvloer. Ontdek hoe ze zijn aangepakt, " +
-    "wat ervoor nodig is en hoe je zelf kunt beginnen."
+    "home-video-intro",
+    "Ontdek hoe anderen ruimte maken voor biodiversiteit. " +
+    "Vind een aanpak die past bij jouw organisatie, " +
+    "terrein of project."
   );
 
-  const actions = createElement("div", "button-row");
+  const actions = createElement(
+    "div",
+    "button-row home-video-actions"
+  );
 
   actions.append(
     createLink(
-      "Ontdek projecten →",
+      "Ontdek de projecten →",
       "#projects",
-      "button button-primary"
+      "button home-button-lime"
     ),
-
     createLink(
-      "Deel jouw project",
-      "#submit",
-      "button button-secondary"
+      "Open Projectstart ↗",
+      "./projectstart.html",
+      "button home-button-light-outline"
     )
   );
 
-  section.append(title, introduction, actions);
+  content.append(
+    eyebrow,
+    title,
+    introduction,
+    actions
+  );
 
-  return section;
+  const controls = createElement(
+    "div",
+    "home-video-controls"
+  );
+
+  const toggleButton = createElement(
+    "button",
+    "home-video-toggle",
+    "Video afspelen"
+  );
+
+  toggleButton.type = "button";
+  toggleButton.setAttribute(
+    "aria-label",
+    "Achtergrondvideo afspelen"
+  );
+
+  const status = createElement(
+    "p",
+    "sr-only"
+  );
+
+  status.setAttribute("role", "status");
+  status.setAttribute("aria-live", "polite");
+
+  controls.append(toggleButton);
+
+  section.append(
+    media,
+    content,
+    controls,
+    status
+  );
+
+  /*
+   * Afspelen wordt pas ingesteld nadat de hero
+   * aan de homepage is toegevoegd.
+   */
+  function initialize(container) {
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    );
+
+    let userPaused = false;
+    let playbackBlocked = false;
+    let videoFailed = false;
+    let destroyed = false;
+
+    function updateButton() {
+      toggleButton.textContent = video.paused
+        ? "Video afspelen"
+        : "Video pauzeren";
+
+      toggleButton.setAttribute(
+        "aria-label",
+        video.paused
+          ? "Achtergrondvideo afspelen"
+          : "Achtergrondvideo pauzeren"
+      );
+    }
+
+    function isHomeVisible() {
+      return (
+        !container.hidden &&
+        !document.hidden &&
+        section.isConnected
+      );
+    }
+
+    function attemptPlayback() {
+      const promise = video.play();
+
+      if (promise && typeof promise.catch === "function") {
+        promise.catch(error => {
+          if (
+            destroyed ||
+            error.name === "AbortError" ||
+            videoFailed
+          ) {
+            return;
+          }
+
+          playbackBlocked = true;
+
+          status.textContent =
+            "De achtergrondvideo is niet automatisch gestart. " +
+            "Gebruik de afspeelknop om deze te starten.";
+
+          updateButton();
+        });
+      }
+    }
+
+    function syncPlayback() {
+      if (destroyed) {
+        return;
+      }
+
+      const prefersStillImage = reducedMotion.matches;
+
+      video.hidden = prefersStillImage || videoFailed;
+      toggleButton.hidden = prefersStillImage || videoFailed;
+
+      const shouldPlay =
+        isHomeVisible() &&
+        !prefersStillImage &&
+        !videoFailed &&
+        !userPaused &&
+        !playbackBlocked;
+
+      if (shouldPlay) {
+        attemptPlayback();
+      } else {
+        video.pause();
+      }
+
+      updateButton();
+    }
+
+    function handleToggle() {
+      if (videoFailed || reducedMotion.matches) {
+        return;
+      }
+
+      if (video.paused) {
+        userPaused = false;
+        playbackBlocked = false;
+        status.textContent = "";
+
+        attemptPlayback();
+      } else {
+        userPaused = true;
+        video.pause();
+      }
+    }
+
+    function handleError() {
+      videoFailed = true;
+
+      video.pause();
+      video.hidden = true;
+      toggleButton.hidden = true;
+
+      status.textContent =
+        "De achtergrondvideo kan niet worden afgespeeld. " +
+        "De pagina blijft beschikbaar met een stilstaande achtergrond.";
+    }
+
+    function handleMotionChange() {
+      playbackBlocked = false;
+      status.textContent = "";
+
+      syncPlayback();
+    }
+
+    function handleVisibilityChange() {
+      syncPlayback();
+    }
+
+    toggleButton.addEventListener(
+      "click",
+      handleToggle
+    );
+
+    video.addEventListener(
+      "play",
+      updateButton
+    );
+
+    video.addEventListener(
+      "pause",
+      updateButton
+    );
+
+    video.addEventListener(
+      "error",
+      handleError
+    );
+
+    reducedMotion.addEventListener(
+      "change",
+      handleMotionChange
+    );
+
+    document.addEventListener(
+      "visibilitychange",
+      handleVisibilityChange
+    );
+
+    /*
+     * Pauzeer wanneer app.js de homepage verbergt.
+     */
+    const observer = new MutationObserver(syncPlayback);
+
+    observer.observe(container, {
+      attributes: true,
+      attributeFilter: ["hidden", "class", "style"]
+    });
+
+    if (video.error) {
+      handleError();
+    }
+
+    syncPlayback();
+
+    return function cleanup() {
+      destroyed = true;
+
+      observer.disconnect();
+      video.pause();
+
+      toggleButton.removeEventListener(
+        "click",
+        handleToggle
+      );
+
+      video.removeEventListener(
+        "play",
+        updateButton
+      );
+
+      video.removeEventListener(
+        "pause",
+        updateButton
+      );
+
+      video.removeEventListener(
+        "error",
+        handleError
+      );
+
+      reducedMotion.removeEventListener(
+        "change",
+        handleMotionChange
+      );
+
+      document.removeEventListener(
+        "visibilitychange",
+        handleVisibilityChange
+      );
+    };
+  }
+
+  return {
+    section,
+    initialize
+  };
 }
 
 
 /*
- * Eén uitgelicht project.
- *
- * Er worden geen foto's of ontbrekende gegevens verzonnen.
- * Alle teksten komen uit data.js.
+ * Uitgelichte projectkaart.
  */
 function createFeaturedCard(project) {
-  const article = createElement("article", "project-card");
-    // Toon alleen een afbeelding als het project een foto heeft.
+  const article = createElement(
+    "article",
+    "project-card"
+  );
+
+  const detailUrl =
+    `#detail/${encodeURIComponent(project.id)}`;
+
   if (project.hoofdfoto && project.hoofdfoto.url) {
-    const figure = createElement("figure", "project-card-figure");
+    const figure = createElement(
+      "figure",
+      "project-card-figure"
+    );
 
-    figure.style.margin = "0";
-
-    const image = createElement("img", "project-card-image");
+    const image = createElement(
+      "img",
+      "project-card-image"
+    );
 
     image.alt = project.hoofdfoto.alt || "";
     image.loading = "lazy";
     image.decoding = "async";
 
-    image.style.display = "block";
-    image.style.width = "100%";
-    image.style.aspectRatio = "16 / 9";
-    image.style.objectFit = "cover";
-
-    // Verberg het fotoblok als het bestand niet geladen kan worden.
-    image.addEventListener("error", () => {
-      figure.remove();
-    }, { once: true });
+    image.addEventListener(
+      "error",
+      () => figure.remove(),
+      { once: true }
+    );
 
     image.src = project.hoofdfoto.url;
 
     figure.append(image);
 
     if (project.hoofdfoto.onderschrift) {
-      const caption = createElement(
-        "figcaption",
-        "project-card-caption",
-        project.hoofdfoto.onderschrift
+      figure.append(
+        createElement(
+          "figcaption",
+          "project-card-caption",
+          project.hoofdfoto.onderschrift
+        )
       );
-
-      caption.style.padding = "8px 16px";
-      caption.style.fontSize = "0.875rem";
-
-      figure.append(caption);
     }
 
     article.append(figure);
   }
 
-  const body = createElement("div", "project-card-body");
-
-  const badges = createElement("div", "badges");
-
-  project.ankers.forEach(anchor => {
-    badges.append(
-      createElement("span", "badge", anchor)
-    );
-  });
+  const body = createElement(
+    "div",
+    "project-card-body"
+  );
 
   if (project.projectfase) {
-    badges.append(
+    body.append(
       createElement(
-        "span",
-        "badge badge-neutral",
+        "p",
+        "home-project-phase",
         project.projectfase
       )
     );
   }
 
-  const detailUrl = `#detail/${encodeURIComponent(project.id)}`;
-
-  const title = createElement("h3", "project-card-title");
+  const title = createElement(
+    "h3",
+    "project-card-title"
+  );
 
   title.append(
-    createLink(project.titel, detailUrl)
+    createLink(
+      project.titel || "Project",
+      detailUrl
+    )
   );
+
+  body.append(title);
 
   const metadata = [
     project.organisatie,
     project.locatie
   ].filter(Boolean).join(" · ");
 
-  const organisation = createElement(
-    "p",
-    "project-card-meta",
-    metadata
-  );
+  if (metadata) {
+    body.append(
+      createElement(
+        "p",
+        "project-card-meta",
+        metadata
+      )
+    );
+  }
 
-  const description = createElement(
-    "p",
-    "project-card-description",
-    project.samenvatting
-  );
+  if (project.samenvatting) {
+    body.append(
+      createElement(
+        "p",
+        "project-card-description",
+        project.samenvatting
+      )
+    );
+  }
+
+  if (
+    Array.isArray(project.ankers) &&
+    project.ankers.length > 0
+  ) {
+    const badges = createElement(
+      "div",
+      "badges home-project-anchors"
+    );
+
+    project.ankers.forEach(anchor => {
+      badges.append(
+        createElement(
+          "span",
+          "badge",
+          anchor
+        )
+      );
+    });
+
+    body.append(badges);
+  }
 
   const detailLink = createLink(
-    "Bekijk de aanpak →",
+    "Ontdek de aanpak →",
     detailUrl,
     "project-card-link"
   );
 
   detailLink.setAttribute(
     "aria-label",
-    `Bekijk de aanpak van ${project.titel}`
+    `Ontdek de aanpak van ${project.titel || "dit project"}`
   );
 
-  if (badges.childElementCount > 0) {
-    body.append(badges);
-  }
-
-  body.append(
-    title,
-    organisation,
-    description,
-    detailLink
-  );
-
+  body.append(detailLink);
   article.append(body);
 
   return article;
@@ -217,29 +596,51 @@ function createFeaturedCard(project) {
 
 
 /*
- * De uitgelichte projecten en de zichtbare inhoudswaarschuwing.
+ * Uitgelichte projecten.
  */
-function createFeaturedSection() {
-  const section = createElement("section");
+function createFeaturedSection(projects) {
+  const section = createElement(
+    "section",
+    "home-featured"
+  );
 
   section.setAttribute(
     "aria-labelledby",
     "featured-projects-title"
   );
 
-  const heading = createElement("div", "section-heading");
+  const heading = createElement(
+    "div",
+    "section-heading"
+  );
+
+  const headingText = createElement("div");
 
   const title = createElement(
     "h2",
     "",
-    "Uitgelichte projecten"
+    "Zo krijgt natuur de ruimte."
   );
 
   title.id = "featured-projects-title";
 
-  heading.append(
+  headingText.append(
+    createElement(
+      "p",
+      "home-eyebrow",
+      "Praktijkvoorbeelden"
+    ),
     title,
+    createElement(
+      "p",
+      "home-section-intro",
+      "Bekijk de aanpak, ontdek de mogelijkheden " +
+      "en leer van de ervaringen van anderen."
+    )
+  );
 
+  heading.append(
+    headingText,
     createLink(
       "Alle projecten bekijken →",
       "#projects",
@@ -249,24 +650,21 @@ function createFeaturedSection() {
 
   section.append(heading);
 
-  /*
-   * De voorbeeldteksten zijn overgenomen, niet gecontroleerd.
-   * Daarom blijft deze melding zichtbaar.
-   */
   if (SITE_CONFIG.contentNotice) {
-    const notice = createElement(
-      "p",
-      "notice",
-      SITE_CONFIG.contentNotice
+    section.append(
+      createElement(
+        "p",
+        "notice",
+        SITE_CONFIG.contentNotice
+      )
     );
-
-    section.append(notice);
   }
 
-  const projects = getFeaturedProjects(3);
-
   if (projects.length === 0) {
-    const emptyState = createElement("div", "empty-state");
+    const emptyState = createElement(
+      "div",
+      "empty-state"
+    );
 
     emptyState.append(
       createElement(
@@ -274,7 +672,6 @@ function createFeaturedSection() {
         "",
         "Er zijn momenteel geen uitgelichte projecten."
       ),
-
       createLink(
         "Bekijk de projectenbibliotheek",
         "#projects",
@@ -287,13 +684,10 @@ function createFeaturedSection() {
     return section;
   }
 
-  const grid = createElement("div", "projects-grid");
-
-  /*
-   * Een bovenmarge houdt de kaarten vrij van de melding,
-   * zonder een extra stylesheetwijziging nodig te maken.
-   */
-  grid.style.marginTop = "24px";
+  const grid = createElement(
+    "div",
+    "projects-grid"
+  );
 
   projects.forEach(project => {
     grid.append(createFeaturedCard(project));
@@ -306,12 +700,112 @@ function createFeaturedSection() {
 
 
 /*
- * Uitleg van de drie stappen.
+ * Projectstart is een los werkinstrument.
+ */
+function createProjectStartSection() {
+  const section = createElement(
+    "section",
+    "home-start"
+  );
+
+  section.setAttribute(
+    "aria-labelledby",
+    "home-start-title"
+  );
+
+  const content = createElement(
+    "div",
+    "home-start-content"
+  );
+
+  const title = createElement(
+    "h2",
+    "",
+    "Een eerste idee? Geef natuur meteen een plek."
+  );
+
+  title.id = "home-start-title";
+
+  content.append(
+    createElement(
+      "p",
+      "home-eyebrow",
+      "Samen verkennen · 5–10 minuten"
+    ),
+    title,
+    createElement(
+      "p",
+      "",
+      "Verken samen welke natuurmeerwaarde mogelijk is, " +
+      "vóórdat plannen, kaders en budgetten vastliggen. " +
+      "Gebruik de Projectstart aan tafel of tijdens een online overleg."
+    ),
+    createLink(
+      "Open Projectstart ↗",
+      "./projectstart.html",
+      "button home-button-navy"
+    ),
+    createElement(
+      "p",
+      "home-start-note",
+      "Een gespreksstarter, geen aanmeldformulier. " +
+      "Je notities worden niet openbaar gepubliceerd."
+    )
+  );
+
+  const steps = createElement(
+    "ol",
+    "home-start-steps"
+  );
+
+  [
+    {
+      title: "Verken de kansen",
+      text: "Welke extra ruimte zien jullie voor natuur?"
+    },
+    {
+      title: "Kies jullie ambitie",
+      text: "Op welke concrete natuurwinst willen jullie trots zijn?"
+    },
+    {
+      title: "Spreek een vervolg af",
+      text: "Wat doen jullie zelf en wat is nog nodig?"
+    }
+  ].forEach((step, index) => {
+    const item = createElement("li");
+
+    const number = createElement(
+      "span",
+      "home-start-number",
+      String(index + 1).padStart(2, "0")
+    );
+
+    number.setAttribute("aria-hidden", "true");
+
+    const text = createElement("div");
+
+    text.append(
+      createElement("h3", "", step.title),
+      createElement("p", "", step.text)
+    );
+
+    item.append(number, text);
+    steps.append(item);
+  });
+
+  section.append(content, steps);
+
+  return section;
+}
+
+
+/*
+ * Leren van de projectenbibliotheek.
  */
 function createHowItWorks() {
   const section = createElement(
     "section",
-    "section how-it-works"
+    "home-how"
   );
 
   section.setAttribute(
@@ -322,74 +816,87 @@ function createHowItWorks() {
   const title = createElement(
     "h2",
     "",
-    "Zo werkt het"
+    "Van een goed voorbeeld naar jouw praktijk."
   );
 
   title.id = "how-it-works-title";
 
-  const grid = createElement("div", "steps-grid");
+  const grid = createElement(
+    "div",
+    "steps-grid"
+  );
 
-  const steps = [
+  [
     {
-      number: "Stap 1",
-
-      title: "Ontdek een voorbeeld",
-
+      number: "01",
+      title: "Ontdek wat er kan",
       description:
-        "Zoek op ecologisch praktijkanker, werkomgeving of schaal " +
-        "en vind een voorbeeld dat aansluit bij jouw situatie."
+        "Zoek een praktijkvoorbeeld dat past bij " +
+        "jouw werkomgeving of natuurvraag."
     },
-
     {
-      number: "Stap 2",
-
-      title: "Leer van de aanpak",
-
+      number: "02",
+      title: "Kijk achter het resultaat",
       description:
-        "Lees wat er nodig was, welke randvoorwaarden golden " +
-        "en welke lessen het projectteam deelt."
+        "Lees over de uitvoering, randvoorwaarden " +
+        "en lessen van het projectteam."
     },
-
     {
-      number: "Stap 3",
-
-      title: "Pas het toe in jouw situatie",
-
+      number: "03",
+      title: "Vertaal het naar jouw plek",
       description:
-        "Gebruik de drie actiestappen als vertrekpunt. " +
-        "Bekijk welke kennis, partners en voorwaarden " +
-        "voor jouw eigen situatie nodig zijn."
+        "Bepaal welke maatregelen, kennis en partners " +
+        "in jouw situatie kunnen helpen."
     }
-  ];
-
-  steps.forEach(step => {
-    const article = createElement("article", "step-card");
+  ].forEach(step => {
+    const article = createElement(
+      "article",
+      "step-card"
+    );
 
     article.append(
-      createElement("span", "step-number", step.number),
-      createElement("h3", "", step.title),
-      createElement("p", "", step.description)
+      createElement(
+        "span",
+        "step-number",
+        step.number
+      ),
+      createElement(
+        "h3",
+        "",
+        step.title
+      ),
+      createElement(
+        "p",
+        "",
+        step.description
+      )
     );
 
     grid.append(article);
   });
 
-  section.append(title, grid);
+  section.append(
+    createElement(
+      "p",
+      "home-eyebrow",
+      "Leren van elkaar"
+    ),
+    title,
+    grid
+  );
 
   return section;
 }
 
 
 /*
- * Oproep om een project te delen.
- *
- * Zolang centrale inzending niet is aangesloten,
- * wordt niet beweerd dat een project naar de redactie gaat.
+ * Bestaande projecten beschrijven.
+ * Geen verzending of publicatie vanuit deze homepage.
  */
 function createSubmissionSection() {
   const section = createElement(
     "section",
-    "section cta-block"
+    "home-share"
   );
 
   section.setAttribute(
@@ -397,49 +904,52 @@ function createSubmissionSection() {
     "share-project-title"
   );
 
+  const content = createElement("div");
+
   const title = createElement(
     "h2",
     "",
-    "Deel jouw project, ook wat lastig was"
+    "Jullie ervaring kan anderen verder helpen."
   );
 
   title.id = "share-project-title";
 
-  const description = createElement(
-    "p",
-    "",
-    "Heb je een project waar anderen van kunnen leren? " +
-    "Het hoeft geen vlekkeloos succesverhaal te zijn: " +
-    "eerlijke leerpunten helpen anderen juist verder."
+  content.append(
+    createElement(
+      "p",
+      "home-eyebrow",
+      "Voor lopende en afgeronde projecten"
+    ),
+    title,
+    createElement(
+      "p",
+      "",
+      "Werk je aan een project voor natuur en biodiversiteit, " +
+      "of is het al afgerond? Beschrijf jullie aanpak, " +
+      "resultaten en lessen. Ook wat lastig was, is waardevol."
+    )
   );
 
-  section.append(title, description);
+  const actions = createElement(
+    "div",
+    "home-share-actions"
+  );
 
-  if (SITE_CONFIG.submissionsEnabled === true) {
-    section.append(
-      createLink(
-        "Deel jouw project →",
-        "#submit",
-        "button button-primary"
-      )
-    );
-  } else {
-    section.append(
-      createElement(
-        "p",
-        "",
-        "Je kunt je project alvast als lokaal concept uitwerken. " +
-        "Verzenden voor redactionele beoordeling is nog niet aangesloten. " +
-        "Een lokaal concept wordt niet gepubliceerd."
-      ),
+  actions.append(
+    createLink(
+      "Bereid je projectbeschrijving voor →",
+      "#submit",
+      "button home-button-navy"
+    ),
+    createElement(
+      "p",
+      "home-share-note",
+      "Je bewaart voorlopig een lokaal concept. " +
+      "Verzending naar de redactie is nog niet aangesloten."
+    )
+  );
 
-      createLink(
-        "Werk je project uit →",
-        "#submit",
-        "button button-primary"
-      )
-    );
-  }
+  section.append(content, actions);
 
   return section;
 }
@@ -448,8 +958,7 @@ function createSubmissionSection() {
 /*
  * Publieke functie voor app.js.
  *
- * Opnieuw aanroepen vervangt de bestaande inhoud,
- * zodat de homepage niet dubbel wordt opgebouwd.
+ * Opnieuw aanroepen vervangt de bestaande homepage.
  */
 export function renderHome() {
   const container = document.getElementById("view-home");
@@ -460,10 +969,23 @@ export function renderHome() {
     );
   }
 
+  if (typeof cleanupHero === "function") {
+    cleanupHero();
+    cleanupHero = null;
+  }
+
+  const featured = getFeaturedProjects(3);
+  const projects = Array.isArray(featured) ? featured : [];
+
+  const hero = createHero(projects);
+
   container.replaceChildren(
-    createHero(),
-    createFeaturedSection(),
+    hero.section,
+    createFeaturedSection(projects),
+    createProjectStartSection(),
     createHowItWorks(),
     createSubmissionSection()
   );
+
+  cleanupHero = hero.initialize(container);
 }
