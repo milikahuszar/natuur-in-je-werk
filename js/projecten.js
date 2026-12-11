@@ -5,10 +5,13 @@
  * - ./data.js
  * - De gedeelde vormgeving uit css/style.css
  *
- * Wordt straks gestart vanuit app.js via renderProjects().
+ * Gestart vanuit app.js via renderProjects().
  *
  * Alleen openbare projectgegevens uit data.js worden getoond.
  * Lokale concepten worden hier niet ingelezen.
+ *
+ * Algemene teksten en kaartlinkjes zijn aangepast.
+ * Filterlabels, opties, categorieën en anker-tags blijven behouden.
  */
 
 import {
@@ -176,6 +179,8 @@ function filterProjects(projects) {
 /*
  * Eén projectkaart.
  * Alle gegevens worden als tekst geplaatst, niet als HTML uitgevoerd.
+ *
+ * De oorspronkelijke anker-tags blijven ongewijzigd.
  */
 function createProjectCard(project) {
   const article = createElement("article", "project-card");
@@ -269,14 +274,14 @@ function createProjectCard(project) {
   );
 
   const detailLink = createLink(
-    "Bekijk de aanpak →",
+    "Hoe deden ze dat? →",
     detailUrl,
     "project-card-link"
   );
 
   detailLink.setAttribute(
     "aria-label",
-    `Bekijk de aanpak van ${project.titel}`
+    `Hoe deden ze dat? Bekijk het project: ${project.titel}`
   );
 
   if (badges.childElementCount > 0) {
@@ -373,7 +378,7 @@ export function renderProjects() {
   const title = createElement(
     "h1",
     "",
-    "Projectenbibliotheek"
+    "Spiekbriefjes uit de praktijk"
   );
 
   title.id = "projects-title";
@@ -386,8 +391,9 @@ export function renderProjects() {
   const introduction = createElement(
     "p",
     "",
-    "Blader door praktijkprojecten en filter op wat relevant " +
-    "is voor jouw situatie."
+    "Waarom het wiel opnieuw uitvinden? " +
+    "Kijk hoe anderen meer groen, water en beestjes op hun werk " +
+    "hebben geregeld — inclusief hun slimme tips."
   );
 
   header.append(title, introduction);
@@ -395,7 +401,10 @@ export function renderProjects() {
   /*
    * Filterpaneel
    */
-  const filters = createElement("section", "filters");
+  const filters = createElement(
+    "section",
+    "filters projects-lime-filters"
+  );
 
   filters.setAttribute(
     "aria-labelledby",
@@ -405,7 +414,7 @@ export function renderProjects() {
   const filtersTitle = createElement(
     "h2",
     "sr-only",
-    "Zoeken en filteren"
+    "Zoek iets dat bij jouw plek past"
   );
 
   filtersTitle.id = "projects-filters-title";
@@ -423,7 +432,7 @@ export function renderProjects() {
   const filterSummaryText = createElement(
     "span",
     "",
-    "Zoeken en filteren"
+    "Zoek iets dat bij jouw plek past"
   );
 
   const filterSummaryIcon = createElement(
@@ -457,7 +466,6 @@ export function renderProjects() {
       "",
       "Geen projecten gevonden"
     ),
-
     createElement(
       "p",
       "",
@@ -492,12 +500,12 @@ export function renderProjects() {
     emptyState.hidden = hasResults;
 
     resultsCount.textContent =
-      `${filtered.length} van ${projects.length} ` +
-      "projecten zichtbaar";
+      `Je bekijkt nu ${filtered.length} van de ` +
+      `${projects.length} voorbeelden`;
   }
 
   /*
-   * Zoekveld
+   * Zoekveld — label en placeholder ongewijzigd.
    */
   const searchWrapper = createElement("div", "filter-field");
 
@@ -534,7 +542,7 @@ export function renderProjects() {
   filtersGrid.append(searchWrapper);
 
   /*
-   * Keuzefilters
+   * Keuzefilters — labels en opties ongewijzigd.
    */
   const filterDefinitions = [
     {
@@ -595,7 +603,7 @@ export function renderProjects() {
   });
 
   /*
-   * Wis alle filters
+   * Alle filters terugzetten.
    */
   function clearFilters() {
     Object.keys(filterState).forEach(key => {
@@ -619,7 +627,7 @@ export function renderProjects() {
   const resetButton = createElement(
     "button",
     "link-button",
-    "Wis alle filters"
+    "Opnieuw beginnen"
   );
 
   resetButton.type = "button";
@@ -627,7 +635,7 @@ export function renderProjects() {
 
   filterActions.append(resultsCount, resetButton);
 
- filters.append(
+  filters.append(
     filtersTitle,
     filterDropdown,
     filterActions
@@ -639,7 +647,7 @@ export function renderProjects() {
   const emptyResetButton = createElement(
     "button",
     "button button-outline",
-    "Wis alle filters"
+    "Opnieuw beginnen"
   );
 
   emptyResetButton.type = "button";
@@ -661,7 +669,8 @@ export function renderProjects() {
       createElement(
         "p",
         "notice",
-        SITE_CONFIG.contentNotice
+        "🌱 Dit zijn de eerste 3 voorbeelden om je op weg te helpen. " +
+        "Binnenkort komen er nog veel meer bij!"
       )
     );
   }
