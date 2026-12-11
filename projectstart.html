@@ -7,12 +7,12 @@
 
   <meta
     name="description"
-    content="Verken in 5 tot 10 minuten de kansen voor natuurmeerwaarde bij de start van een project, beleidstraject of idee."
+    content="Even samen kletsen over meer natuur in jullie project. Drie snelle vragen, wilde ideeën en een eerste stap in 5 minuten."
   >
 
   <meta name="theme-color" content="#1B324B">
 
-  <title>Projectstart (5–10 min) | Natuur in je Werk</title>
+  <title>Even kletsen · 5 minuten | Natuur in je Werk</title>
 
   <style>
     :root {
@@ -256,16 +256,54 @@
       font-weight: 500;
     }
 
-    .inspiration {
+    .inspiration-tools {
+      display: flex;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 16px 20px;
       margin-top: 24px;
-      border-top: 1px solid var(--border);
       padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .inspiration {
+      flex: 1 1 300px;
+      min-width: 0;
     }
 
     .inspiration summary {
+      padding-block: 10px;
       color: var(--green);
       font-weight: 600;
       cursor: pointer;
+    }
+
+    .wild-idea-tools {
+      flex: 0 1 310px;
+      min-width: 0;
+    }
+
+    .wild-idea-tools .button {
+      width: 100%;
+    }
+
+    .wild-idea-card {
+      margin-top: 14px;
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--sage-light);
+    }
+
+    .wild-idea-label {
+      margin-bottom: 8px;
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .wild-idea-card p:last-child {
+      margin-bottom: 0;
     }
 
     .anchors {
@@ -450,6 +488,10 @@
         grid-template-columns: 1fr;
       }
 
+      .wild-idea-tools {
+        flex-basis: 100%;
+      }
+
       .reset {
         margin-left: 0;
       }
@@ -612,24 +654,26 @@
   </header>
 
   <main id="main-content">
-    <span class="eyebrow">Projectstart · 5–10 min</span>
+    <span class="eyebrow">Even kletsen · 5 minuten</span>
 
-    <h1>Projectstart: Kansen voor Natuurmeerwaarde</h1>
+    <h1>
+      5 minuten voor de natuur (vóórdat de rekenmachine op tafel komt)
+    </h1>
 
     <p class="subtitle">
-      5 tot 10 minuten aan de voorkant — vóórdat kaders en begroting vastliggen.
+      Zet de 'ja-maar'-modus heel even uit.
     </p>
 
     <p class="intro">
-      Gebruik deze 3 stappen samen aan tafel of deel je scherm in een online
-      overleg. Geen verplicht vinklijstje, maar open ruimte om te ontdekken
-      welke natuurwinst jullie hier kunnen pakken.
+      Geen saaie vinklijstjes, maar 3 snelle vragen om te ontdekken
+      hoe jullie dit project stiekem ook een beetje groener en leuker maken.
     </p>
 
     <noscript>
       <p>
-        Schakel JavaScript in voor automatisch bewaren, kopiëren en het
-        tonen van gefilterde praktijkvoorbeelden.
+        Schakel JavaScript in om wilde ideeën te bekijken,
+        automatisch te bewaren, afspraken te kopiëren en
+        praktijkvoorbeelden te laden.
       </p>
     </noscript>
 
@@ -637,11 +681,12 @@
       <div class="metadata">
         <div>
           <label for="projectName">Project- of werknaam</label>
+
           <input
             id="projectName"
             name="projectName"
             type="text"
-            placeholder="Optioneel: geef jullie gesprek een herkenbare naam"
+            placeholder="Bijv. 'Het nieuwe schoolplein' of 'Verbouwing kantine'"
           >
         </div>
 
@@ -661,22 +706,26 @@
           <span class="step-number" aria-hidden="true">1</span>
 
           <div>
-            <h2 id="step1-title">Stap 1: Open verkenning</h2>
+            <h2 id="step1-title">
+              Droom even hardop (De 'ja-maar'-politie heeft pauze)
+            </h2>
+
             <p class="step-description">
-              Nog geen kaders. Eerst ruimte voor mogelijkheden.
+              Gooi gekke én slimme ideeën op tafel.
             </p>
           </div>
         </div>
 
         <label class="question" for="opportunities">
-          Welke kans zien we hier voor natuurmeerwaarde
-          (bodem, water, bestuivers, groen) bovenop het hoofddoel?
+          Stel dat alles mag en geld geen rol speelt: welke beestjes,
+          bloemen, bomen of waterplekken zouden hier straks feestvieren
+          als wij klaar zijn?
         </label>
 
         <textarea
           id="opportunities"
           name="opportunities"
-          placeholder="Noteer hier alle open ideeën aan tafel..."
+          placeholder="Typ hier jullie wilde ideeën... Bijv. 'een dak vol wilde bloemen', 'egels onder de heg' of 'weg met die saaie stoeptegels'!"
         ></textarea>
 
         <div
@@ -684,131 +733,157 @@
           class="print-only print-answer"
         ></div>
 
-        <details class="inspiration">
-          <summary>
-            Inspiratie nodig? Bekijk de 4 ecologische praktijkankers
-          </summary>
+        <div class="inspiration-tools no-print">
+          <details class="inspiration">
+            <summary>
+              Spiek bij de 4 slimme natuur-trucs
+            </summary>
 
-          <div class="anchors">
-            <article class="anchor">
-              <svg
-                viewBox="0 0 32 32"
-                fill="none"
-                aria-hidden="true"
-              >
-                <path
-                  d="M4 13H28M4 20C8 16 11 24 16 20S24 16 28 20M4 27C8 23 11 31 16 27S24 23 28 27M16 12V5M16 8L11 4M16 8L21 3"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                  stroke-linecap="round"
-                />
-              </svg>
+            <div class="anchors">
+              <article class="anchor">
+                <svg
+                  viewBox="0 0 32 32"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M4 13H28M4 20C8 16 11 24 16 20S24 16 28 20M4 27C8 23 11 31 16 27S24 23 28 27M16 12V5M16 8L11 4M16 8L21 3"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                  />
+                </svg>
 
-              <h3>De bodem als vertrekpunt nemen</h3>
+                <h3>De bodem als vertrekpunt nemen</h3>
 
-              <p>
-                Bodemleven en waterinfiltratie actief herstellen
-                in plaats van wegdrukken onder verharding.
-              </p>
+                <p>
+                  Bodemleven en waterinfiltratie actief herstellen
+                  in plaats van wegdrukken onder verharding.
+                </p>
 
-              <a
-                href="./projectstart.html?anker=bodem%20als%20vertrekpunt#voorbeelden"
-                data-anchor="bodem als vertrekpunt"
-              >
-                Bekijk praktijkvoorbeelden op het platform →
-              </a>
-            </article>
+                <a
+                  href="./projectstart.html?anker=bodem%20als%20vertrekpunt#voorbeelden"
+                  data-anchor="bodem als vertrekpunt"
+                >
+                  Bekijk praktijkvoorbeelden op het platform →
+                </a>
+              </article>
 
-            <article class="anchor">
-              <svg
-                viewBox="0 0 32 32"
-                fill="none"
-                aria-hidden="true"
-              >
-                <path
-                  d="M5 15H27V28H5ZM5 21H27M12 15V21M21 21V28M16 14V8M16 10C10 10 9 6 9 3C14 3 16 6 16 10ZM16 8C16 3 20 2 24 2C24 6 21 8 16 8Z"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                  stroke-linejoin="round"
-                />
-              </svg>
+              <article class="anchor">
+                <svg
+                  viewBox="0 0 32 32"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M5 15H27V28H5ZM5 21H27M12 15V21M21 21V28M16 14V8M16 10C10 10 9 6 9 3C14 3 16 6 16 10ZM16 8C16 3 20 2 24 2C24 6 21 8 16 8Z"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linejoin="round"
+                  />
+                </svg>
 
-              <h3>Natuurlijke bouwstenen kiezen</h3>
+                <h3>Natuurlijke bouwstenen kiezen</h3>
 
-              <p>
-                Materialen of constructies gebruiken waar planten,
-                insecten of waterleven op kunnen hechten.
-              </p>
+                <p>
+                  Materialen of constructies gebruiken waar planten,
+                  insecten of waterleven op kunnen hechten.
+                </p>
 
-              <a
-                href="./projectstart.html?anker=natuurlijke%20bouwstenen%20%26%20materialen#voorbeelden"
-                data-anchor="natuurlijke bouwstenen & materialen"
-              >
-                Bekijk praktijkvoorbeelden op het platform →
-              </a>
-            </article>
+                <a
+                  href="./projectstart.html?anker=natuurlijke%20bouwstenen%20%26%20materialen#voorbeelden"
+                  data-anchor="natuurlijke bouwstenen & materialen"
+                >
+                  Bekijk praktijkvoorbeelden op het platform →
+                </a>
+              </article>
 
-            <article class="anchor">
-              <svg
-                viewBox="0 0 32 32"
-                fill="none"
-                aria-hidden="true"
-              >
-                <path
-                  d="M3 16L15 5L27 16M7 14V28H24V14M12 28V20H18V28M22 6C24 3 27 3 29 5M24 7C26 5 28 5 30 7"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-              </svg>
+              <article class="anchor">
+                <svg
+                  viewBox="0 0 32 32"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M3 16L15 5L27 16M7 14V28H24V14M12 28V20H18V28M22 6C24 3 27 3 29 5M24 7C26 5 28 5 30 7"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
 
-              <h3>Restruimte benutten als leefgebied</h3>
+                <h3>Restruimte benutten als leefgebied</h3>
 
-              <p>
-                Daken, bermen en overhoeken inrichten als voedsel-
-                en schuilplek voor bestuivers en vogels.
-              </p>
+                <p>
+                  Daken, bermen en overhoeken inrichten als voedsel-
+                  en schuilplek voor bestuivers en vogels.
+                </p>
 
-              <a
-                href="./projectstart.html?anker=restruimte%20%26%20groen%20als%20leefgebied#voorbeelden"
-                data-anchor="restruimte & groen als leefgebied"
-              >
-                Bekijk praktijkvoorbeelden op het platform →
-              </a>
-            </article>
+                <a
+                  href="./projectstart.html?anker=restruimte%20%26%20groen%20als%20leefgebied#voorbeelden"
+                  data-anchor="restruimte & groen als leefgebied"
+                >
+                  Bekijk praktijkvoorbeelden op het platform →
+                </a>
+              </article>
 
-            <article class="anchor">
-              <svg
-                viewBox="0 0 32 32"
-                fill="none"
-                aria-hidden="true"
-              >
-                <path
-                  d="M16 3C13 8 9 12 9 16A7 7 0 0 0 23 16C23 12 19 8 16 3ZM3 26C7 22 11 30 16 26S24 22 29 26"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-              </svg>
+              <article class="anchor">
+                <svg
+                  viewBox="0 0 32 32"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M16 3C13 8 9 12 9 16A7 7 0 0 0 23 16C23 12 19 8 16 3ZM3 26C7 22 11 30 16 26S24 22 29 26"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
 
-              <h3>Water vasthouden in het landschap</h3>
+                <h3>Water vasthouden in het landschap</h3>
 
-              <p>
-                Van waterberging geen technische bak maken, maar
-                een groene, ecologisch rijke oeverzone.
-              </p>
+                <p>
+                  Van waterberging geen technische bak maken, maar
+                  een groene, ecologisch rijke oeverzone.
+                </p>
 
-              <a
-                href="./projectstart.html?anker=water%20vasthouden%20in%20het%20landschap#voorbeelden"
-                data-anchor="water vasthouden in het landschap"
-              >
-                Bekijk praktijkvoorbeelden op het platform →
-              </a>
-            </article>
+                <a
+                  href="./projectstart.html?anker=water%20vasthouden%20in%20het%20landschap#voorbeelden"
+                  data-anchor="water vasthouden in het landschap"
+                >
+                  Bekijk praktijkvoorbeelden op het platform →
+                </a>
+              </article>
+            </div>
+          </details>
+
+          <div class="wild-idea-tools">
+            <button
+              id="wildIdeaButton"
+              class="button secondary"
+              type="button"
+              aria-controls="wildIdeaCard"
+              aria-expanded="false"
+            >
+              🎲 Gooi een wild idee op tafel
+            </button>
+
+            <div
+              id="wildIdeaRegion"
+              role="status"
+              aria-live="polite"
+              aria-atomic="true"
+            >
+              <div id="wildIdeaCard" class="wild-idea-card" hidden>
+                <p class="wild-idea-label">Wat als jullie dit proberen?</p>
+                <p id="wildIdeaText"></p>
+              </div>
+            </div>
           </div>
-        </details>
+        </div>
       </section>
 
       <section class="step" aria-labelledby="step2-title">
@@ -816,22 +891,25 @@
           <span class="step-number" aria-hidden="true">2</span>
 
           <div>
-            <h2 id="step2-title">Stap 2: Onze trots-keuze</h2>
+            <h2 id="step2-title">
+              Waar scheppen we straks over op bij de koffieautomaat?
+            </h2>
+
             <p class="step-description">
-              Kies de natuurwinst waar jullie samen voor willen gaan.
+              Kies één ding uit stap 1 waar jullie echt blij van worden.
             </p>
           </div>
         </div>
 
         <label class="question" for="ambition">
-          Welke concrete natuurwinst willen we realiseren waar we
-          straks als team of initiatiefnemer oprecht trots op zijn?
+          Welk groen idee gaan we écht doen — zodat we er straks langs
+          lopen en denken: 'Kijk, dat hebben wij toch maar mooi geflikt'?
         </label>
 
         <textarea
           id="ambition"
           name="ambition"
-          placeholder="Formuleer jullie gekozen ambitie in 1 of 2 zinnen..."
+          placeholder="Maak de zin af: Wij gaan ervoor zorgen dat..."
         ></textarea>
 
         <div id="printAmbition" class="print-only print-answer"></div>
@@ -842,25 +920,32 @@
           <span class="step-number" aria-hidden="true">3</span>
 
           <div>
-            <h2 id="step3-title">Stap 3: Ruimte houden in het vervolg</h2>
+            <h2 id="step3-title">
+              Wie pakt de schep (of de telefoon)?
+            </h2>
+
             <p class="step-description">
-              Maak de eerstvolgende stap klein en benoem wat nodig is.
+              Maak het meteen concreet vóórdat iedereen weer overgaat
+              tot de orde van de dag.
             </p>
           </div>
         </div>
 
         <p class="question">
-          Wat kunnen wij zelf al doen en wat hebben wij daar nog voor nodig?
+          Hoe zorgen we dat dit geweldige plan niet verdwijnt
+          in een mapje 'ooit nog eens'?
         </p>
 
         <div class="two-columns">
           <div>
-            <label for="actions">Wat wij doen (actie &amp; eigenaar)</label>
+            <label for="actions">
+              Dit regelen wij deze week al (en wie doet het?)
+            </label>
 
             <textarea
               id="actions"
               name="actions"
-              placeholder="Welke eerste actie spreken we af, en wie pakt die op?"
+              placeholder="Bijv. 'Sanne belt de hovenier' of 'Mark checkt of die stenen eruit mogen'..."
             ></textarea>
 
             <div id="printActions" class="print-only print-answer"></div>
@@ -868,13 +953,13 @@
 
           <div>
             <label for="needs">
-              Wat wij nog nodig hebben (kennis / ruimte / mandaat)
+              Hier hebben we nog hulp, geld of toestemming voor nodig
             </label>
 
             <textarea
               id="needs"
               name="needs"
-              placeholder="Welke kennis, ruimte, partners of besluiten helpen ons verder?"
+              placeholder="Bijv. 'een ecoloog die even meekijkt' of 'groen licht van de baas'..."
             ></textarea>
 
             <div id="printNeeds" class="print-only print-answer"></div>
@@ -884,7 +969,7 @@
 
       <div class="actions no-print">
         <button id="copyButton" class="button" type="button">
-          Kopieer startafspraken
+          Kopieer onze afspraken 📋
         </button>
 
         <button id="printButton" class="button secondary" type="button">
@@ -900,22 +985,21 @@
     <p id="actionStatus" role="status" aria-live="polite"></p>
 
     <section id="manualCopy" class="manual-copy no-print" hidden>
-      <h2>Handmatig kopiëren</h2>
+      <h2>Even zelf kopiëren</h2>
 
       <p>
-        Automatisch kopiëren is niet gelukt. Selecteer de tekst hieronder
-        en kopieer deze met Ctrl+C of Cmd+C.
+        De kopieerknop werkte even niet mee. De tekst staat hieronder
+        klaar. Kopieer hem met Ctrl+C of Cmd+C.
       </p>
 
-      <label for="copyText">Jullie startafspraken</label>
+      <label for="copyText">Jullie afspraken</label>
       <textarea id="copyText" readonly></textarea>
     </section>
 
     <p class="privacy">
-      Je notities blijven alleen in jouw eigen browser staan en worden
-      niet openbaar gepubliceerd.
-      Ze blijven bewaard totdat je ze wist of je browsergegevens verwijdert.
-      Gebruik op een gedeelde computer na afloop ‘Velden wissen’.
+      Je ideeën worden in deze browser op dit apparaat bewaard,
+      niet openbaar op de website. Gebruik je een gedeeld apparaat?
+      Wis je notities na afloop.
     </p>
 
     <p id="storageStatus" role="status" aria-live="polite"></p>
@@ -944,7 +1028,7 @@
   </main>
 
   <footer>
-    Natuur in je Werk · Gespreksstarter, geen openbaar aanmeldformulier
+    Natuur in je Werk · Een hulpje voor jullie gesprek, geen aanmeldformulier
   </footer>
 
   <script>
@@ -977,8 +1061,22 @@
       ]
     ]);
 
+    const WILD_IDEAS = [
+      "Vervang de saaiste 10 stoeptegels bij de ingang door een mini-jungle voor wilde bijen.",
+      "Kan die regenpijp uitkomen in een groen regenhoekje? Teken eens waar het water heen zou mogen, zonder natte voeten binnen.",
+      "Geef vleermuizen een eigen logeeradres. Vraag iemand met verstand van vleermuizen welke kast en plek passen.",
+      "Laat een hoekje van het gras lekker wild groeien. Zet er een bordje bij: 'Hier heeft de grasmaaier vakantie'.",
+      "Maak van snoeitakken een rustig schuilhoekje. Werknaam: de egelvilla. Geen deurbel nodig.",
+      "Zet een regenton op jullie wensenlijst. Dan krijgen de planten straks een rondje van het dak.",
+      "Zoek de saaiste muur en droom er een groene jas omheen. Welke klimplant zou hier de show mogen stelen?",
+      "Teken jullie ideale groene lunchplek. Meer schaduw, bloemen naast de boterham en misschien een vogel als vaste gast."
+    ];
+
     const $ = selector => document.querySelector(selector);
+
     let exampleRequest = 0;
+    let ideaPool = [];
+    let lastIdea = null;
 
     function localDate() {
       const now = new Date();
@@ -1019,8 +1117,8 @@
         return true;
       } catch {
         storageMessage(
-          "Lokaal bewaren is niet beschikbaar. " +
-          "Kopieer je startafspraken vóór je deze pagina sluit of vernieuwt.",
+          "Bewaren lukt hier even niet. " +
+          "Kopieer jullie afspraken voordat je deze pagina sluit of vernieuwt.",
           true
         );
 
@@ -1057,7 +1155,7 @@
           }
         }
 
-        storageMessage("Eerder bewaarde notities zijn teruggezet.");
+        storageMessage("Daar zijn ze weer: jullie eerder bewaarde ideeën.");
       } catch {
         storageMessage(
           "Eerdere notities konden niet worden gelezen. " +
@@ -1082,31 +1180,35 @@
       const answer = value => value.trim() || "Nog niet ingevuld";
 
       return [
-        "PROJECTSTART: KANSEN VOOR NATUURMEERWAARDE",
+        "5 MINUTEN VOOR DE NATUUR",
+        "(vóórdat de rekenmachine op tafel komt)",
         "Natuur in je Werk",
         "",
         "Project- of werknaam: " + answer(values.projectName),
         "Datum: " + formatDate(values.projectDate),
         "",
-        "STAP 1 — OPEN VERKENNING",
-        "Welke kans zien we hier voor natuurmeerwaarde " +
-        "(bodem, water, bestuivers, groen) bovenop het hoofddoel?",
+        "1 — DROOM EVEN HARDOP",
+        "(De 'ja-maar'-politie heeft pauze)",
+        "Stel dat alles mag en geld geen rol speelt: welke beestjes, " +
+        "bloemen, bomen of waterplekken zouden hier straks feestvieren " +
+        "als wij klaar zijn?",
         "",
         answer(values.opportunities),
         "",
-        "STAP 2 — ONZE TROTS-KEUZE",
-        "Welke concrete natuurwinst willen we realiseren waar we " +
-        "straks als team of initiatiefnemer oprecht trots op zijn?",
+        "2 — WAAR SCHEPPEN WE STRAKS OVER OP BIJ DE KOFFIEAUTOMAAT?",
+        "Welk groen idee gaan we écht doen — zodat we er straks langs " +
+        "lopen en denken: 'Kijk, dat hebben wij toch maar mooi geflikt'?",
         "",
         answer(values.ambition),
         "",
-        "STAP 3 — RUIMTE HOUDEN IN HET VERVOLG",
-        "Wat kunnen wij zelf al doen en wat hebben wij daar nog voor nodig?",
+        "3 — WIE PAKT DE SCHEP (OF DE TELEFOON)?",
+        "Hoe zorgen we dat dit geweldige plan niet verdwijnt " +
+        "in een mapje 'ooit nog eens'?",
         "",
-        "Wat wij doen (actie & eigenaar):",
+        "Dit regelen wij deze week al (en wie doet het?):",
         answer(values.actions),
         "",
-        "Wat wij nog nodig hebben (kennis / ruimte / mandaat):",
+        "Hier hebben we nog hulp, geld of toestemming voor nodig:",
         answer(values.needs)
       ].join("\n");
     }
@@ -1132,6 +1234,50 @@
       }
     }
 
+    function refillIdeaPool() {
+      ideaPool = WILD_IDEAS.map((idea, index) => index);
+
+      for (let index = ideaPool.length - 1; index > 0; index--) {
+        const randomIndex = Math.floor(Math.random() * (index + 1));
+
+        [ideaPool[index], ideaPool[randomIndex]] =
+          [ideaPool[randomIndex], ideaPool[index]];
+      }
+
+      if (
+        ideaPool.length > 1 &&
+        ideaPool[ideaPool.length - 1] === lastIdea
+      ) {
+        const lastIndex = ideaPool.length - 1;
+
+        [ideaPool[0], ideaPool[lastIndex]] =
+          [ideaPool[lastIndex], ideaPool[0]];
+      }
+    }
+
+    function showWildIdea() {
+      if (ideaPool.length === 0) {
+        refillIdeaPool();
+      }
+
+      const index = ideaPool.pop();
+
+      lastIdea = index;
+
+      $("#wildIdeaText").textContent = WILD_IDEAS[index];
+      $("#wildIdeaCard").hidden = false;
+
+      $("#wildIdeaButton").setAttribute(
+        "aria-expanded",
+        "true"
+      );
+    }
+
+    $("#wildIdeaButton").addEventListener(
+      "click",
+      showWildIdea
+    );
+
     $("#startForm").addEventListener("submit", event => {
       event.preventDefault();
     });
@@ -1156,7 +1302,9 @@
 
         $("#manualCopy").hidden = true;
         $("#actionStatus").textContent =
-          "Gekopieerd! Plak dit direct in je projectplan, e-mail of notulen.";
+          "🎉 Hoppa, gekopieerd! Plak dit meteen in de notulen of " +
+          "groepsapp — vóórdat iemand zegt " +
+          "'dat zetten we wel op de parkeerlijst'.";
       } catch {
         $("#copyText").value = text;
         $("#manualCopy").hidden = false;
@@ -1165,8 +1313,8 @@
         $("#copyText").select();
 
         $("#actionStatus").textContent =
-          "Automatisch kopiëren lukte niet. " +
-          "De tekst hieronder staat klaar om handmatig te kopiëren.";
+          "De kopieerknop werkte even niet mee. " +
+          "Hieronder staat alles klaar om zelf te kopiëren.";
       }
     });
 
@@ -1191,6 +1339,17 @@
       $("#manualCopy").hidden = true;
       $("#copyText").value = "";
 
+      $("#wildIdeaCard").hidden = true;
+      $("#wildIdeaText").textContent = "";
+
+      $("#wildIdeaButton").setAttribute(
+        "aria-expanded",
+        "false"
+      );
+
+      ideaPool = [];
+      lastIdea = null;
+
       try {
         localStorage.removeItem(STORAGE_KEY);
         storageMessage("De lokaal bewaarde notities zijn gewist.");
@@ -1204,7 +1363,9 @@
 
       preparePrint();
 
-      $("#actionStatus").textContent = "De velden zijn gewist.";
+      $("#actionStatus").textContent =
+        "Alles leeg. Klaar voor een nieuw rondje ideeën.";
+
       $("#projectName").focus();
     });
 
