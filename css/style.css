@@ -3176,7 +3176,7 @@ progress::-moz-progress-bar {
   }
 
   .button-secondary:hover {
-    background: #d8f2e7;
+    background: #e6efc4;
     color: var(--color-navy);
   }
 }
