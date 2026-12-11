@@ -2745,32 +2745,38 @@ progress::-moz-progress-bar {
    ========================================================== */
 
 :root {
-  /* Vast basispalet */
+  /* Donkerblauw: vaste basis */
   --color-navy: #1b324b;
   --color-navy-hover: #294762;
 
-  --color-background: #f7f5f0;
+  /* Frisse, lichte basis */
+  --color-background: #fafcfa;
   --color-surface: #ffffff;
 
   --color-text: #1b324b;
-  --color-muted: #59666b;
-  --color-border: #d3ddd6;
+  --color-muted: #52666b;
+  --color-border: #d3e6df;
 
   /* Primaire acties */
   --color-brand: #1b324b;
   --color-brand-hover: #294762;
 
-  /* Saliegroen met een lichte ondersteunende tint */
-  --color-sage: #9eb3a2;
-  --color-sage-light: #ebf1ec;
-  --color-sage-hover: #8fa695;
+  /*
+   * De bestaande variabelenamen blijven behouden,
+   * maar krijgen frisse mintkleuren in plaats van grijs salie.
+   */
+  --color-sage: #a8e6cf;
+  --color-sage-light: #edf9f4;
+  --color-sage-hover: #8ddbbf;
 
-  --color-soft-green: #ebf1ec;
+  --color-soft-green: #edf9f4;
   --color-soft-green-dark: #1b324b;
 
-  /* Bestaande lime-klassen gebruiken voortaan saliegroen */
-  --color-lime: #9eb3a2;
-  --color-lime-hover: #8fa695;
+  --color-lime: #a8e6cf;
+  --color-lime-hover: #8ddbbf;
+
+  /* Eén extra accent binnen dezelfde kleurfamilie */
+  --color-accent: #36b6a0;
 
   --shadow-small: 0 2px 8px rgb(27 50 75 / 4%);
   --shadow-medium: 0 8px 24px rgb(27 50 75 / 8%);
@@ -3155,5 +3161,24 @@ progress::-moz-progress-bar {
     margin-top: 44px;
   }
 }
+/* Frisse accenten binnen hetzelfde mint-turquoisepalet */
 
+@media screen {
+  #view-home .home-video-content .home-eyebrow {
+    border-left-color: var(--color-accent);
+  }
+
+  #view-home .home-how .step-card {
+    border-top-color: var(--color-accent);
+  }
+
+  .pride-block {
+    border-left-color: var(--color-accent);
+  }
+
+  .button-secondary:hover {
+    background: #d8f2e7;
+    color: var(--color-navy);
+  }
+}
 /* EINDE STIJLCORRECTIE */
