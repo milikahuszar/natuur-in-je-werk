@@ -17,8 +17,9 @@
   <style>
     :root {
       --navy: #1b324b;
-      --sage: #9eb3a2;
-      --sage-light: #ebf1ec;
+      --sage: #d8ec78;
+      --sage-hover: #c9df62;
+      --sage-light: #f2f7df;
       --background: #f7f5f0;
       --white: #ffffff;
       --text: #263b32;
@@ -129,7 +130,7 @@
       display: inline-block;
       margin-bottom: 12px;
       padding: 5px 12px;
-      background: var(--sage-light);
+      background: var(--sage);
       border-radius: 30px;
       color: var(--navy);
       font-size: 13px;
@@ -181,9 +182,10 @@
       gap: 20px;
       margin: 28px 0;
       padding: 22px;
-      background: var(--sage-light);
-      border: 1px solid var(--border);
+      background: var(--sage);
+      border: 1px solid var(--sage);
       border-radius: 14px;
+      color: var(--navy);
     }
 
     label {
@@ -290,9 +292,10 @@
     .wild-idea-card {
       margin-top: 14px;
       padding: 18px;
-      border: 1px solid var(--border);
+      border: 1px solid var(--sage);
       border-radius: 12px;
-      background: var(--sage-light);
+      background: var(--sage);
+      color: var(--navy);
     }
 
     .wild-idea-label {
@@ -315,8 +318,8 @@
 
     .anchor {
       padding: 20px;
-      background: #f3f6f1;
-      border: 1px solid #e0e8dc;
+      background: var(--sage-light);
+      border: 1px solid var(--border);
       border-radius: 12px;
     }
 
@@ -373,8 +376,14 @@
     }
 
     .button.secondary {
-      background: var(--sage-light);
-      border-color: #b7c8b9;
+      background: var(--sage);
+      border-color: var(--sage);
+      color: var(--navy);
+    }
+
+    .button.secondary:hover {
+      background: var(--sage-hover);
+      border-color: var(--sage-hover);
       color: var(--navy);
     }
 
