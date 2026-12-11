@@ -1229,4 +1229,132 @@ export function renderSubmit() {
         "Verwijderen",
         "link-button"
       );
+      deleteButton.addEventListener("click", () => {
+        if (
+          !confirm(
+            "Dit opgeslagen lokale projectconcept verwijderen?"
+          )
+        ) {
+          return;
+        }
 
+        try {
+          writeDrafts(
+            readDrafts().filter(
+              item => item.id !== draft.id
+            )
+          );
+
+          if (activeDraftId === draft.id) {
+            activeDraftId = null;
+            dirty = true;
+          }
+
+          renderDraftList();
+
+          showMessage(
+            "Het opgeslagen projectconcept is verwijderd. " +
+            "Eventuele invoer in het formulier is blijven staan."
+          );
+        } catch {
+          showMessage(
+            "Het projectconcept kon niet worden verwijderd.",
+            true
+          );
+        }
+      });
+
+      buttons.append(
+        openButton,
+        exportSavedButton,
+        deleteButton
+      );
+
+      row.append(name, buttons);
+      draftList.append(row);
+    });
+  }
+
+  /*
+   * Browsergegevens uit eerdere versies blijven exporteerbaar.
+   */
+  const legacyPanel = createElement("aside", "notice");
+
+  legacyPanel.append(
+    createElement(
+      "h2",
+      "",
+      "Gegevens uit een eerdere versie"
+    ),
+    createElement(
+      "p",
+      "",
+      "Heb je eerder lokaal projecten opgeslagen? " +
+      "Met deze knop kun je controleren of oude opslag aanwezig is " +
+      "en daarvan een reservekopie exporteren."
+    )
+  );
+
+  const legacyButton = createButton(
+    "Exporteer oude browsergegevens"
+  );
+
+  legacyButton.addEventListener("click", () => {
+    try {
+      const oldData = {};
+
+      [
+        "natuur_projects",
+        "natuur_concepten_v2"
+      ].forEach(key => {
+        const raw = localStorage.getItem(key);
+
+        if (raw !== null) {
+          try {
+            oldData[key] = JSON.parse(raw);
+          } catch {
+            oldData[key] = raw;
+          }
+        }
+      });
+
+      if (Object.keys(oldData).length === 0) {
+        showMessage(
+          "In deze browser zijn geen gegevens van die eerdere versies gevonden."
+        );
+
+        return;
+      }
+
+      downloadJson(
+        oldData,
+        `natuur-oude-browsergegevens-${Date.now()}.json`
+      );
+
+      showMessage(
+        "De reservekopie van oude browsergegevens is aangemaakt. " +
+        "De oorspronkelijke opslag is niet gewijzigd."
+      );
+    } catch {
+      showMessage(
+        "De oude browsergegevens konden niet worden gelezen.",
+        true
+      );
+    }
+  });
+
+  legacyPanel.append(legacyButton);
+
+  container.replaceChildren(
+    header,
+    notice,
+    form,
+    draftPanel,
+    legacyPanel
+  );
+
+  renderDraftList();
+  showStep(0, false);
+
+  container.dataset.initialized = "true";
+}
