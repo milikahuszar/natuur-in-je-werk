@@ -1,40 +1,60 @@
 /*
  * NATUUR IN JE WERK — PROJECT INDIENEN
  *
- * Voor het beschrijven van lopende en afgeronde projecten.
- * Dit formulier staat los van de pagina Projectstart.
+ * Drie formulierstappen met:
+ * - automatische lokale opslag van de projectbeschrijving;
+ * - behoud van bestaande opgeslagen concepten;
+ * - JSON-export;
+ * - contactgegevens en publicatietoestemming;
+ * - verzending via een configureerbaar ontvangstpunt;
+ * - een configureerbare e-mailfallback.
  *
- * Gebruikt:
- * - ./data.js
- * - De gedeelde vormgeving uit css/style.css
+ * Contactgegevens worden niet in lokale concepten opgeslagen.
+ * Ze blijven tijdens deze paginasessie in het formulier staan.
  *
- * Gestart vanuit app.js met:
- * renderSubmit()
+ * Centrale verzending werkt pas nadat submissionEndpoint is
+ * ingesteld én het bijbehorende ontvangstpunt is geïmplementeerd.
  *
- * Deze versie:
- * - bouwt een formulier met drie blokken;
- * - bewaart concepten lokaal in deze browser;
- * - kan concepten exporteren als JSON;
- * - kan opgeslagen lokale concepten opnieuw openen;
- * - verstuurt en publiceert niets;
- * - verwerkt geen bestanden of privécontactgegevens.
+ * Verwacht antwoord van dat ontvangstpunt:
+ * {
+ *   "received": true,
+ *   "submissionId": "een-uniek-ontvangstnummer"
+ * }
+ *
+ * Geef dit antwoord pas nadat de inzending duurzaam en privé
+ * is opgeslagen in de beheer-wachtrij.
  */
 
 import {
+  SITE_CONFIG,
   PRAKTIJKANKERS,
   OMGEVINGSTYPEN,
   ORGANISATIETYPEN
 } from "./data.js";
 
 
-/*
- * De bestaande opslagsleutel blijft behouden,
- * zodat eerder opgeslagen concepten beschikbaar blijven.
- */
 const STORAGE_KEY = "natuur_concepten_v3";
+const WORKING_KEY = "natuur_project_invoer_v1";
 
 const MAX_DRAFTS = 30;
 const MAX_TEXT_LENGTH = 10000;
+
+/*
+ * Deze waarden kunnen aan SITE_CONFIG in data.js worden toegevoegd.
+ * Geen wachtwoorden of geheime sleutels in de browsercode plaatsen.
+ */
+const SUBMISSION_CONFIG = {
+  endpoint:
+    typeof SITE_CONFIG.submissionEndpoint === "string"
+      ? SITE_CONFIG.submissionEndpoint.trim()
+      : "",
+
+  adminEmail:
+    typeof SITE_CONFIG.adminEmail === "string"
+      ? SITE_CONFIG.adminEmail.trim()
+      : ""
+};
+
 
 const PROJECT_PHASES = [
   "in uitvoering",
@@ -42,10 +62,6 @@ const PROJECT_PHASES = [
   "doorlopend"
 ];
 
-/*
- * Oude fasewaarden blijven leesbaar en exporteerbaar.
- * Ze worden niet aangeboden voor nieuwe projecten.
- */
 const LEGACY_PROJECT_PHASES = [
   "idee",
   "in voorbereiding"
@@ -54,17 +70,12 @@ const LEGACY_PROJECT_PHASES = [
 let activeDraftId = null;
 
 
-/*
- * De veldsleutels blijven gelijk aan de vorige versie,
- * zodat bestaande conceptgegevens behouden blijven.
- */
 const FORM_STEPS = [
   {
-    title: "Projectgegevens",
+    title: "1. Waar gaat het over?",
 
     description:
-      "Beschrijf het project dat jullie uitvoeren of hebben afgerond. " +
-      "Alleen de projecttitel is verplicht om een lokaal concept op te slaan.",
+      "Vertel kort wie jullie zijn en waar het gebeurde.",
 
     fields: [
       {
@@ -72,27 +83,32 @@ const FORM_STEPS = [
         label: "Projecttitel",
         type: "text",
         required: true,
-        placeholder: "Hoe heet jullie project?",
+        placeholder:
+          "Geef jullie project een pakkende naam " +
+          "(bijv. 'Bijenparadijs op het dak')",
         maxLength: 250
       },
       {
         key: "organisatie",
         label: "Organisatienaam of initiatief",
         type: "text",
-        placeholder: "Welke organisatie of welk initiatief voert het project uit?",
+        placeholder:
+          "Hoe heet jullie organisatie of initiatief?",
         maxLength: 250
       },
       {
         key: "typeOrganisatie",
         label: "Type organisatie of initiatief",
         type: "select",
-        options: ORGANISATIETYPEN
+        options: ORGANISATIETYPEN,
+        help:
+          "Kies wat het beste bij jullie past."
       },
       {
         key: "locatie",
         label: "Locatie",
         type: "text",
-        placeholder: "Plaats of regio",
+        placeholder: "In welke plaats of regio gebeurde het?",
         maxLength: 250
       },
       {
@@ -101,31 +117,32 @@ const FORM_STEPS = [
         type: "select",
         options: PROJECT_PHASES,
         help:
-          "Dit formulier is bedoeld voor lopende en afgeronde projecten. " +
-          "Kies ‘doorlopend’ als de uitvoering structureel doorgaat."
+          "Zijn jullie bezig, al klaar of gaat het werk steeds door? " +
+          "Kies wat nu het beste past."
       },
       {
         key: "thema",
         label: "Thema",
         type: "text",
-        placeholder: "Bijvoorbeeld vergroening, water of natuurinclusief bouwen",
+        placeholder:
+          "Bijvoorbeeld vergroening, water of natuurinclusief bouwen",
         maxLength: 250
       },
       {
         key: "samenvatting",
-        label: "Korte samenvatting van het project",
+        label:
+          "Vertel in gewone mensentaal: wat hebben jullie gedaan?",
         type: "textarea",
         placeholder:
-          "Wat doen jullie of hebben jullie gedaan, en waarom is dit een " +
-          "interessant praktijkvoorbeeld?"
+          "Leg het uit alsof je het aan de buurvrouw vertelt..."
       },
       {
         key: "aanleiding",
-        label: "Aanleiding en beginsituatie",
+        label:
+          "Hoe zag het er eerst uit (en waarom moest dat anders)?",
         type: "textarea",
         placeholder:
-          "Wat was de situatie vóór het project? " +
-          "Welke vraag, kans of welk probleem was de aanleiding?"
+          "Bijv. 'Een saaie grijze parkeerplaats waar niemand blij van werd'"
       },
       {
         key: "omgevingen",
@@ -133,18 +150,16 @@ const FORM_STEPS = [
         type: "checkboxes",
         options: OMGEVINGSTYPEN,
         help:
-          "Selecteer de omgevingen waarin het project wordt of is uitgevoerd. " +
-          "Je kunt meerdere opties kiezen."
+          "Waar gebeurde het? Vink gerust meer dan één plek aan."
       }
     ]
   },
 
   {
-    title: "Aanpak en natuurmeerwaarde",
+    title: "2. Hoe hebben jullie het geflikt?",
 
     description:
-      "Beschrijf de maatregelen die jullie uitvoeren of hebben uitgevoerd, " +
-      "hun bijdrage aan natuur en biodiversiteit en de praktische uitvoering.",
+      "De slimme trucs, de kosten en hoe jullie het voor elkaar kregen.",
 
     fields: [
       {
@@ -153,164 +168,174 @@ const FORM_STEPS = [
         type: "checkboxes",
         options: PRAKTIJKANKERS,
         help:
-          "Welke praktijkankers passen bij de maatregelen in jullie project? " +
-          "Deze keuzes beschrijven het project; het is geen startoefening. " +
-          "Je kunt meerdere opties kiezen."
+          "Welke natuur-trucs passen bij jullie project? " +
+          "Je mag er meer dan één kiezen."
       },
       {
         key: "aanpak",
-        label: "Uitgevoerde of lopende maatregelen en natuurmeerwaarde",
+        label:
+          "Wat hebben jullie precies veranderd voor de natuur?",
         type: "textarea",
         placeholder:
-          "Welke maatregelen nemen jullie of hebben jullie genomen? " +
-          "Leg uit hoe deze bijdragen aan bijvoorbeeld bodemleven, water, " +
-          "planten, bestuivers of andere dieren."
+          "Tegels eruit, bloemen erin? Een groene oever gemaakt? " +
+          "Vertel wat jullie hebben aangepakt en voor wie."
       },
       {
         key: "startdrempelEnSchaal",
-        label: "Omvang en benodigde inzet",
+        label:
+          "Hoe groot was het en hoeveel werk kostte het?",
         type: "text",
+        placeholder:
+          "Bijv. 'Een strook van 20 meter, met zes collega's in één middag'",
         help:
-          "Beschrijf de schaal van het project en welke inzet " +
-          "nodig was of is om het uit te voeren.",
+          "Klein hoekje of heel terrein? " +
+          "Vertel ook hoeveel handen en tijd er nodig waren.",
         maxLength: 500
       },
       {
         key: "doorlooptijd",
         label: "Uitvoeringsperiode of doorlooptijd",
         type: "text",
-        placeholder: "Bijvoorbeeld: maart–oktober 2025, of sinds 2024 doorlopend",
+        placeholder:
+          "Bijv. 'Twee zaterdagen' of 'Sinds het voorjaar, steeds een stukje'",
         maxLength: 250
       },
       {
         key: "budgetcategorie",
-        label: "Budgetcategorie of kostenindicatie",
+        label: "Wat kostte het ongeveer?",
         type: "text",
-        placeholder: "Een globale indicatie is voldoende",
+        placeholder:
+          "Een grove schatting is helemaal prima, bijv. 'minder dan €500'",
         maxLength: 250
       },
       {
         key: "benodigdeKennisMaterialenEnPartners",
-        label: "Ingezette kennis, materialen en partners",
+        label:
+          "Wie hielpen er mee en welke spullen gebruikten jullie?",
         type: "textarea",
         placeholder:
-          "Welke deskundigheid, materialen en samenwerkingspartners " +
-          "zijn of waren betrokken? Noem geen privécontactgegevens."
+          "Bijv. collega's, een hovenier, advies van een ecoloog " +
+          "en planten van de buurtkweker. Geen privécontactgegevens hier."
       },
       {
         key: "regelsSubsidieOfKader",
-        label: "Vergunningen, regels, subsidies of andere kaders",
+        label:
+          "Moesten jullie nog langs de gemeente of een potje geld regelen?",
         type: "textarea",
         placeholder:
-          "Welke voorwaarden, toestemmingen of financieringsregelingen " +
-          "spelen of speelden een rol?"
+          "Welke toestemming, regels of subsidie kwamen jullie tegen? " +
+          "Was niets nodig? Dat mag je ook opschrijven."
       },
       {
         key: "randvoorwaarden",
         label: "Randvoorwaarden en beheer",
         type: "textarea",
         placeholder:
-          "Wat is nodig voor een goede uitvoering en blijvend resultaat? " +
-          "Denk aan ruimte, draagvlak, onderhoud en beheer."
+          "Wat moet geregeld zijn om het te laten slagen? " +
+          "Denk aan ruimte, hulp van anderen en iemand die het onderhoud doet."
       },
       {
         key: "stap1",
         label: "Uitvoeringsstap 1: voorbereiding",
         type: "textarea",
+        help:
+          "Voorbereiding: Wat deden jullie als eerste?",
         placeholder:
-          "Hoe hebben jullie de uitvoering voorbereid? " +
-          "Beschrijf wat daadwerkelijk is gedaan."
+          "Waar begon het mee? Een plan tekenen, toestemming vragen " +
+          "of samen de plek bekijken?"
       },
       {
         key: "stap2",
         label: "Uitvoeringsstap 2: realisatie",
         type: "textarea",
+        help:
+          "Aan de slag: Hoe ging het uitvoeren zelf?",
         placeholder:
-          "Hoe zijn de maatregelen uitgevoerd, of hoe verloopt " +
-          "de uitvoering op dit moment?"
+          "Wie deed wat en hoe pakten jullie het aan?"
       },
       {
         key: "stap3",
         label: "Uitvoeringsstap 3: beheer en vervolg",
         type: "textarea",
+        help:
+          "Blijvend groen: Wie zorgt dat het mooi blijft?",
         placeholder:
-          "Hoe organiseren jullie beheer, onderhoud en het vervolg? " +
-          "Geef aan wat al geregeld is en wat nog moet gebeuren."
+          "Wie geeft water, maait of houdt een oogje in het zeil? " +
+          "Wat is al geregeld en wat moet nog?"
       }
     ]
   },
 
   {
-    title: "Resultaten en ervaringen",
+    title: "3. Het resultaat & jullie eerlijke tips",
 
     description:
-      "Deel wat het project tot nu toe heeft opgeleverd en wat anderen " +
-      "ervan kunnen leren. Bij een lopend project zijn definitieve " +
-      "resultaten niet nodig. Houd verwachtingen en vastgestelde " +
-      "resultaten duidelijk uit elkaar.",
+      "Waar zijn jullie trots op — en wat ging er stiekem mis?",
 
     fields: [
       {
         key: "beoogdeResultaten",
         label: "Doelen van het project",
         type: "textarea",
-        help: "Wat wil of wilde het project bereiken?",
+        help:
+          "Wat hoopten jullie voor de natuur te bereiken?",
         placeholder:
-          "Beschrijf de beoogde natuurwinst en eventuele andere doelen."
+          "Bijv. meer bloemen voor bijen of een plek waar regenwater kan zakken."
       },
       {
         key: "gemetenResultaten",
-        label: "Resultaten tot nu toe",
+        label:
+          "Wat zie je nu al gebeuren? " +
+          "(Meer bloemen, insecten, blije collega's?)",
         type: "textarea",
         help:
-          "Wat is daadwerkelijk waargenomen of gemeten? " +
-          "Vermeld het ook als er nog geen resultaten beschikbaar zijn.",
+          "Vertel wat je echt hebt gezien of geteld. " +
+          "Nog te vroeg om iets te zien? Schrijf dat gerust op.",
         placeholder:
-          "Beschrijf concrete resultaten en maak onderscheid tussen " +
-          "een eigen observatie en een meting."
+          "Wat is er veranderd? Zet erbij of je het zelf zag " +
+          "of met een telling hebt bijgehouden."
       },
       {
         key: "onderbouwingOfMeetmethode",
-        label: "Onderbouwing en meetmethode",
+        label: "Hoe weten jullie dat het werkt?",
         type: "textarea",
         help:
-          "Hoe zijn de resultaten vastgesteld? " +
-          "Noem de meetperiode, eventuele bronnen en beperkingen.",
+          "Wanneer hebben jullie gekeken of geteld? " +
+          "En wat weten jullie nog niet zeker?",
         placeholder:
-          "Bijvoorbeeld een telling, monitoring, onderzoek of " +
-          "praktijkwaarneming. Nog niet onderzocht? Vermeld dat dan."
+          "Gewoon goed kijken en tellen telt ook!"
       },
       {
         key: "trots",
-        label: "Waar zijn jullie het meest trots op?",
+        label:
+          "Waar scheppen jullie over op bij de koffieautomaat? 🏆",
         type: "textarea",
         placeholder:
-          "Welk onderdeel, welke samenwerking of welk resultaat " +
-          "springt er voor jullie uit?"
+          "Dat ene moment waarop jullie dachten: kijk, daar doen we het voor!"
       },
       {
         key: "watWerkteGoed",
-        label: "Wat werkt of werkte goed?",
+        label: "Wat was jullie beste zet?",
         type: "textarea",
         placeholder:
-          "Welke keuzes of omstandigheden helpen of hielpen " +
-          "bij het realiseren van het project?"
+          "Welke keuze, hulp of slimme truc maakte echt verschil?"
       },
       {
         key: "watWerkteNietOfAnders",
-        label: "Wat zijn de knelpunten of leerpunten?",
+        label:
+          "De eerlijke biecht: wat ging er mis of doe je volgende keer anders? 😅",
         type: "textarea",
         placeholder:
-          "Wat loopt of liep anders dan verwacht? " +
-          "Wat zouden jullie een volgende keer anders doen?"
+          "Niet alles hoeft in één keer goed te gaan. " +
+          "Juist van jullie omwegen kunnen anderen leren."
       },
       {
         key: "geschikteSituatie",
-        label: "Wat kunnen anderen hiervan overnemen?",
+        label:
+          "Gouden tip voor mensen die dit willen nadoen",
         type: "textarea",
         placeholder:
-          "Voor welke andere locaties of organisaties is deze aanpak " +
-          "bruikbaar, en waar moeten zij rekening mee houden?"
+          "Wat moeten anderen vooral doen, laten of vooraf regelen?"
       },
       {
         key: "projectwebsite",
@@ -319,8 +344,8 @@ const FORM_STEPS = [
         placeholder: "https://",
         maxLength: 2000,
         help:
-          "Gebruik alleen een openbaar webadres, " +
-          "geen besloten deel- of inloglink."
+          "Een openbare link is welkom. " +
+          "Laat besloten documenten en inloglinks achterwege."
       }
     ]
   }
@@ -330,9 +355,6 @@ const FORM_STEPS = [
 const ALL_FIELDS = FORM_STEPS.flatMap(step => step.fields);
 
 
-/*
- * Ingevoerde tekst wordt als tekst toegevoegd, niet als HTML.
- */
 function createElement(tag, className = "", text = "") {
   const element = document.createElement(tag);
 
@@ -351,7 +373,6 @@ function createElement(tag, className = "", text = "") {
 function createButton(text, className = "button button-outline") {
   const button = createElement("button", className, text);
   button.type = "button";
-
   return button;
 }
 
@@ -367,10 +388,6 @@ function createEmptyValues() {
 }
 
 
-/*
- * Alleen bekende velden overnemen.
- * Oudere projectfasen blijven bewaard voor bestaande concepten.
- */
 function normalizeValues(input) {
   const values = createEmptyValues();
 
@@ -417,16 +434,12 @@ function normalizeValues(input) {
 function readDrafts() {
   const raw = localStorage.getItem(STORAGE_KEY);
 
-  if (!raw) {
-    return [];
-  }
+  if (!raw) return [];
 
   const parsed = JSON.parse(raw);
 
   if (!Array.isArray(parsed)) {
-    throw new Error(
-      "De opgeslagen concepten hebben een onjuist formaat."
-    );
+    throw new Error("De opgeslagen concepten hebben een onjuist formaat.");
   }
 
   return parsed
@@ -478,9 +491,6 @@ function downloadJson(value, filename) {
 }
 
 
-/*
- * Een export blijft een concept, geen publicatieopdracht.
- */
 function exportConcept(values) {
   downloadJson(
     {
@@ -494,12 +504,6 @@ function exportConcept(values) {
 }
 
 
-/*
- * Publieke functie voor app.js.
- *
- * Een eenmaal opgebouwd formulier blijft staan,
- * zodat interne navigatie de invoer niet wist.
- */
 export function renderSubmit() {
   const container = document.getElementById("view-submit");
 
@@ -509,17 +513,30 @@ export function renderSubmit() {
     );
   }
 
-  if (container.dataset.initialized === "true") {
-    return;
-  }
+  if (container.dataset.initialized === "true") return;
 
   let currentStep = 0;
   let dirty = false;
+  let sending = false;
+  let completed = false;
+  let autoSaveTimer = null;
+
+  /*
+   * Dezelfde poging houdt hetzelfde nummer bij opnieuw proberen.
+   * Het ontvangstpunt moet dit nummer gebruiken om dubbele
+   * inzendingen bij een herhaalde aanvraag te voorkomen.
+   */
+  let attemptId = null;
+  let attemptFingerprint = "";
 
   const controls = new Map();
 
   const header = createElement("header", "page-header");
-  const title = createElement("h1", "", "Dien jouw project in");
+  const title = createElement(
+    "h1",
+    "",
+    "Deel jouw groene succes! 🌱"
+  );
 
   title.id = "submit-title";
 
@@ -528,48 +545,22 @@ export function renderSubmit() {
     createElement(
       "p",
       "",
-      "Werk je aan een project dat bijdraagt aan natuur en biodiversiteit, " +
-      "of is je project al afgerond? Deel jullie aanpak, ervaringen en " +
-      "resultaten als praktijkvoorbeeld voor anderen."
-    ),
-    createElement(
-      "p",
-      "text-muted",
-      "Beschrijf je project in drie blokken. " +
-      "Je kunt tussendoor een lokaal concept opslaan en later verdergaan."
+      "Hebben jullie iets moois gemaakt voor bijen, vogels, bodem of water? " +
+      "Vertel in 3 simpele stappen hoe jullie het hebben aangepakt. " +
+      "Ook kleine projecten — of dingen die bijna mislukten — zijn goud waard!"
     )
   );
 
   container.setAttribute("aria-labelledby", title.id);
 
-  const notice = createElement("aside", "notice");
+  const notice = createElement("aside", "notice submit-tip");
 
   notice.append(
     createElement(
-      "h2",
-      "",
-      "Verzending is nog niet aangesloten"
-    ),
-    createElement(
       "p",
       "",
-      "Je kunt de projectbeschrijving alvast invullen, lokaal opslaan " +
-      "en exporteren. Je project wordt in deze versie nog niet naar " +
-      "de redactie verzonden en niet gepubliceerd."
-    ),
-    createElement(
-      "p",
-      "",
-      "Opgeslagen concepten staan alleen in deze browser. " +
-      "Wissen van browsergegevens kan je concepten verwijderen. " +
-      "Exporteer daarom een eigen kopie en vul geen persoonsgegevens " +
-      "of vertrouwelijke informatie in."
-    ),
-    createElement(
-      "p",
-      "",
-      "Foto-uploads, privécontactgegevens en publicatietoestemming " +
-      "zijn nog niet aangesloten."
+      "💡 Geen haast: je projectantwoorden worden tussendoor automatisch " +
+      "opgeslagen in je browser. Klaar? In stap 3 kun je ze naar de redactie sturen."
     )
   );
 
@@ -590,8 +581,8 @@ export function renderSubmit() {
 
   const panels = FORM_STEPS.map((step, index) => {
     const panel = createElement("fieldset", "form-section");
-
     const legend = createElement("legend", "", step.title);
+
     legend.tabIndex = -1;
 
     panel.append(
@@ -635,11 +626,7 @@ export function renderSubmit() {
           input.value = option;
 
           label.htmlFor = input.id;
-
-          label.append(
-            input,
-            createElement("span", "", option)
-          );
+          label.append(input, createElement("span", "", option));
 
           inputs.push(input);
           options.append(label);
@@ -648,12 +635,7 @@ export function renderSubmit() {
         group.append(groupLegend, options);
 
         if (field.help) {
-          const help = createElement(
-            "p",
-            "field-help",
-            field.help
-          );
-
+          const help = createElement("p", "field-help", field.help);
           help.id = `${id}-help`;
 
           group.append(help);
@@ -662,12 +644,10 @@ export function renderSubmit() {
 
         controls.set(field.key, inputs);
         panel.append(group);
-
         return;
       }
 
       const wrapper = createElement("div", "form-field");
-
       const label = createElement(
         "label",
         "",
@@ -695,10 +675,7 @@ export function renderSubmit() {
 
       input.id = id;
       input.name = field.key;
-
-      if (field.required) {
-        input.required = true;
-      }
+      input.required = Boolean(field.required);
 
       if (field.placeholder) {
         input.placeholder = field.placeholder;
@@ -711,12 +688,7 @@ export function renderSubmit() {
       wrapper.append(label, input);
 
       if (field.help) {
-        const help = createElement(
-          "p",
-          "field-help",
-          field.help
-        );
-
+        const help = createElement("p", "field-help", field.help);
         help.id = `${id}-help`;
 
         input.setAttribute("aria-describedby", help.id);
@@ -728,16 +700,18 @@ export function renderSubmit() {
     });
 
     panel.hidden = index !== 0;
-
     return panel;
   });
 
   const message = createElement("p", "notice");
-
   message.hidden = true;
   message.setAttribute("role", "status");
   message.setAttribute("aria-live", "polite");
   message.setAttribute("aria-atomic", "true");
+
+  const storageStatus = createElement("p", "field-help");
+  storageStatus.setAttribute("role", "status");
+  storageStatus.setAttribute("aria-live", "polite");
 
   function showMessage(text, isError = false) {
     message.textContent = text;
@@ -754,9 +728,7 @@ export function renderSubmit() {
       const control = controls.get(field.key);
 
       values[field.key] = Array.isArray(control)
-        ? control
-          .filter(input => input.checked)
-          .map(input => input.value)
+        ? control.filter(input => input.checked).map(input => input.value)
         : control.value.trim();
     });
 
@@ -767,10 +739,6 @@ export function renderSubmit() {
     const values = normalizeValues(input);
     const phaseControl = controls.get("projectfase");
 
-    /*
-     * Een oude fase niet stilzwijgend verwijderen.
-     * De oude waarde is alleen zichtbaar voor dat oude concept.
-     */
     phaseControl
       .querySelectorAll("[data-legacy-phase]")
       .forEach(option => option.remove());
@@ -783,7 +751,6 @@ export function renderSubmit() {
 
       legacyOption.disabled = true;
       legacyOption.dataset.legacyPhase = "true";
-
       phaseControl.add(legacyOption);
     }
 
@@ -792,14 +759,99 @@ export function renderSubmit() {
 
       if (Array.isArray(control)) {
         control.forEach(checkbox => {
-          checkbox.checked =
-            values[field.key].includes(checkbox.value);
+          checkbox.checked = values[field.key].includes(checkbox.value);
         });
       } else {
         control.value = values[field.key];
         control.setCustomValidity("");
       }
     });
+  }
+
+  /*
+   * Automatisch opgeslagen werkinvoer staat apart van de
+   * lijst met bewust opgeslagen concepten.
+   *
+   * Bestaande concepten worden hierdoor niet automatisch overschreven.
+   */
+  function saveWorkingCopy() {
+    clearTimeout(autoSaveTimer);
+
+    try {
+      localStorage.setItem(
+        WORKING_KEY,
+        JSON.stringify({
+          version: 1,
+          updatedAt: new Date().toISOString(),
+          activeDraftId,
+          step: currentStep,
+          values: getValues()
+        })
+      );
+
+      dirty = false;
+
+      storageStatus.className = "field-help";
+      storageStatus.textContent =
+        "Je projectantwoorden zijn automatisch bewaard in deze browser. " +
+        "Contactgegevens en toestemming worden niet lokaal opgeslagen.";
+
+      return true;
+    } catch {
+      dirty = true;
+
+      storageStatus.className = "field-error";
+      storageStatus.textContent =
+        "Automatisch bewaren lukt niet. Je invoer blijft nu op het scherm staan. " +
+        "Gebruik ‘Exporteer huidige invoer’ voor een eigen kopie.";
+
+      return false;
+    }
+  }
+
+  function restoreWorkingCopy() {
+    try {
+      const raw = localStorage.getItem(WORKING_KEY);
+
+      if (!raw) {
+        storageStatus.textContent =
+          "Je projectantwoorden worden tijdens het typen automatisch bewaard. " +
+          "Contactgegevens en toestemming niet.";
+        return;
+      }
+
+      const saved = JSON.parse(raw);
+
+      if (
+        !saved ||
+        saved.version !== 1 ||
+        !saved.values ||
+        typeof saved.values !== "object" ||
+        Array.isArray(saved.values)
+      ) {
+        throw new Error("Onbekend opslagformaat");
+      }
+
+      setValues(saved.values);
+
+      activeDraftId =
+        typeof saved.activeDraftId === "string"
+          ? saved.activeDraftId
+          : null;
+
+      currentStep = Number.isInteger(saved.step)
+        ? Math.max(0, Math.min(saved.step, FORM_STEPS.length - 1))
+        : 0;
+
+      storageStatus.textContent =
+        "Je eerdere projectantwoorden staan weer klaar. " +
+        "Contactgegevens en toestemming vul je opnieuw in.";
+    } catch {
+      storageStatus.className = "field-error";
+      storageStatus.textContent =
+        "De laatste werkinvoer kon niet worden teruggezet. " +
+        "Je opgeslagen concepten kun je hieronder nog openen.";
+    }
   }
 
   function showStep(index, focus = true) {
@@ -813,35 +865,28 @@ export function renderSubmit() {
     });
 
     progress.value = currentStep + 1;
-
     progressLabel.textContent =
-      `Blok ${currentStep + 1} van ${FORM_STEPS.length}: ` +
-      FORM_STEPS[currentStep].title;
+      `Blok ${currentStep + 1} van ${FORM_STEPS.length}`;
 
     previousButton.hidden = currentStep === 0;
-    nextButton.hidden =
-      currentStep === FORM_STEPS.length - 1;
+    nextButton.hidden = currentStep === FORM_STEPS.length - 1;
 
     if (focus) {
       panels[currentStep].querySelector("legend").focus();
     }
   }
 
-  function validateStep(index) {
-    const step = FORM_STEPS[index];
-
-    for (const field of step.fields) {
+  function validateStep(index, forSubmission = false) {
+    for (const field of FORM_STEPS[index].fields) {
       const control = controls.get(field.key);
 
-      if (Array.isArray(control)) {
-        continue;
-      }
+      if (Array.isArray(control)) continue;
 
       control.setCustomValidity("");
 
       if (field.required && !control.value.trim()) {
         control.setCustomValidity(
-          "Vul een projecttitel in."
+          "Geef jullie project nog even een naam."
         );
       }
 
@@ -850,10 +895,9 @@ export function renderSubmit() {
         LEGACY_PROJECT_PHASES.includes(control.value)
       ) {
         control.setCustomValidity(
-          "Dit concept heeft nog een oude projectfase. " +
-          "Kies de actuele fase als het project inmiddels loopt " +
-          "of is afgerond. Je kunt het concept ook lokaal " +
-          "blijven bewaren of exporteren zonder de fase te veranderen."
+          "Dit oudere concept heeft nog een oude projectfase. " +
+          "Kies de actuele fase voordat je verdergaat. " +
+          "Ongewijzigd bewaren en exporteren kan wel."
         );
       }
 
@@ -870,16 +914,27 @@ export function renderSubmit() {
           }
         } catch {
           control.setCustomValidity(
-            "Gebruik een volledig openbaar webadres " +
-            "met https:// of http://."
+            "Gebruik een openbaar webadres dat begint met https:// of http://."
           );
         }
       }
 
+      /*
+       * Ook bij verzending blijven de oorspronkelijke
+       * projectveldcontroles van toepassing.
+       */
       if (!control.checkValidity()) {
         showStep(index, false);
         control.reportValidity();
         control.focus();
+
+        if (forSubmission) {
+          showMessage(
+            `Kijk nog even naar ‘${field.label}’. ` +
+            control.validationMessage,
+            true
+          );
+        }
 
         return false;
       }
@@ -888,25 +943,17 @@ export function renderSubmit() {
     return true;
   }
 
-  /*
-   * Opslaan en exporteren mogen ook onvolledige concepten bevatten.
-   * Alleen een titel is nodig om een concept herkenbaar op te slaan.
-   */
   function validateDraftTitle() {
-    const titleInput = controls.get("titel");
+    const input = controls.get("titel");
+    input.setCustomValidity("");
 
-    titleInput.setCustomValidity("");
-
-    if (!titleInput.value.trim()) {
+    if (!input.value.trim()) {
       showStep(0, false);
-
-      titleInput.setCustomValidity(
-        "Geef je concept een projecttitel voordat je het opslaat."
+      input.setCustomValidity(
+        "Geef je concept een naam. Dan vind je het straks makkelijk terug."
       );
-
-      titleInput.reportValidity();
-      titleInput.focus();
-
+      input.reportValidity();
+      input.focus();
       return false;
     }
 
@@ -914,27 +961,20 @@ export function renderSubmit() {
   }
 
   function saveCurrentDraft() {
-    if (!validateDraftTitle()) {
-      return;
-    }
+    if (!validateDraftTitle()) return;
 
     try {
       const drafts = readDrafts();
-
       const existingIndex = drafts.findIndex(
         draft => draft.id === activeDraftId
       );
 
-      if (
-        existingIndex < 0 &&
-        drafts.length >= MAX_DRAFTS
-      ) {
+      if (existingIndex < 0 && drafts.length >= MAX_DRAFTS) {
         showMessage(
-          `Er zijn al ${MAX_DRAFTS} lokale concepten. ` +
+          `Er staan al ${MAX_DRAFTS} concepten in deze browser. ` +
           "Exporteer en verwijder eerst een oud concept.",
           true
         );
-
         return;
       }
 
@@ -953,31 +993,601 @@ export function renderSubmit() {
       writeDrafts(drafts);
 
       activeDraftId = draft.id;
-      dirty = false;
+      saveWorkingCopy();
+      renderDraftList();
 
       showMessage(
-        "Je projectconcept is opgeslagen in deze browser. " +
-        "Het is nog niet ingediend of gepubliceerd."
+        "Staat genoteerd! Je concept staat in deze browser klaar voor later. " +
+        "Het is nog niet verstuurd."
       );
-
-      renderDraftList();
     } catch {
       showMessage(
-        "Opslaan is niet gelukt. De browseropslag is niet beschikbaar, " +
-        "vol of bevat onleesbare gegevens. Je invoer blijft staan. " +
+        "Opslaan is niet gelukt. Je invoer blijft staan. " +
         "Gebruik ‘Exporteer huidige invoer’ voor een eigen kopie.",
         true
       );
     }
   }
 
+  /*
+   * Nieuw contact- en verzendblok.
+   */
+  const sendBlock = createElement(
+    "section",
+    "submit-send-block"
+  );
+
+  const sendHeading = createElement(
+    "h2",
+    "",
+    "Klaar om te delen? Stuur het naar de redactie!"
+  );
+
+  sendHeading.id = "submit-send-title";
+  sendBlock.setAttribute("aria-labelledby", sendHeading.id);
+
+  sendBlock.append(
+    sendHeading,
+    createElement(
+      "p",
+      "",
+      "We kijken je verhaal nog even na voordat het live gaat. " +
+      "Laat hieronder je gegevens achter zodat we je kunnen bereiken " +
+      "als we een vraag hebben " +
+      "(je e-mailadres komt natuurlijk niet openbaar op de site)."
+    )
+  );
+
+  const contactControls = new Map();
+
+  function addContactField({
+    key,
+    label,
+    type,
+    placeholder,
+    required,
+    autocomplete,
+    maxLength
+  }) {
+    const wrapper = createElement("div", "form-field");
+    const id = `submit-contact-${key}`;
+    const labelElement = createElement(
+      "label",
+      "",
+      label + (required ? " *" : "")
+    );
+
+    labelElement.htmlFor = id;
+
+    const input = document.createElement("input");
+
+    input.id = id;
+    input.name = key;
+    input.type = type;
+    input.placeholder = placeholder;
+    input.required = required;
+    input.autocomplete = autocomplete;
+    input.maxLength = maxLength;
+
+    wrapper.append(labelElement, input);
+    sendBlock.append(wrapper);
+    contactControls.set(key, input);
+  }
+
+  addContactField({
+    key: "naam",
+    label: "Jouw naam",
+    type: "text",
+    placeholder: "Bijv. Sam de Vries",
+    required: true,
+    autocomplete: "name",
+    maxLength: 250
+  });
+
+  addContactField({
+    key: "email",
+    label: "Jouw e-mailadres",
+    type: "email",
+    placeholder: "sam@organisatie.nl",
+    required: true,
+    autocomplete: "email",
+    maxLength: 254
+  });
+
+  addContactField({
+    key: "telefoon",
+    label: "Telefoonnummer",
+    type: "tel",
+    placeholder: "Optioneel: voor een snelle vraag",
+    required: false,
+    autocomplete: "tel",
+    maxLength: 60
+  });
+
+  const consentWrapper = createElement("div", "form-field");
+  const consentLabel = createElement("label", "checkbox-label");
+  const consentInput = document.createElement("input");
+
+  consentInput.type = "checkbox";
+  consentInput.id = "submit-consent";
+  consentInput.name = "publicatietoestemming";
+  consentInput.required = true;
+  consentInput.checked = false;
+
+  consentLabel.htmlFor = consentInput.id;
+  consentLabel.append(
+    consentInput,
+    createElement(
+      "span",
+      "",
+      "Ja, jullie mogen dit project op het platform zetten " +
+      "zodat anderen ervan kunnen leren!"
+    )
+  );
+
+  consentWrapper.append(consentLabel);
+  sendBlock.append(consentWrapper);
+
+  sendBlock.append(
+    createElement(
+      "p",
+      "field-help",
+      "Je naam en e-mailadres zijn verplicht voor verzenden. " +
+      "Je telefoonnummer niet. Contactgegevens staan niet in je lokale " +
+      "concept of projectexport. Zet ze ook niet in de openbare projecttekst."
+    )
+  );
+
+  const sendButton = createButton(
+    "Verstuur project naar de beheerder 🚀",
+    "button button-primary"
+  );
+
+  const fallbackPanel = createElement(
+    "div",
+    "submit-fallback"
+  );
+
+  fallbackPanel.hidden = true;
+
+  const fallbackText = createElement("p");
+
+  const emailButton = createButton(
+    "Open een e-mail aan de beheerder",
+    "button button-outline"
+  );
+
+  const copyEmailButton = createButton(
+    "Kopieer de tekst voor je e-mail",
+    "button button-outline"
+  );
+
+  const manualEmail = document.createElement("textarea");
+  manualEmail.id = "submit-manual-email";
+  manualEmail.readOnly = true;
+  manualEmail.rows = 12;
+  manualEmail.hidden = true;
+  manualEmail.setAttribute(
+    "aria-label",
+    "Tekst om handmatig naar de beheerder te mailen"
+  );
+
+  fallbackPanel.append(
+    fallbackText,
+    emailButton,
+    copyEmailButton,
+    manualEmail
+  );
+
+  sendBlock.append(sendButton, fallbackPanel);
+  panels[2].append(sendBlock);
+
+  function getContact() {
+    return {
+      naam: contactControls.get("naam").value.trim(),
+      email: contactControls.get("email").value.trim(),
+      telefoon: contactControls.get("telefoon").value.trim()
+    };
+  }
+
+  function clearContact() {
+    contactControls.forEach(input => {
+      input.value = "";
+      input.setCustomValidity("");
+    });
+
+    consentInput.checked = false;
+    consentInput.setCustomValidity("");
+    fallbackPanel.hidden = true;
+    manualEmail.hidden = true;
+    manualEmail.value = "";
+  }
+
+  function validateSubmission() {
+    for (let index = 0; index < FORM_STEPS.length; index++) {
+      if (!validateStep(index, true)) return false;
+    }
+
+    showStep(2, false);
+
+    const messages = {
+      naam: "Hoe heet je? Vul je naam nog even in.",
+      email: "Op welk e-mailadres kan de redactie je bereiken?"
+    };
+
+    for (const [key, input] of contactControls) {
+      input.setCustomValidity("");
+
+      if (input.required && !input.value.trim()) {
+        input.setCustomValidity(messages[key]);
+      } else if (key === "email") {
+        input.value = input.value.trim();
+
+        if (input.validity.typeMismatch) {
+          input.setCustomValidity(
+            "Dit e-mailadres lijkt nog niet helemaal te kloppen."
+          );
+        }
+      }
+
+      if (!input.checkValidity()) {
+        showMessage(input.validationMessage, true);
+        input.reportValidity();
+        input.focus();
+        return false;
+      }
+    }
+
+    consentInput.setCustomValidity("");
+
+    if (!consentInput.checked) {
+      consentInput.setCustomValidity(
+        "Mogen we jullie project na beoordeling delen? " +
+        "Vink de toestemming aan als je daarmee akkoord gaat."
+      );
+
+      showMessage(consentInput.validationMessage, true);
+      consentInput.reportValidity();
+      consentInput.focus();
+      return false;
+    }
+
+    return true;
+  }
+
+  function emailText() {
+    const project = getValues();
+    const contact = getContact();
+
+    const lines = [
+      "PROJECTINZENDING — NATUUR IN JE WERK",
+      "",
+      ...FORM_STEPS.flatMap(step => [
+        step.title,
+        "",
+        ...step.fields.flatMap(field => {
+          const value = project[field.key];
+
+          return [
+            field.label,
+            Array.isArray(value)
+              ? value.join(", ") || "Niet ingevuld"
+              : value || "Niet ingevuld",
+            ""
+          ];
+        })
+      ]),
+      "CONTACT — ALLEEN VOOR DE REDACTIE",
+      `Naam: ${contact.naam}`,
+      `E-mailadres: ${contact.email}`,
+      `Telefoonnummer: ${contact.telefoon || "Niet ingevuld"}`,
+      "",
+      "Toestemming voor publicatie na beoordeling: " +
+      (consentInput.checked ? "Ja" : "Nee")
+    ];
+
+    return lines.join("\n");
+  }
+
+  function hasAdminEmail() {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(
+      SUBMISSION_CONFIG.adminEmail
+    );
+  }
+
+  function showFallback(uncertain = false) {
+    fallbackPanel.hidden = false;
+    emailButton.hidden = !hasAdminEmail();
+
+    fallbackText.textContent = uncertain
+      ? "We konden de ontvangst niet bevestigen. Mogelijk is je inzending " +
+        "wel aangekomen. Je invoer blijft staan. Je kunt opnieuw proberen " +
+        "of de redactie mailen; vermeld dan dat je al een verzendpoging deed."
+      : hasAdminEmail()
+        ? "Rechtstreeks versturen is nog niet aangesloten. " +
+          "Je kunt wel een e-mail klaarzetten. " +
+          "Klik daarna in je e-mailprogramma zelf op Verzenden."
+        : "Rechtstreeks versturen en het beheerdersadres zijn nog niet " +
+          "ingesteld. Er is niets verstuurd. Je kunt je project exporteren " +
+          "of de e-mailtekst kopiëren om die zelf aan de beheerder te sturen.";
+  }
+
+  emailButton.addEventListener("click", () => {
+    if (!validateSubmission() || !hasAdminEmail()) return;
+
+    const subject = encodeURIComponent(
+      `Projectinzending: ${getValues().titel}`
+    );
+
+    const body = encodeURIComponent(emailText());
+
+    /*
+     * Een lang verhaal kan te groot zijn voor een mailto-link.
+     * Bied dan de volledige tekst handmatig aan.
+     */
+    const href =
+      `mailto:${SUBMISSION_CONFIG.adminEmail}` +
+      `?subject=${subject}&body=${body}`;
+
+    manualEmail.value = emailText();
+    manualEmail.hidden = false;
+
+    if (href.length <= 1800) {
+      window.location.href = href;
+    } else {
+      window.location.href =
+        `mailto:${SUBMISSION_CONFIG.adminEmail}?subject=${subject}`;
+    }
+
+    showMessage(
+      "De e-mail staat klaar om zelf te versturen. " +
+      "Controleer je e-mailprogramma. Staat het verhaal er niet volledig in? " +
+      "Kopieer dan de tekst uit het vak in het verzendblok. " +
+      "Deze website kan niet controleren of je de e-mail verstuurt."
+    );
+  });
+
+  copyEmailButton.addEventListener("click", async () => {
+    if (!validateSubmission()) return;
+
+    const text = emailText();
+
+    try {
+      await navigator.clipboard.writeText(text);
+
+      showMessage(
+        "De e-mailtekst is gekopieerd. Plak hem in een e-mail aan de beheerder. " +
+        "Er is nog niets verstuurd."
+      );
+    } catch {
+      manualEmail.value = text;
+      manualEmail.hidden = false;
+      manualEmail.focus();
+      manualEmail.select();
+
+      showMessage(
+        "De tekst staat geselecteerd in het verzendblok. " +
+        "Kopieer hem met Ctrl+C of Cmd+C."
+      );
+    }
+  });
+
+  const confirmation = createElement(
+    "section",
+    "submit-confirmation"
+  );
+
+  confirmation.hidden = true;
+  confirmation.tabIndex = -1;
+
+  const confirmationTitle = createElement(
+    "h2",
+    "",
+    "🎉 Woehoe! Je project is verstuurd naar de beheerder!"
+  );
+
+  const confirmationText = createElement("p");
+  const confirmationReference = createElement("p", "field-help");
+
+  const confirmationBack = createButton(
+    "Terug naar mijn ingevulde project",
+    "button button-outline"
+  );
+
+  confirmationBack.addEventListener("click", () => {
+    confirmation.hidden = true;
+    form.hidden = false;
+    showStep(2);
+  });
+
+  confirmation.append(
+    confirmationTitle,
+    confirmationText,
+    confirmationReference,
+    confirmationBack
+  );
+
+  function setSending(value) {
+    sending = value;
+    form.setAttribute("aria-busy", String(value));
+
+    /*
+     * Tijdens de aanvraag kan de bezoeker niet ongemerkt
+     * andere inhoud invullen dan de inhoud die wordt verstuurd.
+     */
+    panels.forEach(panel => {
+      panel.disabled = value;
+    });
+
+    [
+      previousButton,
+      nextButton,
+      saveButton,
+      exportButton,
+      newButton
+    ].forEach(button => {
+      button.disabled = value;
+    });
+
+    draftPanel.inert = value;
+    legacyPanel.inert = value;
+
+    sendButton.textContent = value
+      ? "Even geduld, je verhaal is onderweg…"
+      : completed
+        ? "Ontvangen door de beheerder"
+        : "Verstuur project naar de beheerder 🚀";
+
+    sendButton.disabled = value || completed;
+  }
+
+  async function submitProject() {
+    if (sending || completed || !validateSubmission()) return;
+
+    saveWorkingCopy();
+
+    if (!SUBMISSION_CONFIG.endpoint) {
+      showMessage(
+        "Je verhaal is klaar, maar de directe verzending is nog niet " +
+        "aangesloten. Er is niets naar de beheerder verstuurd.",
+        true
+      );
+
+      showFallback(false);
+      return;
+    }
+
+    let endpoint;
+
+    try {
+      endpoint = new URL(
+        SUBMISSION_CONFIG.endpoint,
+        window.location.href
+      );
+
+      if (
+        endpoint.origin !== window.location.origin ||
+        !["http:", "https:"].includes(endpoint.protocol) ||
+        endpoint.username ||
+        endpoint.password
+      ) {
+        throw new Error("Ongeldig ontvangstpunt");
+      }
+    } catch {
+      showMessage(
+        "De verzendkoppeling is niet goed ingesteld. " +
+        "Je invoer blijft staan. Gebruik voorlopig de e-mailmogelijkheid.",
+        true
+      );
+
+      showFallback(false);
+      return;
+    }
+
+    const project = getValues();
+    const contact = getContact();
+
+    const content = {
+      project,
+      contact,
+      toestemming: {
+        publicatieNaBeoordeling: true,
+        tekst:
+          "Ja, jullie mogen dit project op het platform zetten " +
+          "zodat anderen ervan kunnen leren!"
+      }
+    };
+
+    const fingerprint = JSON.stringify(content);
+
+    if (fingerprint !== attemptFingerprint) {
+      attemptFingerprint = fingerprint;
+      attemptId = newId();
+    }
+
+    const payload = {
+      schemaVersion: 1,
+      requestId: attemptId,
+      ...content
+    };
+
+    const abortController = new AbortController();
+    const timeout = setTimeout(
+      () => abortController.abort(),
+      20000
+    );
+
+    setSending(true);
+    fallbackPanel.hidden = true;
+
+    try {
+      const response = await fetch(endpoint.href, {
+        method: "POST",
+        credentials: "same-origin",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify(payload),
+        signal: abortController.signal
+      });
+
+      const result = await response.json();
+
+      if (
+        !response.ok ||
+        result.received !== true ||
+        typeof result.submissionId !== "string" ||
+        !result.submissionId.trim()
+      ) {
+        throw new Error("Ontvangst niet bevestigd");
+      }
+
+      completed = true;
+      dirty = false;
+
+      confirmationText.textContent =
+        `Bedankt ${contact.naam}! We gaan je verhaal bekijken. ` +
+        "Na goedkeuring krijgt het een plek tussen de spiekbriefjes " +
+        "op het platform.";
+
+      confirmationReference.textContent =
+        `Ontvangstnummer: ${result.submissionId}`;
+
+      form.hidden = true;
+      confirmation.hidden = false;
+      confirmation.focus();
+
+      /*
+       * De projectbeschrijving en opgeslagen concepten
+       * worden niet verwijderd na verzending.
+       */
+    } catch {
+      showMessage(
+        "We konden niet bevestigen dat de beheerder je project heeft ontvangen. " +
+        "Je invoer is blijven staan. Probeer opnieuw of gebruik de e-mailmogelijkheid.",
+        true
+      );
+
+      showFallback(true);
+    } finally {
+      clearTimeout(timeout);
+      setSending(false);
+    }
+  }
+
+  sendButton.addEventListener("click", submitProject);
+
+  /*
+   * Navigatie en conceptacties.
+   */
   const actions = createElement("div", "form-actions");
   const navigation = createElement("div", "button-row");
 
-  const previousButton = createButton("Vorige");
+  const previousButton = createButton("← Vorige");
 
   const nextButton = createButton(
-    "Volgende",
+    "Volgende →",
     "button button-primary"
   );
 
@@ -988,18 +1598,17 @@ export function renderSubmit() {
 
   previousButton.addEventListener("click", () => {
     showStep(currentStep - 1);
+    saveWorkingCopy();
   });
 
   nextButton.addEventListener("click", () => {
     if (validateStep(currentStep)) {
       showStep(currentStep + 1);
+      saveWorkingCopy();
     }
   });
 
-  saveButton.addEventListener(
-    "click",
-    saveCurrentDraft
-  );
+  saveButton.addEventListener("click", saveCurrentDraft);
 
   navigation.append(previousButton, nextButton);
   actions.append(navigation, saveButton);
@@ -1014,33 +1623,43 @@ export function renderSubmit() {
     exportConcept(getValues());
 
     showMessage(
-      "De export is aangemaakt. Bewaar het bestand op je eigen apparaat. " +
-      "Het kan nog onvolledige gegevens bevatten. " +
-      "Er is niets naar de redactie verzonden."
+      "Je projectexport is aangemaakt. Bewaar hem op je eigen apparaat. " +
+      "Contactgegevens zitten niet in dit bestand. Exporteren is geen verzending."
     );
   });
 
-  const newButton = createButton(
-    "Nieuw leeg projectconcept"
-  );
+  const newButton = createButton("Nieuw leeg projectconcept");
 
   newButton.addEventListener("click", () => {
     if (
-      dirty &&
       !confirm(
-        "Je hebt niet-opgeslagen wijzigingen. " +
-        "Toch met een leeg projectconcept beginnen?"
+        "Met een leeg project beginnen? " +
+        "De huidige werkinvoer en contactvelden worden leeggemaakt. " +
+        "Bewust opgeslagen concepten blijven behouden. " +
+        "Sla je huidige project eerst als concept op als je het wilt bewaren."
       )
     ) {
       return;
     }
 
+    clearTimeout(autoSaveTimer);
     setValues(createEmptyValues());
+    clearContact();
+
     activeDraftId = null;
-    dirty = false;
+    completed = false;
+    attemptId = null;
+    attemptFingerprint = "";
+
+    confirmation.hidden = true;
+    form.hidden = false;
     message.hidden = true;
 
+    sendButton.disabled = false;
+    sendButton.textContent = "Verstuur project naar de beheerder 🚀";
+
     showStep(0);
+    saveWorkingCopy();
   });
 
   extraActions.append(exportButton, newButton);
@@ -1048,85 +1667,107 @@ export function renderSubmit() {
   const submissionNote = createElement(
     "p",
     "field-help",
-    "Concept opslaan en exporteren zijn nog geen inzending. " +
-    "Verzending naar de redactie wordt later aangesloten."
+    "Je projectantwoorden blijven in deze browser bewaard. " +
+    "Op een gedeeld apparaat kunnen anderen die terugzien. " +
+    "Bewaar ook een export: browsergegevens kunnen worden verwijderd. " +
+    "Foto-uploads zijn in deze versie niet toegevoegd."
   );
 
   form.append(
     progressWrapper,
     ...panels,
     message,
+    storageStatus,
     actions,
     extraActions,
     submissionNote
   );
 
-  form.addEventListener("input", event => {
-    dirty = true;
+  function handleChange(event) {
+    if (sending) return;
 
-    if (
-      typeof event.target.setCustomValidity === "function"
-    ) {
+    if (typeof event.target.setCustomValidity === "function") {
       event.target.setCustomValidity("");
     }
 
     message.hidden = true;
-  });
+    completed = false;
 
-  form.addEventListener("change", event => {
+    sendButton.disabled = false;
+    sendButton.textContent = "Verstuur project naar de beheerder 🚀";
+
+    fallbackPanel.hidden = true;
+    manualEmail.hidden = true;
+    manualEmail.value = "";
+
+    /*
+     * Contactgegevens worden bewust niet automatisch
+     * naar localStorage geschreven.
+     */
+    if (!controls.has(event.target.name)) return;
+
     dirty = true;
+    storageStatus.textContent = "Je projectantwoorden worden bewaard…";
 
-    if (
-      typeof event.target.setCustomValidity === "function"
-    ) {
-      event.target.setCustomValidity("");
-    }
+    clearTimeout(autoSaveTimer);
+    autoSaveTimer = setTimeout(saveWorkingCopy, 400);
+  }
 
-    message.hidden = true;
-  });
+  form.addEventListener("input", handleChange);
+  form.addEventListener("change", handleChange);
 
   form.addEventListener("submit", event => {
     event.preventDefault();
 
+    if (sending) return;
+
     if (currentStep < FORM_STEPS.length - 1) {
       if (validateStep(currentStep)) {
         showStep(currentStep + 1);
+        saveWorkingCopy();
       }
     } else {
+      /*
+       * Enter slaat op; werkelijk verzenden gebeurt
+       * via de expliciete verzendknop.
+       */
       saveCurrentDraft();
     }
   });
 
   window.addEventListener("beforeunload", event => {
-    if (!dirty) {
-      return;
-    }
+    if (dirty) saveWorkingCopy();
+
+    const hasUnsentContact =
+      !completed &&
+      [...contactControls.values()].some(input => input.value.trim());
+
+    if (!dirty && !sending && !hasUnsentContact) return;
 
     event.preventDefault();
     event.returnValue = "";
   });
 
-  /*
-   * Overzicht van opgeslagen lokale projectconcepten.
-   */
-  const draftPanel = createElement(
-    "section",
-    "draft-panel"
-  );
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden" && dirty) {
+      saveWorkingCopy();
+    }
+  });
 
+  /*
+   * Bestaande opgeslagen concepten.
+   */
+  const draftPanel = createElement("section", "draft-panel");
   const draftList = createElement("div", "draft-list");
 
   draftPanel.append(
-    createElement(
-      "h2",
-      "",
-      "Jouw opgeslagen projectconcepten"
-    ),
+    createElement("h2", "", "Jouw opgeslagen projectconcepten"),
     createElement(
       "p",
       "text-muted",
-      "Deze concepten staan alleen in deze browser en zijn niet ingediend. " +
-      "Open een concept om verder te werken of exporteer een eigen kopie."
+      "Hier staan de concepten die je zelf hebt opgeslagen in deze browser. " +
+      "Open er één om verder te werken of exporteer een eigen kopie. " +
+      "Deze lijst houdt niet bij of een project al is verstuurd."
     ),
     draftList
   );
@@ -1143,75 +1784,72 @@ export function renderSubmit() {
         createElement(
           "p",
           "notice notice-error",
-          "De opgeslagen concepten kunnen niet worden gelezen. " +
+          "Je opgeslagen concepten konden niet worden gelezen. " +
           "Er zijn geen opgeslagen gegevens door deze melding verwijderd."
         )
       );
-
       return;
     }
 
-    if (drafts.length === 0) {
+    if (!drafts.length) {
       draftList.append(
         createElement(
           "p",
           "text-muted",
-          "Er zijn nog geen opgeslagen projectconcepten."
+          "Nog geen opgeslagen concepten. Je eerste groene verhaal is welkom!"
         )
       );
-
       return;
     }
 
     drafts.forEach(draft => {
       const row = createElement("div", "draft-item");
-
       const name = createElement(
         "p",
         "draft-item-title",
         draft.values.titel || "Naamloos projectconcept"
       );
 
-      const buttons = createElement(
-        "div",
-        "draft-actions"
-      );
-
-      const openButton = createButton(
-        "Openen",
-        "link-button"
-      );
+      const buttons = createElement("div", "draft-actions");
+      const openButton = createButton("Openen", "link-button");
 
       openButton.addEventListener("click", () => {
         if (
-          dirty &&
           !confirm(
-            "Je hebt niet-opgeslagen wijzigingen. " +
-            "Toch dit opgeslagen concept openen?"
+            "Dit concept openen? De huidige werkinvoer en contactvelden " +
+            "worden vervangen. Sla je huidige project eerst als concept op " +
+            "als je het apart wilt bewaren."
           )
         ) {
           return;
         }
 
+        clearTimeout(autoSaveTimer);
         setValues(draft.values);
+        clearContact();
+
         activeDraftId = draft.id;
-        dirty = false;
+        completed = false;
+        attemptId = null;
+        attemptFingerprint = "";
+
+        sendButton.disabled = false;
+        sendButton.textContent = "Verstuur project naar de beheerder 🚀";
+
+        form.hidden = false;
+        confirmation.hidden = true;
         message.hidden = true;
 
         showStep(0);
+        saveWorkingCopy();
 
-        if (
-          LEGACY_PROJECT_PHASES.includes(
-            draft.values.projectfase
-          )
-        ) {
+        if (LEGACY_PROJECT_PHASES.includes(draft.values.projectfase)) {
           showMessage(
             "Dit oudere concept heeft de projectfase ‘" +
             draft.values.projectfase +
-            "’. De bestaande gegevens zijn behouden. " +
-            "Dit formulier is nu bedoeld voor lopende en afgeronde " +
-            "projecten. Werk de fase bij zodra dat van toepassing is. " +
-            "Je kunt het concept ook ongewijzigd bewaren of exporteren."
+            "’. Je gegevens zijn behouden. Werk de fase bij zodra het " +
+            "project loopt of is afgerond. Bewaren en exporteren kan ook " +
+            "zonder die fase te veranderen."
           );
         }
       });
@@ -1229,69 +1867,55 @@ export function renderSubmit() {
         "Verwijderen",
         "link-button"
       );
+
       deleteButton.addEventListener("click", () => {
-        if (
-          !confirm(
-            "Dit opgeslagen lokale projectconcept verwijderen?"
-          )
-        ) {
+        if (!confirm("Dit opgeslagen lokale projectconcept verwijderen?")) {
           return;
         }
 
         try {
           writeDrafts(
-            readDrafts().filter(
-              item => item.id !== draft.id
-            )
+            readDrafts().filter(item => item.id !== draft.id)
           );
 
           if (activeDraftId === draft.id) {
             activeDraftId = null;
-            dirty = true;
+            saveWorkingCopy();
           }
 
           renderDraftList();
 
           showMessage(
-            "Het opgeslagen projectconcept is verwijderd. " +
-            "Eventuele invoer in het formulier is blijven staan."
+            "Het opgeslagen concept is verwijderd. " +
+            "De huidige werkinvoer is blijven staan. " +
+            "Begin met een leeg project als je die ook wilt wissen."
           );
         } catch {
           showMessage(
-            "Het projectconcept kon niet worden verwijderd.",
+            "Dit concept kon niet worden verwijderd. Probeer het nog eens.",
             true
           );
         }
       });
 
-      buttons.append(
-        openButton,
-        exportSavedButton,
-        deleteButton
-      );
-
+      buttons.append(openButton, exportSavedButton, deleteButton);
       row.append(name, buttons);
       draftList.append(row);
     });
   }
 
   /*
-   * Browsergegevens uit eerdere versies blijven exporteerbaar.
+   * Export van oudere browsergegevens blijft beschikbaar.
    */
   const legacyPanel = createElement("aside", "notice");
 
   legacyPanel.append(
-    createElement(
-      "h2",
-      "",
-      "Gegevens uit een eerdere versie"
-    ),
+    createElement("h2", "", "Gegevens uit een eerdere versie"),
     createElement(
       "p",
       "",
-      "Heb je eerder lokaal projecten opgeslagen? " +
-      "Met deze knop kun je controleren of oude opslag aanwezig is " +
-      "en daarvan een reservekopie exporteren."
+      "Heb je hier eerder projecten opgeslagen? " +
+      "Met deze knop kun je oude browsergegevens als reservekopie bewaren."
     )
   );
 
@@ -1303,10 +1927,7 @@ export function renderSubmit() {
     try {
       const oldData = {};
 
-      [
-        "natuur_projects",
-        "natuur_concepten_v2"
-      ].forEach(key => {
+      ["natuur_projects", "natuur_concepten_v2"].forEach(key => {
         const raw = localStorage.getItem(key);
 
         if (raw !== null) {
@@ -1318,11 +1939,10 @@ export function renderSubmit() {
         }
       });
 
-      if (Object.keys(oldData).length === 0) {
+      if (!Object.keys(oldData).length) {
         showMessage(
           "In deze browser zijn geen gegevens van die eerdere versies gevonden."
         );
-
         return;
       }
 
@@ -1332,8 +1952,7 @@ export function renderSubmit() {
       );
 
       showMessage(
-        "De reservekopie van oude browsergegevens is aangemaakt. " +
-        "De oorspronkelijke opslag is niet gewijzigd."
+        "Je reservekopie is aangemaakt. De oude opslag is niet veranderd."
       );
     } catch {
       showMessage(
@@ -1348,13 +1967,15 @@ export function renderSubmit() {
   container.replaceChildren(
     header,
     notice,
+    confirmation,
     form,
     draftPanel,
     legacyPanel
   );
 
+  restoreWorkingCopy();
   renderDraftList();
-  showStep(0, false);
+  showStep(currentStep, false);
 
   container.dataset.initialized = "true";
 }
