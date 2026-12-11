@@ -59,7 +59,8 @@ function createLink(text, href, className = "") {
 /*
  * Grote video-opening.
  *
- * Ongewijzigd.
+ * Alleen de labeltekst, titel, introductie en knopteksten
+ * zijn aangepast.
  *
  * De donkere laag krijgt vormgeving in style.css.
  * De tekst blijft echte HTML boven de video.
@@ -159,13 +160,13 @@ function createHero(projects) {
   const eyebrow = createElement(
     "p",
     "home-eyebrow",
-    "Natuur in je Werk"
+    "GROEN DOEN OP JE WERK"
   );
 
   const title = createElement(
     "h1",
     "",
-    "Meer natuur begint ook op jouw werk."
+    "Geef de natuur een plekje op je werk."
   );
 
   title.id = "home-title";
@@ -173,9 +174,9 @@ function createHero(projects) {
   const introduction = createElement(
     "p",
     "home-video-intro",
-    "Ontdek hoe anderen ruimte maken voor biodiversiteit. " +
-    "Vind een aanpak die past bij jouw organisatie, " +
-    "terrein of project."
+    "Meer groen, meer bijen en minder saaie stenen. " +
+    "Kijk hoe anderen dat gewoon hebben gedaan — " +
+    "en begin vandaag in 5 minuten."
   );
 
   const actions = createElement(
@@ -185,12 +186,12 @@ function createHero(projects) {
 
   actions.append(
     createLink(
-      "Ontdek de projecten →",
+      "Spiek bij andere projecten →",
       "#projects",
       "button home-button-lime"
     ),
     createLink(
-      "Open Projectstart ↗",
+      "Start in 5 minuten ↗",
       "./projectstart.html",
       "button home-button-light-outline"
     )
