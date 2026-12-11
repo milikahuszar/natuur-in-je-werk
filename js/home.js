@@ -844,7 +844,8 @@ function createProjectStartSection() {
 /*
  * Leren van de projectenbibliotheek.
  *
- * Ongewijzigd.
+ * Alleen de teksten zijn aangepast.
+ * De bestaande opbouw en CSS-klassen blijven behouden.
  */
 function createHowItWorks() {
   const section = createElement(
@@ -860,7 +861,7 @@ function createHowItWorks() {
   const title = createElement(
     "h2",
     "",
-    "Van een goed voorbeeld naar jouw praktijk."
+    "Beter goed gejat dan slecht bedacht."
   );
 
   title.id = "how-it-works-title";
@@ -873,24 +874,21 @@ function createHowItWorks() {
   [
     {
       number: "01",
-      title: "Ontdek wat er kan",
+      title: "Zoek een leuk idee",
       description:
-        "Zoek een praktijkvoorbeeld dat past bij " +
-        "jouw werkomgeving of natuurvraag."
+        "Kies een voorbeeld dat past bij jouw gebouw, tuin of straat."
     },
     {
       number: "02",
-      title: "Kijk achter het resultaat",
+      title: "Kijk hoe het echt ging",
       description:
-        "Lees over de uitvoering, randvoorwaarden " +
-        "en lessen van het projectteam."
+        "Lees de slimme tips en valkuilen van de makers."
     },
     {
       number: "03",
-      title: "Vertaal het naar jouw plek",
+      title: "Doe het zelf",
       description:
-        "Bepaal welke maatregelen, kennis en partners " +
-        "in jouw situatie kunnen helpen."
+        "Kies je eerste kleine stap en ga gewoon beginnen."
     }
   ].forEach(step => {
     const article = createElement(
@@ -923,7 +921,7 @@ function createHowItWorks() {
     createElement(
       "p",
       "home-eyebrow",
-      "Leren van elkaar"
+      "AFKIJKEN MAG"
     ),
     title,
     grid
