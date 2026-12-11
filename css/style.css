@@ -2741,7 +2741,7 @@ progress::-moz-progress-bar {
 
 /* EINDE STYLESHEET */
 /* ==========================================================
-   STIJLCORRECTIE — ÉÉN RUSTIG PALET
+   STIJLCORRECTIE — DONKERBLAUW, SALIEGROEN EN GEBROKEN WIT
    ========================================================== */
 
 :root {
@@ -2754,37 +2754,32 @@ progress::-moz-progress-bar {
 
   --color-text: #1b324b;
   --color-muted: #59666b;
-  --color-border: #d7ddda;
+  --color-border: #d3ddd6;
 
-  /* Alle primaire acties gebruiken dezelfde kleur */
+  /* Primaire acties */
   --color-brand: #1b324b;
   --color-brand-hover: #294762;
 
-  /* Eén rustige accentfamilie */
-  --color-soft-green: #e8eeea;
-  --color-soft-green-dark: #1b324b;
-  --color-sage: #e8eeea;
+  /* Saliegroen met een lichte ondersteunende tint */
+  --color-sage: #9eb3a2;
+  --color-sage-light: #ebf1ec;
+  --color-sage-hover: #8fa695;
 
-  /*
-   * De eerdere lime-variabelen worden opnieuw gekoppeld,
-   * zodat het felle geelgroen overal verdwijnt.
-   */
-  --color-lime: #e8eeea;
-  --color-lime-hover: #d7e2db;
+  --color-soft-green: #ebf1ec;
+  --color-soft-green-dark: #1b324b;
+
+  /* Bestaande lime-klassen gebruiken voortaan saliegroen */
+  --color-lime: #9eb3a2;
+  --color-lime-hover: #8fa695;
 
   --shadow-small: 0 2px 8px rgb(27 50 75 / 4%);
   --shadow-medium: 0 8px 24px rgb(27 50 75 / 8%);
 }
 
-/*
- * Bestaande rood/groene fout- en succesmeldingen behouden
- * hun functionele betekenis. Ze zijn geen decoratieve accenten.
- */
-
 @media screen {
 
   /* ========================================================
-     DONKERBLAUWE HEADER
+     DONKERBLAUWE BOVENBALK
      ======================================================== */
 
   body .site-header {
@@ -2801,14 +2796,14 @@ progress::-moz-progress-bar {
   }
 
   body .site-header .site-menu-toggle {
-    border-color: rgb(255 255 255 / 45%);
+    border-color: rgb(255 255 255 / 50%);
     background: transparent;
     color: #ffffff;
   }
 
   body .site-header .site-menu-toggle:hover,
   body .site-header .site-menu[open] .site-menu-toggle {
-    border-color: rgb(255 255 255 / 75%);
+    border-color: #ffffff;
     background: rgb(255 255 255 / 10%);
     color: #ffffff;
   }
@@ -2816,8 +2811,6 @@ progress::-moz-progress-bar {
   body .site-header .site-menu-toggle:focus-visible {
     outline-color: #ffffff;
   }
-
-  /* Het geopende menu blijft een licht, leesbaar paneel. */
 
   body .site-header .site-menu > .site-menu-links {
     border-color: var(--color-border);
@@ -2832,19 +2825,24 @@ progress::-moz-progress-bar {
   body .site-header .site-menu-links .nav-link:hover,
   body .site-header .site-menu-links .nav-link:focus-visible,
   body .site-header .site-menu-links .nav-link[aria-current="page"] {
-    background: var(--color-sage);
+    background: var(--color-sage-light);
     color: var(--color-navy);
   }
 
   body .site-header .site-menu-links .projectstart-menu-link {
-    background: var(--color-navy);
-    color: #ffffff;
+    background: var(--color-sage);
+    color: var(--color-navy);
   }
 
   body .site-header .site-menu-links .projectstart-menu-link:hover,
   body .site-header .site-menu-links .projectstart-menu-link:focus-visible {
-    background: var(--color-navy-hover);
-    color: #ffffff;
+    background: var(--color-sage-hover);
+    color: var(--color-navy);
+  }
+
+  body .site-header .projectstart-menu-time {
+    border-color: rgb(27 50 75 / 30%);
+    color: var(--color-navy);
   }
 
   body .site-header .projectstart-menu-heading,
@@ -2854,47 +2852,72 @@ progress::-moz-progress-bar {
 
 
   /* ========================================================
-     VIDEO: LAGER EN RUSTIGER
+     HOMEPAGEPALET
      ======================================================== */
 
   #view-home {
     --home-navy: var(--color-navy);
     --home-lime: var(--color-sage);
-    --home-lime-hover: #d7e2db;
-    --home-sage: var(--color-sage);
+    --home-lime-hover: var(--color-sage-hover);
+    --home-sage: var(--color-sage-light);
     --home-muted: var(--color-muted);
   }
 
+  #view-home > * + * {
+    margin-top: 64px;
+  }
+
+  #view-home .home-eyebrow,
+  #view-home .home-project-phase {
+    color: var(--color-muted);
+  }
+
+
+  /* ========================================================
+     VIDEO — WEER HOGER, VOLLEDIGE BREEDTE
+     ======================================================== */
+
+  .main-content:has(> #view-home:not([hidden])) {
+    width: 100%;
+    max-width: none;
+    padding-top: 0;
+  }
+
   #view-home .home-video-hero {
-    min-height: 500px;
+    width: 100%;
+    min-height: 640px;
+    min-height: clamp(640px, 76svh, 740px);
+    margin: 0;
+    border-radius: 0;
   }
 
   #view-home .home-video-content {
-    padding-block: 72px;
+    padding-block: 88px 112px;
   }
 
   #view-home .home-video-content h1 {
-    max-width: 760px;
-    margin-bottom: 22px;
+    max-width: 800px;
+    margin-bottom: 24px;
 
-    font-size: clamp(2.5rem, 4.5vw, 4rem);
-    line-height: 1.08;
+    color: #ffffff;
+    font-size: clamp(2.7rem, 5vw, 4.5rem);
+    line-height: 1.06;
     letter-spacing: -0.045em;
   }
 
   #view-home .home-video-content .home-eyebrow {
-    margin-bottom: 20px;
-    border-left-color: #b7c9bc;
+    margin-bottom: 22px;
+    border-left-color: var(--color-sage);
     color: #ffffff;
   }
 
   #view-home .home-video-intro {
-    max-width: 610px;
-    margin-bottom: 28px;
+    max-width: 620px;
+    margin-bottom: 30px;
 
     color: #ffffff;
-    font-size: 1.05rem;
-    line-height: 1.7;
+    font-size: 1.1rem;
+    line-height: 1.75;
   }
 
   #view-home .home-video-overlay {
@@ -2907,9 +2930,28 @@ progress::-moz-progress-bar {
       );
   }
 
+  /* De bestaande pauzeknop blijft rechtsonder staan. */
+
+  #view-home .home-video-controls {
+    position: absolute;
+    bottom: 24px;
+    z-index: 2;
+  }
+
+  #view-home .home-video-toggle {
+    border-color: rgb(255 255 255 / 65%);
+    background: rgb(0 0 0 / 40%);
+    color: #ffffff;
+  }
+
+  #view-home .home-video-toggle:hover {
+    border-color: #ffffff;
+    background: rgb(0 0 0 / 65%);
+  }
+
 
   /* ========================================================
-     HOMEPAGEKNOPPEN: GEEN FEL GEELGROEN
+     KNOPPEN
      ======================================================== */
 
   #view-home .home-button-lime {
@@ -2919,8 +2961,8 @@ progress::-moz-progress-bar {
   }
 
   #view-home .home-button-lime:hover {
-    border-color: #d7e2db;
-    background: #d7e2db;
+    border-color: var(--color-sage-hover);
+    background: var(--color-sage-hover);
     color: var(--color-navy);
   }
 
@@ -2936,28 +2978,24 @@ progress::-moz-progress-bar {
     color: #ffffff;
   }
 
+  .button-secondary {
+    background: var(--color-sage-light);
+    color: var(--color-navy);
+  }
+
   .button-secondary:hover {
-    background: #d7e2db;
+    background: #dce6de;
     color: var(--color-navy);
   }
 
 
   /* ========================================================
-     HOMEPAGEBLOKKEN: DEZELFDE KLEURFAMILIE
+     PROJECTSTART — SALIEGROEN
      ======================================================== */
 
-  #view-home > * + * {
-    margin-top: 64px;
-  }
-
-  #view-home .home-eyebrow,
-  #view-home .home-project-phase {
-    color: var(--color-muted);
-  }
-
   #view-home .home-start {
-    padding: 44px;
-    border: 1px solid var(--color-border);
+    padding: 48px;
+    border: 1px solid var(--color-sage);
     border-radius: 12px;
 
     background: var(--color-sage);
@@ -2973,20 +3011,25 @@ progress::-moz-progress-bar {
   #view-home .home-start-note,
   #view-home .home-start-steps p,
   #view-home .home-start-content > p:not(.home-eyebrow):not(.home-start-note) {
-    color: var(--color-muted);
-  }
-
-  #view-home .home-start-steps li {
-    border-bottom-color: #cbd6ce;
-  }
-
-  #view-home .home-start-number {
-    border-color: #aebfb3;
     color: var(--color-navy);
   }
 
+  #view-home .home-start-steps li {
+    border-bottom-color: rgb(27 50 75 / 25%);
+  }
+
+  #view-home .home-start-number {
+    border-color: rgb(27 50 75 / 40%);
+    color: var(--color-navy);
+  }
+
+
+  /* ========================================================
+     OVERIGE HOMEPAGEBLOKKEN
+     ======================================================== */
+
   #view-home .home-how .step-card {
-    border-top-color: #aebfb3;
+    border-top-color: var(--color-sage);
   }
 
   #view-home .home-how .step-number {
@@ -3001,7 +3044,7 @@ progress::-moz-progress-bar {
   #view-home .home-share {
     border-color: var(--color-border);
     border-radius: 12px;
-    background: var(--color-surface);
+    background: var(--color-sage-light);
   }
 
   #view-home .home-share p {
@@ -3009,7 +3052,7 @@ progress::-moz-progress-bar {
   }
 
   #view-home .home-project-anchors .badge {
-    background: var(--color-sage);
+    background: var(--color-sage-light);
     color: var(--color-navy);
   }
 
@@ -3020,7 +3063,7 @@ progress::-moz-progress-bar {
 
   .action-steps {
     border-color: var(--color-border);
-    background: var(--color-sage);
+    background: var(--color-sage-light);
   }
 
   .action-steps h2 {
@@ -3028,8 +3071,8 @@ progress::-moz-progress-bar {
   }
 
   .pride-block {
-    border-left-color: #9eb3a2;
-    background: var(--color-sage);
+    border-left-color: var(--color-sage);
+    background: var(--color-sage-light);
   }
 
   #view-projects .project-filter-summary {
@@ -3038,46 +3081,6 @@ progress::-moz-progress-bar {
 
   #view-projects .project-filter-summary:focus-visible {
     outline-color: var(--color-navy);
-  }
-
-
-  /* ========================================================
-     VIDEOBEDIENING IN HET MENU
-     ======================================================== */
-
-  body .site-header .menu-video-controls {
-    position: static;
-
-    width: 100%;
-    margin-top: 10px;
-    padding-top: 10px;
-
-    border-top: 1px solid var(--color-border);
-  }
-
-  body .site-header .menu-video-controls .home-video-toggle {
-    width: 100%;
-    min-height: 44px;
-    padding: 12px 14px;
-
-    border: 0;
-    border-radius: 7px;
-
-    background: transparent;
-    color: var(--color-navy);
-
-    font: inherit;
-    text-align: left;
-    cursor: pointer;
-  }
-
-  body .site-header .menu-video-controls .home-video-toggle:hover {
-    background: var(--color-sage);
-  }
-
-  body .site-header .menu-video-controls .home-video-toggle:focus-visible {
-    outline: 2px solid var(--color-navy);
-    outline-offset: -2px;
   }
 
 
@@ -3092,7 +3095,7 @@ progress::-moz-progress-bar {
 
   body .site-footer .footer-projectstart {
     border-color: var(--color-border);
-    background: var(--color-sage);
+    background: var(--color-sage-light);
     color: var(--color-navy);
   }
 
@@ -3103,44 +3106,54 @@ progress::-moz-progress-bar {
 }
 
 
-/* Mobiele correcties */
+/* ==========================================================
+   TABLET
+   ========================================================== */
 
 @media screen and (max-width: 760px) {
   #view-home .home-video-hero {
-    min-height: 460px;
+    min-height: 580px;
   }
 
   #view-home .home-video-content {
-    padding-block: 56px;
+    padding-block: 72px 100px;
   }
 
   #view-home .home-video-content h1 {
-    font-size: clamp(2.3rem, 6.5vw, 3.3rem);
+    font-size: clamp(2.5rem, 7vw, 3.6rem);
   }
 
   #view-home .home-start {
-    padding: 30px 26px;
+    padding: 32px 26px;
   }
 }
 
+
+/* ==========================================================
+   MOBIEL
+   ========================================================== */
+
 @media screen and (max-width: 640px) {
   #view-home .home-video-hero {
-    min-height: 0;
+    min-height: 540px;
   }
 
   #view-home .home-video-content {
-    padding-block: 48px;
+    padding-block: 56px 100px;
   }
 
   #view-home .home-video-content h1 {
-    font-size: clamp(2.2rem, 8.5vw, 3rem);
+    font-size: clamp(2.3rem, 9vw, 3.2rem);
   }
 
   #view-home .home-video-intro {
     font-size: 1rem;
+    line-height: 1.7;
   }
 
   #view-home > * + * {
     margin-top: 44px;
   }
 }
+
+/* EINDE STIJLCORRECTIE */
