@@ -10,7 +10,7 @@
 
   <meta
     name="description"
-    content="Ontdek praktijkvoorbeelden voor biodiversiteit en duurzaamheid op en rond de werkvloer. Leer van de aanpak, kies een dierenambassadeur en vind aanknopingspunten voor jouw eigen situatie."
+    content="Ontdek praktijkvoorbeelden voor biodiversiteit en duurzaamheid op en rond de werkvloer. Kies een natuurambassadeur en verzamel ideeën voor jouw projectstart, aanvraag of ToR."
   >
 
   <meta name="theme-color" content="#1B324B">
@@ -19,7 +19,7 @@
     Natuur in je Werk — Praktijkvoorbeelden voor biodiversiteit
   </title>
 
-  <!-- Bestaande vormgeving -->
+  <!-- Bestaande gedeelde vormgeving -->
   <link
     rel="stylesheet"
     href="./css/style.css?v=20261211-1153"
@@ -29,8 +29,11 @@
   <script type="module" src="./js/app.js"></script>
 
   <!--
-    Alleen aanvullende vormgeving voor de nieuwe
-    ambassadeursingang en de extra menulink.
+    Aanvullende vormgeving voor de geïntegreerde ingang
+    naar Projectstart met de Natuur.
+
+    De bestaande stylesheet en applicatiestructuur
+    blijven behouden.
   -->
   <style>
     .ambassador-entry {
@@ -102,6 +105,7 @@
       flex-shrink: 0;
       align-items: center;
       justify-content: center;
+      gap: 9px;
 
       min-height: 44px;
       padding: 11px 17px;
@@ -118,7 +122,9 @@
       text-align: center;
       text-decoration: none;
 
-      transition: background-color 180ms ease;
+      transition:
+        background-color 180ms ease,
+        border-color 180ms ease;
     }
 
     .ambassador-entry-button:hover {
@@ -127,20 +133,13 @@
       color: #ffffff;
     }
 
-    .ambassador-menu-description {
-      margin: 7px 0 16px;
-      padding: 0;
-
-      color: #66736b;
-
-      font-family: inherit;
-      font-size: 0.78rem;
-      line-height: 1.6;
+    .ambassador-entry-button svg {
+      display: block;
+      flex-shrink: 0;
     }
 
     .ambassador-entry-title:focus-visible,
-    .ambassador-entry-button:focus-visible,
-    .ambassador-menu-link:focus-visible {
+    .ambassador-entry-button:focus-visible {
       outline: 3px solid #165b60;
       outline-offset: 4px;
     }
@@ -182,7 +181,10 @@
     Direct naar de inhoud
   </a>
 
-  <!-- Navigatie -->
+  <!-- =====================================================
+       HOOFDNAVIGATIE
+       ===================================================== -->
+
   <header class="site-header">
     <div class="container header-inner">
       <a
@@ -282,7 +284,12 @@
             Inloggen
           </a>
 
-          <!-- Zelfstandige werkinstrumenten -->
+          <!--
+            Eén geïntegreerde ingang.
+
+            De ambassadeurs en Projectstart horen bij elkaar.
+            Project indienen blijft een apart onderdeel.
+          -->
           <div
             class="projectstart-menu-section"
             role="group"
@@ -295,30 +302,6 @@
               Zelf aan de slag
             </span>
 
-            <!-- Nieuw: rechtstreekse link naar dierenambassadeurs -->
-            <a
-              class="nav-link projectstart-menu-link ambassador-menu-link"
-              href="./landschapskaarten.html"
-              aria-describedby="ambassador-menu-description"
-            >
-              <span class="projectstart-menu-label">
-                <span>Dierenambassadeurs</span>
-              </span>
-
-              <span class="projectstart-menu-time">
-                8 dieren
-              </span>
-            </a>
-
-            <p
-              class="ambassador-menu-description"
-              id="ambassador-menu-description"
-            >
-              Kies een dier en bekijk jouw project vanuit
-              een ander perspectief.
-            </p>
-
-            <!-- Bestaande Projectstart -->
             <a
               class="nav-link projectstart-menu-link"
               href="./projectstart.html"
@@ -333,20 +316,30 @@
                   aria-hidden="true"
                   focusable="false"
                 >
-                  <path
-                    d="M8 3H5A2 2 0 0 0 3 5V19A2 2 0 0 0 5 21H19A2 2 0 0 0 21 19V16M13 3H21V11M21 3L10 14"
+                  <rect
+                    x="3"
+                    y="3"
+                    width="18"
+                    height="18"
+                    rx="4"
                     stroke="currentColor"
-                    stroke-width="1.7"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
+                    stroke-width="1.5"
                   />
+
+                  <g fill="currentColor">
+                    <circle cx="7.5" cy="7.5" r="1.2" />
+                    <circle cx="16.5" cy="7.5" r="1.2" />
+                    <circle cx="12" cy="12" r="1.2" />
+                    <circle cx="7.5" cy="16.5" r="1.2" />
+                    <circle cx="16.5" cy="16.5" r="1.2" />
+                  </g>
                 </svg>
 
-                <span>Projectstart</span>
+                <span>Projectstart met de Natuur</span>
               </span>
 
               <span class="projectstart-menu-time">
-                5–10 min
+                8 dieren
               </span>
             </a>
 
@@ -354,8 +347,9 @@
               class="projectstart-menu-description"
               id="projectstart-menu-description"
             >
-              Verken samen kansen voor natuurmeerwaarde.
-              Je dient hiermee geen project in.
+              Kies een ambassadeur, ontdek voorbeelden en maak
+              samen een eerste stap voor jullie project.
+              Geen aanmeldformulier.
             </p>
           </div>
         </nav>
@@ -363,13 +357,16 @@
     </div>
   </header>
 
-  <!--
-    Nieuwe zichtbare ingang.
+  <!-- =====================================================
+       ZICHTBARE INGANG NAAR PROJECTSTART
 
-    Deze staat bewust buiten de dynamisch ingevulde views,
-    zodat home.js deze niet overschrijft.
-    De ingang is ook zichtbaar op de andere platformpagina's.
-  -->
+       Dit blok staat buiten de dynamisch ingevulde views,
+       zodat de bestaande homepagecode het niet overschrijft.
+
+       Net als in de aangeleverde versie blijft deze ingang
+       ook zichtbaar bij de andere views van index.html.
+       ===================================================== -->
+
   <aside
     class="container ambassador-entry"
     aria-labelledby="ambassador-entry-title"
@@ -383,28 +380,61 @@
         <a
           id="ambassador-entry-title"
           class="ambassador-entry-title"
-          href="./landschapskaarten.html"
+          href="./projectstart.html"
         >
-          Stap in de rol van een Nederlandse Ambassadeur
+          Projectstart met de Natuur
         </a>
 
         <p class="ambassador-entry-description">
-          Kies een van de acht dieren en ontdek wat jouw project
-          kan betekenen voor zijn leefgebied. Met werkkaarten voor
-          Subsidies, Aanbestedingen en Overige projecten.
+          Kies een van de acht ambassadeurs, bekijk je project
+          door diens ogen en verzamel concrete ideeën voor
+          jullie startgesprek, aanvraag of ToR.
         </p>
       </div>
 
       <a
         class="ambassador-entry-button"
-        href="./landschapskaarten.html"
+        href="./projectstart.html"
       >
-        Kies jouw dierenambassadeur →
+        <svg
+          width="19"
+          height="19"
+          viewBox="0 0 24 24"
+          fill="none"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <rect
+            x="3"
+            y="3"
+            width="18"
+            height="18"
+            rx="4"
+            stroke="currentColor"
+            stroke-width="1.5"
+          />
+
+          <g fill="currentColor">
+            <circle cx="7.5" cy="7.5" r="1.2" />
+            <circle cx="16.5" cy="7.5" r="1.2" />
+            <circle cx="12" cy="12" r="1.2" />
+            <circle cx="7.5" cy="16.5" r="1.2" />
+            <circle cx="16.5" cy="16.5" r="1.2" />
+          </g>
+        </svg>
+
+        Kies jouw ambassadeur →
       </a>
     </div>
   </aside>
 
-  <!-- Hoofdinhoud -->
+  <!-- =====================================================
+       HOOFDINHOUD
+
+       De bestaande IDs en data-attributen blijven behouden,
+       zodat js/app.js dezelfde views kan blijven gebruiken.
+       ===================================================== -->
+
   <main
     id="main-content"
     class="container main-content"
@@ -495,7 +525,10 @@
     </noscript>
   </main>
 
-  <!-- Footer -->
+  <!-- =====================================================
+       FOOTER
+       ===================================================== -->
+
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
@@ -521,11 +554,6 @@
           Voorbeelden bekijken
         </a>
 
-        <!-- Nieuw: ook bereikbaar vanuit de footer -->
-        <a href="./landschapskaarten.html">
-          Dierenambassadeurs
-        </a>
-
         <a href="#submit">
           Jouw project delen
         </a>
@@ -535,7 +563,12 @@
         </a>
       </nav>
 
-      <!-- Projectstart staat los van de indienlink -->
+      <!--
+        Eén gezamenlijke ingang voor Projectstart
+        en de acht ambassadeurs.
+
+        Deze blijft gescheiden van Project indienen.
+      -->
       <div class="footer-projectstart">
         <p class="footer-projectstart-heading">
           Zelf aan de slag
@@ -545,12 +578,12 @@
           class="footer-projectstart-link"
           href="./projectstart.html"
         >
-          Start in 5 minuten →
+          Projectstart met de Natuur →
         </a>
 
         <p class="footer-projectstart-description">
-          Een handig hulpje voor jullie overleg.
-          Geen ingewikkeld formulier.
+          Kies een ambassadeur en maak samen een eerste stap
+          voor jullie project. Geen aanmeldformulier.
         </p>
       </div>
 
@@ -560,7 +593,7 @@
     </div>
   </footer>
 
-  <!-- Voor korte meldingen vanuit de app -->
+  <!-- Voor korte meldingen vanuit de bestaande app -->
   <div
     id="app-status"
     class="sr-only"
@@ -569,14 +602,27 @@
     aria-atomic="true"
   ></div>
 
-  <!-- Sluit het menu na een keuze, buitenklik of Escape -->
+  <!-- =====================================================
+       MENUWERKING
+
+       Sluit het menu na:
+       - een gewone linkkeuze;
+       - een klik buiten het menu;
+       - Escape;
+       - een wijziging van de hashroute.
+       ===================================================== -->
+
   <script>
     (function () {
+      "use strict";
+
       const menu = document.getElementById("site-menu");
 
       if (!menu) return;
 
       const toggle = menu.querySelector("summary");
+
+      if (!toggle) return;
 
       menu.querySelectorAll("nav a").forEach(function (link) {
         link.addEventListener("click", function (event) {
@@ -592,9 +638,9 @@
           const focusWasInside =
             menu.contains(document.activeElement);
 
-          menu.open = false;
-
           const href = link.getAttribute("href") || "";
+
+          menu.open = false;
 
           if (
             focusWasInside &&
@@ -616,17 +662,19 @@
 
       document.addEventListener("keydown", function (event) {
         if (
-          event.key === "Escape" &&
-          menu.open
+          event.key !== "Escape" ||
+          !menu.open
         ) {
-          const focusWasInside =
-            menu.contains(document.activeElement);
+          return;
+        }
 
-          menu.open = false;
+        const focusWasInside =
+          menu.contains(document.activeElement);
 
-          if (focusWasInside) {
-            toggle.focus();
-          }
+        menu.open = false;
+
+        if (focusWasInside) {
+          toggle.focus();
         }
       });
 
