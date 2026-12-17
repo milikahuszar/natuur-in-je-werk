@@ -2493,6 +2493,823 @@
 
       $("#animal-grid").append(button);
     });
+       /* =====================================================
+       KAART 1 — DE EEKHOORN
+
+       Uitbreiding op de bestaande ambassadeurspagina.
+       Alleen de eekhoorn krijgt onderstaande detailweergave.
+
+       Afbeeldingspad:
+       images/Eekhoorn.jpg
+       ===================================================== */
+
+    (function updateSquirrelCard() {
+      const squirrel = ANIMALS.find(function (animal) {
+        return animal.id === "eekhoorn";
+      });
+
+      if (!squirrel) {
+        return;
+      }
+
+      /* ---------------------------------------------------
+         1. Gegevens en teksten
+         --------------------------------------------------- */
+
+      squirrel.image = "./images/Eekhoorn.jpg";
+
+      squirrel.habitat = "Bossen & boomrijk gebied";
+
+      squirrel.role = "De bosverzamelaar";
+
+      squirrel.invitation =
+        "Stap in de rol van de eekhoorn en bekijk jouw project door mijn ogen.";
+
+      squirrel.fact =
+        "De eekhoorn is een vergeetachtige bosbouwer: hij verstopt " +
+        "zaden en noten als voedselvoorraad, maar vindt niet alles " +
+        "terug. Sommige achtergebleven zaden groeien uit tot nieuwe bomen.";
+
+      squirrel.wonderQuestion =
+        "Welke boom of plek in het bos geeft jou altijd een goed " +
+        "gevoel — en weet je nog wanneer je daar voor het laatst was?";
+
+      squirrel.house =
+        "Ik ben de gast; het gelaagde bos is mijn huis. Oude bomen, " +
+        "struiken en een rijke bladerbodem geven mij voedsel, rust " +
+        "en verbinding. Kijk jij bij jouw project met mij mee waar " +
+        "die ruimte krijgen?";
+
+      squirrel.example =
+        "Gebruik de voorbeelden om te bespreken hoe behoud van bomen, " +
+        "aanplant en bodemzorg onderdeel kunnen worden van een project. " +
+        "Maak daarna een eigen raming voor voorbereiding, beplanting " +
+        "en beheer.";
+
+      squirrel.torCriterion =
+        "Eis in de ToR: Behoud van bestaande bomen, inheemse aanplant " +
+        "en herstel van de bosbodem; geen kap zonder compensatie.";
+
+
+      /* ---------------------------------------------------
+         2. Aanvullende vormgeving
+         --------------------------------------------------- */
+
+      const extraStyle = document.createElement("style");
+
+      extraStyle.textContent = `
+        #ambassador-dialog .squirrel-badge {
+          display: inline-block;
+          margin: 0 0 12px;
+          padding: 5px 10px;
+
+          border-radius: 30px;
+          background: #eff3eb;
+          color: #4c6149;
+
+          font-size: 0.67rem;
+          font-weight: 650;
+          line-height: 1.5;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+        }
+
+        #ambassador-dialog .squirrel-invitation {
+          max-width: 720px;
+          margin: 13px 0 0;
+
+          color: #5e6d63;
+
+          font-size: 0.88rem;
+          line-height: 1.7;
+        }
+
+        #ambassador-dialog .squirrel-fact {
+          margin-bottom: 25px;
+          padding: 23px;
+
+          border-radius: 4px;
+          background: #eff3eb;
+        }
+
+        #ambassador-dialog .squirrel-fact p:last-child {
+          margin-bottom: 0;
+        }
+
+        #ambassador-dialog .squirrel-fact-text {
+          color: #34454c;
+
+          font-size: 0.93rem;
+          line-height: 1.85;
+        }
+
+        #ambassador-dialog .squirrel-question {
+          margin: 0 0 27px;
+
+          color: #233848;
+
+          font-family: Georgia, serif;
+          font-size: 1.18rem;
+          line-height: 1.7;
+        }
+
+        #ambassador-dialog .squirrel-house-text {
+          margin: 0;
+
+          color: #34454c;
+
+          font-size: 0.94rem;
+          line-height: 1.85;
+        }
+
+        #ambassador-dialog .squirrel-work-title {
+          margin: 0 0 15px;
+
+          color: #233848;
+
+          font-family: Georgia, serif;
+          font-size: clamp(1.35rem, 2.4vw, 1.8rem);
+          font-weight: 400;
+          line-height: 1.3;
+        }
+
+        #ambassador-dialog .squirrel-actions {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 12px;
+          margin-top: 20px;
+        }
+
+        #ambassador-dialog .squirrel-actions .button {
+          font-size: 0.78rem;
+        }
+
+        #ambassador-dialog .squirrel-budget-target:target {
+          outline: 2px solid #96513c;
+          outline-offset: 7px;
+          border-radius: 2px;
+        }
+
+        #ambassador-dialog .squirrel-legal-note {
+          margin: 15px 0 0;
+
+          color: #68756f;
+
+          font-size: 0.75rem;
+          line-height: 1.7;
+        }
+      `;
+
+      document.head.append(extraStyle);
+
+
+      /* ---------------------------------------------------
+         3. Kopgedeelte voorbereiden
+         --------------------------------------------------- */
+
+      const titleElement =
+        document.getElementById("dialog-title");
+
+      const headerContent =
+        titleElement.parentElement;
+
+      const originalRoleLabel =
+        headerContent.querySelector(".role-label");
+
+      const roleDescription =
+        document.getElementById("role-description");
+
+      const badge = el(
+        "p",
+        "squirrel-badge",
+        "AMBASSADEUR · KAART 1"
+      );
+
+      badge.hidden = true;
+
+      headerContent.insertBefore(
+        badge,
+        headerContent.firstChild
+      );
+
+      const invitation = el(
+        "p",
+        "squirrel-invitation",
+        squirrel.invitation
+      );
+
+      invitation.hidden = true;
+
+      roleDescription.insertAdjacentElement(
+        "afterend",
+        invitation
+      );
+
+
+      /* ---------------------------------------------------
+         4. Bestaande functies bewaren
+         --------------------------------------------------- */
+
+      const originalRenderBasis = renderBasis;
+      const originalRenderWork = renderWork;
+      const originalOpenAnimal = openAnimal;
+
+
+      /* ---------------------------------------------------
+         5. Tab 1 — Jouw Perspectief & Huis
+         --------------------------------------------------- */
+
+      renderBasis = function (animal) {
+        if (animal.id !== "eekhoorn") {
+          originalRenderBasis(animal);
+          return;
+        }
+
+        const panel =
+          document.getElementById("panel-basis");
+
+        panel.replaceChildren();
+
+        const layout = el(
+          "div",
+          "basis-layout"
+        );
+
+        const left = el("div");
+        const right = el("div");
+
+        const image = animalImage(
+          animal,
+          "large-art"
+        );
+
+        image.alt =
+          "Illustratie van een eekhoorn met een eikel in een " +
+          "boomrijk bos, met struiken, bladeren, wortels " +
+          "en een voedselvoorraad onder de grond.";
+
+        const imageCaption = el(
+          "p",
+          "image-caption",
+          "Kijk naar het hele huis: bomen, struiken, bladerbodem en wortels."
+        );
+
+        image.addEventListener(
+          "error",
+          function () {
+            imageCaption.textContent =
+              "Tijdelijke silhouetillustratie. Voeg de definitieve " +
+              "kaart toe als images/Eekhoorn.jpg.";
+          },
+          { once: true }
+        );
+
+        left.append(
+          image,
+          imageCaption
+        );
+
+        const factBlock = el(
+          "section",
+          "squirrel-fact"
+        );
+
+        paragraph(
+          factBlock,
+          "Wist je dat?",
+          "section-label"
+        );
+
+        paragraph(
+          factBlock,
+          animal.fact,
+          "squirrel-fact-text"
+        );
+
+        right.append(factBlock);
+
+        paragraph(
+          right,
+          "Verwonderingsvraag",
+          "section-label"
+        );
+
+        paragraph(
+          right,
+          animal.wonderQuestion,
+          "squirrel-question"
+        );
+
+        paragraph(
+          right,
+          "Kijk door mijn ogen",
+          "section-label"
+        );
+
+        paragraph(
+          right,
+          animal.house,
+          "squirrel-house-text"
+        );
+
+        layout.append(
+          left,
+          right
+        );
+
+        panel.append(layout);
+      };
+
+
+      /* ---------------------------------------------------
+         6. Tab 2, 3 en 4
+         --------------------------------------------------- */
+
+      renderWork = function (animal, kind) {
+        if (animal.id !== "eekhoorn") {
+          originalRenderWork(animal, kind);
+          return;
+        }
+
+        const panel =
+          document.getElementById("panel-" + kind);
+
+        panel.replaceChildren();
+
+        paragraph(
+          panel,
+          "Conceptwerkkaart · gesprekssteun vanuit de eekhoornrol. " +
+          "Geen officieel vastgestelde voorwaarden of subsidietoezegging.",
+          "concept-note"
+        );
+
+        const layout = el(
+          "div",
+          "work-layout"
+        );
+
+        const main = el("div");
+
+
+        /* =================================================
+           TAB 2 — SUBSIDIES
+           ================================================= */
+
+        if (kind === "subsidies") {
+          main.append(
+            el(
+              "h3",
+              "squirrel-work-title",
+              "Samen het bos in met de aanvrager"
+            )
+          );
+
+          paragraph(
+            main,
+            "Gebruik de eekhoorn als gespreksstarter om bomen, " +
+            "beplanting en bodem vroeg in het project mee te nemen.",
+            "work-intro"
+          );
+
+          addMoment(
+            main,
+            1,
+            "Voorlichting & Intake",
+            "",
+            "Vraag de aanvrager: Hoe kunnen bomen, struiken of " +
+            "herplanting een natuurlijk onderdeel worden van dit idee?"
+          );
+
+          addMoment(
+            main,
+            2,
+            "Kick-off / Startgesprek",
+            "",
+            "Welke natuur-belofte leggen we vast voor de " +
+            "beplanting en de bodem (wie pakt de schep)?"
+          );
+
+          const actions = el(
+            "div",
+            "squirrel-actions"
+          );
+
+          const examplesButton = el(
+            "button",
+            "button",
+            "Bekijk praktijkvoorbeelden"
+          );
+
+          examplesButton.type = "button";
+
+          const budgetLink = el(
+            "a",
+            "button button-secondary",
+            "Maak een herplantingsbudget"
+          );
+
+          budgetLink.href =
+            "#eekhoorn-herplantingsbudget";
+
+          const exampleResults = el(
+            "div",
+            "examples"
+          );
+
+          exampleResults.hidden = true;
+
+          exampleResults.setAttribute(
+            "aria-live",
+            "polite"
+          );
+
+          examplesButton.addEventListener(
+            "click",
+            function () {
+              showProjects(
+                animal,
+                exampleResults,
+                examplesButton
+              );
+            }
+          );
+
+          budgetLink.addEventListener(
+            "click",
+            function (event) {
+              event.preventDefault();
+
+              const budgetHeading =
+                document.getElementById(
+                  "eekhoorn-herplantingsbudget"
+                );
+
+              if (!budgetHeading) {
+                return;
+              }
+
+              budgetHeading.scrollIntoView({
+                block: "center",
+                behavior: "auto"
+              });
+
+              budgetHeading.focus({
+                preventScroll: true
+              });
+            }
+          );
+
+          actions.append(
+            examplesButton,
+            budgetLink
+          );
+
+          main.append(
+            actions,
+            exampleResults
+          );
+        }
+
+
+        /* =================================================
+           TAB 3 — AANBESTEDINGEN
+           ================================================= */
+
+        if (kind === "aanbestedingen") {
+          main.append(
+            el(
+              "h3",
+              "squirrel-work-title",
+              "Borging in de Terms of Reference (ToR)"
+            )
+          );
+
+          paragraph(
+            main,
+            "Bespreek wat je wilt behouden en versterken, " +
+            "en vertaal dit naar afspraken over uitvoering en beheer.",
+            "work-intro"
+          );
+
+          addMoment(
+            main,
+            1,
+            "Voorverkenning",
+            "",
+            "Welk boom- of bosgebied in de projectregio " +
+            "kunnen we beschermen of versterken?"
+          );
+
+          const torMoment = addMoment(
+            main,
+            2,
+            "ToR-criterium",
+            "Bewerkbare concepttekst voor bespreking:",
+            ""
+          );
+
+          const torState = sheet(
+            "eekhoorn-specifiek-tor"
+          );
+
+          const label = el(
+            "label",
+            "field-label",
+            "Voorbeeldcriterium — toets en pas aan vóór gebruik"
+          );
+
+          const area = el(
+            "textarea",
+            "tor-text"
+          );
+
+          area.id =
+            "eekhoorn-tor-criterium";
+
+          label.htmlFor = area.id;
+
+          area.value =
+            torState.text ?? animal.torCriterion;
+
+          area.addEventListener(
+            "input",
+            function () {
+              torState.text = area.value;
+            }
+          );
+
+          const copyRow = el(
+            "div",
+            "copy-row"
+          );
+
+          const copyButton = el(
+            "button",
+            "button",
+            "Kopieer ToR-criterium"
+          );
+
+          copyButton.type = "button";
+
+          const copyStatus = el(
+            "p",
+            "status"
+          );
+
+          copyStatus.setAttribute(
+            "role",
+            "status"
+          );
+
+          copyStatus.setAttribute(
+            "aria-live",
+            "polite"
+          );
+
+          copyButton.addEventListener(
+            "click",
+            async function () {
+              try {
+                await navigator.clipboard.writeText(
+                  area.value
+                );
+
+                copyStatus.textContent =
+                  "Gekopieerd. Laat de tekst toetsen " +
+                  "en pas hem aan de opdracht aan.";
+              } catch {
+                area.focus();
+                area.select();
+
+                copyStatus.textContent =
+                  "De tekst is geselecteerd. " +
+                  "Kopieer met Ctrl+C of Cmd+C.";
+              }
+            }
+          );
+
+          copyRow.append(copyButton);
+
+          torMoment.append(
+            label,
+            area,
+            copyRow,
+            copyStatus
+          );
+
+          paragraph(
+            torMoment,
+            "Dit is jouw voorgestelde conceptcriterium, geen " +
+            "algemeen geldende kapregel of toestemming voor kap. " +
+            "Laat de formulering en de toepasselijke vereisten " +
+            "vóór gebruik juridisch en ecologisch toetsen.",
+            "squirrel-legal-note"
+          );
+
+          addMoment(
+            main,
+            3,
+            "Kick-off consortium",
+            "",
+            "Hoe bewaakt het consortium de natuurdoelen " +
+            "tijdens de uitvoering?"
+          );
+        }
+
+
+        /* =================================================
+           TAB 4 — OVERIGE PROJECTEN
+           ================================================= */
+
+        if (kind === "overig") {
+          main.append(
+            el(
+              "h3",
+              "squirrel-work-title",
+              "Kennis, advies & samenwerking"
+            )
+          );
+
+          paragraph(
+            main,
+            "Voor beleidsadvies, interne pilots, kennisdeling " +
+            "en samenwerkingen buiten een subsidie of aanbesteding.",
+            "work-intro"
+          );
+
+          addMoment(
+            main,
+            1,
+            "Verkennen",
+            "",
+            "Welke bomen of struiken (hoe klein ook) kunnen we " +
+            "behouden of toevoegen in dit beleidsadvies of overleg?"
+          );
+
+          addMoment(
+            main,
+            2,
+            "Samenwerken",
+            "",
+            "Welke lokale groenpartner, terreinbeheerder " +
+            "of gemeente kan hierbij meedenken?"
+          );
+
+          addMoment(
+            main,
+            3,
+            "Kleine stap",
+            "",
+            "Wat is de eerste haalbare actie om bomen en groen " +
+            "mee te nemen naar de volgende bijeenkomst?"
+          );
+        }
+
+
+        /* -------------------------------------------------
+           Bestaande notities, voorbeelden en budget behouden
+           ------------------------------------------------- */
+
+        const sidebar = createSidebar(
+          animal,
+          kind
+        );
+
+        if (kind === "subsidies") {
+          const budgetHeading =
+            sidebar.querySelector(".budget-heading");
+
+          if (budgetHeading) {
+            budgetHeading.textContent =
+              "Eigen herplantingsbudget";
+
+            budgetHeading.id =
+              "eekhoorn-herplantingsbudget";
+
+            budgetHeading.tabIndex = -1;
+
+            budgetHeading.classList.add(
+              "squirrel-budget-target"
+            );
+          }
+
+          const budgetRows =
+            sidebar.querySelectorAll(".budget-line");
+
+          const budgetLabels = [
+            "Voorbereiding / bodem",
+            "Beplanting / aanplant",
+            "Beheer, eerste jaar"
+          ];
+
+          budgetRows.forEach(function (row, index) {
+            const text = row.querySelector("span");
+            const input = row.querySelector("input");
+
+            if (text) {
+              text.textContent = budgetLabels[index];
+            }
+
+            if (input) {
+              input.setAttribute(
+                "aria-label",
+                budgetLabels[index] + " in euro"
+              );
+            }
+          });
+        }
+
+        layout.append(
+          main,
+          sidebar
+        );
+
+        panel.append(layout);
+
+        paragraph(
+          panel,
+          "Aantekeningen en eigen ramingen blijven alleen zolang " +
+          "deze pagina openstaat beschikbaar. Ze worden niet verzonden " +
+          "of blijvend opgeslagen. De raming is geen beschikbaar " +
+          "subsidiebudget of toezegging van financiering.",
+          "footer-note"
+        );
+      };
+
+
+      /* ---------------------------------------------------
+         7. Kop aanpassen bij het openen van een kaart
+         --------------------------------------------------- */
+
+      openAnimal = function (animal, button) {
+        const isSquirrel =
+          animal.id === "eekhoorn";
+
+        badge.hidden = !isSquirrel;
+        invitation.hidden = !isSquirrel;
+
+        if (originalRoleLabel) {
+          originalRoleLabel.hidden = isSquirrel;
+        }
+
+        originalOpenAnimal(
+          animal,
+          button
+        );
+
+        if (isSquirrel) {
+          titleElement.textContent =
+            "De Eekhoorn";
+
+          roleDescription.textContent =
+            "De bosverzamelaar · Bossen & boomrijk gebied";
+        }
+      };
+
+
+      /* ---------------------------------------------------
+         8. Eekhoornkaart in het overzicht bijwerken
+
+         Het overzicht is door de bestaande code al opgebouwd.
+         Daarom verversen we ook daar de afbeelding en het biotoop.
+         --------------------------------------------------- */
+
+      const squirrelIndex = ANIMALS.findIndex(
+        function (animal) {
+          return animal.id === "eekhoorn";
+        }
+      );
+
+      const grid =
+        document.getElementById("animal-grid");
+
+      const gridCard =
+        grid?.children[squirrelIndex];
+
+      if (gridCard) {
+        const frame =
+          gridCard.querySelector(".art-frame");
+
+        const habitat =
+          gridCard.querySelector(".animal-habitat");
+
+        if (frame) {
+          const image = animalImage(squirrel);
+          image.loading = "lazy";
+
+          image.alt =
+            "Eekhoorn met een eikel in een boomrijk bos, " +
+            "met struiken, een bladerbodem en zichtbare wortels.";
+
+          frame.replaceChildren(image);
+        }
+
+        if (habitat) {
+          habitat.textContent =
+            squirrel.habitat;
+        }
+      }
+    })();
   </script>
 </body>
 </html>
