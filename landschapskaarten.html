@@ -7908,7 +7908,791 @@
         );
       }
     })();
-   
+       /* =====================================================
+       KAART 8 — DE EGEL
+
+       Afbeelding:
+       images/Egel.jpg
+
+       Plaats dit blok na de zeehondaanpassing.
+       De andere dierenkaarten blijven behouden.
+       ===================================================== */
+
+    (function updateHedgehogCard() {
+      const hedgehog = ANIMALS.find(function (animal) {
+        return animal.id === "egel";
+      });
+
+      if (!hedgehog) {
+        return;
+      }
+
+
+      /* ---------------------------------------------------
+         1. Afbeelding en teksten
+         --------------------------------------------------- */
+
+      hedgehog.image = "./images/Egel.jpg";
+
+      hedgehog.role = "De nachtelijke tuinwachter";
+
+      hedgehog.habitat = "Tuinen, parken en hagen";
+
+      hedgehog.invitation =
+        "Stap in de rol van de egel en bekijk jouw project door mijn ogen.";
+
+      hedgehog.fact =
+        "De stekels van een egel zijn eigenlijk extra stevige " +
+        "haren. Hij draagt dus geen stekeljas, maar een heel " +
+        "bijzonder kapsel!";
+
+      hedgehog.wonderQuestion =
+        "Wat is het grappigste of meest eigenwijze kapsel dat " +
+        "jij ooit hebt gehad (of bij een ander hebt gezien)?";
+
+      hedgehog.house =
+        "Ik ben de gast; de groene, verbonden tuin en het park " +
+        "zijn mijn huis. Bladerhopen om in te schuilen, rommelhoekjes " +
+        "vol insecten en doorgangen tussen schuttingen houden mij " +
+        "in leven. Kijk jij bij jouw project met mij mee waar " +
+        "groen mag blijven en verbindingen open blijven?";
+
+      hedgehog.torCriterion =
+        "Eis in de ToR: Voorkom verstening en versnippering van " +
+        "stedelijk groen (do no harm) en stuur op inheemse " +
+        "beplanting, schuilplekken en doorwaadbare groene zones.";
+
+      hedgehog.example =
+        "Verken met bewoners, een wijkinitiatief, hovenier of " +
+        "gemeente hoe groene plekken en beschutte doorgangen " +
+        "op elkaar kunnen aansluiten. Dit is een verkenningsidee, " +
+        "geen uitgevoerd praktijkproject.";
+
+
+      /* ---------------------------------------------------
+         2. Teksten per werkkaart
+         --------------------------------------------------- */
+
+      const workCards = {
+        subsidies: {
+          title:
+            "Samen de wijk in met de aanvrager",
+
+          intro:
+            "Gebruik het egelperspectief als gespreksstarter " +
+            "over groen, beschutting, bodemleven en verbinding " +
+            "dicht bij huis.",
+
+          moments: [
+            {
+              title: "Voorlichting & Intake",
+
+              question:
+                "Vraag de aanvrager: Hoe draagt dit idee bij " +
+                "aan een groene, koele en verbonden leefomgeving " +
+                "waar ook kleine dieren hun weg vinden?"
+            },
+
+            {
+              title: "Kick-off / Startgesprek",
+
+              question:
+                "Welke natuur-belofte maken we zichtbaar voor " +
+                "beschutting, bodemleven en open doorgangen " +
+                "tussen groene plekken?"
+            }
+          ]
+        },
+
+        aanbestedingen: {
+          title:
+            "Borging in de Terms of Reference (ToR)",
+
+          intro:
+            "Neem bestaande groene structuren, schuilplekken " +
+            "en verbindingen mee voordat de opdracht vastligt.",
+
+          moments: [
+            {
+              title: "Voorverkenning",
+
+              question:
+                "Welke stedelijke groengebieden, parken of " +
+                "ecologische stapstenen in de projectregio " +
+                "verdienen versterking?"
+            },
+
+            {
+              title: "ToR-criterium",
+
+              editor: true
+            },
+
+            {
+              title: "Kick-off consortium",
+
+              question:
+                "Hoe bewaken we tijdens de uitvoering dat " +
+                "bestaande groene structuren en rustige " +
+                "schuilplekken behouden blijven?"
+            }
+          ]
+        },
+
+        overig: {
+          title:
+            "Kennis, advies & samenwerking",
+
+          intro:
+            "Voor beleidsadvies, interne pilots, kennisdeling " +
+            "en samenwerkingen buiten een subsidie of aanbesteding.",
+
+          moments: [
+            {
+              title: "Verkennen",
+
+              question:
+                "Waar in dit vraagstuk kunnen we een 'egelsnelweg' " +
+                "aanleggen — een kleine doorgang die twee losse " +
+                "werelden of projecten met elkaar verbindt?"
+            },
+
+            {
+              title: "Samenwerken",
+
+              question:
+                "Welke gemeenten, wijkinitiatieven, hoveniers " +
+                "of bewoners kunnen hierbij meedenken?"
+            },
+
+            {
+              title: "Kleine stap",
+
+              question:
+                "Wat is de eerste haalbare actie om groen, " +
+                "schuilplekken of verbinding mee te nemen " +
+                "naar het volgende overleg?"
+            }
+          ]
+        }
+      };
+
+
+      /* ---------------------------------------------------
+         3. Aanvullende vormgeving
+
+         De volledige illustratie blijft zichtbaar.
+         Bestaande tabkleuren blijven behouden.
+         --------------------------------------------------- */
+
+      const extraStyle = document.createElement("style");
+
+      extraStyle.textContent = `
+        #animal-grid .hedgehog-overview-frame {
+          background: #ffffff;
+        }
+
+        #animal-grid .hedgehog-overview-frame img {
+          width: 100%;
+          height: 100%;
+          object-fit: contain;
+          object-position: center;
+          background: #ffffff;
+        }
+
+        #ambassador-dialog .hedgehog-badge {
+          display: inline-block;
+          margin: 0 0 12px;
+          padding: 5px 10px;
+
+          border-radius: 30px;
+          background: #eff3eb;
+          color: #4c6149;
+
+          font-size: 0.67rem;
+          font-weight: 650;
+          line-height: 1.5;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+        }
+
+        #ambassador-dialog .hedgehog-invitation {
+          max-width: 720px;
+          margin: 13px 0 0;
+
+          color: #5e6d63;
+          font-size: 0.88rem;
+          line-height: 1.7;
+        }
+
+        #ambassador-dialog .hedgehog-detail-image {
+          display: block;
+          width: 100%;
+          height: auto;
+          max-height: none;
+
+          border-radius: 3px;
+          background: #ffffff;
+          object-fit: contain;
+          object-position: center;
+        }
+
+        #ambassador-dialog .hedgehog-fact {
+          margin-bottom: 25px;
+          padding: 23px;
+
+          border-radius: 4px;
+          background: #eff3eb;
+        }
+
+        #ambassador-dialog .hedgehog-fact p:last-child {
+          margin-bottom: 0;
+        }
+
+        #ambassador-dialog .hedgehog-fact-text {
+          color: #34454c;
+          font-size: 0.93rem;
+          line-height: 1.85;
+        }
+
+        #ambassador-dialog .hedgehog-question {
+          margin: 0 0 27px;
+
+          color: #233848;
+          font-family: Georgia, serif;
+          font-size: 1.18rem;
+          line-height: 1.7;
+        }
+
+        #ambassador-dialog .hedgehog-house-text {
+          margin: 0;
+
+          color: #34454c;
+          font-size: 0.94rem;
+          line-height: 1.85;
+        }
+
+        #ambassador-dialog .hedgehog-work-title {
+          margin: 0 0 15px;
+
+          color: #233848;
+          font-family: Georgia, serif;
+          font-size: clamp(1.35rem, 2.4vw, 1.8rem);
+          font-weight: 400;
+          line-height: 1.3;
+        }
+
+        #ambassador-dialog .hedgehog-concept-note {
+          margin: 15px 0 0;
+
+          color: #68756f;
+          font-size: 0.75rem;
+          line-height: 1.7;
+        }
+
+        @media print {
+          #ambassador-dialog .hedgehog-detail-image {
+            width: 100%;
+            max-height: 470px;
+            object-fit: contain;
+          }
+        }
+      `;
+
+      document.head.append(extraStyle);
+
+
+      /* ---------------------------------------------------
+         4. Afbeelding met terugval
+         --------------------------------------------------- */
+
+      function createHedgehogImage(className, onError) {
+        const image = document.createElement("img");
+
+        image.className = className;
+
+        image.alt =
+          "Natuurhistorische illustratie van een egel in een " +
+          "groene tuin met hagen, een blader- en takkenhoop, " +
+          "een doorgang onder een tuinhek en een doorsnede " +
+          "van bodemleven en een beschutte nestplek.";
+
+        image.decoding = "async";
+        image.width = 864;
+        image.height = 1152;
+
+        image.addEventListener(
+          "error",
+          function () {
+            image.src = illustration(hedgehog);
+
+            image.alt =
+              "Tijdelijke silhouetillustratie van een egel. " +
+              "De definitieve illustratie kon niet worden geladen.";
+
+            if (typeof onError === "function") {
+              onError();
+            }
+          },
+          { once: true }
+        );
+
+        image.src = hedgehog.image;
+
+        return image;
+      }
+
+
+      /* ---------------------------------------------------
+         5. Kopgedeelte voorbereiden
+         --------------------------------------------------- */
+
+      const titleElement =
+        document.getElementById("dialog-title");
+
+      const headerContent =
+        titleElement.parentElement;
+
+      const originalRoleLabel =
+        headerContent.querySelector(".role-label");
+
+      const roleDescription =
+        document.getElementById("role-description");
+
+      const badge = el(
+        "p",
+        "hedgehog-badge",
+        "AMBASSADEUR · KAART 8"
+      );
+
+      badge.hidden = true;
+
+      headerContent.insertBefore(
+        badge,
+        headerContent.firstChild
+      );
+
+      const invitation = el(
+        "p",
+        "hedgehog-invitation",
+        hedgehog.invitation
+      );
+
+      invitation.hidden = true;
+
+      roleDescription.insertAdjacentElement(
+        "afterend",
+        invitation
+      );
+
+
+      /* ---------------------------------------------------
+         6. Bestaande functies bewaren
+         --------------------------------------------------- */
+
+      const previousRenderBasis = renderBasis;
+      const previousRenderWork = renderWork;
+      const previousOpenAnimal = openAnimal;
+
+
+      /* ---------------------------------------------------
+         7. Tab 1 — Jouw Perspectief & Huis
+         --------------------------------------------------- */
+
+      renderBasis = function (animal) {
+        if (animal.id !== "egel") {
+          previousRenderBasis(animal);
+          return;
+        }
+
+        const panel =
+          document.getElementById("panel-basis");
+
+        panel.replaceChildren();
+
+        const layout = el(
+          "div",
+          "basis-layout"
+        );
+
+        const left = el("div");
+        const right = el("div");
+
+        const caption = el(
+          "p",
+          "image-caption",
+          "Kijk naar het hele huis: groene randen, bladerhopen, " +
+          "bodemleven en kleine doorgangen tussen plekken."
+        );
+
+        const image = createHedgehogImage(
+          "large-art hedgehog-detail-image",
+          function () {
+            caption.textContent =
+              "De afbeelding kon niet worden geladen. " +
+              "Controleer of images/Egel.jpg met precies " +
+              "deze naam in je website staat.";
+          }
+        );
+
+        left.append(
+          image,
+          caption
+        );
+
+        const factBlock = el(
+          "section",
+          "hedgehog-fact"
+        );
+
+        paragraph(
+          factBlock,
+          "Wist je dat?",
+          "section-label"
+        );
+
+        paragraph(
+          factBlock,
+          animal.fact,
+          "hedgehog-fact-text"
+        );
+
+        right.append(factBlock);
+
+        paragraph(
+          right,
+          "Verwonderingsvraag",
+          "section-label"
+        );
+
+        paragraph(
+          right,
+          animal.wonderQuestion,
+          "hedgehog-question"
+        );
+
+        paragraph(
+          right,
+          "Kijk door mijn ogen",
+          "section-label"
+        );
+
+        paragraph(
+          right,
+          animal.house,
+          "hedgehog-house-text"
+        );
+
+        layout.append(
+          left,
+          right
+        );
+
+        panel.append(layout);
+      };
+
+
+      /* ---------------------------------------------------
+         8. Bewerkbaar ToR-criterium met kopieerknop
+         --------------------------------------------------- */
+
+      function addHedgehogTorEditor(parent) {
+        const torState = sheet(
+          "egel-specifiek-tor"
+        );
+
+        const label = el(
+          "label",
+          "field-label",
+          "Voorbeeldcriterium — toets en pas aan vóór gebruik"
+        );
+
+        const area = el(
+          "textarea",
+          "tor-text"
+        );
+
+        area.id =
+          "egel-tor-criterium";
+
+        label.htmlFor = area.id;
+
+        area.value =
+          torState.text ?? hedgehog.torCriterion;
+
+        area.addEventListener(
+          "input",
+          function () {
+            torState.text = area.value;
+          }
+        );
+
+        const copyRow = el(
+          "div",
+          "copy-row"
+        );
+
+        const copyButton = el(
+          "button",
+          "button",
+          "Kopieer ToR-criterium"
+        );
+
+        copyButton.type = "button";
+
+        const copyStatus = el(
+          "p",
+          "status"
+        );
+
+        copyStatus.setAttribute(
+          "role",
+          "status"
+        );
+
+        copyStatus.setAttribute(
+          "aria-live",
+          "polite"
+        );
+
+        copyButton.addEventListener(
+          "click",
+          async function () {
+            try {
+              await navigator.clipboard.writeText(
+                area.value
+              );
+
+              copyStatus.textContent =
+                "Gekopieerd. Laat de tekst toetsen " +
+                "en pas hem aan de opdracht aan.";
+            } catch {
+              area.focus();
+              area.select();
+
+              copyStatus.textContent =
+                "De tekst is geselecteerd. " +
+                "Kopieer met Ctrl+C of Cmd+C.";
+            }
+          }
+        );
+
+        copyRow.append(copyButton);
+
+        parent.append(
+          label,
+          area,
+          copyRow,
+          copyStatus
+        );
+
+        paragraph(
+          parent,
+          "Dit is een conceptcriterium voor jouw werkkaart, " +
+          "geen algemeen geldende aanbestedingsvoorwaarde. " +
+          "Laat de formulering en de geschiktheid voor de " +
+          "projectlocatie vóór gebruik juridisch en ecologisch toetsen.",
+          "hedgehog-concept-note"
+        );
+      }
+
+
+      /* ---------------------------------------------------
+         9. Tab 2, 3 en 4 opbouwen
+         --------------------------------------------------- */
+
+      renderWork = function (animal, kind) {
+        if (animal.id !== "egel") {
+          previousRenderWork(animal, kind);
+          return;
+        }
+
+        const content = workCards[kind];
+
+        if (!content) {
+          previousRenderWork(animal, kind);
+          return;
+        }
+
+        const panel =
+          document.getElementById("panel-" + kind);
+
+        panel.replaceChildren();
+
+        paragraph(
+          panel,
+          "Conceptwerkkaart · gesprekssteun vanuit de egelrol. " +
+          "Geen officieel vastgestelde voorwaarden of subsidietoezegging.",
+          "concept-note"
+        );
+
+        const layout = el(
+          "div",
+          "work-layout"
+        );
+
+        const main = el("div");
+
+        main.append(
+          el(
+            "h3",
+            "hedgehog-work-title",
+            content.title
+          )
+        );
+
+        paragraph(
+          main,
+          content.intro,
+          "work-intro"
+        );
+
+        content.moments.forEach(
+          function (moment, index) {
+            const article = addMoment(
+              main,
+              index + 1,
+              moment.title,
+              moment.editor
+                ? "Bewerkbare concepttekst voor bespreking:"
+                : "",
+              moment.question || ""
+            );
+
+            if (moment.editor) {
+              addHedgehogTorEditor(article);
+            }
+          }
+        );
+
+        /*
+         * Bestaande zijbalk behouden:
+         * - praktijkvoorbeelden;
+         * - aantekeningen;
+         * - eigen kostenraming bij Subsidies;
+         * - eigen voorbeeld delen bij Overige projecten.
+         */
+        const sidebar = createSidebar(
+          animal,
+          kind
+        );
+
+        layout.append(
+          main,
+          sidebar
+        );
+
+        panel.append(layout);
+
+        paragraph(
+          panel,
+          "Aantekeningen en eigen ramingen blijven alleen zolang " +
+          "deze pagina openstaat beschikbaar. Ze worden niet " +
+          "verzonden of blijvend opgeslagen.",
+          "footer-note"
+        );
+      };
+
+
+      /* ---------------------------------------------------
+         10. Kop aanpassen bij het openen van een kaart
+
+         Eerdere kaartblokken blijven hun eigen kop beheren.
+         --------------------------------------------------- */
+
+      openAnimal = function (animal, button) {
+        previousOpenAnimal(
+          animal,
+          button
+        );
+
+        const isHedgehog =
+          animal.id === "egel";
+
+        badge.hidden = !isHedgehog;
+        invitation.hidden = !isHedgehog;
+
+        if (isHedgehog) {
+          if (originalRoleLabel) {
+            originalRoleLabel.hidden = true;
+          }
+
+          titleElement.textContent =
+            "De Egel";
+
+          roleDescription.textContent =
+            "De nachtelijke tuinwachter · Tuinen, parken en hagen";
+        } else if (
+          originalRoleLabel &&
+          ![
+            "eekhoorn",
+            "konijn",
+            "zandhagedis",
+            "grutto",
+            "noordse-woelmuis",
+            "bever",
+            "gewone-zeehond"
+          ].includes(animal.id)
+        ) {
+          originalRoleLabel.hidden = false;
+        }
+      };
+
+
+      /* ---------------------------------------------------
+         11. Afbeelding, typering en biotoop
+             in het overzicht bijwerken
+         --------------------------------------------------- */
+
+      const hedgehogIndex = ANIMALS.findIndex(
+        function (animal) {
+          return animal.id === "egel";
+        }
+      );
+
+      const grid =
+        document.getElementById("animal-grid");
+
+      const gridCard =
+        grid?.children[hedgehogIndex];
+
+      if (gridCard) {
+        const frame =
+          gridCard.querySelector(".art-frame");
+
+        const roleBadge =
+          gridCard.querySelector(".animal-badge");
+
+        const habitat =
+          gridCard.querySelector(".animal-habitat");
+
+        if (frame) {
+          frame.classList.add(
+            "hedgehog-overview-frame"
+          );
+
+          const image = createHedgehogImage("");
+          image.loading = "lazy";
+
+          frame.replaceChildren(image);
+        }
+
+        if (roleBadge) {
+          roleBadge.textContent =
+            hedgehog.role;
+        }
+
+        if (habitat) {
+          habitat.textContent =
+            hedgehog.habitat;
+        }
+
+        gridCard.setAttribute(
+          "aria-label",
+          "Word ambassadeur van de egel — " + hedgehog.role
+        );
+      }
+    })();
   </script>
 </body>
 </html>
