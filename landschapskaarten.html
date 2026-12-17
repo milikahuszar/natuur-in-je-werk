@@ -1,0 +1,2677 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  >
+
+  <meta
+    name="description"
+    content="Verken zes Nederlandse landschappen en ontdek gespreksvragen en conceptwerkkaarten voor subsidies en aanbestedingen."
+  >
+
+  <meta name="theme-color" content="#233848">
+
+  <title>
+    De 6 Nederlandse Landschapskaarten | Natuur in je werk
+  </title>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      --navy: #233848;
+      --text: #34454c;
+      --muted: #66736f;
+
+      --sage: #a8b99c;
+      --sage-light: #eff3eb;
+
+      --teal: #165b60;
+      --teal-light: #eef5f3;
+
+      --terracotta: #96513c;
+      --terracotta-light: #faf1ec;
+
+      --line: #e1e6e1;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    body {
+      margin: 0;
+      background: var(--white);
+      color: var(--text);
+
+      font:
+        16px/1.7 system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit;
+    }
+
+    button,
+    a,
+    input,
+    textarea {
+      touch-action: manipulation;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    a {
+      color: var(--teal);
+      text-underline-offset: 4px;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    summary:focus-visible {
+      outline: 3px solid var(--teal);
+      outline-offset: 5px;
+    }
+
+    h1,
+    h2,
+    h3 {
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    p {
+      margin-top: 0;
+    }
+
+    .landscapes {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 70px 36px 100px;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 36px;
+      font-size: 0.84rem;
+      text-decoration: none;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    .eyebrow {
+      margin: 0 0 16px;
+      color: #647360;
+
+      font-size: 0.72rem;
+      font-weight: 650;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 820px;
+      margin: 0 0 22px;
+
+      font-family: Georgia, serif;
+      font-size: clamp(2.2rem, 4.6vw, 3.8rem);
+      font-weight: 400;
+      letter-spacing: -0.035em;
+    }
+
+    .intro {
+      max-width: 760px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.06rem;
+    }
+
+    .landscape-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 38px 30px;
+      margin-top: 48px;
+    }
+
+    .land-card {
+      display: block;
+      min-width: 0;
+      padding: 0;
+
+      border: 0;
+      background: transparent;
+      color: var(--navy);
+      text-align: left;
+    }
+
+    .art-frame {
+      display: block;
+      overflow: hidden;
+      aspect-ratio: 3 / 4;
+
+      border-radius: 3px;
+      background: #f3f4ee;
+
+      transition:
+        transform 230ms ease,
+        box-shadow 230ms ease;
+    }
+
+    .art-frame img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .land-card:hover .art-frame {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 32px rgb(35 56 72 / 8%);
+    }
+
+    .land-name {
+      display: block;
+      margin-top: 15px;
+
+      font-size: 0.98rem;
+      font-weight: 500;
+      letter-spacing: 0.005em;
+    }
+
+    .page-note {
+      max-width: 800px;
+      margin-top: 40px;
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    .page-note summary {
+      cursor: pointer;
+    }
+
+    .page-note p {
+      margin: 12px 0;
+    }
+
+    /* Detailvenster */
+
+    dialog {
+      width: min(1140px, calc(100% - 48px));
+      max-height: calc(100dvh - 48px);
+      padding: 0;
+      overflow: auto;
+      overscroll-behavior: contain;
+
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--white);
+      color: var(--text);
+
+      box-shadow: 0 30px 100px rgb(18 45 62 / 20%);
+    }
+
+    dialog::backdrop {
+      background: rgb(21 42 53 / 66%);
+      backdrop-filter: blur(4px);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 30px 36px 20px;
+    }
+
+    .modal-head .eyebrow {
+      margin-bottom: 9px;
+    }
+
+    .modal-head h2 {
+      margin: 0;
+
+      font:
+        400 clamp(1.7rem, 3vw, 2.4rem)/1.15
+        Georgia,
+        serif;
+    }
+
+    .close-button {
+      flex-shrink: 0;
+      min-height: 44px;
+      padding: 8px 14px;
+
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      background: var(--white);
+      color: var(--navy);
+
+      font-size: 0.8rem;
+      white-space: nowrap;
+    }
+
+    /* Tabbladen */
+
+    .tabs {
+      display: flex;
+      gap: 28px;
+      padding: 0 36px;
+      overflow-x: auto;
+
+      border-bottom: 1px solid var(--line);
+    }
+
+    .tabs button {
+      flex: 0 0 auto;
+      min-height: 52px;
+      padding: 16px 0 14px;
+
+      border: 0;
+      border-bottom: 3px solid transparent;
+      background: transparent;
+      color: var(--muted);
+
+      font-size: 0.91rem;
+    }
+
+    .tabs button[aria-selected="true"] {
+      border-bottom-color: var(--sage);
+      color: var(--navy);
+      font-weight: 650;
+    }
+
+    .tabs button[data-tab="subsidies"][aria-selected="true"] {
+      border-bottom-color: var(--terracotta);
+      color: var(--terracotta);
+    }
+
+    .tabs button[data-tab="aanbestedingen"][aria-selected="true"] {
+      border-bottom-color: var(--teal);
+      color: var(--teal);
+    }
+
+    .tab-panel {
+      padding: 30px 36px 36px;
+    }
+
+    /* Landschapslaag */
+
+    .basis-layout {
+      display: grid;
+      grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1.1fr);
+      gap: 38px;
+    }
+
+    .large-art {
+      display: block;
+      width: 100%;
+      border-radius: 3px;
+    }
+
+    .image-note {
+      margin: 12px 0;
+      color: var(--muted);
+      font-size: 0.77rem;
+      line-height: 1.6;
+    }
+
+    .discover {
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+
+    .discover h3 {
+      margin: 0 0 8px;
+      font-size: 0.9rem;
+    }
+
+    .discover p {
+      margin-bottom: 0;
+      font-size: 0.87rem;
+    }
+
+    .subheading {
+      margin: 0 0 14px;
+      color: #697965;
+
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    .questions {
+      margin: 0 0 30px;
+      padding: 0;
+      list-style: none;
+      counter-reset: question;
+    }
+
+    .questions li {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 20px;
+
+      color: var(--navy);
+      font-family: Georgia, serif;
+      font-size: 1.3rem;
+      line-height: 1.5;
+
+      counter-increment: question;
+    }
+
+    .questions li::before {
+      content: "0" counter(question);
+      flex: 0 0 24px;
+
+      color: #738369;
+      font: 600 0.72rem/2.5 system-ui, sans-serif;
+    }
+
+    .system {
+      padding: 24px;
+      border-radius: 4px;
+      background: var(--sage-light);
+    }
+
+    .system h3 {
+      margin: 0 0 12px;
+      font: 500 1.15rem Georgia, serif;
+    }
+
+    .system p {
+      margin: 0;
+      font-size: 0.92rem;
+    }
+
+    .where {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-top: 24px;
+    }
+
+    .where svg {
+      flex-shrink: 0;
+      width: 110px;
+      height: 140px;
+    }
+
+    .where h3 {
+      margin: 0 0 6px;
+      font-size: 0.88rem;
+    }
+
+    .where p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.81rem;
+    }
+
+    .mini-label {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 0.69rem;
+    }
+
+    /* Werkkaarten */
+
+    .subsidies {
+      --accent: var(--terracotta);
+      --tint: var(--terracotta-light);
+    }
+
+    .aanbestedingen {
+      --accent: var(--teal);
+      --tint: var(--teal-light);
+    }
+
+    .concept-note {
+      margin: 0 0 24px;
+      color: var(--muted);
+      font-size: 0.74rem;
+      line-height: 1.6;
+    }
+
+    .work-layout {
+      display: grid;
+      grid-template-columns:
+        minmax(0, 1.6fr)
+        minmax(240px, 1fr);
+      gap: 36px;
+    }
+
+    .work-intro {
+      max-width: 800px;
+      margin: 0 0 24px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .moment {
+      padding: 23px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .moment:first-child {
+      padding-top: 0;
+      border-top: 0;
+    }
+
+    .moment h3 {
+      margin: 0 0 13px;
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+
+    .moment-number {
+      margin-right: 10px;
+      color: var(--accent);
+      font-size: 0.75rem;
+    }
+
+    .moment p {
+      margin: 0 0 12px;
+      font-size: 0.91rem;
+    }
+
+    .prompt {
+      padding: 18px 20px;
+      border-left: 3px solid var(--accent);
+      background: var(--tint);
+      color: var(--navy);
+
+      font-family: Georgia, serif;
+      font-size: 1.08rem !important;
+    }
+
+    .work-side {
+      align-self: start;
+      padding: 24px;
+      border-radius: 4px;
+      background: #f7f8f5;
+    }
+
+    .work-side h3 {
+      margin: 0 0 10px;
+      font-size: 0.95rem;
+    }
+
+    .work-side p {
+      margin: 0 0 15px;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .field-label {
+      display: block;
+      margin: 18px 0 7px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .notes,
+    .budget-input {
+      display: block;
+      width: 100%;
+      min-width: 0;
+      padding: 10px;
+
+      border: 1px solid #cbd4ca;
+      border-radius: 4px;
+      background: var(--white);
+      color: var(--text);
+    }
+
+    .notes {
+      min-height: 110px;
+      resize: vertical;
+      font-size: 0.86rem;
+      line-height: 1.6;
+    }
+
+    .tor-text {
+      min-height: 220px;
+    }
+
+    .budget-heading {
+      margin-top: 26px !important;
+    }
+
+    .budget-line {
+      display: grid;
+      grid-template-columns: 1fr 105px;
+      align-items: center;
+      gap: 12px;
+      margin: 9px 0;
+      font-size: 0.8rem;
+    }
+
+    .budget-input {
+      padding: 7px;
+    }
+
+    .total {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+
+      margin: 16px 0 !important;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      color: var(--navy) !important;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 16px;
+
+      border: 1px solid var(--accent, var(--teal));
+      border-radius: 4px;
+      background: var(--accent, var(--teal));
+      color: var(--white);
+
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .button:hover {
+      filter: brightness(0.94);
+    }
+
+    .button:disabled {
+      cursor: wait;
+      opacity: 0.65;
+    }
+
+    .button-secondary {
+      background: var(--white);
+      color: var(--accent, var(--teal));
+    }
+
+    .copy-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .status {
+      min-height: 1.5em;
+      margin: 10px 0 0;
+      color: var(--teal);
+      font-size: 0.8rem;
+    }
+
+    .examples {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+
+    .example-item {
+      padding: 13px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .example-item a {
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .example-item p {
+      margin: 5px 0;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .footer-note {
+      margin-top: 25px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.73rem;
+    }
+
+    @media (max-width: 760px) {
+      .landscapes {
+        padding: 36px 22px 65px;
+      }
+
+      .back-link {
+        margin-bottom: 28px;
+      }
+
+      .landscape-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        margin-top: 32px;
+      }
+
+      .art-frame {
+        aspect-ratio: 4 / 5;
+      }
+
+      .art-frame img {
+        object-fit: contain;
+        background: #f7f8f3;
+      }
+
+      dialog {
+        width: calc(100% - 20px);
+        max-height: calc(100dvh - 20px);
+      }
+
+      .modal-head {
+        padding: 24px 20px 16px;
+      }
+
+      .tabs {
+        gap: 22px;
+        padding: 0 20px;
+      }
+
+      .tab-panel {
+        padding: 24px 20px;
+      }
+
+      .basis-layout,
+      .work-layout {
+        grid-template-columns: 1fr;
+        gap: 26px;
+      }
+
+      .large-art {
+        max-height: 580px;
+        object-fit: contain;
+        background: #f7f8f3;
+      }
+
+      .questions li {
+        font-size: 1.2rem;
+      }
+
+      .close-button {
+        padding: 8px 11px;
+      }
+
+      .work-side {
+        padding: 20px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        scroll-behavior: auto !important;
+        transition: none !important;
+      }
+
+      .land-card:hover .art-frame {
+        transform: none;
+      }
+    }
+
+    @media print {
+      body.modal-open .landscapes {
+        display: none;
+      }
+
+      dialog[open] {
+        position: static;
+        width: 100%;
+        max-height: none;
+        overflow: visible;
+
+        border: 0;
+        box-shadow: none;
+      }
+
+      .close-button,
+      .tabs,
+      .copy-row,
+      .button,
+      .back-link {
+        display: none !important;
+      }
+
+      .tab-panel {
+        padding: 20px 0;
+      }
+
+      .basis-layout,
+      .work-layout {
+        display: block;
+      }
+
+      .large-art {
+        max-height: 450px;
+        object-fit: contain;
+      }
+
+      .work-side {
+        margin-top: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <section
+      class="landscapes"
+      aria-labelledby="landscapes-title"
+    >
+      <a class="back-link" href="./index.html#home">
+        ← Terug naar Natuur in je werk
+      </a>
+
+      <p class="eyebrow">
+        Natuur in je werk · kijken, begrijpen, handelen
+      </p>
+
+      <h1 id="landscapes-title">
+        De 6 Nederlandse Landschapskaarten
+      </h1>
+
+      <p class="intro">
+        Kies het landschap dat past bij jouw project of regio.
+        Klik op een kaart om de hart-vragen, het ecosysteem en de
+        bijbehorende werkkaarten voor Subsidies en Aanbestedingen
+        te bekijken.
+      </p>
+
+      <div
+        id="landscape-grid"
+        class="landscape-grid"
+      ></div>
+
+      <details class="page-note">
+        <summary>
+          Over deze conceptkaartenset en de illustraties
+        </summary>
+
+        <p>
+          Kaart 1 gebruikt de aangeleverde polderillustratie.
+          De andere vijf beelden zijn tijdelijke, schematische
+          illustraties. Deze kunnen later worden vervangen door
+          de definitieve tekstloze landschapsplaten.
+        </p>
+
+        <p>
+          De zes categorieën vormen een gespreksindeling,
+          geen officiële of uitputtende landschapstypologie.
+          De regiokaartjes zijn schematisch en geen exacte
+          verspreidingskaarten.
+        </p>
+
+        <p>
+          De werkkaarten zijn conceptgesprekssteunen.
+          Het zijn geen officieel goedgekeurde richtlijnen van
+          RVO of Naturalis, subsidievoorwaarden of juridisch
+          getoetste aanbestedingsteksten.
+        </p>
+
+        <p>
+          Inhoudelijke achtergrond:
+          <a
+            href="https://www.landschappen.nl/landschap/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >LandschappenNL</a>.
+        </p>
+      </details>
+
+      <noscript>
+        <p>
+          Schakel JavaScript in om de landschapskaarten
+          en de drie tabbladen te openen.
+        </p>
+      </noscript>
+    </section>
+  </main>
+
+  <dialog
+    id="landscape-dialog"
+    aria-labelledby="dialog-title"
+  >
+    <header class="modal-head">
+      <div>
+        <p id="card-number" class="eyebrow"></p>
+        <h2 id="dialog-title"></h2>
+      </div>
+
+      <button
+        id="close-dialog"
+        class="close-button"
+        type="button"
+        aria-label="Detailvenster sluiten"
+      >
+        Sluiten ×
+      </button>
+    </header>
+
+    <div
+      class="tabs"
+      role="tablist"
+      aria-label="Werkkaarten bij dit landschap"
+    >
+      <button
+        id="tab-basis"
+        type="button"
+        role="tab"
+        data-tab="basis"
+        aria-controls="panel-basis"
+        aria-selected="true"
+      >
+        Het Landschap · Basis
+      </button>
+
+      <button
+        id="tab-subsidies"
+        type="button"
+        role="tab"
+        data-tab="subsidies"
+        aria-controls="panel-subsidies"
+        aria-selected="false"
+        tabindex="-1"
+      >
+        Subsidies
+      </button>
+
+      <button
+        id="tab-aanbestedingen"
+        type="button"
+        role="tab"
+        data-tab="aanbestedingen"
+        aria-controls="panel-aanbestedingen"
+        aria-selected="false"
+        tabindex="-1"
+      >
+        Aanbestedingen
+      </button>
+    </div>
+
+    <section
+      id="panel-basis"
+      class="tab-panel"
+      role="tabpanel"
+      aria-labelledby="tab-basis"
+      tabindex="0"
+    ></section>
+
+    <section
+      id="panel-subsidies"
+      class="tab-panel subsidies"
+      role="tabpanel"
+      aria-labelledby="tab-subsidies"
+      tabindex="0"
+      hidden
+    ></section>
+
+    <section
+      id="panel-aanbestedingen"
+      class="tab-panel aanbestedingen"
+      role="tabpanel"
+      aria-labelledby="tab-aanbestedingen"
+      tabindex="0"
+      hidden
+    ></section>
+  </dialog>
+
+  <script>
+    "use strict";
+
+    /*
+     * Plaats de aangeleverde polderafbeelding hier:
+     * images/laagveen-polders.jpg
+     *
+     * Bij de andere kaarten kan later eveneens een eigen
+     * afbeeldingspad worden ingevuld bij image.
+     */
+
+    const CARDS = [
+      {
+        id: "laagveen",
+
+        name: "Laagveen & Polders",
+
+        image: "./images/laagveen-polders.jpg",
+
+        alt:
+          "Natuurhistorische illustratie van een polder met sloot, " +
+          "riet, weiden, molens, vogels en een doorsnede van water en bodem.",
+
+        animals:
+          "Noordse woelmuis, grutto, koeien en waterslakken.",
+
+        questions: [
+          "Welke herinnering heb jij bij dit weidse water- en polderlandschap?",
+          "Welke dieren zag je daar (of ontdek je op de voorkant)?"
+        ],
+
+        system:
+          "Dit landschap draait om de waterspons: hoge waterstand " +
+          "en levende veenbodem. De noordse woelmuis is de gast; " +
+          "het natte poldersysteem is het huis.",
+
+        where:
+          "Onder meer in veenweidegebieden in West- en Noord-Nederland. " +
+          "Niet iedere polder is een veenpolder.",
+
+        points: [
+          [72, 69],
+          [87, 37]
+        ],
+
+        intake:
+          "Wat neemt u in uw idee al mee voor water, veenbodem en ruige oevers?",
+
+        promise:
+          "Spreek af hoe jullie effecten op waterpeil, veenbodem en oevers " +
+          "vooraf laten bekijken. Leg vast wie het beheer regelt " +
+          "en wanneer jullie samen terugkijken.",
+
+        explore:
+          "Breng peilbeheer, grondgebruik en de wensen van lokale partijen " +
+          "samen in beeld. Betrek de gebiedsbeheerder en het waterschap; " +
+          "bij een internationaal traject ook de ambassade en lokale partners.",
+
+        torQuestion:
+          "Hoe borgen we geen schade (do no harm) aan waterpeil " +
+          "en veenbodem, en bij voorkeur natuurpositief?",
+
+        focus:
+          "waterpeil, veenbodem en oevervegetatie",
+
+        action:
+          "Ruige oeverzones verkennen en het beheer met de peilbeheerder afstemmen.",
+
+        anchors: [
+          "bodem als vertrekpunt",
+          "water vasthouden in het landschap"
+        ]
+      },
+
+      {
+        id: "rivieren",
+
+        name: "Rivierenland & Beekdalen",
+
+        image: "",
+
+        alt:
+          "Tijdelijke schematische illustratie van een rivier, " +
+          "groene oevers, een dijk en bomen.",
+
+        questions: [
+          "Waar heb jij ooit de kracht of de rust van stromend water gevoeld?",
+          "Wat zou je langs deze oever willen ontdekken?"
+        ],
+
+        system:
+          "Kijk naar het samenspel van stromend water, oevers en aangrenzende " +
+          "grond. Wisselende waterstanden en verbindingen tussen water " +
+          "en land vormen het vertrekpunt voor het gesprek.",
+
+        where:
+          "Langs de grote rivieren en in beekdalen verspreid door Nederland. " +
+          "Deze gesprekskaart combineert verschillende lokale situaties.",
+
+        points: [
+          [95, 84],
+          [111, 70]
+        ],
+
+        intake:
+          "Welke ruimte geeft uw idee aan water, oevers " +
+          "en de verbinding met het omliggende landschap?",
+
+        promise:
+          "Leg vast wie de waterbeheerder en terreinbeheerder betrekt, " +
+          "welke uitgangssituatie jullie beschrijven en hoe beheer " +
+          "en monitoring worden geregeld.",
+
+        explore:
+          "Bekijk het stroomgebied in plaats van alleen het projectperceel. " +
+          "Bespreek de opgave met lokale water- en terreinbeheerders " +
+          "en, waar van toepassing, de ambassade.",
+
+        torQuestion:
+          "Hoe voorkomen we schade aan stroming, waterkwaliteit " +
+          "en oeververbindingen, en welke natuurwinst kunnen we " +
+          "aantoonbaar nastreven?",
+
+        focus:
+          "stroming, waterkwaliteit en oeververbindingen",
+
+        action:
+          "Een oeververbinding of beekzone als gebiedsgerichte verkenning bespreken.",
+
+        anchors: [
+          "water vasthouden in het landschap"
+        ]
+      },
+
+      {
+        id: "kust",
+
+        name: "Kust & Duinen",
+
+        image: "",
+
+        alt:
+          "Tijdelijke schematische illustratie van zee, " +
+          "golvende duinen en duingras.",
+
+        questions: [
+          "Welke geur, wind of herinnering hoort voor jou bij de kust?",
+          "Waar zou jij even stil blijven staan om te kijken?"
+        ],
+
+        system:
+          "Verken hoe zand, wind, zoet en zout het gebied vormgeven. " +
+          "Het gesprek begint bij ruimte voor natuurlijke processen " +
+          "en bij het gebruik van strand en duin.",
+
+        where:
+          "Langs de Noordzeekust en op de Waddeneilanden. " +
+          "De kaart is geen afbakening van beschermde duingebieden.",
+
+        points: [
+          [58, 61],
+          [77, 27]
+        ],
+
+        intake:
+          "Hoe houdt uw idee rekening met zand, wind, water " +
+          "en rust voor de natuur?",
+
+        promise:
+          "Beschrijf samen met de beheerder wat behouden moet blijven " +
+          "en welke effecten jullie eerst laten onderzoeken.",
+
+        explore:
+          "Bespreek het gebied met kust- en natuurbeheerders, gebruikers " +
+          "en lokale partijen. Betrek bij internationale projecten " +
+          "de ambassade bij de lokale verkenning.",
+
+        torQuestion:
+          "Hoe voorkomen we schade aan duinprocessen, water en rustgebieden, " +
+          "en welke passende natuurwinst streven we na?",
+
+        focus:
+          "duinprocessen, waterhuishouding en rustgebieden",
+
+        action:
+          "Gebruik en rustzones in samenhang met de beheerder verkennen.",
+
+        anchors: [
+          "water vasthouden in het landschap",
+          "restruimte & groen als leefgebied"
+        ]
+      },
+
+      {
+        id: "zand",
+
+        name: "Hoge Zandgronden & Bossen",
+
+        image: "",
+
+        alt:
+          "Tijdelijke schematische illustratie van bos, " +
+          "een zandpad en een open plek.",
+
+        questions: [
+          "In welk bos of op welk zandpad voel jij je thuis?",
+          "Wat zou er onder je voeten allemaal met elkaar verbonden zijn?"
+        ],
+
+        system:
+          "Begin bij de bodem en de samenhang tussen bomen, open plekken " +
+          "en water. Kijk hoe het project aansluit op bestaande " +
+          "landschapselementen in plaats van alleen extra groen toe te voegen.",
+
+        where:
+          "Vooral op de hogere zandgronden in Oost-, Midden- " +
+          "en Zuid-Nederland; lokaal sterk verschillend.",
+
+        points: [
+          [108, 61],
+          [88, 102]
+        ],
+
+        intake:
+          "Wat neemt uw idee mee voor de bodem, water en verbindingen " +
+          "tussen bosranden en open plekken?",
+
+        promise:
+          "Leg vast wie de bestaande waarden bekijkt, hoe het beheer " +
+          "aansluit en welke gevolgen voor bodem en water jullie volgen.",
+
+        explore:
+          "Breng bodem, water en bestaande landschapselementen samen " +
+          "met terreinbeheerders en lokale kennishouders in beeld; " +
+          "betrek de ambassade waar het traject daarom vraagt.",
+
+        torQuestion:
+          "Hoe voorkomen we schade aan bodem, water en bestaande " +
+          "bosstructuren, en maken we ruimte voor passende natuurwinst?",
+
+        focus:
+          "bodem, water en bestaande bosstructuren",
+
+        action:
+          "Een bosrand of houtwal en het bijbehorende beheer " +
+          "als samenhangende opgave verkennen.",
+
+        anchors: [
+          "bodem als vertrekpunt",
+          "restruimte & groen als leefgebied"
+        ]
+      },
+
+      {
+        id: "heuvelland",
+
+        name: "Heuvelland & Beken",
+
+        image: "",
+
+        alt:
+          "Tijdelijke schematische illustratie van glooiende " +
+          "heuvels, een beek en hagen.",
+
+        questions: [
+          "Welke plek met heuvels of een beek is jou bijgebleven?",
+          "Welke route zou water hier nemen na een flinke bui?"
+        ],
+
+        system:
+          "Kijk van helling naar dal: wat bovenstrooms gebeurt, kan " +
+          "benedenstrooms doorwerken. Bespreek bodem, afstromend water " +
+          "en landschapselementen als één geheel.",
+
+        where:
+          "Vooral het Zuid-Limburgse heuvelland. " +
+          "Beekprocessen komen ook buiten dit gebied voor.",
+
+        points: [
+          [107, 132]
+        ],
+
+        intake:
+          "Hoe houdt uw idee rekening met bodem en water, " +
+          "van de helling tot aan de beek?",
+
+        promise:
+          "Benoem wie boven- en benedenstroomse effecten bekijkt " +
+          "en wie betrokken blijft bij beheer en evaluatie.",
+
+        explore:
+          "Bespreek de opgave met waterbeheerder, grondeigenaren en lokale " +
+          "partijen in het dal én op de helling. Betrek bij internationale " +
+          "trajecten de ambassade.",
+
+        torQuestion:
+          "Hoe voorkomen we schade aan bodem, afstroming en beekverbindingen, " +
+          "en welke gebiedspassende natuurwinst is mogelijk?",
+
+        focus:
+          "bodem, afstromend water en beekverbindingen",
+
+        action:
+          "Een samenhangende verkenning van hagen, hellingen " +
+          "en beekranden bespreken.",
+
+        anchors: [
+          "bodem als vertrekpunt",
+          "water vasthouden in het landschap"
+        ]
+      },
+
+      {
+        id: "stad",
+
+        name: "Stad & Cultuurlandschap",
+
+        image: "",
+
+        alt:
+          "Tijdelijke schematische illustratie van gebouwen, " +
+          "bomen, groene plekken en een waterstrook.",
+
+        questions: [
+          "Welk groen hoekje maakt jouw dagelijkse route fijner?",
+          "Voor welke dieren zou jouw werkplek ook een thuis kunnen zijn?"
+        ],
+
+        system:
+          "Bekijk gebouwen, bodem, groen en water als een netwerk. " +
+          "Het gaat niet alleen om nieuwe inrichting, maar ook om verbindingen " +
+          "en om wie het groen en water blijft beheren.",
+
+        where:
+          "Door heel Nederland: in en rond dorpen, steden, werkterreinen " +
+          "en andere door mensen gevormde landschappen. " +
+          "Geen afzonderlijk bodemtype.",
+
+        points: [
+          [70, 79],
+          [106, 63],
+          [89, 105]
+        ],
+
+        intake:
+          "Welke ruimte maakt uw idee voor bodem, water " +
+          "en leefplekken tussen gebouwen en verharding?",
+
+        promise:
+          "Leg vast welke plek jullie aanpakken, wie het beheer op zich " +
+          "neemt en hoe gebruikers en beheerders meedenken.",
+
+        explore:
+          "Verken de plek met gebruikers, gemeente, beheerder " +
+          "en lokale natuurkennis. Betrek bij een internationaal traject " +
+          "ook ambassade en lokale partners.",
+
+        torQuestion:
+          "Hoe voorkomen we schade aan bestaand groen, bodem en water, " +
+          "en versterken we de samenhang van leefplekken?",
+
+        focus:
+          "bestaand groen, bodem, water en verbonden leefplekken",
+
+        action:
+          "Ontstenen of een groenblauwe verbinding op de werkplek " +
+          "met gebruikers en beheerder verkennen.",
+
+        anchors: [
+          "restruimte & groen als leefgebied",
+          "natuurlijke bouwstenen & materialen"
+        ]
+      }
+    ];
+
+
+    /* ======================================================
+       TIJDELIJKE TEKSTLOZE ILLUSTRATIES
+       ====================================================== */
+
+    function createIllustration(id) {
+      const sky = `
+        <rect width="600" height="800" fill="#eef1e8"/>
+
+        <path
+          d="M0 180Q120 120 240 175T600 135V0H0Z"
+          fill="#e2e9e7"
+        />
+
+        <path
+          d="M0 230Q140 160 290 225T600 200"
+          fill="none"
+          stroke="#fbfbf6"
+          stroke-width="35"
+          opacity=".8"
+        />
+      `;
+
+      const soil = `
+        <path
+          d="M0 620Q150 595 300 635T600 620V800H0Z"
+          fill="#b2a183"
+        />
+
+        <path
+          d="M0 700Q150 665 300 710T600 690V800H0Z"
+          fill="#8b7b62"
+          opacity=".45"
+        />
+
+        <g
+          stroke="#e8dcc5"
+          fill="none"
+          stroke-width="3"
+        >
+          <path
+            d="M130 620l-8 90m8-62-35 45m29-27 40 33
+               M460 620l-12 110m8-85-39 40m33 7 37 40"
+          />
+        </g>
+      `;
+
+      function tree(x, y, scale = 1) {
+        return `
+          <g transform="translate(${x} ${y}) scale(${scale})">
+            <path
+              d="M0 0V120"
+              stroke="#74684e"
+              stroke-width="9"
+            />
+
+            <path
+              d="M0 60l-33-28M0 47l27-23"
+              stroke="#74684e"
+              stroke-width="5"
+            />
+
+            <ellipse
+              cy="-10"
+              rx="54"
+              ry="69"
+              fill="#80977b"
+            />
+
+            <ellipse
+              cx="-31"
+              cy="7"
+              rx="36"
+              ry="45"
+              fill="#91a485"
+            />
+
+            <ellipse
+              cx="28"
+              cy="-5"
+              rx="35"
+              ry="51"
+              fill="#738b72"
+            />
+          </g>
+        `;
+      }
+
+      let body = "";
+
+      if (id === "laagveen") {
+        body = `
+          <path
+            d="M0 370H600V660H0Z"
+            fill="#aebc8d"
+          />
+
+          <path
+            d="M0 450L600 405M0 540L600 460"
+            stroke="#82976d"
+            stroke-width="5"
+          />
+
+          <path
+            d="M260 390L130 650H270L300 390Z"
+            fill="#a2bcc0"
+          />
+
+          <g
+            stroke="#738366"
+            stroke-width="5"
+            fill="none"
+          >
+            <path d="M70 630V450m0 100-30-45m30 80 38-70"/>
+            <path d="M520 630V460m0 85-30-40m30 75 35-60"/>
+          </g>
+        `;
+      }
+
+      if (id === "rivieren") {
+        body = `
+          <path
+            d="M0 370Q160 330 320 365T600 350V650H0Z"
+            fill="#aebc8d"
+          />
+
+          <path
+            d="M600 410C260 380 520 475 210 500S150 605 0 630
+               V700C210 650 140 580 380 565S360 465 600 460Z"
+            fill="#a2bcc0"
+          />
+
+          <path
+            d="M0 460Q200 410 600 397"
+            fill="none"
+            stroke="#819365"
+            stroke-width="18"
+          />
+
+          ${tree(75, 392, 0.6)}
+          ${tree(480, 480, 0.8)}
+        `;
+      }
+
+      if (id === "kust") {
+        const grasses = Array.from(
+          { length: 18 },
+          (_, index) => `
+            <path
+              d="M${300 + index * 16} ${590 - index % 4 * 20}
+                 q-5-55 ${-25 + index % 3 * 12}-85
+                 m0 85q12-52 27-66"
+            />
+          `
+        ).join("");
+
+        body = `
+          <path
+            d="M0 355H600V650H0Z"
+            fill="#a6c1c2"
+          />
+
+          <path
+            d="M600 360Q450 335 370 430T0 560V700H600Z"
+            fill="#d5c6a3"
+          />
+
+          <path
+            d="M600 490Q410 390 260 555T0 620V700H600Z"
+            fill="#bdba8f"
+          />
+
+          <path
+            d="M20 430h150m-100 35h110m-60-75h130"
+            stroke="#eaf1e9"
+            fill="none"
+            stroke-width="3"
+          />
+
+          <g
+            stroke="#7a8b65"
+            stroke-width="3"
+            fill="none"
+          >
+            ${grasses}
+          </g>
+        `;
+      }
+
+      if (id === "zand") {
+        body = `
+          <path
+            d="M0 420Q300 350 600 420V700H0Z"
+            fill="#a8b38b"
+          />
+
+          <path
+            d="M260 450Q440 490 230 650H400Q530 500 320 450Z"
+            fill="#cfbf9a"
+          />
+
+          ${tree(65, 400, 1.15)}
+          ${tree(160, 355, 0.85)}
+          ${tree(480, 340, 1.2)}
+          ${tree(570, 450, 0.9)}
+
+          <path
+            d="M0 610Q150 560 220 640M420 650Q510 580 600 600"
+            stroke="#8f947f"
+            stroke-width="25"
+            fill="none"
+          />
+        `;
+      }
+
+      if (id === "heuvelland") {
+        body = `
+          <path
+            d="M0 400Q120 240 300 400Q460 220 600 370V680H0Z"
+            fill="#afbd95"
+          />
+
+          <path
+            d="M0 490Q160 340 350 490Q480 390 600 470V680H0Z"
+            fill="#91a57c"
+          />
+
+          <path
+            d="M390 430C250 490 450 520 280 580L230 680H305
+               C290 610 500 560 390 510S330 475 410 440Z"
+            fill="#adc5c3"
+          />
+
+          <path
+            d="M0 490Q150 390 275 460M420 550Q500 480 600 490"
+            stroke="#647d60"
+            stroke-width="13"
+            fill="none"
+          />
+
+          ${tree(100, 480, 0.7)}
+        `;
+      }
+
+      if (id === "stad") {
+        body = `
+          <path
+            d="M0 430H600V700H0Z"
+            fill="#b4bf9e"
+          />
+
+          <g
+            fill="#d0c8b7"
+            stroke="#b2aa98"
+            stroke-width="2"
+          >
+            <path
+              d="M60 440V300h100v140
+                 M190 450V250h110v200
+                 M400 430V310h130v120"
+            />
+          </g>
+
+          <g
+            stroke="#f3f1e7"
+            stroke-width="7"
+          >
+            <path
+              d="M85 330h50m-50 30h50
+                 m80-70h60m-60 40h60m-60 40h60
+                 m150-25h75m-75 40h75"
+            />
+          </g>
+
+          <path
+            d="M0 570Q300 480 600 580V635Q300 530 0 630Z"
+            fill="#a4c0bf"
+          />
+
+          ${tree(340, 430, 0.8)}
+          ${tree(100, 510, 0.7)}
+          ${tree(540, 505, 0.8)}
+        `;
+      }
+
+      const svg = `
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 600 800"
+        >
+          ${sky}
+          ${body}
+          ${soil}
+
+          <rect
+            x="18"
+            y="18"
+            width="564"
+            height="764"
+            fill="none"
+            stroke="#ffffff"
+            stroke-width="22"
+            opacity=".65"
+          />
+        </svg>
+      `;
+
+      return (
+        "data:image/svg+xml;charset=utf-8," +
+        encodeURIComponent(svg)
+      );
+    }
+
+
+    /* ======================================================
+       ALGEMENE HULPFUNCTIES
+       ====================================================== */
+
+    const $ = selector => document.querySelector(selector);
+
+    const dialog = $("#landscape-dialog");
+
+    const tabs = [
+      ...document.querySelectorAll('[role="tab"]')
+    ];
+
+    const worksheet = new Map();
+
+    let opener = null;
+    let previousOverflow = "";
+    let projectPromise = null;
+    let backdropPress = false;
+
+    CARDS.forEach(card => {
+      card.temporary = !card.image;
+
+      if (!card.image) {
+        card.image = createIllustration(card.id);
+      }
+    });
+
+    function node(tag, className = "", text) {
+      const element = document.createElement(tag);
+
+      if (className) {
+        element.className = className;
+      }
+
+      if (text !== undefined) {
+        element.textContent = text;
+      }
+
+      return element;
+    }
+
+    function paragraph(parent, text, className = "") {
+      const element = node(
+        "p",
+        className,
+        text
+      );
+
+      parent.append(element);
+
+      return element;
+    }
+
+    function getSheet(key) {
+      if (!worksheet.has(key)) {
+        worksheet.set(key, {
+          notes: "",
+          costs: ["", "", ""]
+        });
+      }
+
+      return worksheet.get(key);
+    }
+
+    function landscapeImage(card, className) {
+      const image = node("img", className);
+
+      image.alt = card.alt;
+      image.decoding = "async";
+
+      image.addEventListener(
+        "error",
+        () => {
+          image.src = createIllustration(card.id);
+
+          image.alt =
+            "Tijdelijke schematische illustratie. " +
+            "De definitieve afbeelding kon niet worden geladen.";
+
+          image.dataset.fallback = "true";
+        },
+        { once: true }
+      );
+
+      image.src = card.image;
+
+      return image;
+    }
+
+
+    /* ======================================================
+       SCHEMATISCH REGIOKAARTJE
+       ====================================================== */
+
+    function mapSvg(card) {
+      const points = card.points.map(
+        ([x, y]) => `
+          <circle
+            cx="${x}"
+            cy="${y}"
+            r="10"
+            fill="#91a984"
+            opacity=".55"
+          />
+        `
+      ).join("");
+
+      return `
+        <svg
+          viewBox="0 0 155 160"
+          role="img"
+          aria-label="Schematisch Nederlands silhouet met indicatieve regiomarkeringen, geen exacte verspreidingskaart"
+        >
+          <path
+            d="M80 13l15-3 15 7 12-1 6 13-7 11 11 11
+               -2 17-11 5 5 13-12 11 3 12-9 10 5 15
+               -6 14-9-4-1-18-15-9-14-2-8-10-19 2
+               -12-9-14-1 2-8 18 2 6-9 12-5-2-13
+               9-12 7-14-1-13z"
+            fill="#e8ede7"
+            stroke="#adbba9"
+            stroke-width="1.3"
+          />
+
+          <path
+            d="M64 13l8-3m8-5 8-2m9 0 9 2m9 2 8 3"
+            fill="none"
+            stroke="#adbba9"
+            stroke-width="3"
+            stroke-linecap="round"
+          />
+
+          ${points}
+        </svg>
+      `;
+    }
+
+
+    /* ======================================================
+       TAB 1 — HET LANDSCHAP
+       ====================================================== */
+
+    function renderBasis(card) {
+      const panel = $("#panel-basis");
+
+      panel.replaceChildren();
+
+      const layout = node("div", "basis-layout");
+      const left = node("div");
+      const right = node("div");
+
+      const image = landscapeImage(
+        card,
+        "large-art"
+      );
+
+      left.append(image);
+
+      paragraph(
+        left,
+        card.temporary
+          ? "Tijdelijke illustratie · definitieve landschapsplaat nog toevoegen."
+          : "Aangeleverde landschapsplaat · kijk ook onder de waterlijn.",
+        "image-note"
+      );
+
+      const discover = node(
+        "div",
+        "discover"
+      );
+
+      discover.append(
+        node(
+          "h3",
+          "",
+          card.animals
+            ? "Te ontdekken op de kaart"
+            : "Soorten ontdekken"
+        )
+      );
+
+      paragraph(
+        discover,
+        card.animals ||
+          "De definitieve zoeksoorten worden toegevoegd zodra de " +
+          "bijbehorende landschapsplaat is gekozen. Op deze tijdelijke " +
+          "illustratie zijn geen verborgen dieren uitgewerkt."
+      );
+
+      if (card.animals) {
+        paragraph(
+          discover,
+          "Soortnamen volgens de kaartbriefing. " +
+          "De gestileerde tekening is geen determinatiebewijs.",
+          "image-note"
+        );
+      }
+
+      left.append(discover);
+
+      paragraph(
+        right,
+        "Hart & Verwondering",
+        "subheading"
+      );
+
+      const questions = node(
+        "ol",
+        "questions"
+      );
+
+      card.questions.forEach(question => {
+        questions.append(
+          node("li", "", question)
+        );
+      });
+
+      right.append(questions);
+
+      const system = node(
+        "div",
+        "system"
+      );
+
+      system.append(
+        node("h3", "", "Het Systeem")
+      );
+
+      paragraph(
+        system,
+        card.system
+      );
+
+      right.append(system);
+
+      const where = node(
+        "div",
+        "where"
+      );
+
+      const map = node("div");
+
+      /*
+       * Alleen eigen, vaste SVG-code wordt als HTML geplaatst.
+       * Projectteksten worden met textContent opgebouwd.
+       */
+      map.innerHTML = mapSvg(card);
+
+      const location = node("div");
+
+      location.append(
+        node(
+          "h3",
+          "",
+          "Waar in Nederland?"
+        )
+      );
+
+      paragraph(
+        location,
+        card.where
+      );
+
+      location.append(
+        node(
+          "span",
+          "mini-label",
+          "Schematisch · indicatieve regio’s, geen exacte begrenzing"
+        )
+      );
+
+      where.append(
+        map,
+        location
+      );
+
+      right.append(where);
+
+      layout.append(
+        left,
+        right
+      );
+
+      panel.append(layout);
+    }
+
+
+    /* ======================================================
+       WERKKAARTONDERDELEN
+       ====================================================== */
+
+    function addMoment(
+      parent,
+      number,
+      title,
+      text,
+      prompt
+    ) {
+      const article = node(
+        "article",
+        "moment"
+      );
+
+      const heading = node("h3");
+
+      heading.append(
+        node(
+          "span",
+          "moment-number",
+          String(number).padStart(2, "0")
+        ),
+        document.createTextNode(title)
+      );
+
+      article.append(heading);
+
+      if (text) {
+        paragraph(article, text);
+      }
+
+      if (prompt) {
+        paragraph(
+          article,
+          prompt,
+          "prompt"
+        );
+      }
+
+      parent.append(article);
+
+      return article;
+    }
+
+    function torClause(card) {
+      return [
+        "Concept voor bespreking — aan te passen en juridisch/ecologisch te toetsen:",
+        "",
+        "De opdrachtnemer beschrijft vóór uitvoering hoe nadelige effecten op " +
+          card.focus +
+          " worden voorkomen en hoe effecten worden gevolgd. " +
+          "De opdrachtgever en het consortium leggen op basis van een " +
+          "locatiegerichte nulmeting vast welke natuurpositieve verbetering " +
+          "haalbaar is, hoe die wordt gemeten, wie verantwoordelijk is voor " +
+          "uitvoering en beheer en op welke momenten daarover wordt gerapporteerd. " +
+          "Wettelijke verplichtingen blijven onverkort van toepassing."
+      ].join("\n");
+    }
+
+
+    /* ======================================================
+       PRAKTIJKNOTITIES EN EIGEN KOSTENRAMING
+       ====================================================== */
+
+    function createSidebar(card, kind) {
+      const key = card.id + "-" + kind;
+      const state = getSheet(key);
+
+      const aside = node(
+        "aside",
+        "work-side"
+      );
+
+      aside.append(
+        node(
+          "h3",
+          "",
+          "Van gesprek naar praktijk"
+        )
+      );
+
+      paragraph(
+        aside,
+        "Verkenningsidee, geen uitgevoerd of geverifieerd praktijkproject:"
+      );
+
+      paragraph(
+        aside,
+        card.action
+      );
+
+      const notesLabel = node(
+        "label",
+        "field-label",
+        "Praktijkvoorbeeld of aantekening"
+      );
+
+      const notes = node(
+        "textarea",
+        "notes"
+      );
+
+      notes.id = "notes-" + key;
+      notesLabel.htmlFor = notes.id;
+      notes.value = state.notes;
+
+      notes.placeholder =
+        "Welke plek, ervaring of bestaand project nemen jullie mee?";
+
+      notes.addEventListener("input", () => {
+        state.notes = notes.value;
+      });
+
+      aside.append(
+        notesLabel,
+        notes
+      );
+
+      aside.append(
+        node(
+          "h3",
+          "budget-heading",
+          "Globale kosten"
+        )
+      );
+
+      paragraph(
+        aside,
+        "Maak zelf een eerste raming in euro’s. Geen prijsindicatie " +
+        "of subsidierecht. Spreek af of bedragen inclusief btw zijn."
+      );
+
+      const total = node(
+        "p",
+        "total"
+      );
+
+      total.setAttribute("role", "status");
+      total.setAttribute("aria-live", "polite");
+
+      function updateTotal() {
+        const entered = state.costs.some(
+          value => value !== ""
+        );
+
+        const sum = state.costs.reduce(
+          (result, value) => result + (Number(value) || 0),
+          0
+        );
+
+        const formatted = new Intl.NumberFormat(
+          "nl-NL",
+          {
+            style: "currency",
+            currency: "EUR",
+            maximumFractionDigits: 0
+          }
+        ).format(sum);
+
+        total.replaceChildren(
+          node("span", "", "Eigen raming"),
+          node(
+            "span",
+            "",
+            entered ? formatted : "Nog te ramen"
+          )
+        );
+      }
+
+      const budgetLabels = [
+        "Verkenning / advies",
+        "Inrichting / uitvoering",
+        "Beheer, eerste jaar"
+      ];
+
+      budgetLabels.forEach((text, index) => {
+        const row = node(
+          "label",
+          "budget-line"
+        );
+
+        const input = node(
+          "input",
+          "budget-input"
+        );
+
+        input.type = "number";
+        input.min = "0";
+        input.max = "1000000000";
+        input.step = "1";
+        input.placeholder = "€";
+        input.value = state.costs[index];
+
+        input.setAttribute(
+          "aria-label",
+          text + " in euro"
+        );
+
+        input.addEventListener("input", () => {
+          state.costs[index] = input.validity.valid
+            ? input.value
+            : "";
+
+          updateTotal();
+        });
+
+        row.append(
+          node("span", "", text),
+          input
+        );
+
+        aside.append(row);
+      });
+
+      updateTotal();
+      aside.append(total);
+
+      const projectsButton = node(
+        "button",
+        "button button-secondary",
+        "Bekijk verwante projecten →"
+      );
+
+      projectsButton.type = "button";
+
+      const results = node(
+        "div",
+        "examples"
+      );
+
+      results.hidden = true;
+      results.setAttribute("aria-live", "polite");
+
+      projectsButton.addEventListener(
+        "click",
+        () => {
+          showProjects(
+            card,
+            results,
+            projectsButton
+          );
+        }
+      );
+
+      aside.append(
+        projectsButton,
+        results
+      );
+
+      return aside;
+    }
+
+
+    /* ======================================================
+       BESTAANDE PROJECTENBIBLIOTHEEK LADEN
+       ====================================================== */
+
+    async function showProjects(
+      card,
+      target,
+      button
+    ) {
+      target.hidden = false;
+      button.disabled = true;
+
+      target.replaceChildren(
+        node(
+          "p",
+          "",
+          "Projecten laden…"
+        )
+      );
+
+      try {
+        if (!projectPromise) {
+          projectPromise = import("./js/data.js")
+            .catch(error => {
+              projectPromise = null;
+              throw error;
+            });
+        }
+
+        const data = await projectPromise;
+
+        if (
+          typeof data.getPublishedProjects !== "function"
+        ) {
+          throw new Error(
+            "Projectgegevens niet beschikbaar"
+          );
+        }
+
+        const projects = data
+          .getPublishedProjects()
+          .filter(project => (
+            Array.isArray(project.ankers) &&
+            project.ankers.some(
+              anchor => card.anchors.includes(anchor)
+            )
+          ));
+
+        target.replaceChildren();
+
+        paragraph(
+          target,
+          "Verwant op praktijkanker; niet gecontroleerd " +
+          "op landschappelijke overeenkomst."
+        );
+
+        if (!projects.length) {
+          paragraph(
+            target,
+            "Nog geen verwante voorbeelden in de huidige projectgegevens."
+          );
+        }
+
+        projects.slice(0, 4).forEach(project => {
+          const article = node(
+            "article",
+            "example-item"
+          );
+
+          const link = node(
+            "a",
+            "",
+            project.titel || "Project"
+          );
+
+          link.href =
+            "./index.html#detail/" +
+            encodeURIComponent(project.id);
+
+          article.append(link);
+
+          paragraph(
+            article,
+            project.organisatie || ""
+          );
+
+          paragraph(
+            article,
+            project.inhoudscontrole ||
+              "Nog niet onafhankelijk gecontroleerd"
+          );
+
+          target.append(article);
+        });
+      } catch {
+        target.replaceChildren();
+
+        paragraph(
+          target,
+          "De projectgegevens zijn hier niet beschikbaar. " +
+          "Plaats dit HTML-bestand naast index.html en bekijk " +
+          "de pagina via je website om de bibliotheek te kunnen laden."
+        );
+      } finally {
+        const libraryLink = node(
+          "a",
+          "",
+          "Naar de projectenbibliotheek →"
+        );
+
+        libraryLink.href =
+          "./index.html#projects";
+
+        target.append(libraryLink);
+        button.disabled = false;
+      }
+    }
+
+
+    /* ======================================================
+       TAB 2 EN 3 OPBOUWEN
+       ====================================================== */
+
+    function renderWork(card, kind) {
+      const panel = $("#panel-" + kind);
+
+      panel.replaceChildren();
+
+      paragraph(
+        panel,
+        "Conceptwerkkaart · gesprekssteun, geen officiële voorwaarden, " +
+        "juridisch advies of toezegging van subsidie.",
+        "concept-note"
+      );
+
+      const layout = node(
+        "div",
+        "work-layout"
+      );
+
+      const main = node("div");
+
+      if (kind === "subsidies") {
+        paragraph(
+          main,
+          "Gebruik het landschap om vroeg in het gesprek ruimte " +
+          "te maken voor natuur, water en beheer.",
+          "work-intro"
+        );
+
+        addMoment(
+          main,
+          1,
+          "Voorlichting & Intake",
+          "Begin met wat de aanvrager al ziet en van plan is. " +
+          "Gebruik de vraag om kansen en onzekerheden samen te verkennen.",
+          card.intake
+        );
+
+        addMoment(
+          main,
+          2,
+          "Kick-off / Startgesprek",
+          card.promise,
+          "Welke concrete natuur-belofte leggen we vast, " +
+          "wie pakt haar op en wanneer kijken we samen terug?"
+        );
+      } else {
+        paragraph(
+          main,
+          "Neem natuur mee voordat de opdracht vastligt. " +
+          "Maak afspraken toetsbaar, passend bij de locatie " +
+          "en uitvoerbaar voor het consortium.",
+          "work-intro"
+        );
+
+        addMoment(
+          main,
+          1,
+          "Voorverkenning",
+          card.explore,
+          "Welke lokale kennis en welke partijen ontbreken nog aan tafel?"
+        );
+
+        const tor = addMoment(
+          main,
+          2,
+          "Terms of Reference / ToR",
+          "Bespreek eerst de vraag en gebruik daarna de bewerkbare " +
+          "voorbeeldzin als vertrekpunt.",
+          card.torQuestion
+        );
+
+        const label = node(
+          "label",
+          "field-label",
+          "Voorbeeldzin — bewerk vóór gebruik"
+        );
+
+        const area = node(
+          "textarea",
+          "notes tor-text"
+        );
+
+        area.id = "tor-" + card.id;
+        label.htmlFor = area.id;
+
+        const torState = getSheet(
+          card.id + "-tor"
+        );
+
+        area.value =
+          torState.notes || torClause(card);
+
+        area.addEventListener("input", () => {
+          torState.notes = area.value;
+        });
+
+        const row = node(
+          "div",
+          "copy-row"
+        );
+
+        const copyButton = node(
+          "button",
+          "button",
+          "Kopieer voorbeeldzin"
+        );
+
+        copyButton.type = "button";
+
+        const status = node(
+          "p",
+          "status"
+        );
+
+        status.setAttribute("role", "status");
+        status.setAttribute("aria-live", "polite");
+
+        copyButton.addEventListener(
+          "click",
+          async () => {
+            try {
+              await navigator.clipboard.writeText(
+                area.value
+              );
+
+              status.textContent =
+                "Gekopieerd. Toets en pas de tekst aan " +
+                "voordat je hem gebruikt.";
+            } catch {
+              area.focus();
+              area.select();
+
+              status.textContent =
+                "De tekst is geselecteerd. " +
+                "Kopieer met Ctrl+C of Cmd+C.";
+            }
+          }
+        );
+
+        row.append(copyButton);
+
+        tor.append(
+          label,
+          area,
+          row,
+          status
+        );
+
+        addMoment(
+          main,
+          3,
+          "Kick-off consortium",
+          "Vertaal de ToR naar afspraken over de nulmeting, uitvoering, " +
+          "beheer en evaluatie. Wijs per afspraak een eigenaar aan " +
+          "en spreek af wat er gebeurt als het resultaat achterblijft.",
+          "Wie bewaakt de natuur-belofte tijdens het project " +
+          "én na oplevering?"
+        );
+      }
+
+      layout.append(
+        main,
+        createSidebar(card, kind)
+      );
+
+      panel.append(layout);
+
+      paragraph(
+        panel,
+        "Aantekeningen en ramingen blijven alleen zolang deze pagina " +
+        "openstaat beschikbaar. Ze worden niet verzonden of blijvend opgeslagen.",
+        "footer-note"
+      );
+    }
+
+
+    /* ======================================================
+       MODAL EN TABBLADBEDIENING
+       ====================================================== */
+
+    function selectTab(name, focus = false) {
+      tabs.forEach(tab => {
+        const selected =
+          tab.dataset.tab === name;
+
+        tab.setAttribute(
+          "aria-selected",
+          String(selected)
+        );
+
+        tab.tabIndex = selected ? 0 : -1;
+
+        $(
+          "#panel-" + tab.dataset.tab
+        ).hidden = !selected;
+
+        if (selected && focus) {
+          tab.focus();
+        }
+      });
+    }
+
+    function openCard(card, button) {
+      opener = button;
+
+      $("#card-number").textContent =
+        "Landschapskaart " +
+        String(
+          CARDS.indexOf(card) + 1
+        ).padStart(2, "0") +
+        " / 06";
+
+      $("#dialog-title").textContent =
+        card.name;
+
+      renderBasis(card);
+      renderWork(card, "subsidies");
+      renderWork(card, "aanbestedingen");
+
+      selectTab("basis");
+
+      previousOverflow =
+        document.body.style.overflow;
+
+      document.body.style.overflow = "hidden";
+      document.body.classList.add("modal-open");
+
+      dialog.showModal();
+      dialog.scrollTop = 0;
+
+      $("#close-dialog").focus();
+    }
+
+    function pointerOutsideDialog(event) {
+      const rect = dialog.getBoundingClientRect();
+
+      return (
+        event.clientX < rect.left ||
+        event.clientX > rect.right ||
+        event.clientY < rect.top ||
+        event.clientY > rect.bottom
+      );
+    }
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => {
+        selectTab(tab.dataset.tab);
+      });
+
+      tab.addEventListener("keydown", event => {
+        let next;
+
+        if (event.key === "ArrowRight") {
+          next = (index + 1) % tabs.length;
+        } else if (event.key === "ArrowLeft") {
+          next =
+            (index + tabs.length - 1) %
+            tabs.length;
+        } else if (event.key === "Home") {
+          next = 0;
+        } else if (event.key === "End") {
+          next = tabs.length - 1;
+        } else {
+          return;
+        }
+
+        event.preventDefault();
+
+        selectTab(
+          tabs[next].dataset.tab,
+          true
+        );
+      });
+    });
+
+    $("#close-dialog").addEventListener(
+      "click",
+      () => {
+        dialog.close();
+      }
+    );
+
+    dialog.addEventListener(
+      "pointerdown",
+      event => {
+        backdropPress =
+          event.target === dialog &&
+          pointerOutsideDialog(event);
+      }
+    );
+
+    dialog.addEventListener(
+      "click",
+      event => {
+        if (
+          backdropPress &&
+          event.target === dialog &&
+          pointerOutsideDialog(event)
+        ) {
+          dialog.close();
+        }
+
+        backdropPress = false;
+      }
+    );
+
+    dialog.addEventListener("close", () => {
+      document.body.style.overflow =
+        previousOverflow;
+
+      document.body.classList.remove("modal-open");
+
+      opener?.focus();
+    });
+
+
+    /* ======================================================
+       KAARTEN IN HET OVERZICHT PLAATSEN
+       ====================================================== */
+
+    CARDS.forEach(card => {
+      const button = node(
+        "button",
+        "land-card"
+      );
+
+      button.type = "button";
+
+      button.setAttribute(
+        "aria-haspopup",
+        "dialog"
+      );
+
+      button.setAttribute(
+        "aria-label",
+        card.name + " — open de landschapskaart"
+      );
+
+      const frame = node(
+        "span",
+        "art-frame"
+      );
+
+      const image = landscapeImage(
+        card,
+        ""
+      );
+
+      image.loading = "lazy";
+
+      frame.append(image);
+
+      button.append(
+        frame,
+        node(
+          "span",
+          "land-name",
+          card.name
+        )
+      );
+
+      button.addEventListener(
+        "click",
+        () => {
+          openCard(card, button);
+        }
+      );
+
+      $("#landscape-grid").append(button);
+    });
+  </script>
+</body>
+</html>
