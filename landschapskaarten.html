@@ -7124,6 +7124,790 @@
         );
       }
     })();
+       /* =====================================================
+       KAART 7 — DE GEWONE ZEEHOND
+
+       Afbeelding:
+       images/Zeehond.jpg
+
+       Plaats dit blok na de beveraanpassing.
+       De andere dierenkaarten blijven behouden.
+       ===================================================== */
+
+    (function updateSealCard() {
+      const seal = ANIMALS.find(function (animal) {
+        return animal.id === "gewone-zeehond";
+      });
+
+      if (!seal) {
+        return;
+      }
+
+
+      /* ---------------------------------------------------
+         1. Afbeelding en teksten
+         --------------------------------------------------- */
+
+      seal.image = "./images/Zeehond.jpg";
+
+      seal.role = "De wachter van het wad";
+
+      seal.habitat =
+        "Waddenzee, zandplaten & kustwateren";
+
+      seal.invitation =
+        "Stap in de rol van de gewone zeehond en bekijk jouw project door mijn ogen.";
+
+      seal.fact =
+        "Een jonge gewone zeehond krijgt meteen zwemles: " +
+        "zodra het vloed wordt, gaat de pasgeboren pup al " +
+        "met zijn moeder het water in.";
+
+      seal.wonderQuestion =
+        "Wat is iets nieuws waar jij ooit meteen in het diepe " +
+        "bent gesprongen — en wat hielp jou toen?";
+
+      seal.house =
+        "Ik ben de gast; het dynamische getijdengebied van de " +
+        "Waddenzee is mijn huis. Rustige zandplaten om te zogen " +
+        "en uit te rusten, en schoon, visrijk water houden mij " +
+        "in leven. Kijk jij bij jouw project met mij mee waar " +
+        "rust, ruimte en schoon water behouden blijven?";
+
+      seal.torCriterion =
+        "Eis in de ToR: Voorkom verstoring van rust- en " +
+        "foerageergebieden op en rond het water (do no harm) " +
+        "en stuur op schoon, stil en gezond kustwater.";
+
+      seal.example =
+        "Verken met een kustbeheerder, natuurpartner of " +
+        "onderzoeksinstelling hoe rust, waterkwaliteit en " +
+        "het ritme van het gebied kunnen worden meegenomen. " +
+        "Dit is een verkenningsidee, geen uitgevoerd praktijkproject.";
+
+
+      /* ---------------------------------------------------
+         2. Teksten per werkkaart
+         --------------------------------------------------- */
+
+      const workCards = {
+        subsidies: {
+          title:
+            "Samen het wad op met de aanvrager",
+
+          intro:
+            "Gebruik het zeehondenperspectief als gespreksstarter " +
+            "over rust, schoon water en het natuurlijke ritme " +
+            "van het gebied.",
+
+          moments: [
+            {
+              title: "Voorlichting & Intake",
+
+              question:
+                "Vraag de aanvrager: Hoe houdt dit idee rekening " +
+                "met rustgebieden, schone kustwateren en het " +
+                "natuurlijke ritme van eb en vloed?"
+            },
+
+            {
+              title: "Kick-off / Startgesprek",
+
+              question:
+                "Welke natuur-belofte maken we zichtbaar voor " +
+                "ongestoorde rustplekken en gezond waterleven?"
+            }
+          ]
+        },
+
+        aanbestedingen: {
+          title:
+            "Borging in de Terms of Reference (ToR)",
+
+          intro:
+            "Neem rustgebieden, waterkwaliteit en mogelijke " +
+            "verstoring mee voordat de opdracht vastligt.",
+
+          moments: [
+            {
+              title: "Voorverkenning",
+
+              question:
+                "Welke kust-, getijden- of watergebieden in " +
+                "de projectregio verdienen bescherming tegen " +
+                "geluid, licht of verstoring?"
+            },
+
+            {
+              title: "ToR-criterium",
+
+              editor: true
+            },
+
+            {
+              title: "Kick-off consortium",
+
+              question:
+                "Hoe bewaken we tijdens de uitvoering dat " +
+                "rusttijden en waterkwaliteit strikt " +
+                "gerespecteerd worden?"
+            }
+          ]
+        },
+
+        overig: {
+          title:
+            "Kennis, advies & samenwerking",
+
+          intro:
+            "Voor beleidsadvies, interne pilots, kennisdeling " +
+            "en samenwerkingen buiten een subsidie of aanbesteding.",
+
+          moments: [
+            {
+              title: "Verkennen",
+
+              question:
+                "Waar in dit vraagstuk mogen we — net als de jonge " +
+                "zeehond — gewoon eens meegaan met het getij " +
+                "in plaats van ertegenin te zwemmen?"
+            },
+
+            {
+              title: "Samenwerken",
+
+              question:
+                "Welke kustbeheerders, visserij- of natuurpartners " +
+                "en onderzoeksinstellingen kunnen hierbij meedenken?"
+            },
+
+            {
+              title: "Kleine stap",
+
+              question:
+                "Wat is de eerste haalbare actie om rust, ritme " +
+                "of schoon water mee te nemen naar het volgende overleg?"
+            }
+          ]
+        }
+      };
+
+
+      /* ---------------------------------------------------
+         3. Aanvullende vormgeving
+
+         De volledige illustratie blijft zichtbaar.
+         Bestaande tabkleuren blijven behouden.
+         --------------------------------------------------- */
+
+      const extraStyle = document.createElement("style");
+
+      extraStyle.textContent = `
+        #animal-grid .seal-overview-frame {
+          background: #ffffff;
+        }
+
+        #animal-grid .seal-overview-frame img {
+          width: 100%;
+          height: 100%;
+          object-fit: contain;
+          object-position: center;
+          background: #ffffff;
+        }
+
+        #ambassador-dialog .seal-badge {
+          display: inline-block;
+          margin: 0 0 12px;
+          padding: 5px 10px;
+
+          border-radius: 30px;
+          background: #eff3eb;
+          color: #4c6149;
+
+          font-size: 0.67rem;
+          font-weight: 650;
+          line-height: 1.5;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+        }
+
+        #ambassador-dialog .seal-invitation {
+          max-width: 720px;
+          margin: 13px 0 0;
+
+          color: #5e6d63;
+          font-size: 0.88rem;
+          line-height: 1.7;
+        }
+
+        #ambassador-dialog .seal-detail-image {
+          display: block;
+          width: 100%;
+          height: auto;
+          max-height: none;
+
+          border-radius: 3px;
+          background: #ffffff;
+          object-fit: contain;
+          object-position: center;
+        }
+
+        #ambassador-dialog .seal-fact {
+          margin-bottom: 25px;
+          padding: 23px;
+
+          border-radius: 4px;
+          background: #eff3eb;
+        }
+
+        #ambassador-dialog .seal-fact p:last-child {
+          margin-bottom: 0;
+        }
+
+        #ambassador-dialog .seal-fact-text {
+          color: #34454c;
+          font-size: 0.93rem;
+          line-height: 1.85;
+        }
+
+        #ambassador-dialog .seal-question {
+          margin: 0 0 27px;
+
+          color: #233848;
+          font-family: Georgia, serif;
+          font-size: 1.18rem;
+          line-height: 1.7;
+        }
+
+        #ambassador-dialog .seal-house-text {
+          margin: 0;
+
+          color: #34454c;
+          font-size: 0.94rem;
+          line-height: 1.85;
+        }
+
+        #ambassador-dialog .seal-work-title {
+          margin: 0 0 15px;
+
+          color: #233848;
+          font-family: Georgia, serif;
+          font-size: clamp(1.35rem, 2.4vw, 1.8rem);
+          font-weight: 400;
+          line-height: 1.3;
+        }
+
+        #ambassador-dialog .seal-concept-note {
+          margin: 15px 0 0;
+
+          color: #68756f;
+          font-size: 0.75rem;
+          line-height: 1.7;
+        }
+
+        @media print {
+          #ambassador-dialog .seal-detail-image {
+            width: 100%;
+            max-height: 470px;
+            object-fit: contain;
+          }
+        }
+      `;
+
+      document.head.append(extraStyle);
+
+
+      /* ---------------------------------------------------
+         4. Afbeelding met terugval
+         --------------------------------------------------- */
+
+      function createSealImage(className, onError) {
+        const image = document.createElement("img");
+
+        image.className = className;
+
+        image.alt =
+          "Natuurhistorische illustratie van een volwassen " +
+          "gewone zeehond en een pup op een zandplaat, met " +
+          "geulen, kustvogels en een onderwaterdoorsnede " +
+          "met vissen, schelpen en ander waterleven.";
+
+        image.decoding = "async";
+        image.width = 864;
+        image.height = 1152;
+
+        image.addEventListener(
+          "error",
+          function () {
+            image.src = illustration(seal);
+
+            image.alt =
+              "Tijdelijke silhouetillustratie van een gewone " +
+              "zeehond. De definitieve illustratie kon " +
+              "niet worden geladen.";
+
+            if (typeof onError === "function") {
+              onError();
+            }
+          },
+          { once: true }
+        );
+
+        image.src = seal.image;
+
+        return image;
+      }
+
+
+      /* ---------------------------------------------------
+         5. Kopgedeelte voorbereiden
+         --------------------------------------------------- */
+
+      const titleElement =
+        document.getElementById("dialog-title");
+
+      const headerContent =
+        titleElement.parentElement;
+
+      const originalRoleLabel =
+        headerContent.querySelector(".role-label");
+
+      const roleDescription =
+        document.getElementById("role-description");
+
+      const badge = el(
+        "p",
+        "seal-badge",
+        "AMBASSADEUR · KAART 7"
+      );
+
+      badge.hidden = true;
+
+      headerContent.insertBefore(
+        badge,
+        headerContent.firstChild
+      );
+
+      const invitation = el(
+        "p",
+        "seal-invitation",
+        seal.invitation
+      );
+
+      invitation.hidden = true;
+
+      roleDescription.insertAdjacentElement(
+        "afterend",
+        invitation
+      );
+
+
+      /* ---------------------------------------------------
+         6. Bestaande functies bewaren
+         --------------------------------------------------- */
+
+      const previousRenderBasis = renderBasis;
+      const previousRenderWork = renderWork;
+      const previousOpenAnimal = openAnimal;
+
+
+      /* ---------------------------------------------------
+         7. Tab 1 — Jouw Perspectief & Huis
+         --------------------------------------------------- */
+
+      renderBasis = function (animal) {
+        if (animal.id !== "gewone-zeehond") {
+          previousRenderBasis(animal);
+          return;
+        }
+
+        const panel =
+          document.getElementById("panel-basis");
+
+        panel.replaceChildren();
+
+        const layout = el(
+          "div",
+          "basis-layout"
+        );
+
+        const left = el("div");
+        const right = el("div");
+
+        const caption = el(
+          "p",
+          "image-caption",
+          "Kijk naar het hele huis: zandplaten, getijdengeulen, " +
+          "rustplekken en het leven onder de waterlijn."
+        );
+
+        const image = createSealImage(
+          "large-art seal-detail-image",
+          function () {
+            caption.textContent =
+              "De afbeelding kon niet worden geladen. " +
+              "Controleer of images/Zeehond.jpg met precies " +
+              "deze naam in je website staat.";
+          }
+        );
+
+        left.append(
+          image,
+          caption
+        );
+
+        const factBlock = el(
+          "section",
+          "seal-fact"
+        );
+
+        paragraph(
+          factBlock,
+          "Wist je dat?",
+          "section-label"
+        );
+
+        paragraph(
+          factBlock,
+          animal.fact,
+          "seal-fact-text"
+        );
+
+        right.append(factBlock);
+
+        paragraph(
+          right,
+          "Verwonderingsvraag",
+          "section-label"
+        );
+
+        paragraph(
+          right,
+          animal.wonderQuestion,
+          "seal-question"
+        );
+
+        paragraph(
+          right,
+          "Kijk door mijn ogen",
+          "section-label"
+        );
+
+        paragraph(
+          right,
+          animal.house,
+          "seal-house-text"
+        );
+
+        layout.append(
+          left,
+          right
+        );
+
+        panel.append(layout);
+      };
+
+
+      /* ---------------------------------------------------
+         8. Bewerkbaar ToR-criterium met kopieerknop
+         --------------------------------------------------- */
+
+      function addSealTorEditor(parent) {
+        const torState = sheet(
+          "gewone-zeehond-specifiek-tor"
+        );
+
+        const label = el(
+          "label",
+          "field-label",
+          "Voorbeeldcriterium — toets en pas aan vóór gebruik"
+        );
+
+        const area = el(
+          "textarea",
+          "tor-text"
+        );
+
+        area.id =
+          "gewone-zeehond-tor-criterium";
+
+        label.htmlFor = area.id;
+
+        area.value =
+          torState.text ?? seal.torCriterion;
+
+        area.addEventListener(
+          "input",
+          function () {
+            torState.text = area.value;
+          }
+        );
+
+        const copyRow = el(
+          "div",
+          "copy-row"
+        );
+
+        const copyButton = el(
+          "button",
+          "button",
+          "Kopieer ToR-criterium"
+        );
+
+        copyButton.type = "button";
+
+        const copyStatus = el(
+          "p",
+          "status"
+        );
+
+        copyStatus.setAttribute(
+          "role",
+          "status"
+        );
+
+        copyStatus.setAttribute(
+          "aria-live",
+          "polite"
+        );
+
+        copyButton.addEventListener(
+          "click",
+          async function () {
+            try {
+              await navigator.clipboard.writeText(
+                area.value
+              );
+
+              copyStatus.textContent =
+                "Gekopieerd. Laat de tekst toetsen " +
+                "en pas hem aan de opdracht aan.";
+            } catch {
+              area.focus();
+              area.select();
+
+              copyStatus.textContent =
+                "De tekst is geselecteerd. " +
+                "Kopieer met Ctrl+C of Cmd+C.";
+            }
+          }
+        );
+
+        copyRow.append(copyButton);
+
+        parent.append(
+          label,
+          area,
+          copyRow,
+          copyStatus
+        );
+
+        paragraph(
+          parent,
+          "Dit is een conceptcriterium voor jouw werkkaart, " +
+          "geen algemeen geldende aanbestedingsvoorwaarde. " +
+          "Laat de formulering en de geschiktheid voor de " +
+          "projectlocatie vóór gebruik juridisch en ecologisch toetsen.",
+          "seal-concept-note"
+        );
+      }
+
+
+      /* ---------------------------------------------------
+         9. Tab 2, 3 en 4 opbouwen
+         --------------------------------------------------- */
+
+      renderWork = function (animal, kind) {
+        if (animal.id !== "gewone-zeehond") {
+          previousRenderWork(animal, kind);
+          return;
+        }
+
+        const content = workCards[kind];
+
+        if (!content) {
+          previousRenderWork(animal, kind);
+          return;
+        }
+
+        const panel =
+          document.getElementById("panel-" + kind);
+
+        panel.replaceChildren();
+
+        paragraph(
+          panel,
+          "Conceptwerkkaart · gesprekssteun vanuit de zeehondenrol. " +
+          "Geen officieel vastgestelde voorwaarden of subsidietoezegging.",
+          "concept-note"
+        );
+
+        const layout = el(
+          "div",
+          "work-layout"
+        );
+
+        const main = el("div");
+
+        main.append(
+          el(
+            "h3",
+            "seal-work-title",
+            content.title
+          )
+        );
+
+        paragraph(
+          main,
+          content.intro,
+          "work-intro"
+        );
+
+        content.moments.forEach(
+          function (moment, index) {
+            const article = addMoment(
+              main,
+              index + 1,
+              moment.title,
+              moment.editor
+                ? "Bewerkbare concepttekst voor bespreking:"
+                : "",
+              moment.question || ""
+            );
+
+            if (moment.editor) {
+              addSealTorEditor(article);
+            }
+          }
+        );
+
+        /*
+         * Bestaande zijbalk behouden:
+         * - praktijkvoorbeelden;
+         * - aantekeningen;
+         * - eigen kostenraming bij Subsidies;
+         * - eigen voorbeeld delen bij Overige projecten.
+         */
+        const sidebar = createSidebar(
+          animal,
+          kind
+        );
+
+        layout.append(
+          main,
+          sidebar
+        );
+
+        panel.append(layout);
+
+        paragraph(
+          panel,
+          "Aantekeningen en eigen ramingen blijven alleen zolang " +
+          "deze pagina openstaat beschikbaar. Ze worden niet " +
+          "verzonden of blijvend opgeslagen.",
+          "footer-note"
+        );
+      };
+
+
+      /* ---------------------------------------------------
+         10. Kop aanpassen bij het openen van een kaart
+
+         Eerdere kaartblokken blijven hun eigen kop beheren.
+         --------------------------------------------------- */
+
+      openAnimal = function (animal, button) {
+        previousOpenAnimal(
+          animal,
+          button
+        );
+
+        const isSeal =
+          animal.id === "gewone-zeehond";
+
+        badge.hidden = !isSeal;
+        invitation.hidden = !isSeal;
+
+        if (isSeal) {
+          if (originalRoleLabel) {
+            originalRoleLabel.hidden = true;
+          }
+
+          titleElement.textContent =
+            "De Gewone zeehond";
+
+          roleDescription.textContent =
+            "De wachter van het wad · Waddenzee, zandplaten & kustwateren";
+        } else if (
+          originalRoleLabel &&
+          ![
+            "eekhoorn",
+            "konijn",
+            "zandhagedis",
+            "grutto",
+            "noordse-woelmuis",
+            "bever"
+          ].includes(animal.id)
+        ) {
+          originalRoleLabel.hidden = false;
+        }
+      };
+
+
+      /* ---------------------------------------------------
+         11. Afbeelding, typering en biotoop
+             in het overzicht bijwerken
+         --------------------------------------------------- */
+
+      const sealIndex = ANIMALS.findIndex(
+        function (animal) {
+          return animal.id === "gewone-zeehond";
+        }
+      );
+
+      const grid =
+        document.getElementById("animal-grid");
+
+      const gridCard =
+        grid?.children[sealIndex];
+
+      if (gridCard) {
+        const frame =
+          gridCard.querySelector(".art-frame");
+
+        const roleBadge =
+          gridCard.querySelector(".animal-badge");
+
+        const habitat =
+          gridCard.querySelector(".animal-habitat");
+
+        if (frame) {
+          frame.classList.add(
+            "seal-overview-frame"
+          );
+
+          const image = createSealImage("");
+          image.loading = "lazy";
+
+          frame.replaceChildren(image);
+        }
+
+        if (roleBadge) {
+          roleBadge.textContent =
+            seal.role;
+        }
+
+        if (habitat) {
+          habitat.textContent =
+            seal.habitat;
+        }
+
+        gridCard.setAttribute(
+          "aria-label",
+          "Word ambassadeur van de gewone zeehond — " + seal.role
+        );
+      }
+    })();
   </script>
 </body>
 </html>
