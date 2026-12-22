@@ -2124,7 +2124,30 @@
         ]
       }
     ];
+    /*
+     * Bewaar de oorspronkelijke kaartnummers,
+     * onafhankelijk van de positie in het overzicht.
+     */
+    ANIMALS.forEach(function (animal, index) {
+      animal.cardNumber = index + 1;
+    });
 
+    /*
+     * Wissel alleen De Zandhagedis en De Bever
+     * in de onderliggende array.
+     */
+    const sandLizardIndex = ANIMALS.findIndex(function (animal) {
+      return animal.id === "zandhagedis";
+    });
+
+    const beaverIndex = ANIMALS.findIndex(function (animal) {
+      return animal.id === "bever";
+    });
+
+    if (sandLizardIndex !== -1 && beaverIndex !== -1) {
+      [ANIMALS[sandLizardIndex], ANIMALS[beaverIndex]] =
+        [ANIMALS[beaverIndex], ANIMALS[sandLizardIndex]];
+    }
     const GENERAL_EXAMPLES = [
       "Vervang de saaiste 10 stoeptegels bij de ingang door een mini-jungle voor wilde bijen.",
       "Kan die regenpijp uitkomen in een groen regenhoekje? Teken eens waar het water heen zou mogen, zonder natte voeten binnen.",
@@ -2889,8 +2912,8 @@
       }
 
       $("#dialogBadge").textContent =
-        "AMBASSADEUR · KAART " + (ANIMALS.indexOf(animal) + 1);
-
+        "AMBASSADEUR · KAART " + animal.cardNumber;
+      
       $("#dialogTitle").textContent = animal.name;
 
       $("#dialogSubtitle").textContent =
