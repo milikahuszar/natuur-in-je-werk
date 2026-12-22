@@ -16,6 +16,13 @@
  *
  * Los werkinstrument:
  * ./projectstart.html
+ *
+ * Projectstart:
+ * - Acht natuurambassadeurs
+ * - Interactieve illustraties met zoom
+ * - Ecosysteem en betrokken actoren
+ * - Roadmaps voor Algemeen, Subsidie en Aanbesteding
+ * - Aantekeningen per dier, projecttype en stap
  */
 
 import {
@@ -26,13 +33,23 @@ import {
 
 const HERO_VIDEO_URL = "./videos/hero-natuur.mp4.mov";
 
+const PROJECT_START_URL = "./projectstart.html";
+
 let cleanupHero = null;
 
+
+/* =====================================================
+   1. Hulpfuncties
+   ===================================================== */
 
 /*
  * Tekst wordt als tekst geplaatst, niet als HTML.
  */
-function createElement(tag, className = "", text = "") {
+function createElement(
+  tag,
+  className = "",
+  text = ""
+) {
   const element = document.createElement(tag);
 
   if (className) {
@@ -47,8 +64,16 @@ function createElement(tag, className = "", text = "") {
 }
 
 
-function createLink(text, href, className = "") {
-  const link = createElement("a", className, text);
+function createLink(
+  text,
+  href,
+  className = ""
+) {
+  const link = createElement(
+    "a",
+    className,
+    text
+  );
 
   link.setAttribute("href", href);
 
@@ -56,9 +81,21 @@ function createLink(text, href, className = "") {
 }
 
 
+function hasProjectImage(project) {
+  return Boolean(
+    project &&
+    project.hoofdfoto &&
+    typeof project.hoofdfoto.url === "string" &&
+    project.hoofdfoto.url.trim()
+  );
+}
+
+
+/* =====================================================
+   2. Grote video-opening
+   ===================================================== */
+
 /*
- * Grote video-opening.
- *
  * De donkere laag krijgt vormgeving in style.css.
  * De tekst blijft echte HTML boven de video.
  *
@@ -80,13 +117,14 @@ function createHero(projects) {
     "home-video-media"
   );
 
-  media.setAttribute("aria-hidden", "true");
+  media.setAttribute(
+    "aria-hidden",
+    "true"
+  );
 
-  const fallbackProject = projects.find(project => (
-    project.hoofdfoto &&
-    typeof project.hoofdfoto.url === "string" &&
-    project.hoofdfoto.url.trim()
-  ));
+  const fallbackProject = projects.find(
+    hasProjectImage
+  );
 
   let fallbackImage = null;
 
@@ -111,7 +149,8 @@ function createHero(projects) {
       { once: true }
     );
 
-    fallbackImage.src = fallbackProject.hoofdfoto.url;
+    fallbackImage.src =
+      fallbackProject.hoofdfoto.url;
 
     media.append(fallbackImage);
   }
@@ -133,7 +172,8 @@ function createHero(projects) {
   video.setAttribute("tabindex", "-1");
 
   if (fallbackProject) {
-    video.poster = fallbackProject.hoofdfoto.url;
+    video.poster =
+      fallbackProject.hoofdfoto.url;
   }
 
   /*
@@ -147,7 +187,10 @@ function createHero(projects) {
     "home-video-overlay"
   );
 
-  media.append(video, overlay);
+  media.append(
+    video,
+    overlay
+  );
 
   const content = createElement(
     "div",
@@ -157,13 +200,13 @@ function createHero(projects) {
   const eyebrow = createElement(
     "p",
     "home-eyebrow",
-    "GROEN DOEN OP JE WERK"
+    "GROENE IDEEËN. ECHTE PROJECTEN."
   );
 
   const title = createElement(
     "h1",
     "",
-    "Geef de natuur een plekje op je werk."
+    "Geef de natuur een plek in je project."
   );
 
   title.id = "home-title";
@@ -171,9 +214,9 @@ function createHero(projects) {
   const introduction = createElement(
     "p",
     "home-video-intro",
-    "Meer groen, meer bijen en minder saaie stenen. " +
-    "Kijk hoe anderen dat gewoon hebben gedaan — " +
-    "en begin vandaag in 5 minuten."
+    "Kijk hoe anderen het aanpakken. " +
+    "Of kies een dier en ontdek wat jouw project kan betekenen " +
+    "voor de natuur, het landschap en de mensen die er werken en leven."
   );
 
   const actions = createElement(
@@ -183,13 +226,14 @@ function createHero(projects) {
 
   actions.append(
     createLink(
-      "Spiek bij andere projecten →",
+      "Bekijk projectvoorbeelden →",
       "#projects",
       "button home-button-lime"
     ),
+
     createLink(
-      "Start in 5 minuten ↗",
-      "./projectstart.html",
+      "Kies een natuurambassadeur ↗",
+      PROJECT_START_URL,
       "button home-button-light-outline"
     )
   );
@@ -213,6 +257,7 @@ function createHero(projects) {
   );
 
   toggleButton.type = "button";
+
   toggleButton.setAttribute(
     "aria-label",
     "Achtergrondvideo afspelen"
@@ -223,8 +268,15 @@ function createHero(projects) {
     "sr-only"
   );
 
-  status.setAttribute("role", "status");
-  status.setAttribute("aria-live", "polite");
+  status.setAttribute(
+    "role",
+    "status"
+  );
+
+  status.setAttribute(
+    "aria-live",
+    "polite"
+  );
 
   controls.append(toggleButton);
 
@@ -234,6 +286,7 @@ function createHero(projects) {
     controls,
     status
   );
+
 
   /*
    * Afspelen wordt pas ingesteld nadat de hero
@@ -249,6 +302,7 @@ function createHero(projects) {
     let videoFailed = false;
     let destroyed = false;
 
+
     function updateButton() {
       toggleButton.textContent = video.paused
         ? "Video afspelen"
@@ -262,47 +316,71 @@ function createHero(projects) {
       );
     }
 
+
     function isHomeVisible() {
       return (
         !container.hidden &&
         !document.hidden &&
-        section.isConnected
+        section.isConnected &&
+        container.getClientRects().length > 0
       );
     }
 
+
+    function handlePlaybackBlocked(error) {
+      if (
+        destroyed ||
+        videoFailed ||
+        error?.name === "AbortError"
+      ) {
+        return;
+      }
+
+      playbackBlocked = true;
+
+      status.textContent =
+        "De achtergrondvideo is niet automatisch gestart. " +
+        "Gebruik de afspeelknop om deze te starten.";
+
+      updateButton();
+    }
+
+
     function attemptPlayback() {
-      const promise = video.play();
+      if (destroyed || videoFailed) {
+        return;
+      }
 
-      if (promise && typeof promise.catch === "function") {
-        promise.catch(error => {
-          if (
-            destroyed ||
-            error.name === "AbortError" ||
-            videoFailed
-          ) {
-            return;
-          }
+      try {
+        const promise = video.play();
 
-          playbackBlocked = true;
-
-          status.textContent =
-            "De achtergrondvideo is niet automatisch gestart. " +
-            "Gebruik de afspeelknop om deze te starten.";
-
-          updateButton();
-        });
+        if (
+          promise &&
+          typeof promise.catch === "function"
+        ) {
+          promise.catch(
+            handlePlaybackBlocked
+          );
+        }
+      } catch (error) {
+        handlePlaybackBlocked(error);
       }
     }
+
 
     function syncPlayback() {
       if (destroyed) {
         return;
       }
 
-      const prefersStillImage = reducedMotion.matches;
+      const prefersStillImage =
+        reducedMotion.matches;
 
-      video.hidden = prefersStillImage || videoFailed;
-      toggleButton.hidden = prefersStillImage || videoFailed;
+      video.hidden =
+        prefersStillImage || videoFailed;
+
+      toggleButton.hidden =
+        prefersStillImage || videoFailed;
 
       const shouldPlay =
         isHomeVisible() &&
@@ -320,8 +398,13 @@ function createHero(projects) {
       updateButton();
     }
 
+
     function handleToggle() {
-      if (videoFailed || reducedMotion.matches) {
+      if (
+        videoFailed ||
+        reducedMotion.matches ||
+        destroyed
+      ) {
         return;
       }
 
@@ -337,7 +420,12 @@ function createHero(projects) {
       }
     }
 
+
     function handleError() {
+      if (destroyed) {
+        return;
+      }
+
       videoFailed = true;
 
       video.pause();
@@ -349,6 +437,7 @@ function createHero(projects) {
         "De pagina blijft beschikbaar met een stilstaande achtergrond.";
     }
 
+
     function handleMotionChange() {
       playbackBlocked = false;
       status.textContent = "";
@@ -356,9 +445,11 @@ function createHero(projects) {
       syncPlayback();
     }
 
+
     function handleVisibilityChange() {
       syncPlayback();
     }
+
 
     toggleButton.addEventListener(
       "click",
@@ -390,14 +481,21 @@ function createHero(projects) {
       handleVisibilityChange
     );
 
+
     /*
      * Pauzeer wanneer app.js de homepage verbergt.
      */
-    const observer = new MutationObserver(syncPlayback);
+    const observer = new MutationObserver(
+      syncPlayback
+    );
 
     observer.observe(container, {
       attributes: true,
-      attributeFilter: ["hidden", "class", "style"]
+      attributeFilter: [
+        "hidden",
+        "class",
+        "style"
+      ]
     });
 
     if (video.error) {
@@ -405,6 +503,7 @@ function createHero(projects) {
     }
 
     syncPlayback();
+
 
     return function cleanup() {
       destroyed = true;
@@ -444,6 +543,7 @@ function createHero(projects) {
     };
   }
 
+
   return {
     section,
     initialize
@@ -451,9 +551,11 @@ function createHero(projects) {
 }
 
 
+/* =====================================================
+   3. Uitgelichte projectkaart
+   ===================================================== */
+
 /*
- * Uitgelichte projectkaart.
- *
  * De oorspronkelijke projectgegevens blijven behouden.
  */
 function createFeaturedCard(project) {
@@ -462,12 +564,14 @@ function createFeaturedCard(project) {
     "project-card home-featured-card"
   );
 
-  const projectTitle = project.titel || "Project";
+  const projectTitle =
+    project.titel || "Project";
 
   const detailUrl =
     `#detail/${encodeURIComponent(project.id)}`;
 
-  if (project.hoofdfoto && project.hoofdfoto.url) {
+
+  if (hasProjectImage(project)) {
     const figure = createElement(
       "figure",
       "project-card-figure"
@@ -478,17 +582,22 @@ function createFeaturedCard(project) {
       "project-card-image"
     );
 
-    image.alt = project.hoofdfoto.alt || "";
+    image.alt =
+      project.hoofdfoto.alt || "";
+
     image.loading = "lazy";
     image.decoding = "async";
 
     image.addEventListener(
       "error",
-      () => figure.remove(),
+      () => {
+        figure.remove();
+      },
       { once: true }
     );
 
-    image.src = project.hoofdfoto.url;
+    image.src =
+      project.hoofdfoto.url;
 
     figure.append(image);
 
@@ -504,6 +613,7 @@ function createFeaturedCard(project) {
 
     article.append(figure);
   }
+
 
   const body = createElement(
     "div",
@@ -534,10 +644,13 @@ function createFeaturedCard(project) {
 
   body.append(title);
 
+
   const metadata = [
     project.organisatie,
     project.locatie
-  ].filter(Boolean).join(" · ");
+  ]
+    .filter(Boolean)
+    .join(" · ");
 
   if (metadata) {
     body.append(
@@ -549,6 +662,7 @@ function createFeaturedCard(project) {
     );
   }
 
+
   if (project.samenvatting) {
     body.append(
       createElement(
@@ -559,22 +673,23 @@ function createFeaturedCard(project) {
     );
   }
 
+
   if (
     Array.isArray(project.ankers) &&
     project.ankers.length > 0
   ) {
     const anchorLabels = {
       "restruimte & groen als leefgebied":
-        "Groene hoekjes voor dieren",
+        "Groen als leefgebied",
 
       "bodem als vertrekpunt":
-        "Gezonde grond onder je voeten",
+        "Levende bodem",
 
       "natuurlijke bouwstenen & materialen":
         "Natuurvriendelijk bouwen",
 
       "water vasthouden in het landschap":
-        "Water opvangen in het groen"
+        "Ruimte voor water"
     };
 
     const badges = createElement(
@@ -583,7 +698,8 @@ function createFeaturedCard(project) {
     );
 
     project.ankers.forEach(anchor => {
-      const originalLabel = String(anchor);
+      const originalLabel =
+        String(anchor);
 
       const normalizedLabel = originalLabel
         .trim()
@@ -610,15 +726,16 @@ function createFeaturedCard(project) {
     body.append(badges);
   }
 
+
   const detailLink = createLink(
-    "Hoe deden ze dat? →",
+    "Hoe pakten zij het aan? →",
     detailUrl,
     "project-card-link"
   );
 
   detailLink.setAttribute(
     "aria-label",
-    `Hoe deden ze dat? Bekijk het project: ${projectTitle}`
+    `Bekijk de aanpak van het project: ${projectTitle}`
   );
 
   body.append(detailLink);
@@ -628,9 +745,10 @@ function createFeaturedCard(project) {
 }
 
 
-/*
- * Uitgelichte projecten.
- */
+/* =====================================================
+   4. Uitgelichte projecten
+   ===================================================== */
+
 function createFeaturedSection(projects) {
   const section = createElement(
     "section",
@@ -655,7 +773,7 @@ function createFeaturedSection(projects) {
   const title = createElement(
     "h2",
     "",
-    "Kijk eens wat anderen al hebben gemaakt!"
+    "Kijk hoe anderen de natuur al ruimte geven."
   );
 
   title.id = "featured-projects-title";
@@ -664,19 +782,23 @@ function createFeaturedSection(projects) {
     createElement(
       "p",
       "home-eyebrow",
-      "KIJK EN DOE MEE"
+      "VAN IDEE NAAR PRAKTIJK"
     ),
+
     title,
+
     createElement(
       "p",
       "home-section-intro",
-      "Geen dikke plannen, maar echte voorbeelden. " +
-      "Wat werkte goed, wat ging er mis en wat kun jij meteen nadoen?"
+      "Echte projecten, met slimme keuzes en lessen uit de praktijk. " +
+      "Ontdek wat werkt voor groen, water, bodem en de mensen " +
+      "die samen aan een plek werken."
     )
   );
 
   heading.append(
     headingText,
+
     createLink(
       "Bekijk alle voorbeelden →",
       "#projects",
@@ -686,16 +808,27 @@ function createFeaturedSection(projects) {
 
   section.append(heading);
 
+
+  /*
+   * Gebruik een tekstuele mededeling uit de bestaande configuratie.
+   * Bij een niet-tekstuele vlag wordt een algemene melding getoond.
+   */
   if (SITE_CONFIG.contentNotice) {
+    const noticeText =
+      typeof SITE_CONFIG.contentNotice === "string"
+        ? SITE_CONFIG.contentNotice
+        : "De projectenbibliotheek groeit. " +
+          "Bekijk de beschikbare voorbeelden en deel ook je eigen aanpak.";
+
     section.append(
       createElement(
         "p",
         "notice",
-        "Dit zijn de eerste 3 voorbeelden om je op weg te helpen. " +
-        "Binnenkort komen er meer bij!"
+        noticeText
       )
     );
   }
+
 
   if (projects.length === 0) {
     const emptyState = createElement(
@@ -709,6 +842,7 @@ function createFeaturedSection(projects) {
         "",
         "Er zijn momenteel geen uitgelichte projecten."
       ),
+
       createLink(
         "Bekijk de projectenbibliotheek",
         "#projects",
@@ -721,13 +855,16 @@ function createFeaturedSection(projects) {
     return section;
   }
 
+
   const grid = createElement(
     "div",
     "projects-grid"
   );
 
   projects.forEach(project => {
-    grid.append(createFeaturedCard(project));
+    grid.append(
+      createFeaturedCard(project)
+    );
   });
 
   section.append(grid);
@@ -736,8 +873,18 @@ function createFeaturedSection(projects) {
 }
 
 
+/* =====================================================
+   5. Projectstart met de Natuur
+   ===================================================== */
+
 /*
- * Projectstart is een los werkinstrument.
+ * Projectstart blijft een los werkinstrument.
+ *
+ * De homepage beschrijft de vernieuwde werkwijze:
+ * 1. Kies een ambassadeur.
+ * 2. Ontdek het ecosysteem en de actoren.
+ * 3. Kies een projecttype en roadmapstap.
+ * 4. Leg aantekeningen vast.
  */
 function createProjectStartSection() {
   const section = createElement(
@@ -758,7 +905,7 @@ function createProjectStartSection() {
   const title = createElement(
     "h2",
     "",
-    "Nieuw plan? Vergeet de natuur niet!"
+    "Een nieuw project? Kijk eens door andere ogen."
   );
 
   title.id = "home-start-title";
@@ -767,47 +914,75 @@ function createProjectStartSection() {
     createElement(
       "p",
       "home-eyebrow",
-      "EVEN SAMEN KLETSEN · 5 MINUTEN"
+      "PROJECTSTART MET DE NATUUR"
     ),
+
     title,
+
     createElement(
       "p",
       "",
-      "Praat er 5 minuten over vóórdat alles al vaststaat. " +
-      "Pak dit kaartje erbij aan tafel of tijdens jullie overleg."
+      "Kies een dier en zie in 1 minuut hoe jouw project " +
+      "de natuur een handje helpt. Zoom in op het ecosysteem, " +
+      "ontdek wie er invloed op heeft en kies een passende " +
+      "stap voor jouw project."
     ),
+
     createLink(
-      "Start in 5 minuten ↗",
-      "./projectstart.html",
+      "Kies jouw natuurambassadeur ↗",
+      PROJECT_START_URL,
       "button home-button-navy"
     ),
+
     createElement(
       "p",
       "home-start-note",
-      "Gewoon een hulpje voor jullie gesprek. " +
-      "Niemand anders kan meelezen."
+      "Voor een algemeen project, subsidie of aanbesteding. " +
+      "Je aantekeningen worden lokaal in je browser op dit " +
+      "apparaat bewaard."
     )
   );
+
 
   const steps = createElement(
     "ol",
     "home-start-steps"
   );
 
-  [
+  const introductionSteps = [
     {
-      title: "Kijk om je heen",
-      text: "Waar is hier nog ruimte voor groen, water of beestjes?"
+      title: "Kies een dier",
+      text:
+        "Acht ambassadeurs laten je anders naar je project kijken: " +
+        "van de egel in de wijk tot de bever langs de rivier."
     },
+
     {
-      title: "Kies iets om trots op te zijn",
-      text: "Wat gaan we maken waar we straks blij van worden?"
+      title: "Ontdek het ecosysteem",
+      text:
+        "Klik op de plusjes in de illustratie om in te zoomen. " +
+        "Bekijk ook welke soorten, landschapsvoorwaarden " +
+        "en actoren bij deze plek horen."
     },
+
     {
-      title: "Spreek af wie wat doet",
-      text: "Wat pakken we meteen op en wie helpt ons daarbij?"
+      title: "Kies jouw projecttype",
+      text:
+        "Algemeen, Subsidie of Aanbesteding: " +
+        "de roadmap laat zien op welke momenten je " +
+        "de natuur kunt meenemen."
+    },
+
+    {
+      title: "Leg jullie volgende stap vast",
+      text:
+        "Noteer per roadmapstap wat jullie willen doen. " +
+        "Kopieer de ingevulde aantekeningen of print ze " +
+        "voor jullie overleg."
     }
-  ].forEach((step, index) => {
+  ];
+
+  introductionSteps.forEach((step, index) => {
     const item = createElement("li");
 
     const number = createElement(
@@ -816,28 +991,48 @@ function createProjectStartSection() {
       String(index + 1).padStart(2, "0")
     );
 
-    number.setAttribute("aria-hidden", "true");
+    number.setAttribute(
+      "aria-hidden",
+      "true"
+    );
 
     const text = createElement("div");
 
     text.append(
-      createElement("h3", "", step.title),
-      createElement("p", "", step.text)
+      createElement(
+        "h3",
+        "",
+        step.title
+      ),
+
+      createElement(
+        "p",
+        "",
+        step.text
+      )
     );
 
-    item.append(number, text);
+    item.append(
+      number,
+      text
+    );
+
     steps.append(item);
   });
 
-  section.append(content, steps);
+  section.append(
+    content,
+    steps
+  );
 
   return section;
 }
 
 
-/*
- * Leren van de projectenbibliotheek.
- */
+/* =====================================================
+   6. Leren van de projectenbibliotheek
+   ===================================================== */
+
 function createHowItWorks() {
   const section = createElement(
     "section",
@@ -852,7 +1047,7 @@ function createHowItWorks() {
   const title = createElement(
     "h2",
     "",
-    "Beter goed gejat dan slecht bedacht."
+    "Een goed idee hoef je niet alleen te bedenken."
   );
 
   title.id = "how-it-works-title";
@@ -862,26 +1057,33 @@ function createHowItWorks() {
     "steps-grid"
   );
 
-  [
+  const librarySteps = [
     {
       number: "01",
-      title: "Zoek een leuk idee",
+      title: "Vind een passend voorbeeld",
       description:
-        "Kies een voorbeeld dat past bij jouw gebouw, tuin of straat."
+        "Zoek een project dat past bij jouw plek, " +
+        "landschap of vraagstuk."
     },
+
     {
       number: "02",
-      title: "Kijk hoe het echt ging",
+      title: "Ontdek de keuzes erachter",
       description:
-        "Lees de slimme tips en valkuilen van de makers."
+        "Lees welke maatregelen zijn genomen, " +
+        "wie betrokken waren en welke lessen de makers delen."
     },
+
     {
       number: "03",
-      title: "Doe het zelf",
+      title: "Vertaal het naar jouw project",
       description:
-        "Kies je eerste kleine stap en ga gewoon beginnen."
+        "Neem een bruikbaar idee mee naar je eigen situatie " +
+        "en bespreek met de betrokken partijen wat hier past."
     }
-  ].forEach(step => {
+  ];
+
+  librarySteps.forEach(step => {
     const article = createElement(
       "article",
       "step-card"
@@ -893,11 +1095,13 @@ function createHowItWorks() {
         "step-number",
         step.number
       ),
+
       createElement(
         "h3",
         "",
         step.title
       ),
+
       createElement(
         "p",
         "",
@@ -912,9 +1116,11 @@ function createHowItWorks() {
     createElement(
       "p",
       "home-eyebrow",
-      "AFKIJKEN MAG"
+      "LEREN VAN ELKAAR"
     ),
+
     title,
+
     grid
   );
 
@@ -922,11 +1128,15 @@ function createHowItWorks() {
 }
 
 
+/* =====================================================
+   7. Eigen praktijkvoorbeeld delen
+   ===================================================== */
+
 /*
- * Bestaande projecten beschrijven.
- * Geen verzending of publicatie vanuit deze homepage.
+ * Deze sectie verwijst alleen naar #submit.
  *
- * Alleen de teksten en knoptekst zijn aangepast.
+ * Er wordt vanuit deze homepage niets verzonden
+ * of gepubliceerd.
  */
 function createSubmissionSection() {
   const section = createElement(
@@ -944,7 +1154,7 @@ function createSubmissionSection() {
   const title = createElement(
     "h2",
     "",
-    "Heb jij al iets groens gemaakt? Laat het zien!"
+    "Hebben jullie de natuur al ruimte gegeven?"
   );
 
   title.id = "share-project-title";
@@ -953,14 +1163,18 @@ function createSubmissionSection() {
     createElement(
       "p",
       "home-eyebrow",
-      "HEB JIJ OOK EEN MOOI VOORBEELD?"
+      "DEEL JOUW PRAKTIJKVOORBEELD"
     ),
+
     title,
+
     createElement(
       "p",
       "",
-      "Vertel hoe jullie het hebben aangepakt. " +
-      "Ook als het nog een klein begin is — of als er iets mislukte!"
+      "Laat zien hoe jullie het hebben aangepakt, " +
+      "welke partijen meededen en wat jullie ervan leerden. " +
+      "Ook een klein begin of een les uit iets dat anders " +
+      "liep dan verwacht kan anderen verder helpen."
     )
   );
 
@@ -971,34 +1185,46 @@ function createSubmissionSection() {
 
   actions.append(
     createLink(
-      "Zet jouw project erbij →",
+      "Beschrijf jouw project →",
       "#submit",
       "button home-button-navy"
     ),
+
     createElement(
       "p",
       "home-share-note",
-      "Je tekst wordt eerst veilig op je eigen computer bewaard."
+      "Deel je aanpak, de samenwerking en de belangrijkste les."
     )
   );
 
-  section.append(content, actions);
+  section.append(
+    content,
+    actions
+  );
 
   return section;
 }
 
 
+/* =====================================================
+   8. Homepage opbouwen
+   ===================================================== */
+
 /*
  * Publieke functie voor app.js.
  *
- * Opnieuw aanroepen vervangt de bestaande homepage.
+ * Opnieuw aanroepen vervangt de bestaande homepage
+ * en ruimt eerder videobeheer op.
  */
 export function renderHome() {
-  const container = document.getElementById("view-home");
+  const container = document.getElementById(
+    "view-home"
+  );
 
   if (!container) {
     throw new Error(
-      "De homepage kan niet worden opgebouwd: #view-home ontbreekt."
+      "De homepage kan niet worden opgebouwd: " +
+      "#view-home ontbreekt."
     );
   }
 
@@ -1008,7 +1234,13 @@ export function renderHome() {
   }
 
   const featured = getFeaturedProjects(3);
-  const projects = Array.isArray(featured) ? featured : [];
+
+  const projects = Array.isArray(featured)
+    ? featured.filter(project => (
+        project &&
+        typeof project === "object"
+      ))
+    : [];
 
   const hero = createHero(projects);
 
