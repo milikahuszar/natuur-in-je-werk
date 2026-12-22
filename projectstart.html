@@ -6,10 +6,10 @@
 
   <meta
     name="description"
-    content="Kies een natuurambassadeur, bekijk je project door diens ogen en verzamel ideeën voor jullie startgesprek, aanvraag of ToR."
+    content="Kies een natuurambassadeur, ontdek het ecosysteem en leg per projectstap je eigen aantekeningen vast."
   >
 
-  <meta name="theme-color" content="#1B324B">
+  <meta name="theme-color" content="#1B364C">
 
   <title>Projectstart met de Natuur | Natuur in je Werk</title>
 
@@ -17,24 +17,18 @@
     :root {
       color-scheme: light;
 
-      --navy: #1b324b;
-      --background: #fafbf8;
-      --white: #ffffff;
-      --text: #34494b;
-      --muted: #64736c;
-      --border: #e0e7df;
+      --navy: #1B364C;
+      --background: #F8FAFC;
+      --white: #FFFFFF;
+      --text: #334155;
+      --muted: #64748B;
+      --border: #E2E8F0;
 
-      --sage: #edf2e8;
-      --sage-dark: #4b6545;
+      --lime: #DDF067;
+      --lime-soft: #F3F8D8;
 
-      --terracotta: #96513c;
-      --terracotta-light: #faf1ec;
-
-      --teal: #185e63;
-      --teal-light: #edf5f3;
-
-      --slate: #53636b;
-      --slate-light: #f0f3f4;
+      --radius: 16px;
+      --shadow: 0 12px 30px rgb(27 54 76 / 9%);
     }
 
     * {
@@ -49,7 +43,7 @@
       margin: 0;
       background: var(--background);
       color: var(--text);
-      font: 16px/1.7 system-ui, sans-serif;
+      font: 16px/1.65 system-ui, sans-serif;
     }
 
     button,
@@ -73,22 +67,26 @@
     }
 
     button:focus-visible,
-    input:focus-visible,
+    a:focus-visible,
     textarea:focus-visible,
-    select:focus-visible,
     summary:focus-visible,
-    a:focus-visible {
-      outline: 3px solid var(--teal);
+    [tabindex]:focus-visible {
+      outline: 3px solid var(--navy);
       outline-offset: 4px;
     }
 
+    button:disabled {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+
     a {
-      color: var(--teal);
+      color: var(--navy);
       text-underline-offset: 4px;
     }
 
     p {
-      margin: 0 0 16px;
+      margin: 0 0 14px;
     }
 
     h1,
@@ -112,18 +110,16 @@
       left: 16px;
       z-index: 100;
       padding: 10px 16px;
-      background: white;
+      border-radius: 10px;
+      background: var(--white);
       color: var(--navy);
     }
 
     .skip-link:focus {
-      top: 10px;
+      top: 12px;
     }
 
-    .topbar {
-      background: var(--navy);
-      color: white;
-    }
+    /* Header en startpagina */
 
     .topbar-inner {
       display: flex;
@@ -131,17 +127,19 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 16px;
-      max-width: 1280px;
+
+      max-width: 1220px;
       margin: auto;
-      padding: 17px 28px;
+      padding: 20px 28px 12px;
     }
 
     .brand {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      color: white;
-      font-weight: 650;
+
+      color: var(--navy);
+      font-weight: 700;
       text-decoration: none;
     }
 
@@ -152,7 +150,7 @@
     }
 
     .topbar nav a {
-      color: white;
+      color: var(--navy);
       font-size: 14px;
       text-decoration: none;
     }
@@ -163,49 +161,32 @@
     }
 
     main {
-      max-width: 1280px;
+      max-width: 1220px;
       margin: auto;
-      padding: 48px 28px 70px;
+      padding: 32px 28px 60px;
     }
 
-    .eyebrow {
-      margin-bottom: 14px;
-      color: var(--sage-dark);
-      font-size: 11px;
-      font-weight: 650;
-      letter-spacing: 0.13em;
-      text-transform: uppercase;
+    .page-intro {
+      text-align: center;
     }
 
     h1 {
-      margin: 0 0 20px;
-      font-size: clamp(34px, 5vw, 58px);
+      margin: 0 0 14px;
+      font-size: clamp(34px, 4.7vw, 56px);
       letter-spacing: -0.035em;
     }
 
     .intro {
-      max-width: 790px;
-      margin-bottom: 30px;
+      max-width: 760px;
+      margin: 0 auto;
       color: var(--muted);
-      font-size: 18px;
+      font-size: clamp(16px, 2vw, 19px);
     }
 
     .chooser-bar {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 15px;
-      margin: 24px 0 30px;
-      padding: 19px 0;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .chooser-bar p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 14px;
+      justify-content: center;
+      margin: 25px 0 32px;
     }
 
     .button {
@@ -213,341 +194,1044 @@
       align-items: center;
       justify-content: center;
       gap: 9px;
+
       min-height: 46px;
-      padding: 11px 17px;
+      padding: 11px 18px;
+
       border: 1px solid var(--navy);
-      border-radius: 5px;
+      border-radius: 14px;
       background: var(--navy);
-      color: white;
+      color: var(--white);
+
       font-size: 14px;
-      font-weight: 600;
+      font-weight: 650;
       line-height: 1.5;
-      text-decoration: none;
       text-align: center;
+      text-decoration: none;
+
+      transition:
+        transform 150ms ease,
+        box-shadow 150ms ease,
+        background 150ms ease;
     }
 
-    .button.secondary {
-      border-color: #cdd7cb;
-      background: white;
+    .button:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+
+    .button.lime {
+      border-color: var(--lime);
+      background: var(--lime);
       color: var(--navy);
     }
 
-    .button:hover {
-      filter: brightness(0.95);
+    .button.secondary {
+      background: var(--white);
+      color: var(--navy);
     }
 
-    .button:disabled {
-      cursor: wait;
-      opacity: 0.6;
+    .button.soft {
+      border-color: var(--lime-soft);
+      background: var(--lime-soft);
+      color: var(--navy);
+    }
+
+    #surpriseButton {
+      min-height: 56px;
+      padding: 15px 28px;
+      border-radius: 18px;
+      font-size: 17px;
+      box-shadow: 0 6px 20px rgb(27 54 76 / 6%);
+    }
+
+    #surpriseButton:hover {
+      box-shadow: var(--shadow);
     }
 
     .dice-icon {
-      width: 20px;
-      height: 20px;
+      width: 21px;
+      height: 21px;
       flex-shrink: 0;
     }
 
     .ambassador-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 34px 25px;
+      gap: 24px;
     }
 
     .ambassador-card {
       display: block;
       min-width: 0;
-      padding: 0;
-      border: 0;
-      background: transparent;
+      padding: 9px 9px 19px;
+
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--white);
       color: var(--navy);
-      text-align: left;
+
+      text-align: center;
+
+      transition:
+        transform 160ms ease,
+        box-shadow 160ms ease;
+    }
+
+    .ambassador-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
     }
 
     .art-frame {
       display: block;
       aspect-ratio: 3 / 4;
-      padding: 5px;
       overflow: hidden;
-      background: white;
-      transition: transform 160ms ease;
+      padding: 4px;
+      border-radius: 12px;
+      background: var(--white);
     }
 
     .art-frame img {
       display: block;
       width: 100%;
       height: 100%;
-      border: 0;
-      background: white;
       object-fit: contain;
-    }
-
-    .ambassador-card:hover .art-frame {
-      transform: translateY(-4px);
+      background: var(--white);
     }
 
     .animal-name {
       display: block;
-      margin: 12px 0 6px;
-      font-size: 17px;
-      font-weight: 600;
+      margin: 13px 0 7px;
+      font-size: 18px;
+      font-weight: 650;
     }
 
-    .badge {
+    .animal-pill {
       display: inline-block;
-      padding: 4px 9px;
+      max-width: 100%;
+      padding: 4px 10px;
+
       border-radius: 30px;
-      background: var(--sage);
-      color: var(--sage-dark);
+      background: var(--lime-soft);
+      color: var(--navy);
+
       font-size: 11px;
       line-height: 1.6;
     }
 
-    .animal-habitat {
-      display: block;
-      margin-top: 8px;
-      color: var(--muted);
-      font-size: 13px;
+    /* Algemene modal */
+
+    dialog {
+      padding: 0;
+      color: var(--text);
+      overscroll-behavior: contain;
     }
 
-    .card-cta {
-      display: block;
-      margin-top: 10px;
-      color: var(--teal);
+    dialog::backdrop {
+      background: rgb(27 54 76 / 55%);
+      backdrop-filter: blur(4px);
+    }
+
+    #ambassadorDialog {
+      width: min(1180px, calc(100% - 32px));
+      max-height: calc(100dvh - 32px);
+
+      border: 0;
+      border-radius: 24px;
+      background: var(--background);
+
+      box-shadow: 0 25px 100px rgb(27 54 76 / 28%);
+    }
+
+    #ambassadorDialog[open] {
+      display: flex;
+      flex-direction: column;
+    }
+
+    #ambassadorDialog:not([open]) {
+      display: none;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-shrink: 0;
+      gap: 18px;
+
+      padding: 20px 26px 13px;
+    }
+
+    .modal-header h2 {
+      margin: 0 0 5px;
+      font-size: clamp(25px, 3vw, 34px);
+    }
+
+    .modal-header h2:focus {
+      outline: none;
+    }
+
+    .modal-subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .close-button {
+      display: grid;
+      place-items: center;
+      flex: 0 0 44px;
+
+      width: 44px;
+      height: 44px;
+      padding: 0;
+
+      border: 0;
+      border-radius: 50%;
+      background: var(--lime-soft);
+      color: var(--navy);
+
+      font-size: 29px;
+      line-height: 1;
+    }
+
+    .ecosystem-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+
+      min-height: 38px;
+      max-width: 100%;
+      padding: 8px 12px;
+
+      border: 1px solid #DCE6B0;
+      border-radius: 12px;
+      background: var(--lime-soft);
+      color: var(--navy);
+
+      font-size: 12px;
+      font-weight: 650;
+      line-height: 1.5;
+      text-align: left;
+
+      transition:
+        background 150ms ease,
+        border-color 150ms ease;
+    }
+
+    .ecosystem-button:hover {
+      border-color: var(--navy);
+      background: var(--lime);
+    }
+
+    .ecosystem-header-button {
+      margin-top: 7px;
+    }
+
+    .ecosystem-question-button {
+      margin-top: 12px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-shrink: 0;
+      gap: 12px;
+      padding: 0 26px 13px;
+    }
+
+    .tabs button {
+      flex: 1;
+      min-width: 0;
+      min-height: 48px;
+      padding: 12px 16px;
+
+      border: 0;
+      border-radius: 16px;
+      background: var(--lime-soft);
+      color: var(--navy);
+
+      font-size: 16px;
+      font-weight: 650;
+    }
+
+    .tabs button[aria-selected="true"] {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .panel {
+      flex: 1 1 auto;
+      min-height: 0;
+      padding: 5px 26px 18px;
+      overflow-y: auto;
+    }
+
+    .modal-footer {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex-shrink: 0;
+      gap: 8px;
+
+      padding: 10px 26px 17px;
+    }
+
+    .modal-footer .button {
+      min-height: 40px;
+      padding: 9px 14px;
       font-size: 12px;
     }
 
-    .shared-start {
-      margin-top: 48px;
-      border-top: 1px solid var(--border);
-    }
-
-    .shared-start > summary {
-      padding: 25px 0;
+    .status {
+      margin: 8px 0 0;
       color: var(--navy);
-      font: 400 clamp(23px, 3vw, 30px)/1.3 Georgia, serif;
+      font-size: 12px;
+      line-height: 1.6;
     }
 
-    .shared-start-intro {
-      max-width: 800px;
-      color: var(--muted);
-      font-size: 14px;
+    .status:empty {
+      display: none;
     }
 
-    .metadata {
+    .status[data-error="true"] {
+      color: #9C3D30;
+    }
+
+    .modal-footer .status {
+      margin: 0;
+      text-align: center;
+    }
+
+    /* Tab 1 */
+
+    .meet-layout {
       display: grid;
-      grid-template-columns: minmax(0, 2fr) minmax(170px, 1fr);
-      gap: 20px;
-      margin: 24px 0;
-      padding: 23px;
-      border-radius: 6px;
-      background: var(--sage);
+      grid-template-columns:
+        minmax(0, 0.88fr)
+        minmax(0, 1.12fr);
+      align-items: center;
+      gap: 25px;
     }
 
-    label {
+    .meet-content {
+      display: grid;
+      gap: 11px;
+    }
+
+    .info-card {
+      padding: 14px 17px;
+      border-radius: var(--radius);
+    }
+
+    .info-card h3 {
+      margin: 0 0 5px;
+      color: var(--navy);
+      font: 650 12px/1.5 system-ui, sans-serif;
+    }
+
+    .info-card p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .info-card.fact {
+      border: 1px solid var(--border);
+      background: var(--white);
+    }
+
+    .info-card.icebreaker {
+      background: var(--lime);
+      color: var(--navy);
+    }
+
+    .info-card.perspective {
+      background: var(--lime-soft);
+      color: var(--navy);
+    }
+
+    .next-button {
+      width: 100%;
+      margin-top: 2px;
+    }
+
+    /* Interactieve illustratie */
+
+    .interactive-figure {
+      width: 100%;
+      max-width:
+        min(
+          100%,
+          calc(min(395px, 46vh) * var(--image-ratio))
+        );
+
+      margin: 0 auto;
+    }
+
+    .interactive-viewport {
+      position: relative;
+      isolation: isolate;
+      width: 100%;
+      aspect-ratio: var(--image-ratio);
+
+      overflow: hidden;
+      border-radius: 15px;
+      background: var(--white);
+      outline: 1px solid var(--border);
+    }
+
+    .interactive-image {
       display: block;
-      margin-bottom: 8px;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+
+      background: var(--white);
+      transform: scale(1);
+      transform-origin: 50% 50%;
+      transition: transform 0.6s ease-in-out;
+
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .hotspot {
+      position: absolute;
+      z-index: 3;
+
+      display: grid;
+      place-items: center;
+
+      width: 32px;
+      height: 32px;
+      padding: 0;
+
+      transform: translate(-50%, -50%);
+
+      border: 1.5px solid var(--navy);
+      border-radius: 50%;
+      background: var(--lime);
+      color: var(--navy);
+
+      font: 500 24px/1 system-ui, sans-serif;
+      box-shadow: 0 2px 8px rgb(27 54 76 / 15%);
+
+      transition: opacity 220ms ease;
+    }
+
+    .hotspot::after {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: 50%;
+      pointer-events: none;
+
+      animation: hotspot-pulse 2.8s ease-out infinite;
+    }
+
+    .hotspot:nth-of-type(2)::after {
+      animation-delay: 0.7s;
+    }
+
+    .hotspot:nth-of-type(3)::after {
+      animation-delay: 1.4s;
+    }
+
+    .hotspot.is-muted {
+      opacity: 0.13;
+      pointer-events: none;
+    }
+
+    .hotspot[aria-expanded="true"] {
+      box-shadow: 0 0 0 3px rgb(255 255 255 / 80%);
+    }
+
+    .interactive-viewport[data-zoomed="true"] .hotspot::after {
+      animation: none;
+      opacity: 0;
+    }
+
+    .zoom-info {
+      position: absolute;
+      z-index: 4;
+      left: 9px;
+      right: 9px;
+
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+
+      max-height: 45%;
+      padding: 11px 12px;
+
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--white);
+      color: var(--navy);
+
+      box-shadow: 0 6px 20px rgb(27 54 76 / 18%);
+    }
+
+    .zoom-info[data-dock="top"] {
+      top: 9px;
+      bottom: auto;
+    }
+
+    .zoom-info[data-dock="bottom"] {
+      top: auto;
+      bottom: 9px;
+    }
+
+    .zoom-info h4 {
+      flex-shrink: 0;
+      margin: 0;
+      font: 650 12px/1.45 system-ui, sans-serif;
+    }
+
+    .zoom-info-copy {
+      min-height: 0;
+      margin: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+
+      color: var(--navy);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .actor-pill {
+      align-self: flex-start;
+      flex-shrink: 0;
+      max-width: 100%;
+      padding: 4px 8px;
+
+      border-radius: 10px;
+      background: var(--lime-soft);
+      color: var(--navy);
+
+      font-size: 10px;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    .interactive-caption {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+
+      padding-top: 9px;
+
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 1.6;
+    }
+
+    .zoom-out {
+      flex-shrink: 0;
+      min-height: 34px;
+      padding: 6px 10px;
+
+      border: 1px solid var(--navy);
+      border-radius: 11px;
+      background: var(--white);
+      color: var(--navy);
+
+      font-size: 11px;
       font-weight: 600;
     }
 
-    input,
-    textarea {
-      width: 100%;
-      padding: 12px 14px;
-      border: 1px solid #becbbd;
-      border-radius: 5px;
-      background: white;
-      color: var(--text);
-    }
-
-    textarea {
+    .image-error {
       display: block;
-      min-height: 145px;
-      line-height: 1.7;
-      resize: vertical;
+      padding: 15px;
+      color: #9C3D30;
+      font-size: 12px;
     }
 
-    input::placeholder,
-    textarea::placeholder {
-      color: #748075;
-      opacity: 1;
+    @keyframes hotspot-pulse {
+      0% {
+        box-shadow: 0 0 0 0 rgb(221 240 103 / 55%);
+      }
+
+      75%,
+      100% {
+        box-shadow: 0 0 0 9px rgb(221 240 103 / 0%);
+      }
     }
 
-    .step {
-      margin: 24px 0;
-      padding: clamp(22px, 4vw, 32px);
-      border-radius: 6px;
-      background: white;
+    /* Tab 2 */
+
+    .project-type-label {
+      margin: 0 0 10px;
+      color: var(--navy);
+      font-size: 16px;
+      font-weight: 650;
     }
 
-    .step-heading {
-      display: flex;
-      align-items: flex-start;
-      gap: 15px;
-      margin-bottom: 22px;
-    }
-
-    .step-number {
+    .project-types {
       display: grid;
-      place-items: center;
-      flex: 0 0 38px;
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background: var(--navy);
-      color: white;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .project-types button {
+      min-height: 46px;
+      padding: 11px 12px;
+
+      border: 0;
+      border-radius: 16px;
+      background: var(--lime-soft);
+      color: var(--navy);
+
       font-size: 14px;
       font-weight: 650;
     }
 
-    .step h2 {
-      margin: 0;
-      font-size: clamp(22px, 3vw, 28px);
+    .project-types button[aria-pressed="true"] {
+      background: var(--navy);
+      color: var(--white);
     }
 
-    .step-description {
-      margin: 7px 0 0;
-      color: var(--muted);
-      font-size: 14px;
-    }
+    .roadmap {
+      position: relative;
+      isolation: isolate;
 
-    .question {
-      max-width: 850px;
-      margin-bottom: 16px;
-      font-size: 17px;
-      font-weight: 500;
-    }
-
-    .two-columns {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
+      grid-template-columns:
+        repeat(var(--step-count), minmax(0, 1fr));
+      gap: 7px;
+
+      margin: 0;
+      padding: 5px 0 14px;
+      list-style: none;
     }
 
-    .inspiration-tools {
-      display: flex;
-      align-items: flex-start;
-      flex-wrap: wrap;
-      gap: 25px;
-      margin-top: 24px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
+    .roadmap::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      top: 29px;
+      left: calc(50% / var(--step-count));
+      right: calc(50% / var(--step-count));
+
+      border-top: 2px solid #CBD5E1;
     }
 
-    .inspiration {
-      flex: 1 1 350px;
+    .roadmap li {
       min-width: 0;
     }
 
-    .inspiration summary {
-      padding: 10px 0;
-      color: var(--teal);
-      font-size: 14px;
-      font-weight: 600;
-    }
-
-    .anchors {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 15px;
-      margin-top: 18px;
-    }
-
-    .anchor {
-      padding: 20px;
-      border-radius: 5px;
-      background: var(--sage);
-    }
-
-    .anchor h3 {
-      margin: 0 0 10px;
-      font-size: 20px;
-    }
-
-    .anchor p,
-    .anchor a {
-      font-size: 13px;
-    }
-
-    .wild-idea-tools {
-      flex: 0 1 320px;
-    }
-
-    .idea-card {
-      margin-top: 15px;
-      padding: 19px;
-      border-radius: 4px;
-      background: var(--sage);
-      color: var(--navy);
-      font-size: 14px;
-    }
-
-    .idea-card p:last-child {
-      margin-bottom: 0;
-    }
-
-    .actions {
+    .roadmap-step {
       display: flex;
+      flex-direction: column;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 25px;
-    }
+      gap: 7px;
 
-    .text-button {
-      min-height: 44px;
-      padding: 8px 0;
+      width: 100%;
+      min-height: 108px;
+      padding: 0 2px 6px;
+
       border: 0;
-      background: none;
-      color: var(--teal);
+      border-radius: 14px;
+      background: transparent;
+      color: var(--navy);
+
+      text-align: center;
+    }
+
+    .roadmap-node {
+      position: relative;
+
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+
+      width: 48px;
+      height: 48px;
+
+      border-radius: 50%;
+      background: var(--navy);
+      color: var(--white);
+
+      font-size: 15px;
+      font-weight: 650;
+
+      box-shadow: 0 0 0 5px var(--background);
+    }
+
+    .roadmap-step.is-best .roadmap-node {
+      background: var(--lime);
+      color: var(--navy);
+    }
+
+    .roadmap-step[aria-current="step"] .roadmap-node {
+      outline: 3px solid var(--navy);
+      outline-offset: 3px;
+    }
+
+    .roadmap-title {
+      color: var(--navy);
+      font-size: 11px;
+      font-weight: 650;
+      line-height: 1.45;
+      overflow-wrap: anywhere;
+    }
+
+    .best-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+
+      padding: 2px 7px;
+      border-radius: 15px;
+      background: var(--lime);
+      color: var(--navy);
+
+      font-size: 10px;
+      font-weight: 650;
+      line-height: 1.5;
+    }
+
+    .star-icon {
+      width: 12px;
+      height: 12px;
+      fill: currentColor;
+    }
+
+    .note-dot {
+      position: absolute;
+      right: -2px;
+      bottom: -1px;
+
+      width: 10px;
+      height: 10px;
+
+      border: 2px solid var(--white);
+      border-radius: 50%;
+      background: var(--navy);
+      outline: 1px solid var(--navy);
+    }
+
+    .action-card {
+      padding: 19px 21px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--white);
+    }
+
+    .action-card h3 {
+      margin: 0 0 9px;
+      font-size: 25px;
+    }
+
+    .action-question {
+      max-width: 900px;
+      margin: 0;
+      color: var(--text);
+      font-size: 17px;
+      line-height: 1.65;
+    }
+
+    .note-label {
+      display: block;
+      margin: 17px 0 7px;
+      color: var(--navy);
       font-size: 13px;
-      text-decoration: underline;
-      text-underline-offset: 4px;
+      font-weight: 650;
     }
 
-    .reset {
-      margin-left: auto;
-      color: #775345;
+    .step-note {
+      display: block;
+      width: 100%;
+      min-height: 125px;
+      padding: 12px 14px;
+
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--background);
+      color: var(--text);
+
+      font-size: 14px;
+      line-height: 1.7;
+      resize: vertical;
     }
 
-    .small,
-    .privacy {
+    .step-note::placeholder {
       color: var(--muted);
-      font-size: 13px;
+      opacity: 1;
+    }
+
+    .save-status {
+      margin: 7px 0 0;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
+    .save-status[data-error="true"] {
+      color: #9C3D30;
+    }
+
+    .export-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .inspiration {
+      margin-top: 11px;
+    }
+
+    .inspiration > summary {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      color: var(--navy);
+      font-size: 12px;
+    }
+
+    .inspiration-content {
+      padding-top: 8px;
+    }
+
+    .inspiration-content p {
+      margin: 0 0 10px;
+      color: var(--muted);
+      font-size: 12px;
       line-height: 1.7;
     }
 
-    .privacy {
-      max-width: 900px;
-      margin-top: 22px;
-    }
-
-    .status {
-      min-height: 24px;
-      margin: 12px 0 0;
-      color: var(--teal);
+    .inspiration-content a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 38px;
       font-size: 13px;
     }
 
-    [data-error="true"] {
-      color: #9c3d30;
+    .tor-tools {
+      margin-top: 12px;
+    }
+
+    .tor-tools .button {
+      min-height: 40px;
+      padding: 9px 13px;
+      font-size: 12px;
+    }
+
+    .tor-tools p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
+    .legacy-notes {
+      margin-top: 15px;
+    }
+
+    .legacy-notes summary {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .legacy-notes pre {
+      color: var(--text);
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font: 12px/1.7 system-ui, sans-serif;
     }
 
     .manual-copy {
-      margin-top: 18px;
-      padding: 20px;
-      background: white;
+      flex-shrink: 0;
+      max-height: 220px;
+      margin: 0 26px 10px;
+      padding: 15px;
+
+      overflow: auto;
       border: 1px solid var(--border);
-      border-radius: 5px;
+      border-radius: 14px;
+      background: var(--white);
+    }
+
+    .manual-copy label {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 650;
     }
 
     .manual-copy textarea {
-      min-height: 260px;
+      width: 100%;
+      min-height: 130px;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      font-size: 13px;
+      line-height: 1.6;
     }
 
+    /* Ecosysteemvenster */
+
+    #ecosystemDialog {
+      width: min(920px, calc(100% - 32px));
+      max-height: calc(100dvh - 40px);
+
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      background: var(--white);
+
+      box-shadow: 0 24px 90px rgb(27 54 76 / 28%);
+    }
+
+    #ecosystemDialog[open] {
+      display: flex;
+      flex-direction: column;
+    }
+
+    #ecosystemDialog:not([open]) {
+      display: none;
+    }
+
+    .ecosystem-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-shrink: 0;
+      gap: 15px;
+
+      padding: 22px 24px 17px;
+    }
+
+    .ecosystem-eyebrow {
+      display: inline-block;
+      margin: 0 0 7px;
+      padding: 3px 9px;
+
+      border-radius: 15px;
+      background: var(--lime);
+      color: var(--navy);
+
+      font-size: 11px;
+      font-weight: 650;
+    }
+
+    .ecosystem-header h2 {
+      margin: 0;
+      font-size: 29px;
+    }
+
+    .ecosystem-header h2:focus {
+      outline: none;
+    }
+
+    .ecosystem-intro {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .ecosystem-content {
+      min-height: 0;
+      padding: 0 24px 22px;
+      overflow-y: auto;
+    }
+
+    .ecosystem-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .ecosystem-block {
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--white);
+    }
+
+    .ecosystem-block:first-child {
+      border-color: var(--lime-soft);
+      background: var(--lime-soft);
+    }
+
+    .ecosystem-block h3 {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+
+      margin: 0 0 11px;
+      font: 650 14px/1.5 system-ui, sans-serif;
+    }
+
+    .ecosystem-block h3::before {
+      content: "";
+      flex-shrink: 0;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--lime);
+    }
+
+    .ecosystem-block p,
+    .ecosystem-block li {
+      color: var(--text);
+      font-size: 13px;
+      line-height: 1.75;
+    }
+
+    .ecosystem-block p {
+      margin: 0;
+    }
+
+    .ecosystem-block ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .ecosystem-block li + li {
+      margin-top: 5px;
+    }
+
+    .ecosystem-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+
+      padding: 0 !important;
+      list-style: none;
+    }
+
+    .ecosystem-tags li {
+      margin: 0 !important;
+      padding: 4px 9px;
+      border-radius: 11px;
+      background: var(--lime-soft);
+      color: var(--navy);
+    }
+
+    .small {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    /* Praktijkvoorbeelden */
+
     .examples {
-      margin-top: 40px;
+      margin-top: 38px;
       padding-top: 25px;
       border-top: 1px solid var(--border);
+    }
+
+    .examples h2 {
+      margin: 0 0 12px;
     }
 
     .example-grid {
@@ -559,19 +1243,20 @@
 
     .example-card {
       padding: 22px;
-      background: white;
-      border-radius: 5px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--white);
     }
 
     .example-card h3 {
-      margin: 0 0 12px;
-      font-size: 22px;
+      margin: 0 0 10px;
+      font-size: 23px;
     }
 
     .example-card p,
     .example-card small {
-      font-size: 13px;
       color: var(--muted);
+      font-size: 13px;
     }
 
     .example-card small {
@@ -579,290 +1264,11 @@
       margin-bottom: 12px;
     }
 
-    dialog {
-      width: min(1120px, calc(100% - 36px));
-      max-height: calc(100dvh - 36px);
-      padding: 0;
-      border: 0;
-      border-radius: 7px;
-      overflow: auto;
-      overscroll-behavior: contain;
-      background: white;
-      color: var(--text);
-      box-shadow: 0 25px 100px rgb(20 40 50 / 25%);
-    }
-
-    dialog::backdrop {
-      background: rgb(20 40 50 / 65%);
-      backdrop-filter: blur(3px);
-    }
-
-    .modal-header {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 20px;
-      padding: 28px 32px 22px;
-    }
-
-    .modal-header h2 {
-      margin: 12px 0 8px;
-      font-size: clamp(28px, 4vw, 40px);
-    }
-
-    .modal-header h2:focus {
-      outline: none;
-    }
-
-    .modal-subtitle,
-    .role-invitation {
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .modal-subtitle {
-      margin-bottom: 0;
-    }
-
-    .role-invitation {
-      margin: 13px 0 0;
-    }
-
-    .close-button {
-      flex-shrink: 0;
-      min-height: 44px;
-      padding: 8px 12px;
-      border: 1px solid var(--border);
-      border-radius: 30px;
-      background: white;
-      color: var(--navy);
-      font-size: 13px;
-    }
-
-    .tabs {
-      display: flex;
-      gap: 25px;
-      padding: 0 32px;
-      border-bottom: 1px solid var(--border);
-      overflow-x: auto;
-    }
-
-    .tabs button {
-      flex: 0 0 auto;
-      min-height: 54px;
-      padding: 15px 0 12px;
-      border: 0;
-      border-bottom: 3px solid transparent;
-      background: none;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .tabs button[aria-selected="true"] {
-      border-color: var(--sage-dark);
-      color: var(--sage-dark);
-      font-weight: 650;
-    }
-
-    .tabs button[data-tab="subsidies"][aria-selected="true"] {
-      border-color: var(--terracotta);
-      color: var(--terracotta);
-    }
-
-    .tabs button[data-tab="aanbestedingen"][aria-selected="true"] {
-      border-color: var(--teal);
-      color: var(--teal);
-    }
-
-    .tabs button[data-tab="overig"][aria-selected="true"] {
-      border-color: var(--slate);
-      color: var(--slate);
-    }
-
-    .panel {
-      --accent: var(--sage-dark);
-      --tint: var(--sage);
-
-      padding: 30px 32px;
-    }
-
-    .panel[data-route="subsidies"] {
-      --accent: var(--terracotta);
-      --tint: var(--terracotta-light);
-    }
-
-    .panel[data-route="aanbestedingen"] {
-      --accent: var(--teal);
-      --tint: var(--teal-light);
-    }
-
-    .panel[data-route="overig"] {
-      --accent: var(--slate);
-      --tint: var(--slate-light);
-    }
-
-    .basis-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-      align-items: start;
-      gap: 32px;
-    }
-
-    .detail-figure {
-      margin: 0;
-      padding: 5px;
-      background: white;
-    }
-
-    .detail-image {
-      display: block;
-      width: 100%;
-      height: auto;
-      border: 0;
-      background: white;
-    }
-
-    .image-error {
-      padding: 20px;
-      color: #9c3d30;
-      font-size: 13px;
-    }
-
-    .fact-block {
-      margin-bottom: 25px;
-      padding: 24px;
-      border-radius: 4px;
-      background: var(--sage);
-    }
-
-    .section-label {
-      margin-bottom: 12px;
-      color: var(--accent);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-    }
-
-    .fact-text,
-    .house-text {
-      font-size: 15px;
-      line-height: 1.85;
-    }
-
-    .wonder-label {
-      margin: 20px 0 8px;
-      color: var(--sage-dark);
-      font-size: 12px;
-      font-weight: 650;
-    }
-
-    .wonder-question {
-      margin: 0;
-      color: var(--navy);
-      font: 400 20px/1.65 Georgia, serif;
-    }
-
-    .idea-tools {
-      margin-top: 25px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
-    }
-
-    .work-title {
-      margin: 0 0 23px;
-      font-size: clamp(24px, 3vw, 30px);
-    }
-
-    .work-list {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      counter-reset: moment;
-    }
-
-    .moment {
-      padding: 23px 0;
-      border-top: 1px solid var(--border);
-      counter-increment: moment;
-    }
-
-    .moment h4 {
-      display: flex;
-      align-items: baseline;
-      gap: 12px;
-      margin: 0 0 13px;
-      font-size: 15px;
-    }
-
-    .moment h4::before {
-      content: "0" counter(moment);
-      color: var(--accent);
-      font-size: 12px;
-    }
-
-    .moment p {
-      margin: 0;
-      padding: 17px 19px;
-      border-left: 3px solid var(--accent);
-      background: var(--tint);
-      color: var(--navy);
-      font: 400 18px/1.75 Georgia, serif;
-    }
-
-    .tor-copy {
-      min-height: 40px;
-      margin-top: 12px;
-      padding: 8px 12px;
-      border: 1px solid var(--accent);
-      border-radius: 4px;
-      background: white;
-      color: var(--accent);
-      font-size: 13px;
-    }
-
-    .modal-utilities {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 15px;
-      padding: 0 32px 20px;
-    }
-
-    .modal-actions {
-      padding: 22px 32px;
-      border-top: 1px solid var(--border);
-      background: white;
-    }
-
-    .modal-action-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .modal-action-buttons .button:first-child {
-      border-color: var(--teal);
-      background: var(--teal);
-    }
-
-    .modal-manual {
-      margin: 0 32px 24px;
-      padding: 20px;
-      background: var(--sage);
-      border-radius: 4px;
-    }
-
-    .modal-manual textarea {
-      min-height: 260px;
-    }
-
-    footer.site-footer {
-      padding: 22px 24px;
-      border-top: 1px solid var(--border);
+    .site-footer {
+      padding: 22px 20px;
       color: var(--muted);
       text-align: center;
-      font-size: 13px;
+      font-size: 12px;
     }
 
     .print-sheet {
@@ -876,80 +1282,144 @@
     }
 
     @media (max-width: 760px) {
-      .basis-layout {
-        grid-template-columns: 1fr;
+      #ambassadorDialog {
+        width: calc(100% - 16px);
+        max-height: calc(100dvh - 16px);
+        border-radius: 20px;
       }
 
-      .detail-figure {
-        max-width: 440px;
-        margin: 0 auto;
-      }
-
-      .modal-header,
-      .panel,
-      .modal-actions {
-        padding-left: 20px;
-        padding-right: 20px;
+      .modal-header {
+        padding: 17px 17px 12px;
       }
 
       .tabs {
-        padding: 0 20px;
+        gap: 9px;
+        padding: 0 17px 13px;
       }
 
-      .modal-utilities {
-        padding-left: 20px;
-        padding-right: 20px;
+      .tabs button {
+        padding: 12px 8px;
+        font-size: 14px;
       }
 
-      .modal-manual {
-        margin-left: 20px;
-        margin-right: 20px;
+      .panel {
+        padding: 4px 17px 15px;
+      }
+
+      .meet-layout {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .interactive-figure {
+        max-width:
+          min(
+            100%,
+            calc(min(440px, 57vh) * var(--image-ratio))
+          );
+      }
+
+      .hotspot {
+        width: 36px;
+        height: 36px;
+      }
+
+      .modal-footer {
+        padding: 10px 17px 15px;
+      }
+
+      .project-types button {
+        padding: 10px 6px;
+        font-size: 12px;
+      }
+
+      .roadmap {
+        grid-template-columns:
+          repeat(var(--step-count), minmax(94px, 1fr));
+
+        overflow-x: auto;
+        padding: 6px 5px 16px;
+      }
+
+      .action-card {
+        padding: 18px;
+      }
+
+      .action-question {
+        font-size: 16px;
+      }
+
+      .manual-copy {
+        margin-right: 17px;
+        margin-left: 17px;
       }
     }
 
     @media (max-width: 600px) {
       main {
-        padding: 32px 18px 48px;
+        padding: 28px 17px 45px;
       }
 
       .topbar-inner {
-        padding: 16px 18px;
+        padding: 17px;
       }
 
-      .ambassador-grid,
-      .metadata,
-      .anchors,
-      .two-columns,
-      .example-grid {
-        grid-template-columns: 1fr;
+      .topbar nav {
+        gap: 15px;
       }
 
-      .wild-idea-tools {
-        flex-basis: 100%;
+      .ambassador-grid {
+        gap: 15px;
       }
 
-      .actions .button,
-      .modal-action-buttons .button {
+      .animal-name {
+        font-size: 15px;
+      }
+
+      .animal-pill {
+        font-size: 10px;
+      }
+
+      .export-actions .button {
         width: 100%;
       }
 
-      .reset {
-        margin-left: 0;
+      #ecosystemDialog {
+        width: calc(100% - 16px);
+        max-height: calc(100dvh - 20px);
       }
 
-      dialog {
-        width: calc(100% - 16px);
-        max-height: calc(100dvh - 16px);
+      .ecosystem-header {
+        padding: 18px 17px 14px;
+      }
+
+      .ecosystem-content {
+        padding: 0 17px 18px;
+      }
+
+      .ecosystem-grid,
+      .example-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .ambassador-grid {
+        grid-template-columns: 1fr;
       }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      * {
-        scroll-behavior: auto !important;
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
         transition: none !important;
+        scroll-behavior: auto !important;
       }
 
-      .ambassador-card:hover .art-frame {
+      .ambassador-card:hover,
+      .button:hover {
         transform: none;
       }
     }
@@ -969,7 +1439,7 @@
       }
 
       .print-sheet {
-        color: black;
+        color: #000;
         font: 11pt/1.65 system-ui, sans-serif;
       }
 
@@ -1021,29 +1491,28 @@
   </header>
 
   <main id="main-content">
-    <header>
-      <p class="eyebrow">Een veldgids voor een ander gesprek</p>
-
+    <header class="page-intro">
       <h1>Projectstart met de Natuur</h1>
 
       <p class="intro">
-        Kies een ambassadeur, bekijk je project door diens ogen en
-        verzamel direct concrete ideeën voor jouw startgesprek,
-        aanvraag of ToR.
+        Kies een dier en zie in 1 minuut hoe jouw project
+        de natuur een handje helpt.
       </p>
     </header>
 
     <noscript>
       <p>
-        Schakel JavaScript in om de ambassadeurs te openen,
-        voorbeelden te bekijken en je projectafspraken te bewaren.
+        Schakel JavaScript in om de kaarten te openen,
+        in te zoomen en aantekeningen te bewaren.
       </p>
     </noscript>
 
     <div class="chooser-bar">
-      <p>Kies zelf een kaart, of laat je verrassen.</p>
-
-      <button id="surpriseButton" class="button secondary" type="button">
+      <button
+        id="surpriseButton"
+        class="button lime"
+        type="button"
+      >
         <span data-dice aria-hidden="true"></span>
         Verras me
       </button>
@@ -1055,244 +1524,31 @@
       aria-label="Kies een van de acht ambassadeurs"
     ></div>
 
-    <details id="sharedStart" class="shared-start">
-      <summary>Onze projectafspraken · van idee naar eerste stap</summary>
-
-      <p class="shared-start-intro">
-        Eén project, dezelfde betrokkenen en dezelfde afspraken.
-        Subsidies en Aanbestedingen zijn routes die je binnen dat
-        project naast elkaar kunt gebruiken. Je hoeft de onderstaande
-        velden daarvoor niet opnieuw in te vullen.
-      </p>
-
-      <form id="startForm">
-        <div class="metadata">
-          <div>
-            <label for="projectName">Project- of werknaam</label>
-
-            <input
-              id="projectName"
-              name="projectName"
-              type="text"
-              maxlength="500"
-              placeholder="Bijv. Het nieuwe schoolplein of Verbouwing kantine"
-            >
-          </div>
-
-          <div>
-            <label for="projectDate">Datum</label>
-            <input
-              id="projectDate"
-              name="projectDate"
-              type="date"
-            >
-          </div>
-        </div>
-
-        <section class="step" aria-labelledby="step1-title">
-          <div class="step-heading">
-            <span class="step-number" aria-hidden="true">1</span>
-
-            <div>
-              <h2 id="step1-title">
-                Droom even hardop
-              </h2>
-
-              <p class="step-description">
-                De ‘ja-maar’-politie heeft pauze.
-                Gooi gekke én slimme ideeën op tafel.
-              </p>
-            </div>
-          </div>
-
-          <label class="question" for="opportunities">
-            Stel dat alles mag en geld geen rol speelt: welke beestjes,
-            bloemen, bomen of waterplekken zouden hier straks feestvieren
-            als wij klaar zijn?
-          </label>
-
-          <textarea
-            id="opportunities"
-            name="opportunities"
-            maxlength="20000"
-            placeholder="Bijv. een dak vol wilde bloemen, egels onder de heg of ruimte voor regenwater."
-          ></textarea>
-
-          <div class="inspiration-tools">
-            <details class="inspiration">
-              <summary>Spiek bij de 4 slimme natuur-trucs</summary>
-
-              <div id="anchorCards" class="anchors"></div>
-            </details>
-
-            <div class="wild-idea-tools">
-              <button
-                id="wildIdeaButton"
-                class="button secondary"
-                type="button"
-                aria-controls="wildIdeaCard"
-                aria-expanded="false"
-              >
-                <span data-dice aria-hidden="true"></span>
-                Voorbeelden om aan te denken
-              </button>
-
-              <div
-                id="wildIdeaCard"
-                class="idea-card"
-                role="status"
-                aria-live="polite"
-                aria-atomic="true"
-                hidden
-              >
-                <p id="wildIdeaText"></p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section class="step" aria-labelledby="step2-title">
-          <div class="step-heading">
-            <span class="step-number" aria-hidden="true">2</span>
-
-            <div>
-              <h2 id="step2-title">
-                Waar scheppen we straks over op bij de koffieautomaat?
-              </h2>
-
-              <p class="step-description">
-                Kies één ding uit stap 1 waar jullie echt blij van worden.
-              </p>
-            </div>
-          </div>
-
-          <label class="question" for="ambition">
-            Welk groen idee gaan we écht doen — zodat we er straks langs
-            lopen en denken: ‘Kijk, dat hebben wij toch maar mooi geflikt’?
-          </label>
-
-          <textarea
-            id="ambition"
-            name="ambition"
-            maxlength="20000"
-            placeholder="Maak de zin af: Wij gaan ervoor zorgen dat..."
-          ></textarea>
-        </section>
-
-        <section class="step" aria-labelledby="step3-title">
-          <div class="step-heading">
-            <span class="step-number" aria-hidden="true">3</span>
-
-            <div>
-              <h2 id="step3-title">
-                Wie pakt de schep of de telefoon?
-              </h2>
-
-              <p class="step-description">
-                Maak het concreet voordat iedereen weer overgaat
-                tot de orde van de dag.
-              </p>
-            </div>
-          </div>
-
-          <p class="question">
-            Hoe zorgen we dat dit geweldige plan niet verdwijnt
-            in een mapje ‘ooit nog eens’?
-          </p>
-
-          <div class="two-columns">
-            <div>
-              <label for="actions">
-                Dit regelen wij deze week al — en wie doet het?
-              </label>
-
-              <textarea
-                id="actions"
-                name="actions"
-                maxlength="20000"
-                placeholder="Bijv. Sanne belt de hovenier; Mark checkt of die stenen eruit mogen."
-              ></textarea>
-            </div>
-
-            <div>
-              <label for="needs">
-                Hier hebben we nog hulp, geld of toestemming voor nodig
-              </label>
-
-              <textarea
-                id="needs"
-                name="needs"
-                maxlength="20000"
-                placeholder="Bijv. een ecoloog die meekijkt of toestemming van de terreinbeheerder."
-              ></textarea>
-            </div>
-          </div>
-        </section>
-
-        <div class="actions">
-          <button id="copyButton" class="button" type="button">
-            Kopieer onze projectafspraken
-          </button>
-
-          <button
-            id="printButton"
-            class="button secondary"
-            type="button"
-          >
-            Print / Opslaan als PDF
-          </button>
-
-          <button
-            id="resetButton"
-            class="text-button reset"
-            type="button"
-          >
-            Velden wissen
-          </button>
-        </div>
-      </form>
-
-      <p id="actionStatus" class="status" role="status" aria-live="polite"></p>
-
-      <section id="manualCopy" class="manual-copy" hidden>
-        <h2>Even zelf kopiëren</h2>
-
-        <p>
-          De tekst staat hieronder klaar.
-          Kopieer met Ctrl+C of Cmd+C.
-        </p>
-
-        <label for="copyText">Jullie projectafspraken</label>
-        <textarea id="copyText" readonly></textarea>
-      </section>
-    </details>
-
-    <p class="privacy">
-      Je projectafspraken worden in deze browser op dit apparaat
-      bewaard, niet openbaar op de website. Gebruik je een gedeeld
-      apparaat? Wis je notities na afloop.
-    </p>
-
-    <p id="storageStatus" class="status" role="status" aria-live="polite"></p>
-
     <section
       id="voorbeelden"
       class="examples"
       aria-labelledby="examplesTitle"
       hidden
     >
-      <h2 id="examplesTitle" tabindex="-1">Praktijkvoorbeelden</h2>
+      <h2 id="examplesTitle" tabindex="-1">
+        Praktijkvoorbeelden
+      </h2>
 
       <p id="examplesDescription"></p>
-      <p id="examplesStatus" class="status" role="status" aria-live="polite"></p>
+
+      <p
+        id="examplesStatus"
+        class="status"
+        role="status"
+        aria-live="polite"
+      ></p>
 
       <div id="exampleResults" class="example-grid"></div>
 
       <p class="small">
-        Deze voorbeelden komen uit de openbare projectgegevens
-        van het platform. Een verwant praktijkanker betekent niet
-        automatisch dat een maatregel geschikt is voor iedere
-        soort of locatie.
+        De voorbeelden zijn verwant op natuurthema.
+        Dat betekent niet automatisch dat een maatregel
+        geschikt is voor iedere soort, projectfase of locatie.
       </p>
 
       <a href="./index.html#projects">
@@ -1304,17 +1560,23 @@
   <dialog
     id="ambassadorDialog"
     aria-labelledby="dialogTitle"
-    aria-describedby="roleInvitation"
+    aria-describedby="dialogSubtitle"
   >
     <header class="modal-header">
       <div>
-        <span id="dialogBadge" class="badge"></span>
-
         <h2 id="dialogTitle" tabindex="-1"></h2>
 
         <p id="dialogSubtitle" class="modal-subtitle"></p>
 
-        <p id="roleInvitation" class="role-invitation"></p>
+        <button
+          id="headerEcosystemButton"
+          class="ecosystem-button ecosystem-header-button"
+          type="button"
+          aria-haspopup="dialog"
+          aria-controls="ecosystemDialog"
+        >
+          Bekijk ecosysteem &amp; actoren ↗
+        </button>
       </div>
 
       <button
@@ -1322,15 +1584,16 @@
         class="close-button"
         type="button"
         aria-label="Ambassadeurskaart sluiten"
+        title="Sluiten"
       >
-        Sluiten ×
+        ×
       </button>
     </header>
 
     <div
       class="tabs"
       role="tablist"
-      aria-label="Gezamenlijke basis en routes binnen hetzelfde project"
+      aria-label="Kennismaken en aan de slag"
     >
       <button
         id="tab-basis"
@@ -1340,43 +1603,19 @@
         aria-selected="true"
         aria-controls="panel-basis"
       >
-        Perspectief & IJsbreker
+        1. Maak kennis
       </button>
 
       <button
-        id="tab-subsidies"
+        id="tab-aan-de-slag"
         type="button"
         role="tab"
-        data-tab="subsidies"
+        data-tab="aan-de-slag"
         aria-selected="false"
-        aria-controls="panel-subsidies"
+        aria-controls="panel-aan-de-slag"
         tabindex="-1"
       >
-        Subsidies
-      </button>
-
-      <button
-        id="tab-aanbestedingen"
-        type="button"
-        role="tab"
-        data-tab="aanbestedingen"
-        aria-selected="false"
-        aria-controls="panel-aanbestedingen"
-        tabindex="-1"
-      >
-        Aanbestedingen
-      </button>
-
-      <button
-        id="tab-overig"
-        type="button"
-        role="tab"
-        data-tab="overig"
-        aria-selected="false"
-        aria-controls="panel-overig"
-        tabindex="-1"
-      >
-        Overige projecten
+        2. Aan de slag
       </button>
     </div>
 
@@ -1389,46 +1628,19 @@
     ></section>
 
     <section
-      id="panel-subsidies"
+      id="panel-aan-de-slag"
       class="panel"
-      data-route="subsidies"
       role="tabpanel"
-      aria-labelledby="tab-subsidies"
+      aria-labelledby="tab-aan-de-slag"
       tabindex="0"
       hidden
     ></section>
 
     <section
-      id="panel-aanbestedingen"
-      class="panel"
-      data-route="aanbestedingen"
-      role="tabpanel"
-      aria-labelledby="tab-aanbestedingen"
-      tabindex="0"
+      id="modalManualCopy"
+      class="manual-copy"
       hidden
-    ></section>
-
-    <section
-      id="panel-overig"
-      class="panel"
-      data-route="overig"
-      role="tabpanel"
-      aria-labelledby="tab-overig"
-      tabindex="0"
-      hidden
-    ></section>
-
-    <div class="modal-utilities">
-      <button id="editSharedStart" class="text-button" type="button">
-        Werk onze gezamenlijke projectafspraken uit
-      </button>
-
-      <button id="printCardButton" class="text-button" type="button">
-        Print deze kaart / Opslaan als PDF
-      </button>
-    </div>
-
-    <section id="modalManualCopy" class="modal-manual" hidden>
+    >
       <label for="modalCopyText">
         Kopieer deze tekst met Ctrl+C of Cmd+C
       </label>
@@ -1436,17 +1648,15 @@
       <textarea id="modalCopyText" readonly></textarea>
     </section>
 
-    <footer class="modal-actions">
-      <div class="modal-action-buttons">
-        <button id="copyAgendaButton" class="button" type="button">
-          Kopieer voor agenda / kick-off
-        </button>
-
-        <button id="rollAgainButton" class="button secondary" type="button">
-          <span data-dice aria-hidden="true"></span>
-          Nieuwe dobbelsteenworp
-        </button>
-      </div>
+    <footer class="modal-footer">
+      <button
+        id="rollAgainButton"
+        class="button soft"
+        type="button"
+      >
+        <span data-dice aria-hidden="true"></span>
+        Nieuwe dobbelsteenworp
+      </button>
 
       <p
         id="modalStatus"
@@ -1455,6 +1665,35 @@
         aria-live="polite"
       ></p>
     </footer>
+  </dialog>
+
+  <dialog
+    id="ecosystemDialog"
+    aria-labelledby="ecosystemTitle"
+    aria-describedby="ecosystemIntro"
+  >
+    <header class="ecosystem-header">
+      <div>
+        <p class="ecosystem-eyebrow">
+          Ecosysteem &amp; Actoren
+        </p>
+
+        <h2 id="ecosystemTitle" tabindex="-1"></h2>
+
+        <p id="ecosystemIntro" class="ecosystem-intro"></p>
+      </div>
+
+      <button
+        id="closeEcosystem"
+        class="close-button"
+        type="button"
+        aria-label="Ecosysteem en actoren sluiten"
+      >
+        ×
+      </button>
+    </header>
+
+    <div id="ecosystemContent" class="ecosystem-content"></div>
   </dialog>
 
   <article class="print-sheet">
@@ -1468,173 +1707,131 @@
   <script>
     "use strict";
 
-    /* =====================================================
-       1. Gedeelde projectgegevens
+    /* ---------------------------------------------------
+       1. Opslag en vaste gegevens
+       --------------------------------------------------- */
 
-       De bestaande opslagsleutel blijft behouden.
-       Er zijn geen aparte projectformulieren per route.
-       ===================================================== */
+    const STORAGE_KEY =
+      "natuur-in-je-werk:projectstart:v1";
 
-    const STORAGE_KEY = "natuur-in-je-werk:projectstart:v1";
+    const NOTES_STORAGE_KEY =
+      "natuur-in-je-werk:roadmap-notes:v1";
 
-    const FIELD_IDS = [
-      "projectName",
-      "projectDate",
-      "opportunities",
-      "ambition",
-      "actions",
-      "needs"
-    ];
-
-    const ROUTES = {
-      subsidies: {
-        name: "Subsidies",
-        labels: [
-          "Voorlichting & Intake",
-          "Kick-off / Startgesprek"
-        ]
-      },
-
-      aanbestedingen: {
-        name: "Aanbestedingen",
-        title: "Borging in de Terms of Reference (ToR)",
-        labels: [
-          "Voorverkenning",
-          "ToR-criterium",
-          "Kick-off consortium"
-        ]
-      },
-
-      overig: {
-        name: "Overige projecten",
-        title: "Kennis, advies & samenwerking",
-        labels: [
-          "Verkennen",
-          "Samenwerken",
-          "Kleine stap"
-        ]
-      }
+    const MODE_NAMES = {
+      algemeen: "Algemeen",
+      subsidies: "Subsidie",
+      aanbestedingen: "Aanbesteding"
     };
 
     const ANCHORS = [
       {
         id: "bodem als vertrekpunt",
-        title: "De bodem als vertrekpunt nemen",
-        text:
-          "Bodemleven en waterinfiltratie actief herstellen " +
-          "in plaats van wegdrukken onder verharding."
+        title: "De bodem als vertrekpunt nemen"
       },
       {
         id: "natuurlijke bouwstenen & materialen",
-        title: "Natuurlijke bouwstenen kiezen",
-        text:
-          "Materialen of constructies gebruiken waar planten, " +
-          "insecten of waterleven op kunnen hechten."
+        title: "Natuurlijke bouwstenen kiezen"
       },
       {
         id: "restruimte & groen als leefgebied",
-        title: "Restruimte benutten als leefgebied",
-        text:
-          "Daken, bermen en overhoeken inrichten als voedsel- " +
-          "en schuilplek voor bestuivers en vogels."
+        title: "Groen en restruimte als leefgebied"
       },
       {
         id: "water vasthouden in het landschap",
-        title: "Water vasthouden in het landschap",
-        text:
-          "Van waterberging geen technische bak maken, maar " +
-          "een groene, ecologisch rijke oeverzone."
+        title: "Water vasthouden in het landschap"
       }
     ];
 
-    /* =====================================================
+    const DICE_SVG = `
+      <svg
+        class="dice-icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        aria-hidden="true"
+      >
+        <rect
+          x="3" y="3" width="18" height="18" rx="4"
+          stroke="currentColor"
+          stroke-width="1.5"
+        />
+        <g fill="currentColor">
+          <circle cx="7.5" cy="7.5" r="1.2"/>
+          <circle cx="16.5" cy="7.5" r="1.2"/>
+          <circle cx="12" cy="12" r="1.2"/>
+          <circle cx="7.5" cy="16.5" r="1.2"/>
+          <circle cx="16.5" cy="16.5" r="1.2"/>
+        </g>
+      </svg>
+    `;
+
+    const STAR_SVG = `
+      <svg
+        class="star-icon"
+        viewBox="0 0 20 20"
+        aria-hidden="true"
+      >
+        <path
+          d="m10 1.5 2.6 5.3 5.9.9-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L1.5 7.7l5.9-.9Z"
+        />
+      </svg>
+    `;
+
+    /* ---------------------------------------------------
        2. De acht ambassadeurs
 
-       gridHabitat: korte biotoop in het overzicht.
-       habitat: volledige biotoop in de detailweergave.
-       examples: verkenningsideeën, geen praktijkclaims.
-       ===================================================== */
+       De volgorde en oorspronkelijke kaartnummers
+       blijven behouden.
+       --------------------------------------------------- */
 
     const ANIMALS = [
       {
         id: "eekhoorn",
+        cardNumber: 1,
         name: "De Eekhoorn",
         role: "De bosverzamelaar",
-        gridHabitat: "Bossen & houtwallen",
-        habitat: "Bossen & boomrijk gebied",
+        habitat: "Bossen & houtwallen",
         image: "./images/Eekhoorn.jpg",
-
-        invitation:
-          "Stap in de rol van de eekhoorn en bekijk jouw project door mijn ogen.",
+        width: 864,
+        height: 1152,
 
         fact:
-          "De eekhoorn is een vergeetachtige bosbouwer: hij verstopt zaden " +
-          "en noten als voedselvoorraad, maar vindt niet alles terug. " +
-          "Sommige achtergebleven zaden groeien uit tot nieuwe bomen.",
+          "De eekhoorn is een vergeetachtige bosbouwer: hij verstopt " +
+          "zaden en noten als voedselvoorraad, maar vindt niet alles " +
+          "terug. Sommige achtergebleven zaden groeien uit tot nieuwe bomen.",
 
         wonder:
           "Welke boom of plek in het bos geeft jou altijd een goed gevoel " +
           "— en weet je nog wanneer je daar voor het laatst was?",
 
-        house:
-          "Ik ben de gast; het gelaagde bos is mijn huis. Oude bomen, " +
-          "struiken en een rijke bladerbodem geven mij voedsel, rust en " +
-          "verbinding. Kijk jij bij jouw project met mij mee waar die " +
-          "ruimte krijgen?",
+        voice:
+          "Ik leef niet alleen: bomen, spechten, boommarters en " +
+          "paddenstoelen delen dit bos met mij. Kijk met beheerders " +
+          "en grondeigenaren hoe jullie de bodem, oude bomen en " +
+          "houtwallen als één systeem versterken.",
 
-        subsidyTitle: "Samen het bos in met de aanvrager",
-
-        subsidies: [
-          "Vraag de aanvrager: Hoe kunnen bomen, struiken of herplanting " +
-          "een natuurlijk onderdeel worden van dit idee?",
-
-          "Welke natuur-belofte leggen we vast voor de beplanting en " +
-          "de bodem (wie pakt de schep)?"
-        ],
-
-        aanbestedingen: [
-          "Welk boom- of bosgebied in de projectregio kunnen we beschermen " +
-          "of versterken?",
-
-          "Eis in de ToR: Behoud van bestaande bomen, inheemse aanplant " +
-          "en herstel van de bosbodem; geen kap zonder compensatie.",
-
-          "Hoe bewaakt het consortium de natuurdoelen tijdens de uitvoering?"
-        ],
-
-        overig: [
-          "Welke bomen of struiken (hoe klein ook) kunnen we behouden " +
-          "of toevoegen in dit beleidsadvies of overleg?",
-
-          "Welke lokale groenpartner, terreinbeheerder of gemeente " +
-          "kan hierbij meedenken?",
-
-          "Wat is de eerste haalbare actie om bomen en groen mee te " +
-          "nemen naar de volgende bijeenkomst?"
-        ],
+        anchor: "restruimte & groen als leefgebied",
 
         examples: [
-          "Breng vóór het startgesprek in kaart welke bomen en struiken " +
-          "er al staan en welke je wilt behouden.",
+          "Breng vóór het startgesprek in kaart welke bomen, struiken " +
+          "en groene verbindingen al aanwezig zijn.",
 
-          "Denk aan een groene verbinding tussen twee losse boomgroepen, " +
-          "in plaats van alleen nieuwe bomen op losse plekken.",
+          "Bekijk twee losse boomgroepen als onderdelen van één netwerk, " +
+          "in plaats van alleen nieuwe bomen op losse plekken te planten.",
 
-          "Bespreek wie na de aanplant voor water en beheer zorgt, " +
-          "zodat het niet bij planten alleen blijft."
+          "Bespreek met de beheerder wie na aanplant voor water en " +
+          "langdurig beheer zorgt."
         ]
       },
 
       {
         id: "konijn",
+        cardNumber: 2,
         name: "Het Konijn",
         role: "De duinbewoner",
-        gridHabitat: "Duinen & droge graslanden",
-        habitat: "Duinen & zandgrond",
+        habitat: "Duinen & droge graslanden",
         image: "./images/Am-Konijn.jpg",
-
-        invitation:
-          "Stap in de rol van het konijn en bekijk jouw project door mijn ogen.",
+        width: 864,
+        height: 1152,
 
         fact:
           "Een konijn recyclet zijn eigen eten: het eet bepaalde zachte " +
@@ -1644,278 +1841,35 @@
           "Wat geeft jou het gevoel dat je écht aan zee of in de duinen " +
           "bent — de wind, het zand of iets anders?",
 
-        house:
-          "Ik ben de gast; het open, dynamische duinlandschap is mijn huis. " +
-          "Stuivend zand, korte begroeiing en beschutte holen houden het " +
-          "duin levend. Kijk jij bij jouw project met mij mee waar ruimte " +
-          "blijft voor openheid, zand en hergebruik?",
+        voice:
+          "Ik deel het duin met bloemen, zandbijen, vogels en andere " +
+          "dieren die open zand en beschutting gebruiken. Kijk met " +
+          "terreinbeheerders, drinkwaterbedrijven en recreanten hoe " +
+          "het hele duinlandschap ruimte en rust houdt.",
 
-        subsidyTitle: "Samen het duin in met de aanvrager",
-
-        subsidies: [
-          "Vraag de aanvrager: Hoe houdt dit idee ruimte voor natuurlijke " +
-          "dynamiek, zandgrond of slim hergebruik?",
-
-          "Welke natuur-belofte maken we zichtbaar voor open leefgebied " +
-          "en rust?"
-        ],
-
-        aanbestedingen: [
-          "Welke open kust- of zandplekken in de regio verdienen bescherming " +
-          "of herstel?",
-
-          "Eis in de ToR: Voorkom verstoring van open zand- en duingebieden " +
-          "(do no harm) en stimuleer circulair gebruik van lokale grondstoffen.",
-
-          "Hoe bewaken we tijdens de uitvoering dat rust en openheid " +
-          "behouden blijven?"
-        ],
-
-        overig: [
-          "Waar in dit vraagstuk kunnen we iets slimmer hergebruiken " +
-          "— net als het konijn?",
-
-          "Welke terreinbeheerder, waterschap of lokale partner kan " +
-          "hierbij meedenken?",
-
-          "Wat is de eerste haalbare actie om open ruimte of circulariteit " +
-          "mee te nemen naar het volgende overleg?"
-        ],
+        anchor: "bodem als vertrekpunt",
 
         examples: [
-          "Denk aan een plan waarin een rustige, open zandplek niet " +
-          "automatisch wordt ingericht of volgebouwd.",
+          "Neem een schets mee waarop open zand, beschutting en " +
+          "rustige delen van het duin samen zichtbaar zijn.",
 
-          "Bespreek of vrijkomende materialen opnieuw bruikbaar zijn, " +
-          "in plaats van direct nieuwe materialen te bestellen.",
+          "Bespreek met beheerders welke natuurlijke dynamiek het " +
+          "project moet behouden.",
 
-          "Neem een schets mee waarop je aangeeft waar ruimte open " +
-          "blijft en waar beschutting mogelijk is."
-        ]
-      },
-
-      {
-        id: "zandhagedis",
-        name: "De Zandhagedis",
-        role: "De minidraak van de hei",
-        gridHabitat: "Heide & zandgronden",
-        habitat: "Heide en open zandplekken",
-        image: "./images/Zandhagedis.jpg",
-
-        invitation:
-          "Stap in de rol van de zandhagedis en bekijk jouw project door mijn ogen.",
-
-        fact:
-          "De zandhagedis begint met zonnebaden: na zijn winterslaap warmt " +
-          "dit koudbloedige dier zich op een zonnig plekje op. Een zonnebad " +
-          "is voor hem dus geen luxe, maar een manier om op gang te komen.",
-
-        wonder:
-          "Wat is jouw eigen 'zonnige plekje' of ochtendritueel om goed " +
-          "op gang te komen?",
-
-        house:
-          "Ik ben de gast; de zonnige heide met open zandplekken is mijn huis. " +
-          "Kale, warme zandgrond voor mijn eieren en dichte heidestruiken om " +
-          "in te schuilen houden mij in leven. Kijk jij bij jouw project met " +
-          "mij mee waar ruimte blijft voor zon, open zand en rustige schuilplekken?",
-
-        subsidyTitle: "Samen de hei op met de aanvrager",
-
-        subsidies: [
-          "Vraag de aanvrager: Hoe houdt dit idee ruimte voor zonnige, " +
-          "open plekken en afwisseling in begroeiing?",
-
-          "Welke natuur-belofte maken we zichtbaar voor open zandbodem " +
-          "en geschikte schuilplekken?"
-        ],
-
-        aanbestedingen: [
-          "Welke open heide- of zandplekken in de projectregio verdienen " +
-          "bescherming of verbinding?",
-
-          "Eis in de ToR: Voorkom dichtgroeien of verstoring van kwetsbare " +
-          "zand- en heidebiotopen (do no harm) en werk aan ecologische verbindingen.",
-
-          "Hoe bewaken we tijdens de uitvoering dat warme, open plekken " +
-          "en rust behouden blijven?"
-        ],
-
-        overig: [
-          "Waar in dit vraagstuk mogen we — net als de zandhagedis — even " +
-          "de tijd nemen om goed 'op te warmen' voordat we in actie schieten?",
-
-          "Welke terreinbeheerder, ecoloog of lokale partner kan hierbij meedenken?",
-
-          "Wat is de eerste haalbare actie om openheid, warmte of rust " +
-          "mee te nemen naar het volgende overleg?"
-        ],
-
-        examples: [
-          "Denk aan een terreinschets met zonnige open plekken én beschutting, " +
-          "in plaats van overal dezelfde inrichting.",
-
-          "Bespreek welke bestaande heide- en zandplekken je buiten het " +
-          "werkgebied wilt houden.",
-
-          "Neem als verkenningsidee mee of twee losse groene plekken " +
-          "met elkaar verbonden kunnen worden."
-        ]
-      },
-
-      {
-        id: "grutto",
-        name: "De Grutto",
-        role: "De polderprins",
-        gridHabitat: "Natte graslanden & veenweiden",
-        habitat: "Natte graslanden en veenweiden",
-        image: "./images/Grutto.jpg",
-
-        invitation:
-          "Stap in de rol van de grutto en bekijk jouw project door mijn ogen.",
-
-        fact:
-          "De grutto stelt zichzelf voor: zijn roep klinkt als ‘grut-to, " +
-          "grut-to’. Hij roept dus eigenlijk zijn eigen naam!",
-
-        wonder:
-          "Als jij jezelf voorstelt aan anderen, welk uniek kenmerk of " +
-          "passie deel je dan het liefst?",
-
-        house:
-          "Ik ben de gast; het open, natte weidelandschap is mijn huis. " +
-          "Hoge grondwaterstanden, kruidenrijke weiden vol insecten en " +
-          "zachte bodems om in te boren houden mij en mijn kuikens in " +
-          "leven. Kijk jij bij jouw project met mij mee waar het waterpeil " +
-          "hoog en de weide open blijft?",
-
-        subsidyTitle: "Samen de weide in met de aanvrager",
-
-        subsidies: [
-          "Vraag de aanvrager: Hoe draagt dit idee bij aan een hoog waterpeil, " +
-          "kruidenrijk grasland of een open weidelandschap?",
-
-          "Welke natuur-belofte maken we zichtbaar voor rust in het " +
-          "broedseizoen en een gezonde, zachte bodem?"
-        ],
-
-        aanbestedingen: [
-          "Welke natte graslanden of open poldergebieden in de projectregio " +
-          "verdienen bescherming of herstel?",
-
-          "Eis in de ToR: Voorkom verdroging en verstoring van open " +
-          "weidelandschappen (do no harm) en stuur op herstel van " +
-          "kruidenrijkdom en bodemleven.",
-
-          "Hoe bewaken we tijdens de uitvoering dat het waterpeil en " +
-          "de rust voor weidevogels behouden blijven?"
-        ],
-
-        overig: [
-          "Waar in dit vraagstuk mogen we — net als de grutto — wat " +
-          "duidelijker onze eigen naam en ambities laten horen?",
-
-          "Welke agrarische collectieven, waterschappen of lokale partners " +
-          "kunnen hierbij meedenken?",
-
-          "Wat is de eerste haalbare actie om openheid, water of " +
-          "kruidenrijkdom mee te nemen naar het volgende overleg?"
-        ],
-
-        examples: [
-          "Denk aan een startgesprek met een waterbeheerder en een agrarisch " +
-          "collectief over waterpeil, grasland en planning.",
-
-          "Zet rust tijdens het broedseizoen op de agenda voordat je " +
-          "de uitvoeringsplanning vastzet.",
-
-          "Neem een kaart mee waarop je samen aangeeft welke open, " +
-          "natte graslanden je wilt behouden."
-        ]
-      },
-
-      {
-        id: "noordse-woelmuis",
-        name: "De Noordse woelmuis",
-        role: "De kleine moeraszwemmer",
-        gridHabitat: "Moerassen & rietlanden",
-        habitat: "Moerassen en rietlanden",
-        image: "./images/Noordsewoelmuis.jpg",
-
-        invitation:
-          "Stap in de rol van de noordse woelmuis en bekijk jouw project " +
-          "door mijn ogen.",
-
-        fact:
-          "De noordse woelmuis is een kleine eilandhopper: hij kan goed " +
-          "zwemmen én duiken en bereikt zo eilandjes waar andere " +
-          "woelmuizen niet leven.",
-
-        wonder:
-          "Wat is jouw favoriete eilandje of verstopplek — waar je " +
-          "even helemaal op jezelf kunt zijn?",
-
-        house:
-          "Ik ben de gast; het natte rietland en de moerasoevers zijn mijn " +
-          "huis. Ruige oevers, rietkragen en schoon, ondiep water geven " +
-          "mij voedsel, dekking en veilige zwemroutes. Kijk jij bij jouw " +
-          "project met mij mee waar ruimte blijft voor natte oevers, " +
-          "verbinding en rust?",
-
-        subsidyTitle: "Samen het moeras in met de aanvrager",
-
-        subsidies: [
-          "Vraag de aanvrager: Hoe houdt dit idee ruimte voor natuurlijke " +
-          "oevers, rietkragen of verbinding tussen natte gebieden?",
-
-          "Welke natuur-belofte maken we zichtbaar voor schoon water " +
-          "en ruige, beschutte oeverzones?"
-        ],
-
-        aanbestedingen: [
-          "Welke wetlands, moerassen of rietlanden in de projectregio " +
-          "verdienen bescherming of betere verbinding?",
-
-          "Eis in de ToR: Voorkom verlies of versnippering van moeras- " +
-          "en oeverbiotopen (do no harm) en stuur op natuurlijk oeverherstel.",
-
-          "Hoe bewaken we tijdens de uitvoering dat de waterkwaliteit " +
-          "en de natte verbindingszones behouden blijven?"
-        ],
-
-        overig: [
-          "Welke 'eilandjes' of afdelingen in dit vraagstuk kunnen we " +
-          "— net als de noordse woelmuis — slimmer met elkaar verbinden?",
-
-          "Welke waterschappen, terreinbeheerders of lokale partners " +
-          "kunnen hierbij meedenken?",
-
-          "Wat is de eerste haalbare actie om water, oevers of verbinding " +
-          "mee te nemen naar het volgende overleg?"
-        ],
-
-        examples: [
-          "Denk aan een kaart waarop losse rietkragen en natte oevers " +
-          "samen als één netwerk worden bekeken.",
-
-          "Bespreek met het waterschap en een terreinbeheerder waar " +
-          "een oever minder hard kan worden ingericht.",
-
-          "Neem als eerste overlegpunt mee welke natte verbindingen " +
-          "tijdens de werkzaamheden open moeten blijven."
+          "Bekijk hoe recreatieve routes en werkzaamheden kunnen " +
+          "worden afgestemd op kwetsbare plekken."
         ]
       },
 
       {
         id: "bever",
+        cardNumber: 6,
         name: "De Bever",
         role: "De natuurlijke waterbouwer",
-        gridHabitat: "Rivieren, beken & uiterwaarden",
-        habitat: "Rivieren, beken en uiterwaarden",
+        habitat: "Rivieren, beken & uiterwaarden",
         image: "./images/Bever.jpg",
-
-        invitation:
-          "Stap in de rol van de bever en bekijk jouw project door mijn ogen.",
+        width: 864,
+        height: 1152,
 
         fact:
           "Een bever heeft zijn eigen ingebouwde alarmsysteem: bij gevaar " +
@@ -1926,141 +1880,189 @@
           "Wat is jouw eigen natuurlijke signaal als er in een project " +
           "iets niet lekker loopt?",
 
-        house:
-          "Ik ben de gast; de stromende rivier, de beken en de beboste " +
-          "oevers zijn mijn huis. Takken, diep water en veilige burchten " +
-          "houden ons in leven. Kijk jij bij jouw project met mij mee " +
-          "waar het water mag stromen en de oever de ruimte krijgt?",
+        voice:
+          "Ik deel het water en de oevers met libellen, amfibieën, " +
+          "vissen en de ijsvogel. Kijk met waterbeheerders en " +
+          "oevergebruikers hoe jullie water, begroeiing en uiterwaarden " +
+          "als één verbonden landschap behandelen.",
 
-        subsidyTitle: "Samen de uiterwaard in met de aanvrager",
-
-        subsidies: [
-          "Vraag de aanvrager: Hoe houdt dit idee ruimte voor natuurlijke " +
-          "waterstroming, beboste oevers of tijdelijke waterberging?",
-
-          "Welke natuur-belofte maken we zichtbaar voor een levende " +
-          "rivier of beek met natuurlijke dynamiek?"
-        ],
-
-        aanbestedingen: [
-          "Welke beken, rivieroevers of uiterwaarden in de projectregio " +
-          "verdienen bescherming of meer ruimte voor water?",
-
-          "Eis in de ToR: Voorkom verstoring van natuurlijke oever- " +
-          "en watersystemen (do no harm) en stuur op watervasthoudend, " +
-          "klimaatadaptief ontwerp.",
-
-          "Hoe bewaken we tijdens de uitvoering dat natuurlijke oevers " +
-          "en vrije waterstroming behouden blijven?"
-        ],
-
-        overig: [
-          "Waar in dit vraagstuk mogen we — net als de bever — wat eerder " +
-          "op het water slaan om elkaar scherp te houden?",
-
-          "Welke waterschappen, rivierbeheerders of lokale partners " +
-          "kunnen hierbij meedenken?",
-
-          "Wat is de eerste haalbare actie om ruimte voor water en " +
-          "natuurlijke oevers mee te nemen naar het volgende overleg?"
-        ],
+        anchor: "water vasthouden in het landschap",
 
         examples: [
-          "Denk aan een ontwerpgesprek waarin je eerst ruimte voor beek, " +
-          "oever en tijdelijke waterberging reserveert.",
+          "Reserveer in een eerste schets ruimte voor de beek, " +
+          "de oever en tijdelijke waterberging.",
 
-          "Bespreek met de waterbeheerder of een harde oever overal nodig " +
-          "is, of dat een natuurlijker alternatief onderzocht kan worden.",
+          "Bespreek met de waterbeheerder waar een natuurlijker " +
+          "oeverinrichting onderzocht kan worden.",
 
-          "Neem een schets mee waarop bestaande bomen langs het water " +
-          "en mogelijke ruimte voor de beek zichtbaar zijn."
+          "Breng met agrariërs en beheerders in kaart waar " +
+          "waterverbindingen en oeverbegroeiing behouden moeten blijven."
+        ]
+      },
+
+      {
+        id: "grutto",
+        cardNumber: 4,
+        name: "De Grutto",
+        role: "De polderprins",
+        habitat: "Natte graslanden & veenweiden",
+        image: "./images/Grutto.jpg",
+        width: 864,
+        height: 1152,
+
+        fact:
+          "De grutto stelt zichzelf voor: zijn roep klinkt als " +
+          "‘grut-to, grut-to’. Hij roept dus eigenlijk zijn eigen naam!",
+
+        wonder:
+          "Als jij jezelf voorstelt aan anderen, welk uniek kenmerk " +
+          "of welke passie deel je dan het liefst?",
+
+        voice:
+          "Ik deel de polder met andere weidevogels, bloemen en " +
+          "regenwormen in de bodem. Kijk met boeren, collectieven " +
+          "en waterbeheerders hoe waterpeil, grasland en beheer " +
+          "elkaar kunnen versterken.",
+
+        anchor: "water vasthouden in het landschap",
+
+        examples: [
+          "Plan een startgesprek met een waterbeheerder en " +
+          "agrarisch collectief over waterpeil, grasland en beheer.",
+
+          "Bespreek rust tijdens het broedseizoen voordat de " +
+          "uitvoeringsplanning vastligt.",
+
+          "Neem een kaart mee waarop open, natte graslanden " +
+          "en hun onderlinge samenhang zichtbaar zijn."
+        ]
+      },
+
+      {
+        id: "noordse-woelmuis",
+        cardNumber: 5,
+        name: "De Noordse woelmuis",
+        role: "De kleine moeraszwemmer",
+        habitat: "Moerassen & rietlanden",
+        image: "./images/Noordsewoelmuis.jpg",
+        width: 864,
+        height: 1182,
+
+        fact:
+          "De noordse woelmuis is een kleine eilandhopper: hij kan goed " +
+          "zwemmen én duiken en bereikt zo eilandjes waar andere " +
+          "woelmuizen niet leven.",
+
+        wonder:
+          "Wat is jouw favoriete eilandje of verstopplek — waar je " +
+          "even helemaal op jezelf kunt zijn?",
+
+        voice:
+          "Ik deel het moeras met rietzangers, waterspitsmuizen, " +
+          "libellen en waterplanten. Kijk met beheerders, omwonenden " +
+          "en watergebruikers hoe rietlanden en natte oevers verbonden " +
+          "en beschut blijven.",
+
+        anchor: "water vasthouden in het landschap",
+
+        examples: [
+          "Bekijk losse rietkragen en natte oevers samen als één netwerk.",
+
+          "Bespreek met het waterschap en een terreinbeheerder waar " +
+          "oevers natuurlijker kunnen worden ingericht.",
+
+          "Leg vast welke natte verbindingen tijdens werkzaamheden " +
+          "beschikbaar moeten blijven."
+        ]
+      },
+
+      {
+        id: "zandhagedis",
+        cardNumber: 3,
+        name: "De Zandhagedis",
+        role: "De minidraak van de hei",
+        habitat: "Heide & zandgronden",
+        image: "./images/Zandhagedis.jpg",
+        width: 864,
+        height: 1152,
+
+        fact:
+          "De zandhagedis begint met zonnebaden: na zijn winterslaap " +
+          "warmt dit koudbloedige dier zich op een zonnig plekje op. " +
+          "Een zonnebad is voor hem dus geen luxe, maar een manier " +
+          "om op gang te komen.",
+
+        wonder:
+          "Wat is jouw eigen zonnige plekje of ochtendritueel " +
+          "om goed op gang te komen?",
+
+        voice:
+          "Ik deel de heide met struikheide, korstmossen, insecten " +
+          "en vogels. Kijk met beheerders en terreingebruikers hoe " +
+          "open zand, beschutting en rustige verbindingen samen " +
+          "behouden blijven.",
+
+        anchor: "restruimte & groen als leefgebied",
+
+        examples: [
+          "Maak een terreinschets met zonnige open plekken én beschutting.",
+
+          "Bespreek welke bestaande heide- en zandplekken " +
+          "buiten het werkgebied moeten blijven.",
+
+          "Verken met beheerders hoe losse geschikte terreindelen " +
+          "met elkaar verbonden kunnen worden."
         ]
       },
 
       {
         id: "gewone-zeehond",
+        cardNumber: 7,
         name: "De Gewone zeehond",
         role: "De wachter van het wad",
-        gridHabitat: "Waddenzee & kustwateren",
-        habitat: "Waddenzee, zandplaten & kustwateren",
+        habitat: "Waddenzee & kustwateren",
         image: "./images/Zeehond.jpg",
-
-        invitation:
-          "Stap in de rol van de gewone zeehond en bekijk jouw project " +
-          "door mijn ogen.",
+        width: 864,
+        height: 1152,
 
         fact:
-          "Een jonge gewone zeehond krijgt meteen zwemles: zodra het " +
-          "vloed wordt, gaat de pasgeboren pup al met zijn moeder " +
-          "het water in.",
+          "Een jonge gewone zeehond krijgt meteen zwemles: zodra " +
+          "het vloed wordt, gaat de pasgeboren pup al met zijn " +
+          "moeder het water in.",
 
         wonder:
-          "Wat is iets nieuws waar jij ooit meteen in het diepe bent " +
-          "gesprongen — en wat hielp jou toen?",
+          "Wat is iets nieuws waar jij ooit meteen in het diepe " +
+          "bent gesprongen — en wat hielp jou toen?",
 
-        house:
-          "Ik ben de gast; het dynamische getijdengebied van de Waddenzee " +
-          "is mijn huis. Rustige zandplaten om te zogen en uit te rusten, " +
-          "en schoon, visrijk water houden mij in leven. Kijk jij bij " +
-          "jouw project met mij mee waar rust, ruimte en schoon water " +
-          "behouden blijven?",
+        voice:
+          "Ik deel het wad met wadvogels, bodemdieren, vissen en zeegras. " +
+          "Kijk met vissers, vaarweggebruikers en kustbeheerders hoe " +
+          "rust, waterkwaliteit en getijdendynamiek in het hele systeem " +
+          "ruimte houden.",
 
-        subsidyTitle: "Samen het wad op met de aanvrager",
-
-        subsidies: [
-          "Vraag de aanvrager: Hoe houdt dit idee rekening met rustgebieden, " +
-          "schone kustwateren en het natuurlijke ritme van eb en vloed?",
-
-          "Welke natuur-belofte maken we zichtbaar voor ongestoorde " +
-          "rustplekken en gezond waterleven?"
-        ],
-
-        aanbestedingen: [
-          "Welke kust-, getijden- of watergebieden in de projectregio " +
-          "verdienen bescherming tegen geluid, licht of verstoring?",
-
-          "Eis in de ToR: Voorkom verstoring van rust- en foerageergebieden " +
-          "op en rond het water (do no harm) en stuur op schoon, stil " +
-          "en gezond kustwater.",
-
-          "Hoe bewaken we tijdens de uitvoering dat rusttijden en " +
-          "waterkwaliteit strikt gerespecteerd worden?"
-        ],
-
-        overig: [
-          "Waar in dit vraagstuk mogen we — net als de jonge zeehond — " +
-          "gewoon eens meegaan met het getij in plaats van ertegenin " +
-          "te zwemmen?",
-
-          "Welke kustbeheerders, visserij- of natuurpartners en " +
-          "onderzoeksinstellingen kunnen hierbij meedenken?",
-
-          "Wat is de eerste haalbare actie om rust, ritme of schoon " +
-          "water mee te nemen naar het volgende overleg?"
-        ],
+        anchor: "water vasthouden in het landschap",
 
         examples: [
-          "Denk aan een uitvoeringsplanning waarin rustgebieden en het " +
-          "ritme van eb en vloed vanaf het begin worden meegenomen.",
+          "Neem rustgebieden en het ritme van eb en vloed " +
+          "vanaf het begin mee in de planning.",
 
-          "Bespreek vóór het ontwerp welke maatregelen tegen geluid, " +
-          "licht of vervuiling onderzocht moeten worden.",
+          "Bespreek vóór het ontwerp welke maatregelen tegen " +
+          "geluid, licht of vervuiling onderzocht moeten worden.",
 
-          "Neem met een kustbeheerder een kaart door en markeer waar " +
-          "je verstoring wilt voorkomen."
+          "Markeer samen met kustbeheerders en gebruikers waar " +
+          "verstoring voorkomen moet worden."
         ]
       },
 
       {
         id: "egel",
+        cardNumber: 8,
         name: "De Egel",
         role: "De nachtelijke tuinwachter",
-        gridHabitat: "Tuinen, parken & hagen",
-        habitat: "Tuinen, parken en hagen",
+        habitat: "Tuinen, parken & hagen",
         image: "./images/Egel.jpg",
-
-        invitation:
-          "Stap in de rol van de egel en bekijk jouw project door mijn ogen.",
+        width: 864,
+        height: 1152,
 
         fact:
           "De stekels van een egel zijn eigenlijk extra stevige haren. " +
@@ -2068,372 +2070,1033 @@
 
         wonder:
           "Wat is het grappigste of meest eigenwijze kapsel dat jij " +
-          "ooit hebt gehad (of bij een ander hebt gezien)?",
+          "ooit hebt gehad of bij een ander hebt gezien?",
 
-        house:
-          "Ik ben de gast; de groene, verbonden tuin en het park zijn " +
-          "mijn huis. Bladerhopen om in te schuilen, rommelhoekjes vol " +
-          "insecten en doorgangen tussen schuttingen houden mij in leven. " +
-          "Kijk jij bij jouw project met mij mee waar groen mag blijven " +
-          "en verbindingen open blijven?",
+        voice:
+          "Ik deel de buurt met regenwormen, kevers, merels, vlinders " +
+          "en inheemse struiken. Kijk met bewoners en groenbeheerders " +
+          "hoe tuinen, hagen en parken één verbonden leefomgeving " +
+          "kunnen vormen.",
 
-        subsidyTitle: "Samen de wijk in met de aanvrager",
-
-        subsidies: [
-          "Vraag de aanvrager: Hoe draagt dit idee bij aan een groene, " +
-          "koele en verbonden leefomgeving waar ook kleine dieren " +
-          "hun weg vinden?",
-
-          "Welke natuur-belofte maken we zichtbaar voor beschutting, " +
-          "bodemleven en open doorgangen tussen groene plekken?"
-        ],
-
-        aanbestedingen: [
-          "Welke stedelijke groengebieden, parken of ecologische " +
-          "stapstenen in de projectregio verdienen versterking?",
-
-          "Eis in de ToR: Voorkom verstening en versnippering van stedelijk " +
-          "groen (do no harm) en stuur op inheemse beplanting, schuilplekken " +
-          "en doorwaadbare groene zones.",
-
-          "Hoe bewaken we tijdens de uitvoering dat bestaande groene " +
-          "structuren en rustige schuilplekken behouden blijven?"
-        ],
-
-        overig: [
-          "Waar in dit vraagstuk kunnen we een 'egelsnelweg' aanleggen " +
-          "— een kleine doorgang die twee losse werelden of projecten " +
-          "met elkaar verbindt?",
-
-          "Welke gemeenten, wijkinitiatieven, hoveniers of bewoners " +
-          "kunnen hierbij meedenken?",
-
-          "Wat is de eerste haalbare actie om groen, schuilplekken " +
-          "of verbinding mee te nemen naar het volgende overleg?"
-        ],
+        anchor: "restruimte & groen als leefgebied",
 
         examples: [
-          "Denk aan een gesprek met buren of beheerders over kleine " +
-          "doorgangen tussen twee aangrenzende groene plekken.",
+          "Bespreek met buren en beheerders waar kleine " +
+          "doorgangen groene plekken kunnen verbinden.",
 
-          "Neem een schets mee met een bladerhoek of takkenhoop, " +
+          "Neem een schets mee met een bladerhoek of takkenhoop " +
           "in plaats van elk stukje terrein strak op te ruimen.",
 
-          "Bespreek of een verharde hoek plaats kan maken voor " +
+          "Verken waar verharding plaats kan maken voor " +
           "inheemse beplanting en beschutting."
         ]
       }
     ];
-    /*
-     * Bewaar de oorspronkelijke kaartnummers,
-     * onafhankelijk van de positie in het overzicht.
-     */
-    ANIMALS.forEach(function (animal, index) {
-      animal.cardNumber = index + 1;
-    });
 
-    /*
-     * Wissel alleen De Zandhagedis en De Bever
-     * in de onderliggende array.
-     */
-    const sandLizardIndex = ANIMALS.findIndex(function (animal) {
-      return animal.id === "zandhagedis";
-    });
+    /* ---------------------------------------------------
+       3. Ecosysteem en actoren
+       --------------------------------------------------- */
 
-    const beaverIndex = ANIMALS.findIndex(function (animal) {
-      return animal.id === "bever";
-    });
+    const ECOSYSTEMS = {
+      eekhoorn: {
+        landscapeName: "bossen en houtwallen",
 
-    if (sandLizardIndex !== -1 && beaverIndex !== -1) {
-      [ANIMALS[sandLizardIndex], ANIMALS[beaverIndex]] =
-        [ANIMALS[beaverIndex], ANIMALS[sandLizardIndex]];
-    }
-    const GENERAL_EXAMPLES = [
-      "Vervang de saaiste 10 stoeptegels bij de ingang door een mini-jungle voor wilde bijen.",
-      "Kan die regenpijp uitkomen in een groen regenhoekje? Teken eens waar het water heen zou mogen, zonder natte voeten binnen.",
-      "Geef vleermuizen een eigen logeeradres. Vraag iemand met verstand van vleermuizen welke kast en plek passen.",
-      "Laat een hoekje van het gras lekker wild groeien. Zet er een bordje bij: 'Hier heeft de grasmaaier vakantie'.",
-      "Maak van snoeitakken een rustig schuilhoekje. Werknaam: de egelvilla. Geen deurbel nodig.",
-      "Zet een regenton op jullie wensenlijst. Dan krijgen de planten straks een rondje van het dak.",
-      "Zoek de saaiste muur en droom er een groene jas omheen. Welke klimplant zou hier de show mogen stelen?",
-      "Teken jullie ideale groene lunchplek. Meer schaduw, bloemen naast de boterham en misschien een vogel als vaste gast."
-    ];
+        landscape:
+          "Gemengde bossen met oude bomen en verbindende houtwallen, " +
+          "met een gelaagde begroeiing en een levende bosbodem.",
 
-    /* =====================================================
-       3. Hulpfuncties en toestand
-       ===================================================== */
+        residents: [
+          "Eiken",
+          "Spechten",
+          "Boommarters",
+          "Paddenstoelen"
+        ],
+
+        needs: [
+          "Behoud van oude bomen en variatie in begroeiing.",
+          "Een levende bodem en ruimte voor blad en dood hout.",
+          "Verbindingen tussen boomgroepen en houtwallen, met rustige plekken."
+        ],
+
+        actors: [
+          "Bosbeheerders",
+          "Gemeenten",
+          "Grondeigenaren",
+          "Recreanten"
+        ]
+      },
+
+      konijn: {
+        landscapeName: "duinen en droge graslanden",
+
+        landscape:
+          "Open, kalkrijke zandgronden met korte vegetatie en struweel: " +
+          "een afwisseling van open duin, droge graslanden en beschutting.",
+
+        residents: [
+          "Duinviolier",
+          "Zandbijen",
+          "Tapuit",
+          "Zandhagedis",
+          "Vos"
+        ],
+
+        needs: [
+          "Afwisseling van open zand, korte vegetatie en beschutting.",
+          "Ruimte voor natuurlijke zanddynamiek en verbinding tussen geschikte plekken.",
+          "Rust en zorgvuldig gebruik van kwetsbare delen van het duin."
+        ],
+
+        actors: [
+          "Drinkwaterbedrijven",
+          "Staatsbosbeheer en Natuurmonumenten",
+          "Kustgemeenten",
+          "Recreanten"
+        ]
+      },
+
+      bever: {
+        landscapeName: "rivieren, beken en uiterwaarden",
+
+        landscape:
+          "Stromend water met zachte oevers, wilgen en dood hout, " +
+          "in samenhang met beken, rivieren en uiterwaarden.",
+
+        residents: [
+          "Libellen",
+          "Amfibieën",
+          "IJsvogel",
+          "Vissen",
+          "Waterplanten"
+        ],
+
+        needs: [
+          "Ruimte voor waterstroming en natuurlijke waterdynamiek.",
+          "Zachte oevers, oeverbegroeiing en ruimte voor tijdelijke waterberging.",
+          "Schoon water, rust en verbinding tussen water- en oevergebieden."
+        ],
+
+        actors: [
+          "Waterschappen",
+          "Rijkswaterstaat",
+          "Agrariërs langs de oever",
+          "Gemeenten"
+        ]
+      },
+
+      grutto: {
+        landscapeName: "natte graslanden en veenweiden",
+
+        landscape:
+          "Open, kruidenrijke polders met een hoog waterpeil, " +
+          "waarin grasland, bodemleven en waterhuishouding samenhangen.",
+
+        residents: [
+          "Dotterbloem",
+          "Pinksterbloem",
+          "Kievit",
+          "Tureluur",
+          "Regenwormen"
+        ],
+
+        needs: [
+          "Een hoog, passend waterpeil en zachte, levende bodems.",
+          "Openheid en kruidenrijke graslanden, verbonden met geschikte weiden.",
+          "Rust en afstemming van beheer en werkzaamheden op het broedseizoen."
+        ],
+
+        actors: [
+          "Melkveehouders",
+          "Agrarische collectieven",
+          "Waterschappen",
+          "Provincie"
+        ]
+      },
+
+      "noordse-woelmuis": {
+        landscapeName: "moerassen en rietlanden",
+
+        landscape:
+          "Natte veenmoerassen met onverharde oevers en overjarig riet, " +
+          "verbonden door water en beschutte oeverzones.",
+
+        residents: [
+          "Rietzangers",
+          "Waterspitsmuis",
+          "Libellen",
+          "Waterplanten"
+        ],
+
+        needs: [
+          "Behoud van natte omstandigheden en een passende waterhuishouding.",
+          "Overjarig riet, ruige oevers en dekking langs het water.",
+          "Schoon water, rust en verbinding tussen natte gebieden."
+        ],
+
+        actors: [
+          "Waterschappen",
+          "Natuurbeheerders",
+          "Recreatievaarders",
+          "Omwonenden"
+        ]
+      },
+
+      zandhagedis: {
+        landscapeName: "heide en zandgronden",
+
+        landscape:
+          "Droge heide met open zandplekken, zonbeschenen hellingen " +
+          "en oud hout: een mozaïek van warme open plekken en beschutting.",
+
+        residents: [
+          "Struikheide",
+          "Korstmossen",
+          "Mierenleeuw",
+          "Veldkrekel",
+          "Klapekster"
+        ],
+
+        needs: [
+          "Zonnige open zandplekken naast begroeiing om te schuilen.",
+          "Variatie in de heide en verbinding tussen geschikte terreindelen.",
+          "Rust en afgestemd terreinbeheer en recreatief gebruik."
+        ],
+
+        actors: [
+          "Terreinbeheerders",
+          "Defensie",
+          "Provincies",
+          "Wandelaars en mountainbikers"
+        ]
+      },
+
+      "gewone-zeehond": {
+        landscapeName: "de Waddenzee en kustwateren",
+
+        landscape:
+          "Een dynamisch getijdenlandschap van zandplaten, geulen, " +
+          "slikken en ondiepe kustzee, met wisselingen door eb en vloed.",
+
+        residents: [
+          "Scholekster",
+          "Kanoet",
+          "Bodemdieren",
+          "Platvissen",
+          "Zeegras"
+        ],
+
+        needs: [
+          "Ruimte voor getij en verbinding tussen platen, geulen en kustwater.",
+          "Schoon water en behoud van voedselgebieden.",
+          "Rust op zandplaten en afstemming van menselijke activiteiten."
+        ],
+
+        actors: [
+          "Visserij",
+          "Scheepvaart",
+          "Havenbedrijven",
+          "Kustbeheerders",
+          "Toerisme"
+        ]
+      },
+
+      egel: {
+        landscapeName: "tuinen, parken en hagen",
+
+        landscape:
+          "Een groene dooradering van heggen, rommelhoekjes, bladlagen " +
+          "en tuinen in bebouwd gebied, die kleine leefgebieden verbindt.",
+
+        residents: [
+          "Regenwormen",
+          "Kevers",
+          "Merels",
+          "Vlinders",
+          "Inheemse struiken"
+        ],
+
+        needs: [
+          "Doorlaatbare erfgrenzen en verbinding tussen tuinen, hagen en parken.",
+          "Bladlagen, beschutting en een levende bodem.",
+          "Rustige schuilplekken en groenbeheer met ruimte voor kleine dieren."
+        ],
+
+        actors: [
+          "Bewoners",
+          "Gemeenten en groenbeheerders",
+          "Woningcorporaties",
+          "Hoveniers"
+        ]
+      }
+    };
+
+    /* ---------------------------------------------------
+       4. Hotspots
+
+       Per hotspot:
+       [x, y, titel, uitleg, actor]
+       --------------------------------------------------- */
+
+    const HOTSPOTS = {
+      konijn: [
+        [
+          20, 72,
+          "Helmgras & wortels",
+          "Stevige wortelstelsels houden het losse duinzand vast tegen " +
+          "verstuiving, terwijl open plekken juist ruimte geven aan " +
+          "zonminnende pionierplanten.",
+          "Terreinbeheerder & Kustbeheer"
+        ],
+        [
+          78, 50,
+          "Duindoorn & tijm",
+          "Konijnen grazen het gras kort zodat zeldzame duinplanten " +
+          "zoals duindoorn, tijm en blauwe zeedistel zonlicht krijgen " +
+          "en insecten aantrekken.",
+          "Drinkwaterbedrijf & Natuurbeheerder"
+        ],
+        [
+          50, 84,
+          "Ondergronds gangenstelsel",
+          "Verlaten en gebruikte holen bieden koele schuil- en " +
+          "broedplekken aan onder andere de tapuit, zandhagedis " +
+          "en bodeminsecten.",
+          "Recreatie & Kustgemeente"
+        ]
+      ],
+
+      bever: [
+        [
+          42, 38,
+          "De beverburcht & wilgentakken",
+          "Als ecosysteemingenieur bouwt de bever dammen en burchten " +
+          "die water vertragen, piekbuien opvangen en ondiepe " +
+          "paaiplaatsen creëren voor vissen en libellen.",
+          "Waterschap & Rijkswaterstaat"
+        ],
+        [
+          15, 60,
+          "Knaagsporen & zachte oever",
+          "Afgeknaagde wilgen lopen weer jong uit en bieden dekking, " +
+          "terwijl een natuurlijke oever zonder harde beschoeiing " +
+          "amfibieën en ijsvogels helpt.",
+          "Agrariër langs de oever & Gemeente"
+        ],
+        [
+          75, 86,
+          "Dood hout & onderwaterleven",
+          "Gezonken takken, stenen en waterplanten vormen schuilplekken " +
+          "en voedsel voor mosselen, macrofauna en jonge vissen.",
+          "Waterschap & Natuurbeheerder"
+        ]
+      ],
+
+      eekhoorn: [
+        [
+          58, 18,
+          "Oude eik & bladerdak",
+          "Oude bomen leveren voedsel, schaduw en nestholtes voor " +
+          "spechten, boommarters en talloze insecten. Verbonden " +
+          "boomkronen zijn snelwegen voor dieren.",
+          "Bosbeheerder & Gemeente"
+        ],
+        [
+          28, 80,
+          "Paddenstoelen & wortelnetwerk",
+          "Paddenstoelen en mycorrhiza-schimmels breken dood hout " +
+          "en bladeren af en geven voedingsstoffen terug aan de bomen.",
+          "Grondeigenaar & Bodembeheer"
+        ],
+        [
+          63, 88,
+          "Ondergrondse eikelvoorraad",
+          "Vergeten eikels in de bodem ontkiemen tot nieuwe bomen " +
+          "en zorgen zo voor natuurlijke verjonging van het bos.",
+          "Bos- en groenbeheerder"
+        ]
+      ],
+
+      egel: [
+        [
+          38, 40,
+          "Open schutting / egelpoortje",
+          "Dichte schuttingen versnipperen de wijk. Een opening " +
+          "van 13×13 cm verbindt tuinen tot één veilig leefgebied " +
+          "voor egels.",
+          "Bewoners & Woningcorporatie"
+        ],
+        [
+          72, 60,
+          "Blad- en takkenhoop",
+          "Rommelhoekjes met takken en gevallen bladeren zijn " +
+          "onmisbare schuilplekken, nestmateriaal en een buffet " +
+          "vol kevers en slakken.",
+          "Gemeente (groenbeheer) & Hoveniers"
+        ],
+        [
+          65, 88,
+          "Levende bodem (wormen & kevers)",
+          "Onverharde, gifvrije grond zit vol regenwormen en " +
+          "loopkevers: de basis van het voedselweb voor zowel " +
+          "egels als tuinvogels.",
+          "Bewoners & Hoveniers"
+        ]
+      ],
+
+      grutto: [
+        [
+          28, 26,
+          "Open polderlandschap",
+          "Weidevogels zoals de grutto, kievit en tureluur hebben " +
+          "een weids, open landschap nodig om roofdieren op tijd " +
+          "aan te zien komen.",
+          "Melkveehouder & Agrarisch collectief"
+        ],
+        [
+          49, 72,
+          "Kruidenrijke oever (dotter- & pinksterbloem)",
+          "Bloemrijke graslanden lokken insecten voor kuikens en " +
+          "zorgen voor goede dekking tussen de bloemen.",
+          "Boer & Provincie"
+        ],
+        [
+          74, 86,
+          "Hoog waterpeil & bodemleven",
+          "Natte, zachte grond houdt regenwormen en waterlarven " +
+          "binnen snavelbereik; een te droge bodem betekent geen voedsel.",
+          "Waterschap"
+        ]
+      ],
+
+      "noordse-woelmuis": [
+        [
+          22, 38,
+          "Overjarig rietland",
+          "Dicht, ongemaaid riet biedt beschutting tegen roofdieren " +
+          "en is tegelijk nestgebied voor rietzangers en libellen.",
+          "Natuurbeheerder & Riettelers"
+        ],
+        [
+          25, 86,
+          "Droge nestholte tussen wortels",
+          "Het holle nest in de oevers is kwetsbaar voor abrupte " +
+          "waterpeilschommelingen en te vroeg maaien langs de slootkant.",
+          "Waterschap"
+        ],
+        [
+          72, 82,
+          "Helder water & waterleven",
+          "Waterplanten, slakken en insectenlarven zijn indicatoren " +
+          "voor schoon water en vormen een gezond voedselweb.",
+          "Waterschap & Recreatievaarters"
+        ]
+      ],
+
+      "gewone-zeehond": [
+        [
+          25, 32,
+          "Rustige zandplaten",
+          "Bij laagwater rusten en zogen zeehonden op drooggevallen " +
+          "platen. Verstoring door boten of wandelaars kost pups " +
+          "kostbare energie.",
+          "Kustbeheerder & Toerisme"
+        ],
+        [
+          76, 38,
+          "Slikken & wadvogels",
+          "Scholeksters, wulpen en zeehonden delen dezelfde " +
+          "voedselrijke getijdenzone: rust in dit gebied helpt " +
+          "het hele ecosysteem.",
+          "Natuurbeheer & Visserij"
+        ],
+        [
+          68, 86,
+          "Onderwaterbodem (platvis & zeegras)",
+          "De ondiepe Waddenzee is de kraamkamer voor platvis, " +
+          "schelpdieren en zeewier — de voedselbron waar de zeehond " +
+          "van leeft.",
+          "Visserij & Scheepvaart"
+        ]
+      ],
+
+      zandhagedis: [
+        [
+          24, 46,
+          "Bloeiende struikheide",
+          "Heidestruiken bieden schaduw, dekking tegen roofvogels " +
+          "en een rijk aanbod aan insecten zoals bijen en kevers.",
+          "Terreinbeheerder & Provincie"
+        ],
+        [
+          72, 50,
+          "Zonbeschenen dood hout",
+          "Als koudbloedig dier warmt de zandhagedis zich op aan " +
+          "oud, door de zon verwarmd hout dat ook vol korstmossen " +
+          "en insecten zit.",
+          "Bos- en heidebeheerder"
+        ],
+        [
+          68, 86,
+          "Open zand & bodemlagen",
+          "Zandhagedissen leggen hun eieren in warm, open zand. " +
+          "Dichtgroeien door stikstof of verstoorde bodem door " +
+          "betreding vormt een direct risico.",
+          "Defensie, Provincie & Wandelaars"
+        ]
+      ]
+    };
+
+    /* ---------------------------------------------------
+       5. Hulpfuncties en toestand
+       --------------------------------------------------- */
 
     const $ = selector => document.querySelector(selector);
 
     const dialog = $("#ambassadorDialog");
+    const ecosystemDialog = $("#ecosystemDialog");
 
     const tabButtons = [
       ...document.querySelectorAll('[role="tab"]')
     ];
 
+    const notes = new Map();
+    const selections = new Map();
+
     const state = {
       animal: null,
       activeTab: "basis",
       opener: null,
+      ecosystemOpener: null,
       previousOverflow: "",
+      copyVersion: 0,
       exampleRequest: 0,
-      copyVersion: 0
+      printOverride: "",
+      zoomReset: null
     };
 
-    const examplePools = new Map();
+    let savedProject = {};
+    let storageWarning = "";
+    let examplesPromise = null;
 
-    let dataPromise = null;
-    let lastPrintedText = "";
-    let backdropPointerDown = false;
-
-    const DICE_SVG = `
-      <svg
-        class="dice-icon"
-        viewBox="0 0 24 24"
-        fill="none"
-        aria-hidden="true"
-      >
-        <rect
-          x="3"
-          y="3"
-          width="18"
-          height="18"
-          rx="4"
-          stroke="currentColor"
-          stroke-width="1.5"
-        />
-        <g fill="currentColor">
-          <circle cx="7.5" cy="7.5" r="1.2" />
-          <circle cx="16.5" cy="7.5" r="1.2" />
-          <circle cx="12" cy="12" r="1.2" />
-          <circle cx="7.5" cy="16.5" r="1.2" />
-          <circle cx="16.5" cy="16.5" r="1.2" />
-        </g>
-      </svg>
-    `;
-
-    function createElement(tag, text, className) {
-      const element = document.createElement(tag);
+    function el(tag, text, className) {
+      const node = document.createElement(tag);
 
       if (text !== undefined) {
-        element.textContent = text;
+        node.textContent = text;
       }
 
       if (className) {
-        element.className = className;
+        node.className = className;
       }
 
-      return element;
+      return node;
     }
 
-    function createButton(text, className = "button secondary") {
-      const button = createElement("button", text, className);
-      button.type = "button";
-      return button;
+    function button(text, className = "button") {
+      const node = el("button", text, className);
+      node.type = "button";
+      return node;
     }
 
-    function addDice(button) {
-      const icon = createElement("span");
+    function addDice(node) {
+      const icon = el("span");
       icon.setAttribute("aria-hidden", "true");
       icon.innerHTML = DICE_SVG;
-      button.prepend(icon);
+      node.prepend(icon);
     }
 
-    function localDate() {
-      const now = new Date();
-
-      return [
-        now.getFullYear(),
-        String(now.getMonth() + 1).padStart(2, "0"),
-        String(now.getDate()).padStart(2, "0")
-      ].join("-");
+    function getAnimal(id) {
+      return ANIMALS.find(animal => animal.id === id);
     }
 
-    function formatDate(value) {
-      if (!value) return "Niet ingevuld";
-
-      const parts = value.split("-");
-
-      if (parts.length !== 3) return value;
-
-      return parts[2] + "-" + parts[1] + "-" + parts[0];
+    function noteKey(animalId, mode, stepId) {
+      return JSON.stringify([animalId, mode, stepId]);
     }
 
-    function getValues() {
-      const values = {};
+    function readNote(animalId, mode, stepId) {
+      return notes.get(noteKey(animalId, mode, stepId)) || "";
+    }
 
-      for (const id of FIELD_IDS) {
-        values[id] = document.getElementById(id).value;
+    function currentSelection(animal) {
+      if (!selections.has(animal.id)) {
+        selections.set(animal.id, {
+          mode: "algemeen",
+          index: 0
+        });
       }
 
-      return values;
+      return selections.get(animal.id);
     }
 
-    function storageMessage(text, isError = false) {
-      $("#storageStatus").textContent = text;
-      $("#storageStatus").dataset.error = String(isError);
+    function setModalStatus(text, error = false) {
+      $("#modalStatus").textContent = text;
+      $("#modalStatus").dataset.error = String(error);
     }
 
-    /* =====================================================
-       4. Bestaande projectafspraken bewaren en terugzetten
-       ===================================================== */
+    function clearCopyState() {
+      state.copyVersion++;
+      $("#modalManualCopy").hidden = true;
+      $("#modalCopyText").value = "";
+      setModalStatus("");
+    }
 
-    function saveLocally() {
+    /* ---------------------------------------------------
+       6. Roadmapvragen en vaste stap-ID's
+       --------------------------------------------------- */
+
+    function step(id, title, action, placeholder, best = false) {
+      return {
+        id,
+        title,
+        action,
+        placeholder,
+        best
+      };
+    }
+
+    function ecosystemCriterion(animal) {
+      const ecosystem = ECOSYSTEMS[animal.id];
+
+      return (
+        "De opdrachtnemer brengt de gevolgen voor het ecosysteem van " +
+        ecosystem.landscapeName +
+        " en de landschapsverbindingen in kaart. " +
+        "Het project voorkomt schade aan dit ecosysteem en werkt " +
+        "waar mogelijk aan verbetering van de landschapskwaliteit, " +
+        "leefgebieden en verbindingen voor meerdere soorten. " +
+        "Beschrijf de maatregelen, de samenwerking met relevante " +
+        "lokale actoren en de manier waarop de resultaten worden gevolgd."
+      );
+    }
+
+    function stepsFor(animal, mode = "algemeen") {
+      const name = animal.name.toLocaleLowerCase("nl");
+
+      if (mode === "subsidies") {
+        return [
+          step(
+            "voorlichtingsdag",
+            "Voorlichtingsdag",
+            "Hoe inspireer je met het verhaal van " + name +
+              " plannen die het omliggende landschap en andere " +
+              "soorten versterken, samen met lokale actoren?",
+            "Bijv. een landschapsvoorbeeld, medebewoners of lokale " +
+              "partners om bij de voorlichting te betrekken...",
+            true
+          ),
+
+          step(
+            "intake",
+            "Intake",
+            "Welke verdiepende vraag stel je over de effecten op " +
+              "het omliggende landschap en andere soorten, en over " +
+              "de samenwerking van de aanvrager met lokale actoren?",
+            "Bijv. effecten op water, bodem of andere soorten en " +
+              "partijen met wie de aanvrager moet afstemmen...",
+            true
+          ),
+
+          step(
+            "tender-beoordeling",
+            "Tender & beoordeling",
+            "Waar laat de aanvraag zien dat het omliggende landschap, " +
+              "andere soorten en samenwerking met lokale actoren " +
+              "serieus zijn meegenomen binnen de bekendgemaakte " +
+              "beoordelingscriteria?",
+            "Bijv. onderbouwing van landschapseffecten, afspraken " +
+              "met partners of passende bewijsstukken..."
+          ),
+
+          step(
+            "beschikking",
+            "Beschikking",
+            "Welke passende afspraak over het omliggende landschap, " +
+              "andere soorten en samenwerking met lokale actoren " +
+              "leg je binnen de regeling helder vast in de beschikking?",
+            "Bijv. een voorwaarde voor leefgebieden, verbindingen " +
+              "of afstemming met beheerders, passend binnen de regeling..."
+          ),
+
+          step(
+            "kick-off",
+            "Kick-off",
+            "Hoe bevestig je met de penvoerder en lokale actoren " +
+              "de afspraken voor het omliggende landschap en andere " +
+              "soorten, inclusief wie de samenwerking bewaakt?",
+            "Bijv. een gezamenlijk agendapunt, rolverdeling met " +
+              "beheerders of communicatieafspraken...",
+            true
+          ),
+
+          step(
+            "uitvoering-evaluatie",
+            "Uitvoering & evaluatie",
+            "Wat wil je in de rapportage terugzien over het " +
+              "omliggende landschap, andere soorten en de samenwerking " +
+              "met lokale actoren om te weten of de afspraken " +
+              "zijn waargemaakt?",
+            "Bijv. veranderingen in water, bodem of verbindingen, " +
+              "waarnemingen en ervaringen van lokale partners..."
+          )
+        ];
+      }
+
+      if (mode === "aanbestedingen") {
+        const steps = [
+          step(
+            "voorverkenning",
+            "Voorverkenning",
+            "Welke kansen en risico’s voor lokale ecosystemen en " +
+              "landschapsverbindingen bespreek je met de ambassade, " +
+              "LVVN-raad, lokale gemeenschappen en beheerders?",
+            "Bijv. kwetsbare gebieden, ontbrekende verbindingen, " +
+              "lokale behoeften en betrokken stakeholders...",
+            true
+          ),
+
+          step(
+            "terms-of-reference",
+            "ToR (Terms of Reference)",
+            "Hoe leg je in de ToR vast dat het project geen schade " +
+              "doet aan het ecosysteem en bij voorkeur de " +
+              "landschapskwaliteit, verbindingen en leefgebieden " +
+              "van meerdere soorten versterkt?",
+            "Bijv. een concrete eis over ecosysteembescherming, " +
+              "landschapskwaliteit, lokale samenwerking of monitoring...",
+            true
+          ),
+
+          step(
+            "gunning",
+            "Gunning",
+            "Waaraan herken je binnen de vastgestelde criteria dat " +
+              "een offerte systeemgericht en uitvoerbaar is, met " +
+              "aandacht voor het hele landschap en draagvlak " +
+              "bij lokale actoren?",
+            "Bijv. samenhang tussen maatregelen, onderbouwd " +
+              "draagvlak, beheerafspraken en uitvoerbaarheid..."
+          ),
+
+          step(
+            "startgesprek",
+            "Startgesprek",
+            "Welke afspraken voor het hele landschap bevestig je " +
+              "met het consortium en de betrokken actoren, zodat " +
+              "duidelijk is wie ze bewaakt en wanneer zij " +
+              "samen afstemmen?",
+            "Bijv. gezamenlijke landschapsafspraken, verantwoordelijkheden, " +
+              "overlegmomenten en risico’s...",
+            true
+          ),
+
+          step(
+            "uitvoering-voortgang",
+            "Uitvoering & voortgang",
+            "Hoe toets je met PA, ambassade, eventueel BZ en " +
+              "lokale actoren of de afspraken voor het hele " +
+              "landschap worden nagekomen en waar bijsturing nodig is?",
+            "Bijv. ecosysteemindicatoren, veranderingen in verbindingen, " +
+              "signalen van beheerders en bijstuurmomenten..."
+          )
+        ];
+
+        steps[1].criterion = ecosystemCriterion(animal);
+
+        return steps;
+      }
+
+      return [
+        step(
+          "verkennen",
+          "Verkennen",
+          "Waar raakt jouw project het landschap en ecosysteem van " +
+            name + ", en welke actoren zijn daar al actief?",
+          "Bijv. betrokken gebieden, bodem of water, landschapsverbindingen " +
+            "en partijen die er al werken...",
+          true
+        ),
+
+        step(
+          "vormgeven",
+          "Vormgeven",
+          "Welke concrete maatregel versterkt zowel het leefgebied, " +
+            "de landschapsverbindingen als de medebewoners van " +
+            name + "?",
+          "Bijv. een samenhangende maatregel voor water, bodem, " +
+            "verbindingen of meerdere soorten...",
+          true
+        ),
+
+        step(
+          "starten",
+          "Starten",
+          "Hoe borgen jullie bij de start de afspraken voor het " +
+            "landschap met het team én de betrokken landschapsactoren?",
+          "Bijv. wie welke afspraak bewaakt, wie aansluit bij " +
+            "de kick-off en hoe jullie afstemmen...",
+          true
+        ),
+
+        step(
+          "uitvoeren-leren",
+          "Uitvoeren & Leren",
+          "Hoe volgen jullie samen de kwaliteit van het ecosysteem, " +
+            "en wanneer sturen jullie het beheer of de uitvoering bij?",
+          "Bijv. meetmomenten voor bodem, water of verbindingen, " +
+            "waarnemingen en lessen van lokale partners..."
+        )
+      ];
+    }
+
+    /* ---------------------------------------------------
+       7. Lokale opslag
+
+       De stapnotities gebruiken dezelfde sleutel en
+       dezelfde samengestelde sleutels als eerder.
+       --------------------------------------------------- */
+
+    function loadStorage() {
+      try {
+        const rawProject = localStorage.getItem(STORAGE_KEY);
+
+        if (rawProject) {
+          const parsed = JSON.parse(rawProject);
+
+          if (
+            parsed &&
+            typeof parsed === "object" &&
+            !Array.isArray(parsed)
+          ) {
+            savedProject = parsed;
+          }
+        }
+      } catch {
+        storageWarning =
+          "Eerdere instellingen konden niet worden gelezen. " +
+          "Kopieer je aantekeningen voordat je deze pagina sluit.";
+      }
+
+      const savedChoices = savedProject.roadmapChoices;
+
+      if (
+        savedChoices &&
+        typeof savedChoices === "object" &&
+        !Array.isArray(savedChoices)
+      ) {
+        for (const animal of ANIMALS) {
+          const saved = savedChoices[animal.id];
+
+          if (!saved || !Object.hasOwn(MODE_NAMES, saved.mode)) {
+            continue;
+          }
+
+          const steps = stepsFor(animal, saved.mode);
+
+          const indexById = steps.findIndex(
+            item => item.id === saved.stepId
+          );
+
+          const validIndex =
+            Number.isInteger(saved.index) &&
+            saved.index >= 0 &&
+            saved.index < steps.length;
+
+          selections.set(animal.id, {
+            mode: saved.mode,
+            index:
+              indexById >= 0
+                ? indexById
+                : validIndex
+                  ? saved.index
+                  : 0
+          });
+        }
+      }
+
+      if (typeof savedProject.ambassadorId === "string") {
+        state.animal =
+          getAnimal(savedProject.ambassadorId) || null;
+      }
+
+      try {
+        const rawNotes = localStorage.getItem(NOTES_STORAGE_KEY);
+
+        if (!rawNotes) return;
+
+        const parsed = JSON.parse(rawNotes);
+
+        if (
+          !parsed ||
+          parsed.version !== 1 ||
+          !Array.isArray(parsed.notes)
+        ) {
+          throw new Error("Onbekend notitieformaat");
+        }
+
+        for (const entry of parsed.notes) {
+          if (
+            !Array.isArray(entry) ||
+            entry.length !== 2 ||
+            typeof entry[0] !== "string" ||
+            typeof entry[1] !== "string"
+          ) {
+            continue;
+          }
+
+          const [key, value] = entry;
+
+          let parts;
+
+          try {
+            parts = JSON.parse(key);
+          } catch {
+            continue;
+          }
+
+          if (!Array.isArray(parts) || parts.length !== 3) {
+            continue;
+          }
+
+          const [animalId, mode, stepId] = parts;
+          const animal = getAnimal(animalId);
+
+          if (!animal || !Object.hasOwn(MODE_NAMES, mode)) {
+            continue;
+          }
+
+          if (!stepsFor(animal, mode).some(item => item.id === stepId)) {
+            continue;
+          }
+
+          if (value.trim()) {
+            notes.set(key, value.slice(0, 20000));
+          }
+        }
+      } catch {
+        storageWarning =
+          "Eerdere stapnotities konden niet worden gelezen. " +
+          "Kopieer nieuwe aantekeningen voordat je deze pagina sluit.";
+      }
+    }
+
+    function saveSelections() {
+      const roadmapChoices = Object.fromEntries(
+        [...selections].map(([animalId, selection]) => {
+          const animal = getAnimal(animalId);
+
+          const selectedStep = animal
+            ? stepsFor(animal, selection.mode)[selection.index]
+            : null;
+
+          return [
+            animalId,
+            {
+              mode: selection.mode,
+              index: selection.index,
+              stepId: selectedStep ? selectedStep.id : null
+            }
+          ];
+        })
+      );
+
+      savedProject = {
+        ...savedProject,
+        version: 1,
+        values: savedProject.values || {},
+        ambassadorId: state.animal?.id || null,
+        roadmapChoices
+      };
+
       try {
         localStorage.setItem(
           STORAGE_KEY,
+          JSON.stringify(savedProject)
+        );
+
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
+    function saveNotes() {
+      try {
+        localStorage.setItem(
+          NOTES_STORAGE_KEY,
           JSON.stringify({
             version: 1,
-            values: getValues(),
-            ambassadorId: state.animal?.id || null
+            notes: [...notes]
           })
         );
 
-        storageMessage("Automatisch bewaard in deze browser.");
+        storageWarning = "";
         return true;
       } catch {
-        storageMessage(
-          "Bewaren lukt hier niet. Kopieer jullie projectafspraken " +
-          "voordat je deze pagina sluit of vernieuwt.",
-          true
-        );
+        storageWarning =
+          "Automatisch bewaren lukt niet. Je tekst blijft nu " +
+          "beschikbaar in deze pagina, maar kopieer je aantekeningen " +
+          "voordat je de pagina sluit.";
 
         return false;
       }
     }
 
-    function restoreLocally() {
-      $("#projectDate").value = localDate();
+    function writeNote(animalId, mode, stepId, value) {
+      const key = noteKey(animalId, mode, stepId);
 
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-
-        if (!raw) {
-          storageMessage(
-            "Je projectafspraken worden tijdens het typen lokaal bewaard."
-          );
-          return;
-        }
-
-        const saved = JSON.parse(raw);
-
-        if (
-          !saved ||
-          saved.version !== 1 ||
-          !saved.values ||
-          typeof saved.values !== "object" ||
-          Array.isArray(saved.values)
-        ) {
-          throw new Error("Onbekend opslagformaat");
-        }
-
-        for (const id of FIELD_IDS) {
-          if (typeof saved.values[id] === "string") {
-            document.getElementById(id).value =
-              saved.values[id].slice(
-                0,
-                id === "projectName" ? 500 : 20000
-              );
-          }
-        }
-
-        state.animal =
-          ANIMALS.find(animal =>
-            animal.id === saved.ambassadorId
-          ) || null;
-
-        storageMessage(
-          "Jullie eerder bewaarde projectafspraken staan weer klaar."
-        );
-      } catch {
-        storageMessage(
-          "Eerdere notities konden niet worden gelezen. " +
-          "Je kunt deze pagina wel invullen en je afspraken kopiëren.",
-          true
-        );
+      if (value.trim()) {
+        notes.set(key, value.slice(0, 20000));
+      } else {
+        notes.delete(key);
       }
+
+      return saveNotes();
     }
 
-    /* =====================================================
-       5. Kopieerteksten
+    /* ---------------------------------------------------
+       8. Exporteren en kopiëren
+       --------------------------------------------------- */
 
-       Basis = alleen gezamenlijke kaartinhoud.
-       Route = basis plus vragen van de geopende route.
-       Er wordt nooit automatisch Subsidies gekozen.
-       ===================================================== */
+    function filledSteps(animal, mode) {
+      return stepsFor(animal, mode)
+        .map((item, index) => ({
+          ...item,
+          index,
+          note: readNote(animal.id, mode, item.id)
+        }))
+        .filter(item => item.note.trim());
+    }
 
-    function createAgendaText(animal, tab) {
+    function exportNotes(animal, mode) {
+      const filled = filledSteps(animal, mode);
+
       const lines = [
-        "Projectstart met de Natuur — Ambassadeur: " + animal.name,
-        animal.role + " · " + animal.habitat,
+        "AANTEKENINGEN — PROJECTSTART MET DE NATUUR",
         "",
-        "IJsbreker (Wist je dat?)",
-        animal.fact,
-        "Vraag voor het team: " + animal.wonder,
-        "",
-        "Kijk door mijn ogen",
-        "“" + animal.house + "”"
+        "Dier: " + animal.name,
+        "Pad: " + MODE_NAMES[mode]
       ];
 
-      if (Object.hasOwn(ROUTES, tab)) {
+      for (const item of filled) {
         lines.push(
           "",
-          "Actievragen voor onze start (" + ROUTES[tab].name + ")",
-          ...animal[tab].map(question => "• " + question)
+          String(item.index + 1).padStart(2, "0") +
+            " — " + item.title,
+          item.note
         );
       }
 
-      lines.push(
-        "",
-        "Bron: Natuur in je werk"
-      );
+      if (!filled.length) {
+        lines.push(
+          "",
+          "Nog geen aantekeningen bij dit dier en dit pad."
+        );
+      }
 
       return lines.join("\n");
     }
 
-    function createSummary() {
-      const values = getValues();
-      const answer = value => value.trim() || "Nog niet ingevuld";
-
-      return [
-        "ONZE PROJECTAFSPRAKEN — NATUUR IN JE WERK",
-        "",
-        "Project- of werknaam: " + answer(values.projectName),
-        "Datum: " + formatDate(values.projectDate),
-        "",
-        "1 — DROOM EVEN HARDOP",
-        "Stel dat alles mag en geld geen rol speelt: welke beestjes, " +
-        "bloemen, bomen of waterplekken zouden hier straks feestvieren " +
-        "als wij klaar zijn?",
-        "",
-        answer(values.opportunities),
-        "",
-        "2 — ONZE GROENE AMBITIE",
-        "Welk groen idee gaan we écht doen?",
-        "",
-        answer(values.ambition),
-        "",
-        "3 — ONZE EERSTE STAP",
-        "Dit regelen wij deze week al — en wie doet het?",
-        "",
-        answer(values.actions),
-        "",
-        "Hier hebben we nog hulp, geld of toestemming voor nodig:",
-        answer(values.needs)
-      ].join("\n");
-    }
-
-    async function copyText(text, modal = false) {
-      const status = modal ? $("#modalStatus") : $("#actionStatus");
-
-      const manual = modal
-        ? $("#modalManualCopy")
-        : $("#manualCopy");
-
-      const textarea = modal
-        ? $("#modalCopyText")
-        : $("#copyText");
-
+    async function copyText(text) {
       const version = state.copyVersion;
 
       try {
@@ -2443,177 +3106,82 @@
 
         await navigator.clipboard.writeText(text);
 
-        if (modal && version !== state.copyVersion) return;
+        if (version !== state.copyVersion || !dialog.open) {
+          return;
+        }
 
-        manual.hidden = true;
+        $("#modalManualCopy").hidden = true;
 
-        status.textContent =
+        setModalStatus(
           "Gekopieerd. Klaar om te plakken in je agenda, " +
-          "notulen, Teams-chat of werkbord.";
+          "notulen of Teams-chat."
+        );
       } catch {
-        if (modal && version !== state.copyVersion) return;
+        if (version !== state.copyVersion || !dialog.open) {
+          return;
+        }
+
+        const textarea = $("#modalCopyText");
 
         textarea.value = text;
-        manual.hidden = false;
+        $("#modalManualCopy").hidden = false;
 
         textarea.focus();
         textarea.select();
 
-        status.textContent =
-          "De tekst staat klaar. Kopieer met Ctrl+C of Cmd+C.";
+        setModalStatus(
+          "De tekst staat klaar. Kopieer met Ctrl+C of Cmd+C."
+        );
       }
     }
 
-    function clearModalCopy() {
-      state.copyVersion++;
-
-      $("#modalStatus").textContent = "";
-      $("#modalManualCopy").hidden = true;
-      $("#modalCopyText").value = "";
-    }
-
-    /* =====================================================
-       6. Afdrukken
-       ===================================================== */
-
-    function printText(text) {
-      lastPrintedText = text;
+    function printNotes(text) {
+      state.printOverride = text;
       $("#printText").textContent = text;
       window.print();
     }
 
-    function printCurrentCard() {
-      if (!state.animal) return;
-
-      let text = createAgendaText(
-        state.animal,
-        state.activeTab
-      );
-
-      const values = getValues();
-
-      const hasProjectInput = [
-        "projectName",
-        "opportunities",
-        "ambition",
-        "actions",
-        "needs"
-      ].some(id => values[id].trim());
-
-      if (hasProjectInput) {
-        text += "\n\n────────────────────\n\n" + createSummary();
-      }
-
-      printText(text);
-    }
-
     window.addEventListener("beforeprint", () => {
-      if (dialog.open && state.animal) {
-        $("#printText").textContent =
-          createAgendaText(state.animal, state.activeTab) +
-          "\n\n────────────────────\n\n" +
-          createSummary();
-      } else {
-        $("#printText").textContent =
-          lastPrintedText || createSummary();
+      if (state.printOverride) {
+        $("#printText").textContent = state.printOverride;
+        return;
       }
+
+      if (dialog.open && state.animal) {
+        const selection = currentSelection(state.animal);
+
+        $("#printText").textContent = exportNotes(
+          state.animal,
+          selection.mode
+        );
+
+        return;
+      }
+
+      $("#printText").textContent =
+        "PROJECTSTART MET DE NATUUR\n\n" +
+        "Kies een ambassadeur en open ‘Aan de slag’ " +
+        "om ingevulde aantekeningen af te drukken.";
     });
 
-    /* =====================================================
-       7. Voorbeeldendobbelsteen
+    window.addEventListener("afterprint", () => {
+      state.printOverride = "";
+    });
 
-       Deze voorbeelden zijn inspiratie om te verkennen.
-       Het zijn geen aanvullende kaartvragen of projectclaims.
-       ===================================================== */
+    /* ---------------------------------------------------
+       9. Afbeeldingen en kaartenoverzicht
+       --------------------------------------------------- */
 
-    function nextExample(key, examples) {
-      let pool = examplePools.get(key);
-
-      if (!pool) {
-        pool = {
-          remaining: [],
-          last: null
-        };
-
-        examplePools.set(key, pool);
-      }
-
-      if (pool.remaining.length === 0) {
-        pool.remaining = examples.map((_, index) => index);
-
-        for (
-          let index = pool.remaining.length - 1;
-          index > 0;
-          index--
-        ) {
-          const randomIndex = Math.floor(
-            Math.random() * (index + 1)
-          );
-
-          [
-            pool.remaining[index],
-            pool.remaining[randomIndex]
-          ] = [
-            pool.remaining[randomIndex],
-            pool.remaining[index]
-          ];
-        }
-
-        const lastIndex = pool.remaining.length - 1;
-
-        if (
-          pool.remaining.length > 1 &&
-          pool.remaining[lastIndex] === pool.last
-        ) {
-          [
-            pool.remaining[0],
-            pool.remaining[lastIndex]
-          ] = [
-            pool.remaining[lastIndex],
-            pool.remaining[0]
-          ];
-        }
-      }
-
-      const index = pool.remaining.pop();
-      pool.last = index;
-
-      return examples[index];
-    }
-
-    function showGeneralExample() {
-      const animal = state.animal;
-
-      const examples = animal
-        ? animal.examples
-        : GENERAL_EXAMPLES;
-
-      const key = animal
-        ? animal.id
-        : "general";
-
-      $("#wildIdeaText").textContent =
-        nextExample(key, examples);
-
-      $("#wildIdeaCard").hidden = false;
-
-      $("#wildIdeaButton").setAttribute(
-        "aria-expanded",
-        "true"
-      );
-    }
-
-    /* =====================================================
-       8. Ambassadeurskiezer
-       ===================================================== */
-
-    function createAnimalImage(animal, className, lazy = false) {
-      const image = createElement("img", undefined, className);
+    function animalImage(animal, className = "", lazy = false) {
+      const image = el("img", undefined, className);
 
       image.alt =
         animal.name + " in een geïllustreerd leefgebied.";
 
+      image.width = animal.width;
+      image.height = animal.height;
       image.decoding = "async";
+      image.draggable = false;
 
       if (lazy) {
         image.loading = "lazy";
@@ -2622,14 +3190,14 @@
       image.addEventListener("error", () => {
         image.hidden = true;
 
-        const message = createElement(
-          "span",
-          "De illustratie kon niet worden geladen. " +
-          "Controleer het bestand " + animal.image + ".",
-          "image-error"
+        image.parentElement?.append(
+          el(
+            "span",
+            "De illustratie kon niet worden geladen. " +
+              "Controleer het bestand " + animal.image + ".",
+            "image-error"
+          )
         );
-
-        image.parentElement?.append(message);
       }, { once: true });
 
       image.src = animal.image;
@@ -2642,342 +3210,705 @@
       grid.replaceChildren();
 
       for (const animal of ANIMALS) {
-        const button = createButton("", "ambassador-card");
+        const card = button("", "ambassador-card");
 
-        button.setAttribute("aria-haspopup", "dialog");
+        card.setAttribute("aria-haspopup", "dialog");
 
-        button.setAttribute(
+        card.setAttribute(
           "aria-label",
-          animal.name + " — " + animal.role +
-          " — open Projectstart"
+          animal.name + " — " + animal.role + " — maak kennis"
         );
 
-        const frame = createElement(
-          "span",
-          undefined,
-          "art-frame"
-        );
+        const frame = el("span", undefined, "art-frame");
+        frame.append(animalImage(animal, "", true));
 
-        frame.append(
-          createAnimalImage(animal, "", true)
-        );
-
-        button.append(
+        card.append(
           frame,
-          createElement("span", animal.name, "animal-name"),
-          createElement("span", animal.role, "badge"),
-          createElement(
-            "span",
-            animal.gridHabitat,
-            "animal-habitat"
-          ),
-          createElement(
-            "span",
-            "Stap in deze rol →",
-            "card-cta"
-          )
+          el("span", animal.name, "animal-name"),
+          el("span", animal.habitat, "animal-pill")
         );
 
-        button.addEventListener("click", () => {
-          openAnimal(animal, button, "basis");
+        card.addEventListener("click", () => {
+          openAnimal(animal, card, "basis");
         });
 
-        grid.append(button);
+        grid.append(card);
       }
     }
 
-    /* =====================================================
-       9. Gemeenschappelijke basis per dier
-       ===================================================== */
+    /* ---------------------------------------------------
+       10. Interactieve illustraties
+       --------------------------------------------------- */
 
-    function renderBasis(animal) {
+    function interactiveIllustration(animal) {
+      const points = HOTSPOTS[animal.id];
+
+      const figure = el(
+        "figure",
+        undefined,
+        "interactive-figure"
+      );
+
+      figure.style.setProperty(
+        "--image-ratio",
+        String(animal.width / animal.height)
+      );
+
+      const viewport = el(
+        "div",
+        undefined,
+        "interactive-viewport"
+      );
+
+      viewport.dataset.zoomed = "false";
+
+      const image = animalImage(
+        animal,
+        "interactive-image"
+      );
+
+      image.alt =
+        animal.name +
+        " en het omringende ecosysteem, met drie aanklikbare details.";
+
+      image.addEventListener("load", () => {
+        if (image.naturalWidth && image.naturalHeight) {
+          figure.style.setProperty(
+            "--image-ratio",
+            String(image.naturalWidth / image.naturalHeight)
+          );
+        }
+      });
+
+      viewport.append(image);
+
+      const info = el("section", undefined, "zoom-info");
+
+      info.id = "zoom-info-" + animal.id;
+      info.hidden = true;
+
+      info.setAttribute("role", "region");
+      info.setAttribute("aria-live", "polite");
+      info.setAttribute("aria-atomic", "true");
+
+      const title = el("h4");
+      title.id = "zoom-title-" + animal.id;
+
+      info.setAttribute("aria-labelledby", title.id);
+
+      const copy = el("p", undefined, "zoom-info-copy");
+      copy.tabIndex = 0;
+
+      copy.setAttribute(
+        "aria-label",
+        "Uitleg bij dit ecosysteemdetail"
+      );
+
+      const actor = el("span", undefined, "actor-pill");
+
+      info.append(title, copy, actor);
+
+      const caption = el(
+        "figcaption",
+        undefined,
+        "interactive-caption"
+      );
+
+      const captionText = el(
+        "span",
+        "Klik op een + in de illustratie om in te zoomen " +
+          "op het ecosysteem."
+      );
+
+      const zoomOut = button("Zoom uit ×", "zoom-out");
+      zoomOut.hidden = true;
+
+      caption.append(captionText, zoomOut);
+
+      let activeIndex = null;
+      const hotspotButtons = [];
+
+      function resetZoom(restoreFocus = false) {
+        const previous = activeIndex;
+        activeIndex = null;
+
+        image.style.transform = "scale(1)";
+        viewport.dataset.zoomed = "false";
+
+        info.hidden = true;
+        zoomOut.hidden = true;
+
+        for (const hotspotButton of hotspotButtons) {
+          hotspotButton.disabled = false;
+          hotspotButton.classList.remove("is-muted");
+          hotspotButton.setAttribute("aria-expanded", "false");
+        }
+
+        if (restoreFocus && previous !== null) {
+          hotspotButtons[previous].focus({
+            preventScroll: true
+          });
+        }
+      }
+
+      function zoomTo(index) {
+        if (activeIndex === index) {
+          resetZoom(true);
+          return;
+        }
+
+        const [x, y, heading, explanation, actorName] =
+          points[index];
+
+        activeIndex = index;
+
+        image.style.transformOrigin = x + "% " + y + "%";
+        image.style.transform = "scale(2.2)";
+        viewport.dataset.zoomed = "true";
+
+        title.textContent = heading;
+        copy.textContent = explanation;
+        copy.scrollTop = 0;
+        actor.textContent = "Actor: " + actorName;
+
+        info.dataset.dock = y >= 50 ? "top" : "bottom";
+        info.hidden = false;
+        zoomOut.hidden = false;
+
+        hotspotButtons.forEach((hotspotButton, buttonIndex) => {
+          const other = buttonIndex !== index;
+
+          hotspotButton.disabled = other;
+          hotspotButton.classList.toggle("is-muted", other);
+
+          hotspotButton.setAttribute(
+            "aria-expanded",
+            String(!other)
+          );
+        });
+      }
+
+      points.forEach((point, index) => {
+        const [x, y, heading] = point;
+
+        const hotspotButton = button("+", "hotspot");
+
+        hotspotButton.style.left = x + "%";
+        hotspotButton.style.top = y + "%";
+
+        hotspotButton.setAttribute(
+          "aria-label",
+          "Zoom in op: " + heading
+        );
+
+        hotspotButton.setAttribute("aria-controls", info.id);
+        hotspotButton.setAttribute("aria-expanded", "false");
+
+        hotspotButton.addEventListener("click", () => {
+          zoomTo(index);
+        });
+
+        hotspotButtons.push(hotspotButton);
+        viewport.append(hotspotButton);
+      });
+
+      viewport.append(info);
+
+      zoomOut.addEventListener("click", () => {
+        resetZoom(true);
+      });
+
+      figure.addEventListener("keydown", event => {
+        if (event.key === "Escape" && activeIndex !== null) {
+          event.preventDefault();
+          event.stopPropagation();
+          resetZoom(true);
+        }
+      });
+
+      image.addEventListener("error", () => {
+        for (const hotspotButton of hotspotButtons) {
+          hotspotButton.hidden = true;
+          hotspotButton.disabled = true;
+        }
+
+        info.hidden = true;
+        zoomOut.hidden = true;
+
+        captionText.textContent =
+          "De illustratie kon niet worden geladen.";
+      }, { once: true });
+
+      figure.append(viewport, caption);
+
+      state.zoomReset = resetZoom;
+
+      return figure;
+    }
+
+    /* ---------------------------------------------------
+       11. Tab 1: Maak kennis
+       --------------------------------------------------- */
+
+    function renderMeet(animal) {
       const panel = $("#panel-basis");
       panel.replaceChildren();
 
-      const layout = createElement(
-        "div",
-        undefined,
-        "basis-layout"
-      );
+      const layout = el("div", undefined, "meet-layout");
+      const content = el("div", undefined, "meet-content");
 
-      const figure = createElement(
-        "figure",
-        undefined,
-        "detail-figure"
-      );
+      const cards = [
+        ["Wist je dat?", animal.fact, "fact"],
+        ["IJsbreker voor je team", animal.wonder, "icebreaker"],
+        ["Kijk door mijn ogen", animal.voice, "perspective"]
+      ];
 
-      figure.append(
-        createAnimalImage(animal, "detail-image")
-      );
-
-      const content = createElement("div");
-
-      const fact = createElement(
-        "section",
-        undefined,
-        "fact-block"
-      );
-
-      fact.append(
-        createElement("p", "Wist je dat?", "section-label"),
-        createElement("p", animal.fact, "fact-text"),
-        createElement(
-          "p",
-          "Vraag voor het team",
-          "wonder-label"
-        ),
-        createElement(
-          "p",
-          animal.wonder,
-          "wonder-question"
-        )
-      );
-
-      const house = createElement("section");
-
-      house.append(
-        createElement(
-          "p",
-          "Kijk door mijn ogen",
-          "section-label"
-        ),
-        createElement("p", animal.house, "house-text")
-      );
-
-      const ideaTools = createElement(
-        "div",
-        undefined,
-        "idea-tools"
-      );
-
-      const ideaButton = createButton(
-        "Voorbeelden om aan te denken"
-      );
-
-      addDice(ideaButton);
-
-      const ideaResult = createElement(
-        "div",
-        undefined,
-        "idea-card"
-      );
-
-      ideaResult.hidden = true;
-      ideaResult.setAttribute("role", "status");
-      ideaResult.setAttribute("aria-live", "polite");
-      ideaResult.setAttribute("aria-atomic", "true");
-
-      ideaButton.addEventListener("click", () => {
-        ideaResult.textContent = nextExample(
-          animal.id,
-          animal.examples
+      for (const [heading, text, className] of cards) {
+        const card = el(
+          "section",
+          undefined,
+          "info-card " + className
         );
 
-        ideaResult.hidden = false;
+        card.append(
+          el("h3", heading),
+          el("p", text)
+        );
 
-        ideaButton.textContent = "Nog een voorbeeld";
-        addDice(ideaButton);
+        content.append(card);
+      }
+
+      const next = button(
+        "Ga naar stap 2: Aan de slag →",
+        "button next-button"
+      );
+
+      next.addEventListener("click", () => {
+        selectTab("aan-de-slag", true);
+        $("#panel-aan-de-slag").scrollTop = 0;
       });
 
-      ideaTools.append(
-        ideaButton,
-        ideaResult
-      );
-
-      content.append(
-        fact,
-        house,
-        ideaTools
-      );
+      content.append(next);
 
       layout.append(
-        figure,
+        interactiveIllustration(animal),
         content
       );
 
       panel.append(layout);
     }
 
-    /* =====================================================
-       10. Routes binnen hetzelfde project
-       ===================================================== */
+    /* ---------------------------------------------------
+       12. Ecosysteemvenster
+       --------------------------------------------------- */
 
-    function renderRoute(animal, route) {
-      const panel = $("#panel-" + route);
-      const config = ROUTES[route];
-
-      panel.replaceChildren();
-
-      const title = route === "subsidies"
-        ? animal.subsidyTitle
-        : config.title;
-
-      panel.append(
-        createElement("h3", title, "work-title")
+    function ecosystemButton(animal, context = "") {
+      const opener = button(
+        "Bekijk ecosysteem & actoren ↗",
+        "ecosystem-button ecosystem-question-button"
       );
 
-      const list = createElement(
-        "ol",
-        undefined,
-        "work-list"
-      );
+      opener.setAttribute("aria-haspopup", "dialog");
+      opener.setAttribute("aria-controls", "ecosystemDialog");
 
-      animal[route].forEach((question, index) => {
-        const item = createElement(
-          "li",
-          undefined,
-          "moment"
-        );
-
-        item.append(
-          createElement("h4", config.labels[index]),
-          createElement("p", question)
-        );
-
-        if (route === "aanbestedingen" && index === 1) {
-          const button = createButton(
-            "Kopieer alleen dit ToR-criterium",
-            "tor-copy"
-          );
-
-          button.addEventListener("click", () => {
-            copyText(question, true);
-          });
-
-          item.append(button);
-        }
-
-        list.append(item);
+      opener.addEventListener("click", () => {
+        openEcosystem(animal, opener, context);
       });
 
-      panel.append(list);
-
-      if (route === "aanbestedingen") {
-        panel.append(
-          createElement(
-            "p",
-            "Dit is een conceptcriterium voor het gesprek, geen " +
-            "algemeen geldende aanbestedingsvoorwaarde. Laat het " +
-            "vóór gebruik juridisch en ecologisch toetsen en " +
-            "concreet maken voor de projectlocatie.",
-            "small"
-          )
-        );
-      }
-
-      if (route === "overig") {
-        const share = createElement(
-          "a",
-          "Deel jouw eigen praktijkvoorbeeld →"
-        );
-
-        share.href = "./index.html#submit";
-        panel.append(share);
-      }
+      return opener;
     }
 
-    function selectTab(tab, focus = false) {
-      const valid = tab === "basis" || Object.hasOwn(ROUTES, tab);
+    function openEcosystem(animal, opener, context = "") {
+      const ecosystem = ECOSYSTEMS[animal.id];
 
-      if (!valid) return;
+      state.ecosystemOpener = opener;
 
-      state.activeTab = tab;
-      clearModalCopy();
+      $("#ecosystemTitle").textContent = animal.name;
 
-      for (const button of tabButtons) {
-        const selected = button.dataset.tab === tab;
+      $("#ecosystemIntro").textContent =
+        (context ? "Bij de stap ‘" + context + "’. " : "") +
+        "Kijk verder dan één dier: " +
+        ecosystem.landscapeName + ".";
 
-        button.setAttribute(
-          "aria-selected",
-          String(selected)
-        );
+      const grid = el("div", undefined, "ecosystem-grid");
 
-        button.tabIndex = selected ? 0 : -1;
-
-        $("#panel-" + button.dataset.tab).hidden = !selected;
-
-        if (selected && focus) {
-          button.focus();
+      const blocks = [
+        {
+          key: "landscape",
+          title: "Landschap & habitat",
+          text: ecosystem.landscape
+        },
+        {
+          key: "residents",
+          title: "Medebewoners in het ecosysteem",
+          items: ecosystem.residents,
+          tags: true
+        },
+        {
+          key: "needs",
+          title: "Wat heeft het systeem nodig?",
+          items: ecosystem.needs
+        },
+        {
+          key: "actors",
+          title: "Actoren om rekening mee te houden",
+          items: ecosystem.actors,
+          tags: true
         }
-      }
-    }
-
-    function openAnimal(animal, opener, tab = "basis") {
-      state.animal = animal;
-
-      if (!dialog.open) {
-        state.opener = opener;
-        state.previousOverflow = document.body.style.overflow;
-        document.body.style.overflow = "hidden";
-      }
-
-      $("#dialogBadge").textContent =
-        "AMBASSADEUR · KAART " + animal.cardNumber;
-      
-      $("#dialogTitle").textContent = animal.name;
-
-      $("#dialogSubtitle").textContent =
-        animal.role + " · " + animal.habitat;
-
-      $("#roleInvitation").textContent =
-        animal.invitation;
-
-      renderBasis(animal);
-
-      for (const route of Object.keys(ROUTES)) {
-        renderRoute(animal, route);
-      }
-
-      selectTab(tab);
-
-      if (!dialog.open) {
-        dialog.showModal();
-      }
-
-      dialog.scrollTop = 0;
-      $("#dialogTitle").focus();
-
-      saveLocally();
-    }
-
-    function surpriseAnimal(opener, tab = "basis") {
-      const choices = ANIMALS.filter(
-        animal => animal.id !== state.animal?.id
-      );
-
-      const animal = choices[
-        Math.floor(Math.random() * choices.length)
       ];
 
-      openAnimal(animal, opener, tab);
-    }
-
-    /* =====================================================
-       11. Praktijkankers en openbare voorbeelden
-       ===================================================== */
-
-    function renderAnchors() {
-      const container = $("#anchorCards");
-
-      for (const anchor of ANCHORS) {
-        const article = createElement(
-          "article",
+      for (const block of blocks) {
+        const section = el(
+          "section",
           undefined,
-          "anchor"
+          "ecosystem-block"
         );
 
-        const link = createElement(
+        const heading = el("h3", block.title);
+
+        heading.id =
+          "ecosystem-" + animal.id + "-" + block.key;
+
+        section.setAttribute(
+          "aria-labelledby",
+          heading.id
+        );
+
+        section.append(heading);
+
+        if (block.text) {
+          section.append(el("p", block.text));
+        }
+
+        if (block.items) {
+          const list = el(
+            "ul",
+            undefined,
+            block.tags ? "ecosystem-tags" : ""
+          );
+
+          for (const text of block.items) {
+            list.append(el("li", text));
+          }
+
+          section.append(list);
+        }
+
+        grid.append(section);
+      }
+
+      const locationNote = el(
+        "p",
+        "Dit is een vertrekpunt voor het gesprek, geen volledige " +
+          "gebiedsanalyse. Soorten, omstandigheden en betrokken " +
+          "partijen verschillen per locatie. Controleer dit met " +
+          "lokale kennis en waar nodig ecologische expertise.",
+        "small"
+      );
+
+      locationNote.style.marginTop = "14px";
+
+      $("#ecosystemContent").replaceChildren(
+        grid,
+        locationNote
+      );
+
+      if (!ecosystemDialog.open) {
+        ecosystemDialog.showModal();
+      }
+
+      $("#ecosystemContent").scrollTop = 0;
+
+      $("#ecosystemTitle").focus({
+        preventScroll: true
+      });
+    }
+
+    /* ---------------------------------------------------
+       13. Tab 2: Roadmap en eigen notities
+       --------------------------------------------------- */
+
+    function renderWork(animal) {
+      const panel = $("#panel-aan-de-slag");
+      panel.replaceChildren();
+
+      const selection = currentSelection(animal);
+
+      const typeLabel = el(
+        "p",
+        "Kies jouw type project:",
+        "project-type-label"
+      );
+
+      typeLabel.id = "projectTypeLabel";
+
+      const types = el("div", undefined, "project-types");
+
+      types.setAttribute("role", "group");
+      types.setAttribute("aria-labelledby", typeLabel.id);
+
+      const roadmap = el("ol", undefined, "roadmap");
+      const card = el("section", undefined, "action-card");
+
+      card.id = "action-card-" + animal.id;
+      card.setAttribute("role", "region");
+
+      const actions = el("div", undefined, "export-actions");
+
+      const copyAll = button(
+        "Kopieer alle aantekeningen",
+        "button lime"
+      );
+
+      const printAll = button(
+        "Print / Opslaan als PDF",
+        "button secondary"
+      );
+
+      actions.append(copyAll, printAll);
+
+      const privacy = el(
+        "p",
+        "Je aantekeningen worden automatisch in deze browser " +
+          "op dit apparaat bewaard, apart per dier, projecttype en stap.",
+        "save-status"
+      );
+
+      const typeButtons = [];
+
+      function refreshExportButtons() {
+        const empty =
+          filledSteps(animal, selection.mode).length === 0;
+
+        copyAll.disabled = empty;
+        printAll.disabled = empty;
+
+        const title = empty
+          ? "Vul eerst een aantekening in bij een stap."
+          : "Exporteer de ingevulde stappen van dit dier en dit pad.";
+
+        copyAll.title = title;
+        printAll.title = title;
+      }
+
+      function refreshMarkers() {
+        const steps = stepsFor(animal, selection.mode);
+
+        roadmap.querySelectorAll("button").forEach(
+          (roadmapButton, index) => {
+            const item = steps[index];
+
+            const filled = Boolean(
+              readNote(
+                animal.id,
+                selection.mode,
+                item.id
+              ).trim()
+            );
+
+            const node =
+              roadmapButton.querySelector(".roadmap-node");
+
+            let dot = node.querySelector(".note-dot");
+
+            if (filled && !dot) {
+              dot = el("span", undefined, "note-dot");
+              dot.setAttribute("aria-hidden", "true");
+              node.append(dot);
+            }
+
+            if (!filled && dot) {
+              dot.remove();
+            }
+
+            roadmapButton.setAttribute(
+              "aria-label",
+              "Stap " + (index + 1) + ": " + item.title +
+                (item.best ? ", Beste kans!" : "") +
+                (filled ? ", aantekeningen aanwezig" : "")
+            );
+
+            const active = index === selection.index;
+
+            roadmapButton.tabIndex = active ? 0 : -1;
+
+            if (active) {
+              roadmapButton.setAttribute(
+                "aria-current",
+                "step"
+              );
+            } else {
+              roadmapButton.removeAttribute("aria-current");
+            }
+          }
+        );
+      }
+
+      function showStep(index) {
+        const steps = stepsFor(animal, selection.mode);
+
+        selection.index = Math.max(
+          0,
+          Math.min(index, steps.length - 1)
+        );
+
+        saveSelections();
+        clearCopyState();
+
+        const item = steps[selection.index];
+
+        const heading = el("h3", item.title);
+        heading.id = "action-title-" + animal.id;
+
+        card.setAttribute(
+          "aria-labelledby",
+          heading.id
+        );
+
+        const question = el(
+          "p",
+          item.action,
+          "action-question"
+        );
+
+        const contextButton = ecosystemButton(
+          animal,
+          item.title
+        );
+
+        const label = el(
+          "label",
+          "Aantekeningen bij stap " +
+            String(selection.index + 1).padStart(2, "0") +
+            ": " + item.title,
+          "note-label"
+        );
+
+        const textarea = el(
+          "textarea",
+          undefined,
+          "step-note"
+        );
+
+        textarea.id =
+          "note-" + animal.id + "-" +
+          selection.mode + "-" + item.id;
+
+        textarea.maxLength = 20000;
+        textarea.rows = 4;
+        textarea.placeholder = item.placeholder;
+
+        textarea.value = readNote(
+          animal.id,
+          selection.mode,
+          item.id
+        );
+
+        label.htmlFor = textarea.id;
+
+        const saveStatus = el(
+          "p",
+          storageWarning || "Automatisch bewaard op dit apparaat.",
+          "save-status"
+        );
+
+        saveStatus.id = textarea.id + "-status";
+        saveStatus.setAttribute("role", "status");
+
+        saveStatus.dataset.error = String(
+          Boolean(storageWarning)
+        );
+
+        textarea.setAttribute(
+          "aria-describedby",
+          saveStatus.id
+        );
+
+        textarea.addEventListener("input", () => {
+          const saved = writeNote(
+            animal.id,
+            selection.mode,
+            item.id,
+            textarea.value
+          );
+
+          saveStatus.textContent = saved
+            ? "Automatisch bewaard op dit apparaat."
+            : storageWarning;
+
+          saveStatus.dataset.error = String(!saved);
+
+          clearCopyState();
+          refreshMarkers();
+          refreshExportButtons();
+        });
+
+        card.replaceChildren(
+          heading,
+          question,
+          contextButton,
+          label,
+          textarea,
+          saveStatus
+        );
+
+        if (item.criterion) {
+          const tools = el("div", undefined, "tor-tools");
+
+          const copyCriterion = button(
+            "Kopieer ToR-criterium",
+            "button soft"
+          );
+
+          copyCriterion.addEventListener("click", () => {
+            copyText(item.criterion);
+          });
+
+          tools.append(
+            copyCriterion,
+            el(
+              "p",
+              "Concepttekst: vóór gebruik juridisch en ecologisch " +
+                "toetsen en concretiseren voor de projectlocatie."
+            )
+          );
+
+          card.append(tools);
+        }
+
+        const inspiration = el(
+          "details",
+          undefined,
+          "inspiration"
+        );
+
+        const inspirationBody = el(
+          "div",
+          undefined,
+          "inspiration-content"
+        );
+
+        inspirationBody.append(
+          el(
+            "p",
+            animal.examples[
+              selection.index % animal.examples.length
+            ]
+          )
+        );
+
+        const practiceLink = el(
           "a",
           "Bekijk praktijkvoorbeelden →"
         );
 
-        const url = new URL(location.href);
-        url.searchParams.set("anker", anchor.id);
-        url.hash = "voorbeelden";
+        const practiceURL = new URL(location.href);
+        practiceURL.searchParams.set("anker", animal.anchor);
+        practiceURL.hash = "voorbeelden";
 
-        link.href = url.href;
+        practiceLink.href = practiceURL.href;
 
-        link.addEventListener("click", event => {
+        practiceLink.addEventListener("click", event => {
           if (
             event.ctrlKey ||
             event.metaKey ||
@@ -2988,23 +3919,378 @@
           }
 
           event.preventDefault();
-
-          const nextUrl = new URL(location.href);
-          nextUrl.searchParams.set("anker", anchor.id);
-          nextUrl.hash = "voorbeelden";
-
-          history.pushState({}, "", nextUrl);
-
-          showExamples(anchor.id, true);
+          openPracticeExamples(animal.anchor);
         });
 
-        article.append(
-          createElement("h3", anchor.title),
-          createElement("p", anchor.text),
-          link
+        inspirationBody.append(
+          practiceLink,
+          el(
+            "p",
+            "Verwant op natuurthema; niet specifiek op projectfase " +
+              "of geschiktheid voor deze soort gecontroleerd."
+          )
         );
 
-        container.append(article);
+        if (selection.mode !== "algemeen") {
+          inspirationBody.append(
+            el(
+              "p",
+              "Deze werkcontext is gesprekshulp. Controleer de " +
+                "toepasselijke regeling, procedure en bevoegdheden."
+            )
+          );
+        }
+
+        const shareLink = el(
+          "a",
+          "Deel jouw eigen praktijkvoorbeeld →"
+        );
+
+        shareLink.href = "./index.html#submit";
+
+        inspirationBody.append(shareLink);
+
+        inspiration.append(
+          el("summary", "Meer inspiratie?"),
+          inspirationBody
+        );
+
+        card.append(inspiration);
+
+        refreshMarkers();
+        refreshExportButtons();
+      }
+
+      function drawRoadmap() {
+        const steps = stepsFor(animal, selection.mode);
+
+        roadmap.style.setProperty(
+          "--step-count",
+          String(steps.length)
+        );
+
+        roadmap.setAttribute(
+          "aria-label",
+          MODE_NAMES[selection.mode] +
+            " — kies een projectmoment"
+        );
+
+        roadmap.replaceChildren();
+
+        for (const entry of typeButtons) {
+          entry.node.setAttribute(
+            "aria-pressed",
+            String(entry.mode === selection.mode)
+          );
+        }
+
+        steps.forEach((item, index) => {
+          const listItem = el("li");
+
+          const roadmapButton = button(
+            "",
+            "roadmap-step" + (item.best ? " is-best" : "")
+          );
+
+          roadmapButton.setAttribute(
+            "aria-controls",
+            card.id
+          );
+
+          roadmapButton.append(
+            el(
+              "span",
+              String(index + 1).padStart(2, "0"),
+              "roadmap-node"
+            ),
+            el("span", item.title, "roadmap-title")
+          );
+
+          if (item.best) {
+            const badge = el(
+              "span",
+              undefined,
+              "best-badge"
+            );
+
+            const star = el("span");
+            star.innerHTML = STAR_SVG;
+
+            badge.append(
+              star,
+              document.createTextNode("Beste kans!")
+            );
+
+            roadmapButton.append(badge);
+          }
+
+          roadmapButton.addEventListener("click", () => {
+            showStep(index);
+          });
+
+          roadmapButton.addEventListener("keydown", event => {
+            let next;
+
+            if (event.key === "ArrowRight") {
+              next = (index + 1) % steps.length;
+            } else if (event.key === "ArrowLeft") {
+              next =
+                (index + steps.length - 1) %
+                steps.length;
+            } else if (event.key === "Home") {
+              next = 0;
+            } else if (event.key === "End") {
+              next = steps.length - 1;
+            } else {
+              return;
+            }
+
+            event.preventDefault();
+            showStep(next);
+
+            const target =
+              roadmap.querySelectorAll("button")[next];
+
+            target.focus();
+
+            target.scrollIntoView({
+              block: "nearest",
+              inline: "nearest",
+              behavior: "auto"
+            });
+          });
+
+          listItem.append(roadmapButton);
+          roadmap.append(listItem);
+        });
+
+        showStep(selection.index);
+      }
+
+      for (const [mode, title] of Object.entries(MODE_NAMES)) {
+        const typeButton = button(title, "");
+
+        typeButton.setAttribute("aria-controls", card.id);
+
+        typeButton.addEventListener("click", () => {
+          selection.mode = mode;
+          selection.index = 0;
+          drawRoadmap();
+        });
+
+        typeButtons.push({
+          mode,
+          node: typeButton
+        });
+
+        types.append(typeButton);
+      }
+
+      copyAll.addEventListener("click", async () => {
+        if (!filledSteps(animal, selection.mode).length) {
+          return;
+        }
+
+        copyAll.disabled = true;
+
+        try {
+          await copyText(
+            exportNotes(animal, selection.mode)
+          );
+        } finally {
+          refreshExportButtons();
+        }
+      });
+
+      printAll.addEventListener("click", () => {
+        if (!filledSteps(animal, selection.mode).length) {
+          return;
+        }
+
+        printNotes(
+          exportNotes(animal, selection.mode)
+        );
+      });
+
+      panel.append(
+        typeLabel,
+        types,
+        roadmap,
+        card,
+        actions,
+        privacy
+      );
+
+      appendLegacyNotes(panel);
+
+      drawRoadmap();
+    }
+
+    /* ---------------------------------------------------
+       14. Eerdere algemene notities bewaren
+       --------------------------------------------------- */
+
+    function appendLegacyNotes(panel) {
+      const values = savedProject.values;
+
+      if (
+        !values ||
+        typeof values !== "object" ||
+        Array.isArray(values)
+      ) {
+        return;
+      }
+
+      const fields = [
+        ["Project", values.projectName],
+        ["Datum", values.projectDate],
+        ["Droom", values.opportunities],
+        ["Ambitie", values.ambition],
+        ["Eerste stap", values.actions],
+        ["Hulp nodig", values.needs]
+      ].filter(
+        ([, value]) =>
+          typeof value === "string" && value.trim()
+      );
+
+      const hasActualNotes = fields.some(
+        ([title]) => title !== "Datum"
+      );
+
+      if (!hasActualNotes) return;
+
+      const details = el(
+        "details",
+        undefined,
+        "legacy-notes"
+      );
+
+      details.append(
+        el(
+          "summary",
+          "Eerdere algemene projectnotities teruglezen"
+        ),
+        el(
+          "pre",
+          fields.map(
+            ([title, value]) => title + ": " + value
+          ).join("\n\n")
+        )
+      );
+
+      panel.append(details);
+    }
+
+    /* ---------------------------------------------------
+       15. Modal openen en tabs wisselen
+       --------------------------------------------------- */
+
+    function selectTab(tab, focus = false) {
+      if (tab !== "basis" && tab !== "aan-de-slag") {
+        return;
+      }
+
+      state.activeTab = tab;
+      clearCopyState();
+
+      for (const tabButton of tabButtons) {
+        const active = tabButton.dataset.tab === tab;
+
+        tabButton.setAttribute(
+          "aria-selected",
+          String(active)
+        );
+
+        tabButton.tabIndex = active ? 0 : -1;
+
+        const panel = document.getElementById(
+          tabButton.getAttribute("aria-controls")
+        );
+
+        panel.hidden = !active;
+
+        if (active && focus) {
+          tabButton.focus();
+        }
+      }
+
+      /*
+       * Eén ingang per actieve tab:
+       * - Tab 1: herkenbare knop in de header.
+       * - Tab 2: herkenbare knop direct bij de vraag.
+       */
+      $("#headerEcosystemButton").hidden = tab !== "basis";
+    }
+
+    function openAnimal(animal, opener, tab = "basis") {
+      if (!dialog.open) {
+        state.opener = opener;
+        state.previousOverflow =
+          document.body.style.overflow;
+
+        document.body.style.overflow = "hidden";
+      }
+
+      state.zoomReset?.();
+      state.animal = animal;
+
+      $("#dialogTitle").textContent = animal.name;
+
+      $("#dialogSubtitle").textContent =
+        animal.role + " · " + animal.habitat;
+
+      renderMeet(animal);
+      renderWork(animal);
+      selectTab(tab);
+
+      if (!dialog.open) {
+        dialog.showModal();
+      }
+
+      $("#panel-basis").scrollTop = 0;
+      $("#panel-aan-de-slag").scrollTop = 0;
+
+      $("#dialogTitle").focus({
+        preventScroll: true
+      });
+
+      saveSelections();
+    }
+
+    function surpriseAnimal(opener, tab = "basis") {
+      const available = ANIMALS.filter(
+        animal => animal.id !== state.animal?.id
+      );
+
+      const animal = available[
+        Math.floor(Math.random() * available.length)
+      ];
+
+      openAnimal(animal, opener, tab);
+    }
+
+    /* ---------------------------------------------------
+       16. Praktijkvoorbeelden uit bestaande bibliotheek
+       --------------------------------------------------- */
+
+    function openPracticeExamples(anchorId) {
+      const url = new URL(location.href);
+
+      url.searchParams.set("anker", anchorId);
+      url.hash = "voorbeelden";
+
+      history.pushState({}, "", url);
+
+      if (dialog.open) {
+        dialog.addEventListener("close", () => {
+          requestAnimationFrame(() => {
+            showExamples(anchorId, true);
+          });
+        }, { once: true });
+
+        dialog.close();
+      } else {
+        showExamples(anchorId, true);
       }
     }
 
@@ -3047,14 +4333,14 @@
       }
 
       try {
-        if (!dataPromise) {
-          dataPromise = import("./js/data.js").catch(error => {
-            dataPromise = null;
+        if (!examplesPromise) {
+          examplesPromise = import("./js/data.js").catch(error => {
+            examplesPromise = null;
             throw error;
           });
         }
 
-        const data = await dataPromise;
+        const data = await examplesPromise;
 
         if (typeof data.getPublishedProjects !== "function") {
           throw new Error("Projectgegevens niet beschikbaar");
@@ -3071,28 +4357,31 @@
           project.ankers.includes(anchor.id)
         );
 
-        if (request !== state.exampleRequest) return;
+        if (request !== state.exampleRequest) {
+          return;
+        }
 
         if (!projects.length) {
           $("#examplesStatus").textContent =
             "Er zijn nog geen openbare voorbeelden bij dit anker. " +
-            "Jullie kunnen deze kans wel meenemen in de verkenning.";
+            "Je kunt wel verder kijken in de projectenbibliotheek.";
 
           return;
         }
 
         $("#examplesStatus").textContent =
           projects.length + " praktijkvoorbeeld" +
-          (projects.length === 1 ? "" : "en") + " gevonden.";
+          (projects.length === 1 ? "" : "en") +
+          " gevonden.";
 
         for (const project of projects) {
-          const article = createElement(
+          const card = el(
             "article",
             undefined,
             "example-card"
           );
 
-          const link = createElement(
+          const link = el(
             "a",
             "Bekijk dit project →"
           );
@@ -3101,33 +4390,35 @@
             "./index.html#detail/" +
             encodeURIComponent(project.id);
 
-          article.append(
-            createElement("h3", project.titel || "Project"),
-            createElement("p", project.organisatie || ""),
-            createElement("p", project.samenvatting || ""),
-            createElement(
+          card.append(
+            el("h3", project.titel || "Project"),
+            el("p", project.organisatie || ""),
+            el("p", project.samenvatting || ""),
+            el(
               "small",
               project.inhoudscontrole ||
-              "Nog niet onafhankelijk gecontroleerd"
+                "Nog niet onafhankelijk gecontroleerd"
             ),
             link
           );
 
-          $("#exampleResults").append(article);
+          $("#exampleResults").append(card);
         }
       } catch {
-        if (request !== state.exampleRequest) return;
+        if (request !== state.exampleRequest) {
+          return;
+        }
 
         $("#examplesStatus").textContent =
           "De voorbeelden konden niet worden geladen. " +
-          "Je projectafspraken blijven behouden. " +
-          "Je kunt hieronder naar de projectenbibliotheek.";
+          "Je aantekeningen blijven beschikbaar. " +
+          "Gebruik de link naar de projectenbibliotheek.";
       }
     }
 
-    /* =====================================================
-       12. Gebeurtenissen
-       ===================================================== */
+    /* ---------------------------------------------------
+       17. Gebeurtenissen
+       --------------------------------------------------- */
 
     document.querySelectorAll("[data-dice]").forEach(slot => {
       slot.innerHTML = DICE_SVG;
@@ -3144,59 +4435,58 @@
       );
     });
 
-    $("#wildIdeaButton").addEventListener(
-      "click",
-      showGeneralExample
-    );
-
     $("#closeDialog").addEventListener("click", () => {
       dialog.close();
     });
 
+    $("#headerEcosystemButton").addEventListener("click", event => {
+      if (!state.animal) return;
+
+      openEcosystem(
+        state.animal,
+        event.currentTarget
+      );
+    });
+
+    $("#closeEcosystem").addEventListener("click", () => {
+      ecosystemDialog.close();
+    });
+
+    ecosystemDialog.addEventListener("close", () => {
+      if (
+        dialog.open &&
+        state.ecosystemOpener?.isConnected
+      ) {
+        state.ecosystemOpener.focus({
+          preventScroll: true
+        });
+      }
+    });
+
     dialog.addEventListener("close", () => {
-      clearModalCopy();
+      if (ecosystemDialog.open) {
+        ecosystemDialog.close();
+      }
+
+      state.zoomReset?.();
+      clearCopyState();
 
       document.body.style.overflow =
         state.previousOverflow;
 
-      state.opener?.focus();
-    });
-
-    function pointerOutsideDialog(event) {
-      const rect = dialog.getBoundingClientRect();
-
-      return (
-        event.clientX < rect.left ||
-        event.clientX > rect.right ||
-        event.clientY < rect.top ||
-        event.clientY > rect.bottom
-      );
-    }
-
-    dialog.addEventListener("pointerdown", event => {
-      backdropPointerDown =
-        event.target === dialog &&
-        pointerOutsideDialog(event);
-    });
-
-    dialog.addEventListener("click", event => {
-      if (
-        backdropPointerDown &&
-        event.target === dialog &&
-        pointerOutsideDialog(event)
-      ) {
-        dialog.close();
+      if (state.opener?.isConnected) {
+        state.opener.focus({
+          preventScroll: true
+        });
       }
-
-      backdropPointerDown = false;
     });
 
-    tabButtons.forEach((button, index) => {
-      button.addEventListener("click", () => {
-        selectTab(button.dataset.tab);
+    tabButtons.forEach((tabButton, index) => {
+      tabButton.addEventListener("click", () => {
+        selectTab(tabButton.dataset.tab);
       });
 
-      button.addEventListener("keydown", event => {
+      tabButton.addEventListener("keydown", event => {
         let next;
 
         if (event.key === "ArrowRight") {
@@ -3222,114 +4512,41 @@
       });
     });
 
-    $("#editSharedStart").addEventListener("click", () => {
-      dialog.close();
+    function installBackdropClose(target) {
+      let startedOutside = false;
 
-      $("#sharedStart").open = true;
+      function outside(event) {
+        const rect = target.getBoundingClientRect();
 
-      requestAnimationFrame(() => {
-        $("#projectName").focus();
+        return (
+          event.clientX < rect.left ||
+          event.clientX > rect.right ||
+          event.clientY < rect.top ||
+          event.clientY > rect.bottom
+        );
+      }
 
-        $("#sharedStart").scrollIntoView({
-          behavior: "auto",
-          block: "start"
-        });
+      target.addEventListener("pointerdown", event => {
+        startedOutside =
+          event.target === target &&
+          outside(event);
       });
-    });
 
-    $("#copyAgendaButton").addEventListener("click", async () => {
-      if (!state.animal) return;
+      target.addEventListener("click", event => {
+        if (
+          startedOutside &&
+          event.target === target &&
+          outside(event)
+        ) {
+          target.close();
+        }
 
-      const button = $("#copyAgendaButton");
-      const text = createAgendaText(
-        state.animal,
-        state.activeTab
-      );
+        startedOutside = false;
+      });
+    }
 
-      button.disabled = true;
-
-      try {
-        await copyText(text, true);
-      } finally {
-        button.disabled = false;
-      }
-    });
-
-    $("#printCardButton").addEventListener(
-      "click",
-      printCurrentCard
-    );
-
-    $("#startForm").addEventListener("submit", event => {
-      event.preventDefault();
-    });
-
-    $("#startForm").addEventListener("input", () => {
-      saveLocally();
-
-      lastPrintedText = "";
-
-      $("#actionStatus").textContent = "";
-      $("#manualCopy").hidden = true;
-    });
-
-    $("#startForm").addEventListener("change", saveLocally);
-
-    $("#copyButton").addEventListener("click", () => {
-      copyText(createSummary());
-    });
-
-    $("#printButton").addEventListener("click", () => {
-      printText(createSummary());
-    });
-
-    $("#resetButton").addEventListener("click", () => {
-      const approved = confirm(
-        "Alle ingevulde projectafspraken en de lokaal bewaarde " +
-        "versie van dit projectformulier wissen? " +
-        "De ambassadeurskaartteksten blijven behouden."
-      );
-
-      if (!approved) return;
-
-      for (const id of FIELD_IDS) {
-        document.getElementById(id).value = "";
-      }
-
-      $("#manualCopy").hidden = true;
-      $("#copyText").value = "";
-
-      $("#wildIdeaCard").hidden = true;
-      $("#wildIdeaText").textContent = "";
-
-      $("#wildIdeaButton").setAttribute(
-        "aria-expanded",
-        "false"
-      );
-
-      examplePools.clear();
-      lastPrintedText = "";
-
-      try {
-        localStorage.removeItem(STORAGE_KEY);
-
-        storageMessage(
-          "De lokaal bewaarde projectafspraken zijn gewist."
-        );
-      } catch {
-        storageMessage(
-          "De velden zijn leeggemaakt, maar browseropslag kon niet " +
-          "worden gewist. Verwijder zo nodig de websitegegevens " +
-          "via je browserinstellingen.",
-          true
-        );
-      }
-
-      $("#actionStatus").textContent =
-        "De projectvelden zijn leeg. Klaar voor een nieuw gesprek.";
-
-      $("#projectName").focus();
-    });
+    installBackdropClose(dialog);
+    installBackdropClose(ecosystemDialog);
 
     window.addEventListener("popstate", () => {
       const anchor = new URL(location.href)
@@ -3338,13 +4555,12 @@
       showExamples(anchor);
     });
 
-    /* =====================================================
-       13. Starten
-       ===================================================== */
+    /* ---------------------------------------------------
+       18. Starten
+       --------------------------------------------------- */
 
-    restoreLocally();
+    loadStorage();
     renderGrid();
-    renderAnchors();
 
     const initialAnchor = new URL(location.href)
       .searchParams.get("anker");
