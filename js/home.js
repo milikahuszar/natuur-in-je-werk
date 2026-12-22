@@ -17,9 +17,10 @@
  * Los werkinstrument:
  * ./projectstart.html
  *
- * Koppelingen naar het werkinstrument:
+ * Projectstart-koppelingen:
  * ./projectstart.html#ambassadeurskaarten
  * ./projectstart.html?kaart=willekeurig#ambassadeurskaarten
+ * ./projectstart.html?kaart=DIER-ID#ambassadeurskaarten
  */
 
 import {
@@ -37,6 +38,35 @@ const PROJECT_CARDS_URL =
 
 const PROJECT_RANDOM_CARD_URL =
   `${PROJECT_START_URL}?kaart=willekeurig#ambassadeurskaarten`;
+
+
+const FEATURED_AMBASSADORS = [
+  {
+    id: "eekhoorn",
+    name: "De Eekhoorn",
+    habitat: "Bossen & houtwallen",
+    image: "./images/Eekhoorn.jpg"
+  },
+  {
+    id: "bever",
+    name: "De Bever",
+    habitat: "Rivieren, beken & uiterwaarden",
+    image: "./images/Bever.jpg"
+  },
+  {
+    id: "grutto",
+    name: "De Grutto",
+    habitat: "Natte graslanden & veenweiden",
+    image: "./images/Grutto.jpg"
+  },
+  {
+    id: "zandhagedis",
+    name: "De Zandhagedis",
+    habitat: "Heide & zandgronden",
+    image: "./images/Zandhagedis.jpg"
+  }
+];
+
 
 let cleanupHero = null;
 
@@ -65,6 +95,279 @@ function createLink(text, href, className = "") {
   link.setAttribute("href", href);
 
   return link;
+}
+
+
+/*
+ * Vormgeving uitsluitend voor de ambassadeursteaser.
+ *
+ * Eenmalig toegevoegd en volledig begrensd tot
+ * .home-ambassador-teaser binnen #view-home.
+ *
+ * De overige homepageblokken behouden hun bestaande CSS.
+ */
+function ensureAmbassadorTeaserStyles() {
+  const styleId = "home-ambassador-teaser-styles";
+
+  if (document.getElementById(styleId)) {
+    return;
+  }
+
+  const style = document.createElement("style");
+
+  style.id = styleId;
+
+  style.textContent = `
+    #view-home > .home-ambassador-teaser {
+      width: 100%;
+      max-width: none;
+      padding-block: 64px;
+
+      border: 0;
+      border-radius: 0;
+
+      background: #1B364C;
+      color: #FFFFFF;
+    }
+
+    #view-home .home-ambassador-inner {
+      width: min(
+        calc(100% - var(--page-gutter, 20px) - var(--page-gutter, 20px)),
+        var(--container-width, 1152px)
+      );
+
+      min-width: 0;
+      margin-inline: auto;
+    }
+
+    #view-home .home-ambassador-heading {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+
+      margin-bottom: 30px;
+    }
+
+    #view-home .home-ambassador-heading-copy {
+      min-width: 0;
+    }
+
+    #view-home .home-ambassador-teaser h2 {
+      max-width: 780px;
+      margin: 0 0 14px;
+
+      color: #FFFFFF;
+    }
+
+    #view-home .home-ambassador-intro {
+      max-width: 660px;
+      margin: 0;
+
+      color: #CBD5E1;
+      font-size: 1.05rem;
+      line-height: 1.75;
+    }
+
+    #view-home .home-ambassador-all-link {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+
+      min-height: 44px;
+      padding-block: 8px;
+
+      color: #DDF067;
+      font-size: 0.9rem;
+      font-weight: 650;
+      line-height: 1.5;
+      text-decoration: none;
+      text-underline-offset: 4px;
+    }
+
+    #view-home .home-ambassador-all-link:hover {
+      color: #DDF067;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+    }
+
+    #view-home .home-ambassador-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    #view-home .home-ambassador-card {
+      display: flex;
+      flex-direction: column;
+
+      min-width: 0;
+      padding: 10px 10px 18px;
+      overflow: hidden;
+
+      border: 1px solid rgb(255 255 255 / 70%);
+      border-radius: 16px;
+
+      background: #FFFFFF;
+      color: #1B364C;
+
+      text-align: center;
+      text-decoration: none;
+
+      transition:
+        transform 180ms ease,
+        box-shadow 180ms ease;
+    }
+
+    #view-home .home-ambassador-card:hover {
+      transform: translateY(-4px);
+
+      background: #FFFFFF;
+      color: #1B364C;
+
+      box-shadow: 0 14px 28px rgb(0 0 0 / 20%);
+    }
+
+    #view-home .home-ambassador-image {
+      display: block;
+
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 5;
+
+      border-radius: 12px;
+      background: #F8FAFC;
+
+      object-fit: cover;
+      object-position: center;
+    }
+
+    #view-home .home-ambassador-card-body {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      align-items: center;
+
+      min-width: 0;
+      padding: 16px 6px 0;
+    }
+
+    #view-home .home-ambassador-name {
+      margin: 0 0 10px;
+
+      color: #1B364C;
+      font-family: var(--font-body, system-ui, sans-serif);
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.35;
+      letter-spacing: -0.02em;
+    }
+
+    #view-home .home-ambassador-habitat {
+      display: inline-block;
+
+      max-width: 100%;
+      margin-top: auto;
+      padding: 5px 10px;
+
+      border-radius: 999px;
+      background: #F3F8D8;
+      color: #1B364C;
+
+      font-size: 0.7rem;
+      font-weight: 500;
+      line-height: 1.6;
+    }
+
+    #view-home .home-ambassador-teaser a:focus-visible {
+      outline: 3px solid #DDF067;
+      outline-offset: 5px;
+    }
+
+    @media (max-width: 960px) {
+      #view-home .home-ambassador-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      #view-home > .home-ambassador-teaser {
+        padding-block: 48px;
+      }
+
+      #view-home .home-ambassador-heading {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+
+        margin-bottom: 24px;
+      }
+
+      #view-home .home-ambassador-intro {
+        font-size: 1rem;
+      }
+
+      #view-home .home-ambassador-grid {
+        gap: 16px;
+      }
+
+      #view-home .home-ambassador-card {
+        padding: 8px 8px 16px;
+      }
+
+      #view-home .home-ambassador-name {
+        font-size: 0.95rem;
+      }
+
+      #view-home .home-ambassador-habitat {
+        padding: 4px 8px;
+        font-size: 0.65rem;
+      }
+    }
+
+    @media (max-width: 380px) {
+      #view-home .home-ambassador-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #view-home .home-ambassador-card {
+        transition: none;
+      }
+
+      #view-home .home-ambassador-card:hover {
+        transform: none;
+      }
+    }
+
+    @media print {
+      #view-home > .home-ambassador-teaser {
+        padding-block: 24px;
+        background: #FFFFFF;
+        color: #000000;
+      }
+
+      #view-home .home-ambassador-teaser h2,
+      #view-home .home-ambassador-intro,
+      #view-home .home-ambassador-all-link {
+        color: #000000;
+      }
+
+      #view-home .home-ambassador-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      #view-home .home-ambassador-card {
+        border-color: #CBD5E1;
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  `;
+
+  document.head.append(style);
 }
 
 
@@ -943,6 +1246,139 @@ function createProjectStartSection() {
 
 
 /*
+ * Marineblauwe teaser met vier ambassadeurskaarten.
+ *
+ * Elke kaart opent rechtstreeks de bijbehorende modal
+ * op de Projectstart-pagina.
+ */
+function createAmbassadorTeaserSection() {
+  const section = createElement(
+    "section",
+    "home-ambassador-teaser"
+  );
+
+  section.setAttribute(
+    "aria-labelledby",
+    "home-ambassador-title"
+  );
+
+  const inner = createElement(
+    "div",
+    "home-ambassador-inner"
+  );
+
+  const heading = createElement(
+    "div",
+    "home-ambassador-heading"
+  );
+
+  const headingCopy = createElement(
+    "div",
+    "home-ambassador-heading-copy"
+  );
+
+  const title = createElement(
+    "h2",
+    "",
+    "Kies jouw ambassadeur"
+  );
+
+  title.id = "home-ambassador-title";
+
+  const introduction = createElement(
+    "p",
+    "home-ambassador-intro",
+    "Bekijk je project door de ogen van een dier " +
+    "en ontdek kansen voor het ecosysteem."
+  );
+
+  headingCopy.append(
+    title,
+    introduction
+  );
+
+  const allCardsLink = createLink(
+    "Bekijk alle 8 kaarten →",
+    PROJECT_CARDS_URL,
+    "home-ambassador-all-link"
+  );
+
+  heading.append(
+    headingCopy,
+    allCardsLink
+  );
+
+  const grid = createElement(
+    "div",
+    "home-ambassador-grid"
+  );
+
+  FEATURED_AMBASSADORS.forEach(animal => {
+    const cardUrl =
+      `${PROJECT_START_URL}?kaart=${encodeURIComponent(animal.id)}` +
+      "#ambassadeurskaarten";
+
+    const card = createLink(
+      "",
+      cardUrl,
+      "home-ambassador-card"
+    );
+
+    card.setAttribute(
+      "aria-label",
+      `${animal.name} — open de ambassadeurskaart`
+    );
+
+    const image = createElement(
+      "img",
+      "home-ambassador-image"
+    );
+
+    image.src = animal.image;
+    image.alt = `${animal.name} in een geïllustreerd leefgebied.`;
+    image.width = 864;
+    image.height = 1152;
+    image.loading = "lazy";
+    image.decoding = "async";
+
+    const body = createElement(
+      "div",
+      "home-ambassador-card-body"
+    );
+
+    body.append(
+      createElement(
+        "h3",
+        "home-ambassador-name",
+        animal.name
+      ),
+      createElement(
+        "span",
+        "home-ambassador-habitat",
+        animal.habitat
+      )
+    );
+
+    card.append(
+      image,
+      body
+    );
+
+    grid.append(card);
+  });
+
+  inner.append(
+    heading,
+    grid
+  );
+
+  section.append(inner);
+
+  return section;
+}
+
+
+/*
  * Leren van de projectenbibliotheek.
  */
 function createHowItWorks() {
@@ -1098,7 +1534,13 @@ function createSubmissionSection() {
  *
  * Opnieuw aanroepen vervangt de bestaande homepage.
  *
- * De projectstartbalk staat direct onder de video.
+ * Volgorde:
+ * 1. Videohero.
+ * 2. Bestaande limoengele Projectstart-balk.
+ * 3. Marineblauwe ambassadeursteaser.
+ * 4. Bestaande uitgelichte praktijkvoorbeelden.
+ * 5. Bestaande afkijkstappen.
+ * 6. Bestaand projectdeelblok.
  */
 export function renderHome() {
   const container = document.getElementById("view-home");
@@ -1114,6 +1556,8 @@ export function renderHome() {
     cleanupHero = null;
   }
 
+  ensureAmbassadorTeaserStyles();
+
   const featured = getFeaturedProjects(3);
   const projects = Array.isArray(featured) ? featured : [];
 
@@ -1122,6 +1566,7 @@ export function renderHome() {
   container.replaceChildren(
     hero.section,
     createProjectStartSection(),
+    createAmbassadorTeaserSection(),
     createFeaturedSection(projects),
     createHowItWorks(),
     createSubmissionSection()
