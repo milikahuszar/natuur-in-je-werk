@@ -1682,6 +1682,47 @@
       }
     }
 
+
+    /* Twee rustige verwijzingen naar alle praktijkvoorbeelden. */
+    .practice-overview-note {
+      margin: 24px auto 0;
+      color: #334155;
+      font-size: 14px;
+      line-height: 1.8;
+      text-align: center;
+    }
+
+    .practice-overview-note a {
+      color: #1B364C;
+      text-decoration-line: underline;
+      text-decoration-thickness: 1px;
+      text-decoration-color: rgb(27 54 76 / 40%);
+      text-underline-offset: 4px;
+    }
+
+    .practice-overview-note a:hover {
+      text-decoration-color: #1B364C;
+    }
+
+    #workFooter .work-practice-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 40px;
+      max-width: 100%;
+      padding-block: 8px;
+      color: #1B364C;
+      font-size: 12px;
+      line-height: 1.5;
+      text-decoration: none;
+      text-underline-offset: 4px;
+    }
+
+    #workFooter .work-practice-link:hover {
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-decoration-color: rgb(27 54 76 / 60%);
+    }
+
   </style>
 </head>
 
@@ -1761,6 +1802,12 @@
         aria-label="Kies een van de acht ambassadeurs"
       ></div>
     </section>
+
+
+    <p class="practice-overview-note">
+      Inspiratie nodig uit de praktijk?
+      <a href="./index.html#projects">Bekijk alle praktijkvoorbeelden →</a>
+    </p>
 
     <section
       id="voorbeelden"
@@ -1881,6 +1928,15 @@
     <footer id="workFooter" class="modal-footer" hidden>
       <div class="work-footer-row">
         <div id="workExportActions" class="export-actions"></div>
+
+        <a
+          class="work-practice-link"
+          href="./index.html#projects"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Bekijk praktijkvoorbeelden ↗
+        </a>
 
         <button
           id="rollAgainButton"
