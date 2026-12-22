@@ -8,15 +8,6 @@
  * Video:
  * ./videos/hero-natuur.mp4.mov
  *
- * Navigatie:
- * #home
- * #projects
- * #submit
- * #detail/PROJECT-ID
- *
- * Los werkinstrument:
- * ./projectstart.html
- *
  * Projectstart-koppelingen:
  * ./projectstart.html#ambassadeurskaarten
  * ./projectstart.html?kaart=willekeurig#ambassadeurskaarten
@@ -99,12 +90,12 @@ function createLink(text, href, className = "") {
 
 
 /*
- * Vormgeving uitsluitend voor de ambassadeursteaser.
+ * Homepagevormgeving:
  *
- * Eenmalig toegevoegd en volledig begrensd tot
- * .home-ambassador-teaser binnen #view-home.
- *
- * De overige homepageblokken behouden hun bestaande CSS.
+ * - Marineblauwe achtergrond rond het limoengele kaartje.
+ * - Naadloze aansluiting op de ambassadeursteaser.
+ * - Bestaande vormgeving van de vier teaserkaarten.
+ * - Marineblauwe footer, uitsluitend op de homepage.
  */
 function ensureAmbassadorTeaserStyles() {
   const styleId = "home-ambassador-teaser-styles";
@@ -118,6 +109,10 @@ function ensureAmbassadorTeaserStyles() {
   style.id = styleId;
 
   style.textContent = `
+    /*
+     * Ambassadeursteaser.
+     */
+
     #view-home > .home-ambassador-teaser {
       width: 100%;
       max-width: none;
@@ -284,6 +279,91 @@ function ensureAmbassadorTeaserStyles() {
       outline-offset: 5px;
     }
 
+    /*
+     * Marineblauwe band rond het bestaande limoengele kaartje.
+     * De kaart zelf behoudt de oorspronkelijke vormgeving.
+     */
+
+    @media screen {
+      #view-home > .home-start-band {
+        width: 100%;
+        max-width: none;
+
+        margin-top: 0;
+        margin-inline: 0;
+        padding-top: 64px;
+
+        border: 0;
+        border-radius: 0;
+
+        background: #1B364C;
+      }
+
+      #view-home .home-start-band > .home-start {
+        width: min(
+          calc(100% - var(--page-gutter, 20px) - var(--page-gutter, 20px)),
+          var(--container-width, 1152px)
+        );
+
+        margin-block: 0;
+        margin-inline: auto;
+      }
+
+      /*
+       * Geen witte marge tussen de band en de teaser.
+       * De bestaande padding in de teaser zorgt voor ademruimte.
+       */
+
+      #view-home > .home-start-band + .home-ambassador-teaser {
+        margin-top: 0;
+      }
+
+      /*
+       * Marineblauwe footer uitsluitend wanneer de homepage
+       * zichtbaar is. Andere views behouden hun bestaande footer.
+       */
+
+      body:has(#view-home:not([hidden])) > .site-footer {
+        width: 100%;
+        max-width: none;
+
+        border-top: 1px solid rgb(255 255 255 / 10%);
+
+        background: #1B364C;
+        color: #CBD5E1;
+      }
+
+      body:has(#view-home:not([hidden]))
+        > .site-footer .footer-title {
+        color: #FFFFFF;
+      }
+
+      body:has(#view-home:not([hidden]))
+        > .site-footer .footer-description,
+      body:has(#view-home:not([hidden]))
+        > .site-footer .footer-copyright {
+        color: #CBD5E1;
+      }
+
+      body:has(#view-home:not([hidden]))
+        > .site-footer .footer-nav a {
+        color: #FFFFFF;
+      }
+
+      body:has(#view-home:not([hidden]))
+        > .site-footer .footer-nav a:hover {
+        color: #DDF067;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+
+      body:has(#view-home:not([hidden]))
+        > .site-footer a:focus-visible {
+        outline: 3px solid #DDF067;
+        outline-offset: 4px;
+      }
+    }
+
     @media (max-width: 960px) {
       #view-home .home-ambassador-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -323,6 +403,12 @@ function ensureAmbassadorTeaserStyles() {
       #view-home .home-ambassador-habitat {
         padding: 4px 8px;
         font-size: 0.65rem;
+      }
+    }
+
+    @media screen and (max-width: 640px) {
+      #view-home > .home-start-band {
+        padding-top: 48px;
       }
     }
 
@@ -411,9 +497,6 @@ function createHero(projects) {
       "home-video-fallback"
     );
 
-    /*
-     * De foto is hier een decoratieve achtergrond.
-     */
     fallbackImage.alt = "";
     fallbackImage.decoding = "async";
     fallbackImage.loading = "eager";
@@ -451,10 +534,6 @@ function createHero(projects) {
     video.poster = fallbackProject.hoofdfoto.url;
   }
 
-  /*
-   * Geen geforceerd MIME-type:
-   * de huidige bestandsnaam eindigt op .mov.
-   */
   video.src = HERO_VIDEO_URL;
 
   const overlay = createElement(
@@ -496,9 +575,6 @@ function createHero(projects) {
     "button-row home-video-actions"
   );
 
-  /*
-   * Projectstart is de eerste, primaire actie.
-   */
   const projectstartButton = createLink(
     "Projectstart →",
     PROJECT_CARDS_URL,
@@ -509,10 +585,6 @@ function createHero(projects) {
   projectstartButton.style.borderColor = "#DDF067";
   projectstartButton.style.color = "#1B364C";
 
-  /*
-   * Praktijkvoorbeelden blijven als tweede,
-   * secundaire actie beschikbaar.
-   */
   const projectsButton = createLink(
     "Spiek bij andere projecten →",
     "#projects",
@@ -566,10 +638,6 @@ function createHero(projects) {
     status
   );
 
-  /*
-   * Afspelen wordt pas ingesteld nadat de hero
-   * aan de homepage is toegevoegd.
-   */
   function initialize(container) {
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
@@ -721,9 +789,6 @@ function createHero(projects) {
       handleVisibilityChange
     );
 
-    /*
-     * Pauzeer wanneer app.js de homepage verbergt.
-     */
     const observer = new MutationObserver(syncPlayback);
 
     observer.observe(container, {
@@ -1068,17 +1133,9 @@ function createFeaturedSection(projects) {
 
 
 /*
- * Projectstart is een los werkinstrument.
+ * Bestaande limoengele Projectstart-kaart.
  *
- * De introductie en de drie stappen sluiten aan
- * op de ambassadeurskaarten:
- *
- * 01 — Kijk om je heen
- * 02 — Kies een kans om trots op te zijn
- * 03 — Spreek af wie wat doet
- *
- * De links verwijzen naar het kaartenoverzicht
- * en het openen van een willekeurige kaart.
+ * Teksten, kleuren, stappen en links blijven behouden.
  */
 function createProjectStartSection() {
   const section = createElement(
@@ -1091,10 +1148,6 @@ function createProjectStartSection() {
     "home-start-title"
   );
 
-  /*
-   * Alleen de balk krijgt deze kleuren.
-   * De rest van de homepage blijft ongewijzigd.
-   */
   section.style.background = "#DDF067";
   section.style.color = "#1B364C";
 
@@ -1124,10 +1177,6 @@ function createProjectStartSection() {
     "home-start-actions"
   );
 
-  /*
-   * Beide links naast elkaar waar voldoende ruimte is.
-   * Op een smaller scherm mogen ze onder elkaar komen.
-   */
   actions.style.display = "flex";
   actions.style.flexWrap = "wrap";
   actions.style.alignItems = "center";
@@ -1226,16 +1275,10 @@ function createProjectStartSection() {
 
   section.append(content, steps);
 
-  /*
-   * Marineblauwe tekst binnen uitsluitend deze balk.
-   */
   section.querySelectorAll("h2, h3, p").forEach(element => {
     element.style.color = "#1B364C";
   });
 
-  /*
-   * Zachte limoenaccenten voor de bestaande nummers.
-   */
   section.querySelectorAll(".home-start-number").forEach(element => {
     element.style.background = "#F3F8D8";
     element.style.color = "#1B364C";
@@ -1246,10 +1289,25 @@ function createProjectStartSection() {
 
 
 /*
- * Marineblauwe teaser met vier ambassadeurskaarten.
+ * Schermbrede achtergrond rond de bestaande kaart.
  *
- * Elke kaart opent rechtstreeks de bijbehorende modal
- * op de Projectstart-pagina.
+ * De binnenste .home-start blijft de limoengele kaart.
+ * Alleen deze nieuwe buitenste band is marineblauw.
+ */
+function createProjectStartBand() {
+  const band = createElement(
+    "div",
+    "home-start-band"
+  );
+
+  band.append(createProjectStartSection());
+
+  return band;
+}
+
+
+/*
+ * Marineblauwe teaser met vier ambassadeurskaarten.
  */
 function createAmbassadorTeaserSection() {
   const section = createElement(
@@ -1467,7 +1525,6 @@ function createHowItWorks() {
 
 /*
  * Bestaande projecten beschrijven.
- * Geen verzending of publicatie vanuit deze homepage.
  */
 function createSubmissionSection() {
   const section = createElement(
@@ -1532,15 +1589,13 @@ function createSubmissionSection() {
 /*
  * Publieke functie voor app.js.
  *
- * Opnieuw aanroepen vervangt de bestaande homepage.
- *
  * Volgorde:
  * 1. Videohero.
- * 2. Bestaande limoengele Projectstart-balk.
- * 3. Marineblauwe ambassadeursteaser.
- * 4. Bestaande uitgelichte praktijkvoorbeelden.
- * 5. Bestaande afkijkstappen.
- * 6. Bestaand projectdeelblok.
+ * 2. Marineblauwe band met het limoengele Projectstart-kaartje.
+ * 3. Aansluitende marineblauwe ambassadeursteaser.
+ * 4. Uitgelichte praktijkvoorbeelden.
+ * 5. Afkijkstappen.
+ * 6. Projectdeelblok.
  */
 export function renderHome() {
   const container = document.getElementById("view-home");
@@ -1565,7 +1620,7 @@ export function renderHome() {
 
   container.replaceChildren(
     hero.section,
-    createProjectStartSection(),
+    createProjectStartBand(),
     createAmbassadorTeaserSection(),
     createFeaturedSection(projects),
     createHowItWorks(),
