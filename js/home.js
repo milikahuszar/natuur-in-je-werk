@@ -17,11 +17,9 @@
  * Los werkinstrument:
  * ./projectstart.html
  *
- * Voorbereide koppelingen naar het werkinstrument:
+ * Koppelingen naar het werkinstrument:
  * ./projectstart.html#ambassadeurskaarten
  * ./projectstart.html?kaart=willekeurig#ambassadeurskaarten
- *
- * Het projectstartbestand moet deze bestemmingen nog ondersteunen.
  */
 
 import {
@@ -195,17 +193,32 @@ function createHero(projects) {
     "button-row home-video-actions"
   );
 
+  /*
+   * Projectstart is de eerste, primaire actie.
+   */
+  const projectstartButton = createLink(
+    "Projectstart →",
+    PROJECT_CARDS_URL,
+    "button home-button-lime"
+  );
+
+  projectstartButton.style.background = "#DDF067";
+  projectstartButton.style.borderColor = "#DDF067";
+  projectstartButton.style.color = "#1B364C";
+
+  /*
+   * Praktijkvoorbeelden blijven als tweede,
+   * secundaire actie beschikbaar.
+   */
+  const projectsButton = createLink(
+    "Spiek bij andere projecten →",
+    "#projects",
+    "button home-button-light-outline"
+  );
+
   actions.append(
-    createLink(
-      "Spiek bij andere projecten →",
-      "#projects",
-      "button home-button-lime"
-    ),
-    createLink(
-      "Start in 5 minuten ↗",
-      "./projectstart.html",
-      "button home-button-light-outline"
-    )
+    projectstartButton,
+    projectsButton
   );
 
   content.append(
@@ -761,7 +774,7 @@ function createFeaturedSection(projects) {
  * 02 — Kies een kans om trots op te zijn
  * 03 — Spreek af wie wat doet
  *
- * De links zijn voorbereid voor het kaartenoverzicht
+ * De links verwijzen naar het kaartenoverzicht
  * en het openen van een willekeurige kaart.
  */
 function createProjectStartSection() {
@@ -818,7 +831,7 @@ function createProjectStartSection() {
   actions.style.gap = "0.75rem 1.25rem";
 
   const startButton = createLink(
-    "Start in 5 minuten ↗",
+    "Projectstart →",
     PROJECT_CARDS_URL,
     "button home-button-navy"
   );
