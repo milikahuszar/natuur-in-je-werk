@@ -4569,5 +4569,408 @@
       showExamples(initialAnchor);
     }
   </script>
+  <!-- BEGIN PROJECTSTART — AANSLUITING OP HOMEPAGE 01–02–03 -->
+<style>
+  #ambassadeurskaarten {
+    scroll-margin-top: 24px;
+  }
+
+  #ambassadorDialog .projectstart-meet-visual {
+    min-width: 0;
+  }
+
+  #ambassadorDialog .projectstart-flow-label {
+    display: inline-block;
+    max-width: 100%;
+    margin: 0 0 12px;
+    padding: 5px 10px;
+
+    border-radius: 10px;
+    background: #F3F8D8;
+    color: #1B364C;
+
+    font: 650 12px/1.5 system-ui, sans-serif;
+  }
+
+  #ambassadorDialog .projectstart-note-context {
+    margin: 0 0 9px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  #ambassadorDialog .action-card .note-label {
+    margin-bottom: 4px;
+  }
+
+  @media print {
+    #ambassadeurskaarten {
+      scroll-margin-top: 0;
+    }
+  }
+</style>
+
+<script>
+  (() => {
+    "use strict";
+
+    function initializeProjectstartFlow() {
+      const page = document.documentElement;
+
+      if (page.dataset.projectstartFlowReady === "true") {
+        return;
+      }
+
+      const grid = document.getElementById("ambassadorGrid");
+
+      const modal = document.getElementById(
+        "ambassadorDialog"
+      );
+
+      const surprise = document.getElementById(
+        "surpriseButton"
+      );
+
+      const headerLink = document.getElementById(
+        "headerEcosystemButton"
+      );
+
+      if (!grid || !modal || !surprise || !headerLink) {
+        return;
+      }
+
+      page.dataset.projectstartFlowReady = "true";
+
+      /*
+       * Behoud het bestaande grid-ID.
+       * Voeg daarom een afzonderlijk anker toe voor
+       * de eerder voorbereide homepagelinks.
+       */
+      let overview = document.getElementById(
+        "ambassadeurskaarten"
+      );
+
+      if (!overview) {
+        overview = document.createElement("section");
+        overview.id = "ambassadeurskaarten";
+        overview.tabIndex = -1;
+
+        overview.setAttribute(
+          "aria-label",
+          "Kies een ambassadeurskaart"
+        );
+
+        grid.before(overview);
+        overview.append(grid);
+      }
+
+      function makeLabel(text, extraClass) {
+        const label = document.createElement("p");
+
+        label.className =
+          "projectstart-flow-label " + extraClass;
+
+        label.textContent = text;
+
+        return label;
+      }
+
+      function updateModalFlow() {
+        /*
+         * De bestaande headerknop blijft beschikbaar
+         * in zowel 'Maak kennis' als 'Aan de slag'.
+         */
+        if (headerLink.hidden) {
+          headerLink.hidden = false;
+        }
+
+        /*
+         * STAP 01
+         *
+         * Plaats het label boven de illustratie.
+         * De bestaande illustratie en hotspotknoppen
+         * worden niet opnieuw opgebouwd.
+         */
+        const meet = document.getElementById(
+          "panel-basis"
+        );
+
+        const layout = meet?.querySelector(
+          ".meet-layout"
+        );
+
+        const figure = layout?.querySelector(
+          ".interactive-figure"
+        );
+
+        if (
+          figure &&
+          !layout.querySelector(".projectstart-meet-visual")
+        ) {
+          const visual = document.createElement("div");
+
+          visual.className = "projectstart-meet-visual";
+
+          figure.before(visual);
+
+          visual.append(
+            makeLabel(
+              "Stap 01 · Kijk om je heen",
+              "projectstart-meet-label"
+            ),
+            figure
+          );
+        }
+
+        /*
+         * STAP 02
+         *
+         * Het label komt direct boven de bestaande
+         * roadmap, na de projecttypekeuze.
+         */
+        const work = document.getElementById(
+          "panel-aan-de-slag"
+        );
+
+        const roadmap = work?.querySelector(
+          ".roadmap"
+        );
+
+        if (
+          roadmap &&
+          !work.querySelector(".projectstart-roadmap-label")
+        ) {
+          roadmap.before(
+            makeLabel(
+              "Stap 02 · Kies een kans op de roadmap.",
+              "projectstart-roadmap-label"
+            )
+          );
+        }
+
+        const card = work?.querySelector(
+          ".action-card"
+        );
+
+        if (!card) {
+          return;
+        }
+
+        /*
+         * Verwijder uitsluitend de dubbele
+         * ecosysteemknop binnen het actieve stap-kaartje.
+         */
+        card.querySelectorAll(
+          ".ecosystem-question-button"
+        ).forEach(node => {
+          node.remove();
+        });
+
+        /*
+         * STAP 03
+         *
+         * Behoud het bestaande textarea-element,
+         * inclusief zijn waarde, ID en inputlistener.
+         */
+        const label = card.querySelector(
+          "label.note-label"
+        );
+
+        const textarea = card.querySelector(
+          "textarea.step-note"
+        );
+
+        if (!label || !textarea) {
+          return;
+        }
+
+        const heading =
+          "Stap 03 · Spreek af wie wat doet";
+
+        let context = card.querySelector(
+          ".projectstart-note-context"
+        );
+
+        if (label.textContent.trim() !== heading) {
+          /*
+           * Het oorspronkelijke label bevat al
+           * het juiste roadmapnummer en de stapnaam.
+           * Bewaar dat als ondertitel.
+           */
+          const originalContext =
+            label.textContent.trim();
+
+          if (!context) {
+            context = document.createElement("p");
+
+            context.className =
+              "projectstart-note-context";
+
+            label.after(context);
+          }
+
+          context.id = textarea.id + "-context";
+          context.textContent = originalContext;
+
+          label.textContent = heading;
+        }
+
+        /*
+         * Behoud de bestaande opslagstatus als
+         * beschrijving en voeg de stapcontext toe.
+         */
+        if (context) {
+          const descriptions = new Set(
+            (
+              textarea.getAttribute("aria-describedby") ||
+              ""
+            )
+              .split(/\s+/)
+              .filter(Boolean)
+          );
+
+          descriptions.add(context.id);
+
+          textarea.setAttribute(
+            "aria-describedby",
+            [...descriptions].join(" ")
+          );
+        }
+
+        textarea.placeholder =
+          "Bijv. wat pakken we direct op, wie doet wat en wie helpt ons daarbij?";
+      }
+
+      /*
+       * De bestaande code bouwt het stap-kaartje opnieuw
+       * op bij een andere roadmapstap of een ander projecttype.
+       *
+       * Pas de labels ook op die nieuwe elementen toe,
+       * zonder de bestaande roadmap- of opslagfuncties
+       * te vervangen.
+       */
+      const observerOptions = {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ["hidden"]
+      };
+
+      const observer = new MutationObserver(() => {
+        observer.disconnect();
+
+        try {
+          updateModalFlow();
+        } finally {
+          observer.observe(
+            modal,
+            observerOptions
+          );
+        }
+      });
+
+      updateModalFlow();
+
+      observer.observe(
+        modal,
+        observerOptions
+      );
+
+      /*
+       * Aankomst vanaf de homepage:
+       *
+       * Start in 5 minuten:
+       * ./projectstart.html#ambassadeurskaarten
+       *
+       * Of laat je verrassen:
+       * ./projectstart.html?kaart=willekeurig#ambassadeurskaarten
+       */
+      function handleHomepageEntry() {
+        const url = new URL(
+          window.location.href
+        );
+
+        const randomCard =
+          url.searchParams.get("kaart") ===
+          "willekeurig";
+
+        const showOverview =
+          url.hash === "#ambassadeurskaarten";
+
+        if (!randomCard && !showOverview) {
+          return;
+        }
+
+        if (randomCard) {
+          /*
+           * Verwerk de opdracht eenmalig.
+           * Andere URL-parameters blijven behouden.
+           */
+          url.searchParams.delete("kaart");
+
+          window.history.replaceState(
+            window.history.state,
+            "",
+            url.href
+          );
+        }
+
+        window.requestAnimationFrame(() => {
+          window.requestAnimationFrame(() => {
+            if (modal.open) {
+              return;
+            }
+
+            const reducedMotion =
+              window.matchMedia(
+                "(prefers-reduced-motion: reduce)"
+              ).matches;
+
+            if (!randomCard) {
+              overview.focus({
+                preventScroll: true
+              });
+            }
+
+            overview.scrollIntoView({
+              behavior:
+                randomCard || reducedMotion
+                  ? "auto"
+                  : "smooth",
+              block: "start"
+            });
+
+            if (randomCard) {
+              /*
+               * Gebruik de bestaande 'Verras me'-knop.
+               * De oorspronkelijke kaartselectie,
+               * modalopening en opslag blijven leidend.
+               */
+              surprise.click();
+            }
+          });
+        });
+      }
+
+      handleHomepageEntry();
+
+      window.addEventListener(
+        "hashchange",
+        handleHomepageEntry
+      );
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener(
+        "DOMContentLoaded",
+        initializeProjectstartFlow,
+        { once: true }
+      );
+    } else {
+      initializeProjectstartFlow();
+    }
+  })();
+</script>
+<!-- EINDE PROJECTSTART — AANSLUITING OP HOMEPAGE 01–02–03 -->
 </body>
 </html>
