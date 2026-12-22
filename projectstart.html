@@ -1723,6 +1723,356 @@
       text-decoration-color: rgb(27 54 76 / 60%);
     }
 
+
+    /* Ecosysteem & Actoren — visuele, rustige eindversie. */
+    #ecosystemDialog {
+      width: min(960px, calc(100% - 32px));
+      border: 1px solid #E2E8F0;
+      border-radius: 24px;
+      background: #FFFFFF;
+    }
+
+    #ecosystemDialog .ecosystem-header {
+      align-items: flex-start;
+      gap: 18px;
+      padding: 26px 26px 22px;
+    }
+
+    #ecosystemDialog .ecosystem-header-main {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    #ecosystemDialog .ecosystem-header-copy { min-width: 0; }
+
+    #ecosystemDialog .ecosystem-portrait {
+      display: grid;
+      place-items: center;
+      flex: 0 0 80px;
+      width: 80px;
+      height: 80px;
+      overflow: hidden;
+      border: 1px solid #E2E8F0;
+      border-radius: 16px;
+      background: #FFFFFF;
+    }
+
+    #ecosystemDialog .ecosystem-portrait-image {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    #ecosystemDialog .ecosystem-portrait .image-error {
+      padding: 6px;
+      font-size: 9px;
+    }
+
+    #ecosystemDialog .ecosystem-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin: 0 0 7px;
+      padding: 0;
+      border-radius: 0;
+      background: transparent;
+      color: #1B364C;
+      font-size: 10px;
+      font-weight: 750;
+      letter-spacing: 0.1em;
+      line-height: 1.5;
+    }
+
+    #ecosystemHeaderIcon { display: inline-flex; }
+    #ecosystemHeaderIcon .ecosystem-icon { width: 16px; height: 16px; }
+
+    #ecosystemDialog .ecosystem-header h2 {
+      margin: 0;
+      color: #1B364C;
+      font-size: clamp(27px, 3.5vw, 36px);
+      letter-spacing: -0.025em;
+    }
+
+    #ecosystemDialog .ecosystem-intro {
+      max-width: 570px;
+      margin: 7px 0 0;
+      color: #64748B;
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    #ecosystemDialog .close-button {
+      border: 1px solid #E2E8F0;
+      background: #F8FAFC;
+      color: #1B364C;
+    }
+
+    #ecosystemDialog .ecosystem-content { padding: 0 26px 24px; }
+
+    #ecosystemDialog .ecosystem-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    #ecosystemDialog .ecosystem-block {
+      min-width: 0;
+      padding: 21px;
+      border: 1px solid #E2E8F0;
+      border-radius: 16px;
+      background: #FFFFFF;
+    }
+
+    #ecosystemDialog .ecosystem-block--landscape {
+      border-color: transparent;
+      background: #F3F8D8;
+    }
+
+    #ecosystemDialog .ecosystem-block--actors {
+      border-color: #CBD5E1;
+      background: #F8FAFC;
+    }
+
+    #ecosystemDialog .ecosystem-block h3 {
+      align-items: flex-start;
+      gap: 10px;
+      margin: 0 0 14px;
+      color: #1B364C;
+      font: 650 14px/1.5 system-ui, sans-serif;
+    }
+
+    #ecosystemDialog .ecosystem-block h3::before { content: none; }
+
+    .ecosystem-icon {
+      display: inline-block;
+      flex: 0 0 auto;
+      vertical-align: middle;
+    }
+
+    #ecosystemDialog .ecosystem-block h3 .ecosystem-icon {
+      width: 22px;
+      height: 22px;
+      color: #1B364C;
+    }
+
+    #ecosystemDialog .ecosystem-block p,
+    #ecosystemDialog .ecosystem-block li {
+      color: #334155;
+      font-size: 13px;
+      line-height: 1.75;
+    }
+
+    #ecosystemDialog .ecosystem-tags { gap: 7px; }
+
+    #ecosystemDialog .ecosystem-block--residents .ecosystem-tags li {
+      padding: 5px 10px;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      background: #F1F5F9;
+      color: #1B364C;
+      overflow-wrap: anywhere;
+    }
+
+    #ecosystemDialog .ecosystem-block--actors .ecosystem-tags li {
+      padding: 5px 10px;
+      border: 1px solid rgb(27 54 76 / 20%);
+      border-radius: 9px;
+      background: #FFFFFF;
+      color: #1B364C;
+      overflow-wrap: anywhere;
+    }
+
+    #ecosystemDialog .ecosystem-needs {
+      display: grid;
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    #ecosystemDialog .ecosystem-needs li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      margin: 0;
+    }
+
+    #ecosystemDialog .ecosystem-need-check {
+      display: grid;
+      place-items: center;
+      flex: 0 0 20px;
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      border-radius: 50%;
+      background: #DDF067;
+      color: #1B364C;
+    }
+
+    #ecosystemDialog .ecosystem-need-check .ecosystem-icon {
+      width: 13px;
+      height: 13px;
+      stroke-width: 2.2;
+    }
+
+    #ecosystemDialog .ecosystem-project-idea {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid rgb(27 54 76 / 14%);
+    }
+
+    #ecosystemDialog .ecosystem-project-idea summary {
+      color: #1B364C;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    #ecosystemDialog .ecosystem-project-idea p {
+      margin: 9px 0 0;
+      font-size: 12px;
+    }
+
+    #ecosystemDialog .ecosystem-banner {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 20px 24px;
+      margin-top: 22px;
+      padding: 24px;
+      border-radius: 16px;
+      background: #1B364C;
+      color: #FFFFFF;
+    }
+
+    #ecosystemDialog .ecosystem-banner h3 {
+      margin: 0 0 9px;
+      color: #FFFFFF;
+      font: 650 20px/1.3 system-ui, sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    #ecosystemDialog .ecosystem-banner-copy p {
+      max-width: 440px;
+      margin: 0;
+      color: rgb(255 255 255 / 88%);
+      font-size: 13px;
+      line-height: 1.75;
+    }
+
+    #ecosystemDialog .ecosystem-banner-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    #ecosystemDialog .ecosystem-banner-actions .button {
+      max-width: 100%;
+      min-height: 46px;
+      padding: 12px 16px;
+      border: 1px solid #DDF067;
+      border-radius: 11px;
+      background: #DDF067;
+      color: #1B364C;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    #ecosystemDialog .ecosystem-share-link {
+      max-width: 280px;
+      color: rgb(255 255 255 / 78%);
+      font-size: 11px;
+      line-height: 1.7;
+      text-decoration: underline;
+      text-decoration-color: rgb(255 255 255 / 35%);
+      text-underline-offset: 3px;
+    }
+
+    #ecosystemDialog .ecosystem-share-link:hover { color: #FFFFFF; }
+
+    #ecosystemDialog .ecosystem-banner a:focus-visible {
+      outline-color: #FFFFFF;
+      outline-offset: 4px;
+    }
+
+    #ecosystemDialog .ecosystem-disclaimer {
+      margin-top: 13px;
+      padding-inline: 2px;
+      color: #64748B;
+      font-size: 11px;
+      line-height: 1.7;
+    }
+
+    #ecosystemDialog .ecosystem-disclaimer p { margin: 0 0 5px; }
+    #ecosystemDialog .ecosystem-disclaimer p:last-child { margin-bottom: 0; }
+
+    #workFooter .work-practice-link.ecosystem-practice-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 40px;
+      padding: 9px 12px;
+      border: 1px solid #1B364C;
+      border-radius: 11px;
+      background: #F3F8D8;
+      color: #1B364C;
+      font-size: 12px;
+      font-weight: 650;
+      line-height: 1.5;
+      text-decoration: none;
+    }
+
+    #workFooter .ecosystem-practice-action .ecosystem-icon {
+      width: 16px;
+      height: 16px;
+    }
+
+    #workFooter .work-practice-link.ecosystem-practice-action:hover {
+      background: #F3F8D8;
+      text-decoration: none;
+      box-shadow: 0 2px 6px rgb(27 54 76 / 10%);
+    }
+
+    @media (max-width: 760px) {
+      #ecosystemDialog .ecosystem-banner {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      #ecosystemDialog {
+        width: calc(100% - 16px);
+        border-radius: 20px;
+      }
+      #ecosystemDialog .ecosystem-header {
+        gap: 10px;
+        padding: 18px 17px;
+      }
+      #ecosystemDialog .ecosystem-header-main { gap: 12px; }
+      #ecosystemDialog .ecosystem-portrait {
+        flex-basis: 64px;
+        width: 64px;
+        height: 64px;
+        border-radius: 14px;
+      }
+      #ecosystemDialog .ecosystem-eyebrow {
+        font-size: 9px;
+        letter-spacing: 0.06em;
+      }
+      #ecosystemDialog .ecosystem-header h2 { font-size: 27px; }
+      #ecosystemDialog .ecosystem-content { padding: 0 17px 20px; }
+      #ecosystemDialog .ecosystem-grid { grid-template-columns: minmax(0, 1fr); }
+      #ecosystemDialog .ecosystem-block { padding: 18px; }
+      #ecosystemDialog .ecosystem-banner { padding: 20px; }
+      #ecosystemDialog .ecosystem-banner-actions { align-items: stretch; }
+      #ecosystemDialog .ecosystem-banner-actions .button { width: 100%; }
+      #ecosystemDialog .ecosystem-share-link { max-width: none; }
+    }
+
   </style>
 </head>
 
@@ -1930,7 +2280,7 @@
         <div id="workExportActions" class="export-actions"></div>
 
         <a
-          class="work-practice-link"
+          class="work-practice-link ecosystem-practice-action"
           href="./index.html#projects"
           target="_blank"
           rel="noopener noreferrer"
@@ -1969,14 +2319,18 @@
     aria-describedby="ecosystemIntro"
   >
     <header class="ecosystem-header">
-      <div>
-        <p class="ecosystem-eyebrow">
-          Ecosysteem &amp; Actoren
-        </p>
+      <div class="ecosystem-header-main">
+        <div id="ecosystemPortrait" class="ecosystem-portrait"></div>
 
-        <h2 id="ecosystemTitle" tabindex="-1"></h2>
+        <div class="ecosystem-header-copy">
+          <p class="ecosystem-eyebrow">
+            <span id="ecosystemHeaderIcon" aria-hidden="true"></span>
+            ECOSYSTEEM &amp; ACTOREN
+          </p>
 
-        <p id="ecosystemIntro" class="ecosystem-intro"></p>
+          <h2 id="ecosystemTitle" tabindex="-1"></h2>
+          <p id="ecosystemIntro" class="ecosystem-intro"></p>
+        </div>
       </div>
 
       <button
@@ -3813,125 +4167,131 @@
       return opener;
     }
 
-    function ecosystemInspiration(animal) {
-      const selection = currentSelection(animal);
-        const inspiration = el(
-          "section",
-          undefined,
-          "inspiration"
-        );
+    function ecosystemIcon(name) {
+      const namespace = "http://www.w3.org/2000/svg";
+      const svg = document.createElementNS(namespace, "svg");
 
-        const inspirationBody = el(
-          "div",
-          undefined,
-          "inspiration-content"
-        );
+      for (const [key, value] of Object.entries({
+        viewBox: "0 0 24 24",
+        width: "24",
+        height: "24",
+        fill: "none",
+        stroke: "currentColor",
+        "stroke-width": "1.7",
+        "stroke-linecap": "round",
+        "stroke-linejoin": "round",
+        "aria-hidden": "true",
+        focusable: "false"
+      })) {
+        svg.setAttribute(key, value);
+      }
 
-        inspirationBody.append(
-          el(
-            "p",
-            animal.examples[
-              selection.index % animal.examples.length
-            ]
-          )
-        );
+      svg.classList.add("ecosystem-icon");
 
-        const practiceLink = el(
-          "a",
-          "Bekijk praktijkvoorbeelden →"
-        );
+      const shapes = {
+        leaf: [
+          ["path", { d: "M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10Z" }],
+          ["path", { d: "M2 22c0-6 6-10 12-12" }]
+        ],
+        mountain: [
+          ["path", { d: "m8 3 4 8 3-3 7 13H2L8 3Z" }],
+          ["path", { d: "m6.2 8 3.1 3.1L11 9.4" }]
+        ],
+        compass: [
+          ["circle", { cx: "12", cy: "12", r: "10" }],
+          ["path", { d: "m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12Z" }]
+        ],
+        users: [
+          ["path", { d: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" }],
+          ["circle", { cx: "9", cy: "7", r: "4" }],
+          ["path", { d: "M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" }]
+        ],
+        check: [
+          ["path", { d: "m5 12 4 4L19 6" }]
+        ],
+        book: [
+          ["path", { d: "M12 7v14M3 3h6a3 3 0 0 1 3 3 3 3 0 0 1 3-3h6v17h-6a3 3 0 0 0-3 1 3 3 0 0 0-3-1H3V3Z" }]
+        ]
+      };
 
-        const practiceURL = new URL(location.href);
-        practiceURL.searchParams.set("anker", animal.anchor);
-        practiceURL.hash = "voorbeelden";
-
-        practiceLink.href = practiceURL.href;
-
-        practiceLink.addEventListener("click", event => {
-          if (
-            event.ctrlKey ||
-            event.metaKey ||
-            event.shiftKey ||
-            event.altKey
-          ) {
-            return;
-          }
-
-          event.preventDefault();
-          openPracticeExamples(animal.anchor);
-        });
-
-        inspirationBody.append(
-          practiceLink,
-          el(
-            "p",
-            "Verwant op natuurthema; niet specifiek op projectfase " +
-              "of geschiktheid voor deze soort gecontroleerd."
-          )
-        );
-
-        if (selection.mode !== "algemeen") {
-          inspirationBody.append(
-            el(
-              "p",
-              "Deze werkcontext is gesprekshulp. Controleer de " +
-                "toepasselijke regeling, procedure en bevoegdheden."
-            )
-          );
+      for (const [tag, attributes] of shapes[name] || shapes.leaf) {
+        const shape = document.createElementNS(namespace, tag);
+        for (const [key, value] of Object.entries(attributes)) {
+          shape.setAttribute(key, value);
         }
+        svg.append(shape);
+      }
 
-        const shareLink = el(
-          "a",
-          "Deel jouw eigen praktijkvoorbeeld →"
-        );
+      return svg;
+    }
 
-        shareLink.href = "./index.html#submit";
+    function ecosystemInspiration(animal) {
+      const banner = el("section", undefined, "ecosystem-banner");
+      banner.setAttribute("aria-labelledby", "ecosystemPracticeTitle");
 
-        inspirationBody.append(shareLink);
+      const copy = el("div", undefined, "ecosystem-banner-copy");
+      const heading = el("h3", "Laat je inspireren door de praktijk");
+      heading.id = "ecosystemPracticeTitle";
 
-        inspiration.append(
-          el("h3", "Praktijkvoorbeelden"),
-          inspirationBody
-        );
+      copy.append(
+        heading,
+        el("p", "Bekijk hoe anderen met dit thema aan de slag gingen — ideaal voor jullie uitvoering.")
+      );
 
-        return inspiration;
+      const actions = el("div", undefined, "ecosystem-banner-actions");
+      const practiceLink = el("a", "Bekijk praktijkvoorbeelden →", "button lime");
+      practiceLink.href = "./index.html#projects";
+      practiceLink.target = "_blank";
+      practiceLink.rel = "noopener noreferrer";
 
+      const shareLink = el("a", "Zelf een mooi voorbeeld? Deel jouw project →", "ecosystem-share-link");
+      shareLink.href = "./index.html#submit";
+      shareLink.target = "_blank";
+      shareLink.rel = "noopener noreferrer";
+
+      actions.append(practiceLink, shareLink);
+      banner.append(copy, actions);
+      return banner;
     }
 
     function openEcosystem(animal, opener, context = "") {
       const ecosystem = ECOSYSTEMS[animal.id];
-
       state.ecosystemOpener = opener;
 
       $("#ecosystemTitle").textContent = animal.name;
-
       $("#ecosystemIntro").textContent =
-        (context ? "Bij de stap ‘" + context + "’. " : "") +
-        "Kijk verder dan één dier: " +
-        ecosystem.landscapeName + ".";
+        "Kijk verder dan één dier: " + ecosystem.landscapeName + ".";
+
+      const portrait = animalImage(animal, "ecosystem-portrait-image");
+      portrait.alt = "";
+      $("#ecosystemPortrait").replaceChildren(portrait);
+      $("#ecosystemHeaderIcon").replaceChildren(ecosystemIcon("leaf"));
 
       const grid = el("div", undefined, "ecosystem-grid");
-
       const blocks = [
         {
           key: "landscape",
           title: "Landschap & habitat",
+          icon: "mountain",
           text: ecosystem.landscape
         },
         {
           key: "residents",
-          title: "Medebewoners in het ecosysteem",
+          title: "Medebewoners",
+          icon: "leaf",
           items: ecosystem.residents,
           tags: true
         },
         {
           key: "needs",
           title: "Wat heeft het systeem nodig?",
+          icon: "compass",
           items: ecosystem.needs
         },
         {
           key: "actors",
           title: "Actoren om rekening mee te houden",
+          icon: "users",
           items: ecosystem.actors,
           tags: true
         }
@@ -3941,68 +4301,87 @@
         const section = el(
           "section",
           undefined,
-          "ecosystem-block"
+          "ecosystem-block ecosystem-block--" + block.key
         );
 
-        const heading = el("h3", block.title);
-
-        heading.id =
-          "ecosystem-" + animal.id + "-" + block.key;
-
-        section.setAttribute(
-          "aria-labelledby",
-          heading.id
-        );
-
+        const heading = el("h3");
+        heading.id = "ecosystem-" + animal.id + "-" + block.key;
+        heading.append(ecosystemIcon(block.icon), el("span", block.title));
+        section.setAttribute("aria-labelledby", heading.id);
         section.append(heading);
 
         if (block.text) {
           section.append(el("p", block.text));
         }
 
+        if (block.key === "landscape") {
+          const selection = currentSelection(animal);
+          const idea = el("details", undefined, "ecosystem-project-idea");
+          idea.append(
+            el("summary", "Een idee voor jullie project"),
+            el("p", animal.examples[selection.index % animal.examples.length])
+          );
+          section.append(idea);
+        }
+
         if (block.items) {
           const list = el(
             "ul",
             undefined,
-            block.tags ? "ecosystem-tags" : ""
+            block.tags ? "ecosystem-tags" : "ecosystem-needs"
           );
 
           for (const text of block.items) {
-            list.append(el("li", text));
+            const item = el("li");
+            if (block.key === "needs") {
+              const check = el("span", undefined, "ecosystem-need-check");
+              check.setAttribute("aria-hidden", "true");
+              check.append(ecosystemIcon("check"));
+              item.append(check, el("span", text));
+            } else {
+              item.textContent = text;
+            }
+            list.append(item);
           }
-
           section.append(list);
         }
-
         grid.append(section);
       }
 
-      const locationNote = el(
-        "p",
-        "Dit is een vertrekpunt voor het gesprek, geen volledige " +
-          "gebiedsanalyse. Soorten, omstandigheden en betrokken " +
-          "partijen verschillen per locatie. Controleer dit met " +
-          "lokale kennis en waar nodig ecologische expertise.",
-        "small"
+      const disclaimer = el("div", undefined, "ecosystem-disclaimer");
+      disclaimer.append(
+        el(
+          "p",
+          "Dit is een vertrekpunt voor het gesprek, geen volledige " +
+            "gebiedsanalyse. Soorten, omstandigheden en betrokken " +
+            "partijen verschillen per locatie. Controleer dit met " +
+            "lokale kennis en waar nodig ecologische expertise."
+        ),
+        el(
+          "p",
+          "Verwant op natuurthema; niet specifiek op projectfase " +
+            "of geschiktheid voor deze soort gecontroleerd."
+        )
       );
 
-      locationNote.style.marginTop = "14px";
+      if (currentSelection(animal).mode !== "algemeen") {
+        disclaimer.append(
+          el("p", "Deze werkcontext is gesprekshulp. Controleer de " +
+            "toepasselijke regeling, procedure en bevoegdheden.")
+        );
+      }
 
       $("#ecosystemContent").replaceChildren(
         grid,
-        locationNote,
-        ecosystemInspiration(animal)
+        ecosystemInspiration(animal),
+        disclaimer
       );
 
       if (!ecosystemDialog.open) {
         ecosystemDialog.showModal();
       }
-
       $("#ecosystemContent").scrollTop = 0;
-
-      $("#ecosystemTitle").focus({
-        preventScroll: true
-      });
+      $("#ecosystemTitle").focus({ preventScroll: true });
     }
 
     /* ---------------------------------------------------
@@ -4842,6 +5221,13 @@
 
     loadStorage();
     renderGrid();
+
+    const footerPracticeLink = document.querySelector(
+      "#workFooter .ecosystem-practice-action"
+    );
+    if (footerPracticeLink) {
+      footerPracticeLink.prepend(ecosystemIcon("book"));
+    }
 
     const initialAnchor = new URL(location.href)
       .searchParams.get("anker");
