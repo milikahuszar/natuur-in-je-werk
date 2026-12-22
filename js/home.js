@@ -16,6 +16,12 @@
  *
  * Los werkinstrument:
  * ./projectstart.html
+ *
+ * Voorbereide koppelingen naar het werkinstrument:
+ * ./projectstart.html#ambassadeurskaarten
+ * ./projectstart.html?kaart=willekeurig#ambassadeurskaarten
+ *
+ * Het projectstartbestand moet deze bestemmingen nog ondersteunen.
  */
 
 import {
@@ -25,6 +31,14 @@ import {
 
 
 const HERO_VIDEO_URL = "./videos/hero-natuur.mp4.mov";
+
+const PROJECT_START_URL = "./projectstart.html";
+
+const PROJECT_CARDS_URL =
+  `${PROJECT_START_URL}#ambassadeurskaarten`;
+
+const PROJECT_RANDOM_CARD_URL =
+  `${PROJECT_START_URL}?kaart=willekeurig#ambassadeurskaarten`;
 
 let cleanupHero = null;
 
@@ -740,8 +754,15 @@ function createFeaturedSection(projects) {
 /*
  * Projectstart is een los werkinstrument.
  *
- * Alleen de kleuren van deze balk zijn aangepast.
- * Alle teksten en links blijven ongewijzigd.
+ * De introductie en de drie stappen sluiten aan
+ * op de ambassadeurskaarten:
+ *
+ * 01 — Kijk om je heen
+ * 02 — Kies een kans om trots op te zijn
+ * 03 — Spreek af wie wat doet
+ *
+ * De links zijn voorbereid voor het kaartenoverzicht
+ * en het openen van een willekeurige kaart.
  */
 function createProjectStartSection() {
   const section = createElement(
@@ -774,6 +795,56 @@ function createProjectStartSection() {
 
   title.id = "home-start-title";
 
+  const introduction = createElement(
+    "p",
+    "",
+    "Praat er 5 minuten over vóórdat alles al vaststaat. " +
+    "Kies een kaartje als gespreksstarter en doorloop samen " +
+    "de 3 stappen tijdens jullie overleg."
+  );
+
+  const actions = createElement(
+    "div",
+    "home-start-actions"
+  );
+
+  /*
+   * Beide links naast elkaar waar voldoende ruimte is.
+   * Op een smaller scherm mogen ze onder elkaar komen.
+   */
+  actions.style.display = "flex";
+  actions.style.flexWrap = "wrap";
+  actions.style.alignItems = "center";
+  actions.style.gap = "0.75rem 1.25rem";
+
+  const startButton = createLink(
+    "Start in 5 minuten ↗",
+    PROJECT_CARDS_URL,
+    "button home-button-navy"
+  );
+
+  startButton.style.background = "#1B364C";
+  startButton.style.borderColor = "#1B364C";
+  startButton.style.color = "#FFFFFF";
+
+  const surpriseLink = createLink(
+    "Of laat je verrassen →",
+    PROJECT_RANDOM_CARD_URL,
+    "home-start-surprise-link"
+  );
+
+  surpriseLink.style.display = "inline-block";
+  surpriseLink.style.background = "transparent";
+  surpriseLink.style.color = "#1B364C";
+  surpriseLink.style.font = "inherit";
+  surpriseLink.style.textDecoration = "underline";
+  surpriseLink.style.textUnderlineOffset = "0.2em";
+
+  actions.append(
+    startButton,
+    surpriseLink
+  );
+
   content.append(
     createElement(
       "p",
@@ -781,17 +852,8 @@ function createProjectStartSection() {
       "EVEN SAMEN KLETSEN · 5 MINUTEN"
     ),
     title,
-    createElement(
-      "p",
-      "",
-      "Praat er 5 minuten over vóórdat alles al vaststaat. " +
-      "Pak dit kaartje erbij aan tafel of tijdens jullie overleg."
-    ),
-    createLink(
-      "Start in 5 minuten ↗",
-      "./projectstart.html",
-      "button home-button-navy"
-    ),
+    introduction,
+    actions,
     createElement(
       "p",
       "home-start-note",
@@ -808,15 +870,21 @@ function createProjectStartSection() {
   [
     {
       title: "Kijk om je heen",
-      text: "Waar is hier nog ruimte voor groen, water of beestjes?"
+      text:
+        "Zoom in op de kaart en ontdek welke plek er is " +
+        "voor groen, water en medebewoners."
     },
     {
-      title: "Kies iets om trots op te zijn",
-      text: "Wat gaan we maken waar we straks blij van worden?"
+      title: "Kies een kans om trots op te zijn",
+      text:
+        "Volg de roadmap (Algemeen, Subsidie of Aanbesteding) " +
+        "en prik het beste moment."
     },
     {
       title: "Spreek af wie wat doet",
-      text: "Wat pakken we meteen op en wie helpt ons daarbij?"
+      text:
+        "Noteer jullie afspraken direct bij de gekozen stap " +
+        "en kopieer ze voor de agenda of kick-off."
     }
   ].forEach((step, index) => {
     const item = createElement("li");
@@ -856,17 +924,6 @@ function createProjectStartSection() {
     element.style.background = "#F3F8D8";
     element.style.color = "#1B364C";
   });
-
-  /*
-   * Bestaande knop behouden, met marineblauwe achtergrond.
-   */
-  const startButton = section.querySelector(".home-button-navy");
-
-  if (startButton) {
-    startButton.style.background = "#1B364C";
-    startButton.style.borderColor = "#1B364C";
-    startButton.style.color = "#FFFFFF";
-  }
 
   return section;
 }
@@ -1028,7 +1085,7 @@ function createSubmissionSection() {
  *
  * Opnieuw aanroepen vervangt de bestaande homepage.
  *
- * De projectstartbalk staat nu direct onder de video.
+ * De projectstartbalk staat direct onder de video.
  */
 export function renderHome() {
   const container = document.getElementById("view-home");
