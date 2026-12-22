@@ -29,148 +29,24 @@
   <script type="module" src="./js/app.js"></script>
 
   <!--
-    Aanvullende vormgeving voor de geïntegreerde ingang
-    naar Projectstart met de Natuur.
+    Gerichte homepage-accenten.
 
-    De bestaande stylesheet en applicatiestructuur
-    blijven behouden.
+    Alleen de categorie-labels bij de uitgelichte projecten
+    en de drie horizontale lijnen krijgen de exacte
+    limoengele huisstijlkleur.
+
+    De overige vormgeving blijft ongewijzigd.
   -->
   <style>
-    .ambassador-entry {
-      margin-top: 24px;
-      margin-bottom: 12px;
-    }
-
-    .ambassador-entry-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-
-      padding: 22px 26px;
-
-      border: 1px solid #e1e7de;
-      border-radius: 6px;
-      background: #f3f6ef;
-    }
-
-    .ambassador-entry-copy {
-      min-width: 0;
-    }
-
-    .ambassador-entry-label {
-      margin: 0 0 7px;
-
-      color: #52654b;
-
-      font-family: inherit;
-      font-size: 0.69rem;
-      font-weight: 650;
-      line-height: 1.5;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-    }
-
-    .ambassador-entry-title {
-      display: inline-block;
-      margin: 0;
-
-      color: #233848;
-
-      font-family: Georgia, serif;
-      font-size: clamp(1.2rem, 2.2vw, 1.6rem);
-      font-weight: 400;
-      line-height: 1.3;
-      text-decoration: none;
-    }
-
-    .ambassador-entry-title:hover {
-      text-decoration: underline;
-      text-underline-offset: 4px;
-    }
-
-    .ambassador-entry-description {
-      max-width: 690px;
-      margin: 8px 0 0;
-
-      color: #5e6d63;
-
-      font-family: inherit;
-      font-size: 0.86rem;
-      line-height: 1.65;
-    }
-
-    .ambassador-entry-button {
-      display: inline-flex;
-      flex-shrink: 0;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-
-      min-height: 44px;
-      padding: 11px 17px;
-
-      border: 1px solid #165b60;
-      border-radius: 4px;
-      background: #165b60;
-      color: #ffffff;
-
-      font-family: inherit;
-      font-size: 0.83rem;
-      font-weight: 600;
-      line-height: 1.5;
-      text-align: center;
-      text-decoration: none;
-
-      transition:
-        background-color 180ms ease,
-        border-color 180ms ease;
-    }
-
-    .ambassador-entry-button:hover {
-      border-color: #10484c;
-      background: #10484c;
-      color: #ffffff;
-    }
-
-    .ambassador-entry-button svg {
-      display: block;
-      flex-shrink: 0;
-    }
-
-    .ambassador-entry-title:focus-visible,
-    .ambassador-entry-button:focus-visible {
-      outline: 3px solid #165b60;
-      outline-offset: 4px;
-    }
-
-    @media (max-width: 700px) {
-      .ambassador-entry {
-        margin-top: 18px;
+    @media screen {
+      #view-home .home-featured
+        .home-project-anchors .badge {
+        background: #DDF067;
+        color: #1B364C;
       }
 
-      .ambassador-entry-inner {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 17px;
-
-        padding: 21px;
-      }
-
-      .ambassador-entry-button {
-        width: 100%;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .ambassador-entry-button {
-        transition: none;
-      }
-    }
-
-    @media print {
-      .ambassador-entry {
-        display: none;
+      #view-home .home-how .step-card {
+        border-top: 2px solid #DDF067;
       }
     }
   </style>
@@ -285,7 +161,7 @@
           </a>
 
           <!--
-            Eén geïntegreerde ingang.
+            De bestaande ingang in het menu blijft behouden.
 
             De ambassadeurs en Projectstart horen bij elkaar.
             Project indienen blijft een apart onderdeel.
@@ -358,78 +234,9 @@
   </header>
 
   <!-- =====================================================
-       ZICHTBARE INGANG NAAR PROJECTSTART
-
-       Dit blok staat buiten de dynamisch ingevulde views,
-       zodat de bestaande homepagecode het niet overschrijft.
-
-       Net als in de aangeleverde versie blijft deze ingang
-       ook zichtbaar bij de andere views van index.html.
-       ===================================================== -->
-
-  <aside
-    class="container ambassador-entry"
-    aria-labelledby="ambassador-entry-title"
-  >
-    <div class="ambassador-entry-inner">
-      <div class="ambassador-entry-copy">
-        <p class="ambassador-entry-label">
-          Kies een ander perspectief
-        </p>
-
-        <a
-          id="ambassador-entry-title"
-          class="ambassador-entry-title"
-          href="./projectstart.html"
-        >
-          Projectstart met de Natuur
-        </a>
-
-        <p class="ambassador-entry-description">
-          Kies een van de acht ambassadeurs, bekijk je project
-          door diens ogen en verzamel concrete ideeën voor
-          jullie startgesprek, aanvraag of ToR.
-        </p>
-      </div>
-
-      <a
-        class="ambassador-entry-button"
-        href="./projectstart.html"
-      >
-        <svg
-          width="19"
-          height="19"
-          viewBox="0 0 24 24"
-          fill="none"
-          aria-hidden="true"
-          focusable="false"
-        >
-          <rect
-            x="3"
-            y="3"
-            width="18"
-            height="18"
-            rx="4"
-            stroke="currentColor"
-            stroke-width="1.5"
-          />
-
-          <g fill="currentColor">
-            <circle cx="7.5" cy="7.5" r="1.2" />
-            <circle cx="16.5" cy="7.5" r="1.2" />
-            <circle cx="12" cy="12" r="1.2" />
-            <circle cx="7.5" cy="16.5" r="1.2" />
-            <circle cx="16.5" cy="16.5" r="1.2" />
-          </g>
-        </svg>
-
-        Kies jouw ambassadeur →
-      </a>
-    </div>
-  </aside>
-
-  <!-- =====================================================
        HOOFDINHOUD
+
+       De overbodige bovenste Projectstart-balk is verwijderd.
 
        De bestaande IDs en data-attributen blijven behouden,
        zodat js/app.js dezelfde views kan blijven gebruiken.
@@ -527,6 +334,9 @@
 
   <!-- =====================================================
        FOOTER
+
+       Alleen het losse Projectstart-kaartje is verwijderd.
+       Naam, omschrijving, navigatie en copyright blijven staan.
        ===================================================== -->
 
   <footer class="site-footer">
@@ -562,30 +372,6 @@
           Inloggen
         </a>
       </nav>
-
-      <!--
-        Eén gezamenlijke ingang voor Projectstart
-        en de acht ambassadeurs.
-
-        Deze blijft gescheiden van Project indienen.
-      -->
-      <div class="footer-projectstart">
-        <p class="footer-projectstart-heading">
-          Zelf aan de slag
-        </p>
-
-        <a
-          class="footer-projectstart-link"
-          href="./projectstart.html"
-        >
-          Projectstart met de Natuur →
-        </a>
-
-        <p class="footer-projectstart-description">
-          Kies een ambassadeur en maak samen een eerste stap
-          voor jullie project. Geen aanmeldformulier.
-        </p>
-      </div>
 
       <p class="footer-copyright">
         &copy; 2026 Natuur in je Werk
