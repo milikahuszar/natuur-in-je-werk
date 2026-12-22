@@ -5273,14 +5273,17 @@
     /* Koppelingen vanaf de homepage, zonder extra correctiescript. */
     function handleHomepageEntry() {
       const url = new URL(location.href);
-      const randomCard = url.searchParams.get("kaart") === "willekeurig";
+      const requestedCard = url.searchParams.get("kaart");
+      const randomCard = requestedCard === "willekeurig";
+      const requestedAnimal = getAnimal(requestedCard);
+      const openCard = randomCard || Boolean(requestedAnimal);
       const overview = document.getElementById("ambassadeurskaarten");
 
-      if (!overview || (!randomCard && url.hash !== "#ambassadeurskaarten")) {
+      if (!overview || (!openCard && url.hash !== "#ambassadeurskaarten")) {
         return;
       }
 
-      if (randomCard) {
+      if (openCard) {
         url.searchParams.delete("kaart");
         history.replaceState(history.state, "", url.href);
       }
@@ -5293,17 +5296,22 @@
             "(prefers-reduced-motion: reduce)"
           ).matches;
 
-          if (!randomCard) {
+          if (!openCard) {
             overview.focus({ preventScroll: true });
           }
 
           overview.scrollIntoView({
             block: "start",
-            behavior: randomCard || reduceMotion ? "auto" : "smooth"
+            behavior: openCard || reduceMotion ? "auto" : "smooth"
           });
 
           if (randomCard) {
             surpriseAnimal($("#surpriseButton"), "basis");
+          } else if (requestedAnimal) {
+            const index = ANIMALS.indexOf(requestedAnimal);
+            const opener = $("#ambassadorGrid").children[index] ||
+              $("#surpriseButton");
+            openAnimal(requestedAnimal, opener, "basis");
           }
         });
       });
