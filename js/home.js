@@ -849,7 +849,7 @@ function createProjectStartSection() {
     createElement(
       "p",
       "home-eyebrow",
-      "EVEN SAMEN KLETSEN · 5 MINUTEN"
+      "PROJECTSTART MET DE NATUUR"
     ),
     title,
     introduction,
