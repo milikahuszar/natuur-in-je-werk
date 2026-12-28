@@ -2,7 +2,7 @@
  * NATUUR IN JE WERK — HOMEPAGE
  * Vijf blokken, inclusief uitleg en roadmap onder de hero.
  * De bestaande footer blijft in index.html.
- * Versie: diagonale CTA-looproute met afzonderlijke poten en staart.
+ * Versie: exact acht unieke ambassadeurs; konijn, woelmuis en drie footerdieren.
  */
 
 import { getFeaturedProjects } from "./data.js";
@@ -90,26 +90,6 @@ const HOME_WATERMARK_SHAPES = {
       "M35 241C99 233 165 236 214 229"
     ]
   },
-  "eikenblad": {
-    "viewBox": "0 0 240 320",
-    "paths": [
-      "M111 259C91 255 73 247 70 235C68 228 73 223 78 221C60 220 47 212 48 203C49 195 57 192 63 191C45 182 38 171 44 162C48 155 56 154 64 156C47 142 44 128 53 121C60 116 68 120 74 123C62 106 65 92 75 88C84 85 91 93 96 99C88 77 96 62 108 65C117 67 121 77 124 84C124 60 137 40 149 42C164 45 166 60 161 77C176 62 191 64 196 75C199 85 191 94 181 101C201 96 214 105 211 116C208 126 196 130 185 133C207 135 216 146 209 157C204 166 192 168 179 168C199 179 201 192 191 199C182 205 171 203 161 198C172 218 164 231 151 231C145 231 139 228 134 223C138 242 130 253 122 257L116 299L106 297Z"
-    ],
-    "details": [
-      "M111 277C114 231 127 169 145 68",
-      "M120 239C101 237 86 230 78 222",
-      "M124 216C105 212 76 200 62 192",
-      "M128 190C101 180 75 167 62 155",
-      "M132 167C106 151 89 136 74 121",
-      "M139 131C118 119 103 107 96 96",
-      "M143 105C132 92 128 84 126 75",
-      "M122 229C139 219 150 209 158 198",
-      "M128 201C151 190 169 178 179 168",
-      "M133 174C154 160 176 142 187 133",
-      "M139 142C157 127 171 112 181 101",
-      "M143 112C154 96 158 83 161 75"
-    ]
-  },
   "zandhagedis": {
     "viewBox": "0 0 360 180",
     "paths": [
@@ -147,6 +127,74 @@ const HOME_WATERMARK_SHAPES = {
       "M304 124L326 118M304 127L328 130",
       "M202 168L211 182M222 167L227 179"
     ]
+  },
+  "konijn": {
+    "viewBox": "0 0 180 220",
+    "paths": [
+      "M67 184C48 184 35 171 36 151C37 131 49 116 64 109C72 98 83 92 96 94C105 95 114 101 118 111C129 123 135 141 132 158L126 179L139 188C145 194 138 201 128 200L102 199L85 201L54 201C43 201 40 193 48 190Z",
+      "M91 100C84 92 83 82 88 73C85 58 79 31 84 19C86 13 92 12 96 19C104 32 108 54 108 67C112 49 115 24 122 19C129 13 132 20 130 34L124 74C136 78 143 88 143 98L153 106L141 114C130 122 115 121 105 115Z",
+      "M38 150C22 145 17 158 24 166C28 172 34 172 40 170Z"
+    ],
+    "details": [
+      "M87 31C91 41 96 57 96 70",
+      "M122 30L116 72",
+      "M124 92C128 88 133 89 135 93",
+      "M138 103L145 106",
+      "M124 112L137 112",
+      "M84 131C65 128 53 142 55 158C57 174 75 182 91 175",
+      "M105 128C111 149 108 169 105 187L120 192",
+      "M54 190L83 190",
+      "M134 106L147 101M135 109L149 112"
+    ]
+  },
+  "noordse-woelmuis": {
+    "viewBox": "0 0 300 180",
+    "paths": [
+      "M77 128C58 128 43 139 28 142C18 144 11 141 8 136C18 140 27 136 37 130L71 113Z",
+      "M62 119C56 97 64 73 83 59C101 45 131 42 155 49C172 49 189 54 198 65C206 59 218 63 222 72C238 75 251 85 260 95L279 107L264 119L244 122C228 140 204 146 179 143L163 153L145 153L148 145L111 143L96 153L78 153L84 141C72 137 66 129 62 119Z"
+    ],
+    "details": [
+      "M97 70C113 57 137 56 154 62",
+      "M204 76C207 69 214 69 217 76",
+      "M234 94L237 93",
+      "M246 107L266 107",
+      "M242 111L267 119M242 105L266 99",
+      "M174 101C184 112 182 128 172 134",
+      "M80 105C78 118 88 130 101 131",
+      "M115 144L126 137",
+      "M169 144L180 137"
+    ]
+  },
+  "egel": {
+    "viewBox": "0 0 340 200",
+    "paths": [
+      "M26 144L34 126L31 112L45 114L44 94L60 99L65 77L80 85L91 61L106 73L121 51L136 65L154 45L168 60L189 45L199 63L221 55L225 74L245 72L243 94C260 95 273 104 282 115L315 133L303 143L279 147C259 162 226 168 192 167L175 177L155 176L160 167L114 166L98 176L80 175L84 162C56 160 38 155 26 144Z"
+    ],
+    "details": [
+      "M52 124L64 110M66 138L79 123M86 113L99 97M104 141L119 124M126 107L138 91M145 139L156 121M168 107L182 90M184 144L197 126M211 111L222 96",
+      "M64 150L77 140M105 157L116 147M147 157L159 146M189 157L204 148",
+      "M258 117L261 116",
+      "M285 135L302 136",
+      "M258 126C263 132 271 136 280 137"
+    ]
+  },
+  "gewone-zeehond": {
+    "viewBox": "0 0 360 220",
+    "paths": [
+      "M82 153C63 152 46 145 25 139L35 155L17 167C36 170 56 168 74 164C97 188 130 197 164 193C205 191 235 176 252 156C269 154 284 144 289 128C300 120 307 107 303 92C300 78 287 69 273 71C256 73 249 86 244 99C231 105 219 113 209 123C183 114 151 115 125 124C106 130 92 140 82 153Z",
+      "M207 149C218 149 225 160 233 168L257 185C244 192 224 184 213 177L196 160Z"
+    ],
+    "details": [
+      "M104 151C132 131 173 129 200 138",
+      "M101 172C122 185 151 186 174 182",
+      "M253 110C263 115 278 114 288 107",
+      "M271 91L274 90",
+      "M291 102L300 103",
+      "M282 105L306 96M283 108L308 108M280 111L302 119",
+      "M219 161L239 179",
+      "M39 153L66 159",
+      "M149 147L152 147M165 155L168 155M132 164L134 164M182 143L184 143"
+    ]
   }
 };
 let watermarkSequence = 0;
@@ -155,18 +203,19 @@ function createWatermark(name, options = {}) {
   const shape = HOME_WATERMARK_SHAPES[name];
   const ns = "http://www.w3.org/2000/svg";
   const wrapper = createElement("div", `home-watermark home-watermark-${name}` +
-    (options.footer ? ` home-watermark-footer home-watermark-footer-${options.side}` : ""));
+    (options.footer ? ` home-watermark-footer home-watermark-footer-${options.side}` : "") +
+    (options.hero ? " home-hero-rabbit" : ""));
   wrapper.setAttribute("aria-hidden", "true");
   wrapper.setAttribute("data-home-shape", name);
-  wrapper.setAttribute("data-home-parallax", "30");
+  wrapper.setAttribute("data-home-parallax", options.footer ? "10" : "30");
   wrapper.setAttribute("data-home-direction", String(options.direction ??
     (name === "eekhoorn" || name === "zandhagedis" ? -1 : 1)));
-  const organic = name === "grutto" || name === "eikenblad";
-  wrapper.setAttribute("data-home-rotation", organic ? "4" : "0");
-  wrapper.setAttribute("data-home-horizontal", organic ? "15" : "0");
+  wrapper.setAttribute("data-home-rotation", "0");
+  wrapper.setAttribute("data-home-horizontal", "0");
 
   const svg = document.createElementNS(ns, "svg");
-  svg.setAttribute("class", "home-watermark-art");
+  svg.setAttribute("class", "home-watermark-art" +
+    (options.hero ? " home-hero-rabbit-art" : ""));
   svg.setAttribute("viewBox", shape.viewBox);
   svg.setAttribute("aria-hidden", "true");
   svg.setAttribute("focusable", "false");
@@ -208,6 +257,10 @@ function createWatermark(name, options = {}) {
   return wrapper;
 }
 
+function createHeroRabbit() {
+  return createWatermark("konijn", { hero: true, direction: 1 });
+}
+
 function createWalkingLizard() {
   const ns = "http://www.w3.org/2000/svg";
   const svgNode = (tag, attributes = {}) => {
@@ -247,22 +300,22 @@ function createWalkingLizard() {
   const bodySway = svgNode("g", { class: "home-lizard-body" });
   const legs = [
     {
-      name: "leg-front-left", phase: "home-lizard-step-a", origin: "214px 84px",
+      name: "leg-front-left", phase: "home-lizard-step-a", origin: "216px 83px",
       path: "M205 84C216 74 214 61 226 53L239 44L245 26L251 27L248 49L232 61C225 68 228 80 218 91Z",
       toes: "M245 28L242 20M246 28L251 20M248 30L257 26"
     },
     {
-      name: "leg-back-right", phase: "home-lizard-step-a", origin: "163px 91px",
+      name: "leg-back-right", phase: "home-lizard-step-a", origin: "165px 92px",
       path: "M173 93C169 105 158 118 144 121L124 128L114 149L108 148L115 123L138 112C146 107 148 97 153 89Z",
       toes: "M114 146L110 157M115 146L119 155M112 144L103 150"
     },
     {
-      name: "leg-front-right", phase: "home-lizard-step-b", origin: "223px 85px",
+      name: "leg-front-right", phase: "home-lizard-step-b", origin: "222px 87px",
       path: "M219 79C230 87 228 105 240 111L255 119L271 140L267 145L251 127L231 119C221 113 219 100 210 93Z",
       toes: "M268 140L279 143M267 142L275 151M266 142L265 152"
     },
     {
-      name: "leg-back-left", phase: "home-lizard-step-b", origin: "166px 83px",
+      name: "leg-back-left", phase: "home-lizard-step-b", origin: "166px 84px",
       path: "M176 80C163 71 161 56 149 52L128 45L115 26L110 29L120 50L142 60C151 65 151 78 160 89Z",
       toes: "M115 29L109 20M116 29L119 19M113 31L103 27"
     }
@@ -270,7 +323,14 @@ function createWalkingLizard() {
   for (const leg of legs) {
     const group = svgNode("g", { class: `${leg.name} ${leg.phase}` });
     group.style.transformOrigin = leg.origin;
+    group.style.transformBox = "view-box";
+    const [jointX, jointY] = leg.origin.split(" ").map(parseFloat);
+    group.setAttribute("data-joint-x", String(jointX));
+    group.setAttribute("data-joint-y", String(jointY));
     group.append(
+      svgNode("circle", {
+        class: "home-lizard-joint", cx: jointX, cy: jointY, r: 5.5
+      }),
       svgNode("path", { d: leg.path }),
       svgNode("path", {
         d: leg.toes, fill: "none", stroke: "currentColor",
@@ -280,7 +340,10 @@ function createWalkingLizard() {
     bodySway.append(group);
   }
 
-  const tail = svgNode("g", { class: "home-lizard-tail" });
+  const tail = svgNode("g", { id: "tail", class: "home-lizard-tail" });
+  tail.style.transformOrigin = "168px 89px";
+  tail.style.transformBox = "view-box";
+  tail.append(svgNode("circle", { cx: 168, cy: 89, r: 7 }));
   tail.append(svgNode("path", {
     d: "M173 80C153 73 135 69 117 77C99 85 89 101 74 115C57 132 35 140 13 130C34 145 59 144 81 128C97 117 106 103 123 97C139 91 153 95 170 99Z"
   }));
@@ -303,7 +366,8 @@ function createFooterWatermarks() {
   layer.setAttribute("aria-hidden", "true");
   layer.append(
     createWatermark("bever", { footer: true, side: "left", direction: 1 }),
-    createWatermark("grutto", { footer: true, side: "right", direction: -1 })
+    createWatermark("egel", { footer: true, side: "center", direction: -1 }),
+    createWatermark("gewone-zeehond", { footer: true, side: "right", direction: 1 })
   );
   footer.append(layer);
   return { footer, layer };
@@ -461,7 +525,7 @@ function ensureHomeStyles() {
       min-height: 0;
       margin: 0;
       padding: 0;
-      overflow: visible;
+      overflow: hidden;
       border: 0;
       border-radius: 0;
       background: var(--home-white);
@@ -1401,22 +1465,23 @@ function ensureHomeStyles() {
     }
 
     #view-home .home-watermark-grutto {
-      top: 48px;
+      top: 40px;
       right: 48px;
-      width: 256px;
+      width: 208px;
     }
 
     #view-home .home-watermark-eekhoorn {
-      bottom: 32px;
-      left: 40px;
+      bottom: 40px;
+      left: 24px;
       width: 224px;
+      opacity: 0.06;
     }
 
-    #view-home .home-watermark-eikenblad {
+    #view-home .home-watermark-noordse-woelmuis {
       top: 40px;
       right: 32px;
-      width: 176px;
-      opacity: 0.07;
+      width: 144px;
+      opacity: 0.06;
     }
 
     #view-home .home-watermark-zandhagedis {
@@ -1482,7 +1547,7 @@ function ensureHomeStyles() {
       bottom: 16px;
       color: #FFFFFF;
       fill: #FFFFFF;
-      opacity: 0.07;
+      opacity: 0.06;
     }
 
     body > .site-footer .home-watermark-footer-left {
@@ -1560,9 +1625,9 @@ function ensureHomeStyles() {
     }
 
     @media (max-width: 767px) {
-      #view-home .home-watermark-grutto { width: 192px; right: 16px; }
-      #view-home .home-watermark-eekhoorn { width: 176px; left: 16px; }
-      #view-home .home-watermark-eikenblad { width: 128px; right: 8px; }
+      #view-home .home-watermark-grutto { width: 160px; right: 24px; }
+      #view-home .home-watermark-eekhoorn { width: 176px; left: 8px; }
+      #view-home .home-watermark-noordse-woelmuis { width: 112px; right: 16px; }
       body > .site-footer .home-watermark-footer-left {
         left: 24px;
         bottom: 16px;
@@ -1587,7 +1652,8 @@ function ensureHomeStyles() {
         will-change: auto !important;
       }
       #view-home .home-watermark { opacity: 0.07 !important; }
-      #view-home .home-watermark-eikenblad { opacity: 0.07 !important; }
+      #view-home .home-watermark-eekhoorn,
+      #view-home .home-watermark-noordse-woelmuis { opacity: 0.06 !important; }
       #view-home .home-watermark-zandhagedis { opacity: 0.1 !important; }
       body > .site-footer .home-footer-decorations [data-home-parallax] {
         transform: none !important;
@@ -1677,13 +1743,13 @@ function ensureHomeStyles() {
     }
 
     @keyframes walkStep {
-      0% { transform: rotate(-18deg); }
-      100% { transform: rotate(18deg); }
+      0% { transform: rotate(-22deg); }
+      100% { transform: rotate(22deg); }
     }
 
     @keyframes lizardTailSway {
-      0% { transform: rotate(-4deg); }
-      100% { transform: rotate(4deg); }
+      0% { transform: rotate(-6deg); }
+      100% { transform: rotate(6deg); }
     }
 
     @keyframes lizardBodySway {
@@ -1735,7 +1801,7 @@ function ensureHomeStyles() {
     #view-home .home-lizard-tail {
       transform-box: view-box;
       transform-origin: 168px 89px;
-      animation: lizardTailSway 0.9s ease-in-out infinite alternate;
+      animation: lizardTailSway 0.6s ease-in-out infinite alternate;
       animation-play-state: paused;
     }
 
@@ -1778,6 +1844,80 @@ function ensureHomeStyles() {
 
     @media print {
       #view-home .home-walking-lizard { display: none !important; }
+    }
+
+    #view-home > section,
+    #view-home .home-hero-accent,
+    #view-home .home-share-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    #view-home .home-hero-accent { isolation: isolate; }
+
+    #view-home .home-hero-accent > :not(.home-hero-rabbit),
+    #view-home .home-hero-accent .home-action {
+      position: relative;
+      z-index: 10;
+    }
+
+    #view-home .home-hero-rabbit {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      z-index: 0;
+      width: 80px;
+      color: #1B364C;
+      opacity: 0.1;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    #view-home .home-hero-rabbit > .home-hero-rabbit-art {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+      pointer-events: none;
+      user-select: none;
+      transform-origin: center;
+      animation: heroBounce 6s ease-in-out infinite alternate;
+      animation-play-state: paused;
+    }
+
+    @keyframes heroBounce {
+      0% { transform: translate3d(0, 0, 0) rotate(-2deg); }
+      100% { transform: translate3d(0, -6px, 0) rotate(2deg); }
+    }
+
+    #view-home .home-hero-rabbit.home-parallax-active > .home-hero-rabbit-art {
+      animation-play-state: running;
+    }
+
+    @media (min-width: 768px) {
+      #view-home .home-hero-rabbit { width: 96px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #view-home .home-hero-rabbit-art {
+        animation: none !important;
+        transform: none !important;
+      }
+    }
+
+    @media print {
+      #view-home .home-hero-rabbit { display: none !important; }
+    }
+
+    body > .site-footer .home-watermark-footer-center {
+      left: 50%;
+      bottom: 16px;
+      width: 104px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #view-home .home-hero-rabbit { opacity: 0.1 !important; }
     }
   `;
 }
@@ -1850,7 +1990,7 @@ function createHero(projects) {
     )
   );
   content.append(title);
-  accent.append(introduction, actions);
+  accent.append(createHeroRabbit(), introduction, actions);
   accentRow.append(accent);
 
   const controls = createElement("div", "home-video-controls");
@@ -2192,7 +2332,7 @@ function createFeaturedSection(projects) {
   }
 
   section.append(
-    createWatermark("eekhoorn"), createWatermark("eikenblad"), inner
+    createWatermark("eekhoorn"), createWatermark("noordse-woelmuis"), inner
   );
   return section;
 }
@@ -2239,9 +2379,11 @@ function initializeHomeMotion(container, footerDecorations = null) {
   ];
   const records = parallaxNodes.map(node => ({
     node,
-    anchor: node.closest(
-      ".home-roadmap, .home-featured, .home-share-card, .home-video-hero, .site-footer"
-    ),
+    anchor: node.classList.contains("home-hero-rabbit")
+      ? node.closest(".home-hero-accent")
+      : node.closest(
+          ".home-roadmap, .home-featured, .home-share-card, .home-video-hero, .site-footer"
+        ),
     range: Math.max(0, Number(node.getAttribute("data-home-parallax")) || 0),
     effectiveRange: Math.max(0, Number(node.getAttribute("data-home-parallax")) || 0),
     direction: Number(node.getAttribute("data-home-direction")) || 1,
@@ -2363,6 +2505,20 @@ function initializeHomeMotion(container, footerDecorations = null) {
       const node = record.node;
       const shape = node.getAttribute("data-home-shape");
       if (!shape || shape === "zandhagedis") continue;
+      if (shape === "konijn") {
+        const box = record.anchor.getBoundingClientRect();
+        if (!box.width || !box.height) continue;
+        const width = wide ? 96 : 80;
+        const height = width * 220 / 180;
+        const movement = Math.max(2, Math.min(record.range,
+          (box.height - height - 24) / 2));
+        placements.push([record, {
+          x: box.width - width - 16,
+          y: Math.max(16, movement + 8),
+          width, movement, rotation: 0, horizontal: 0
+        }]);
+        continue;
+      }
       if (!scenes.has(record.anchor)) {
         const box = record.anchor.getBoundingClientRect();
         scenes.set(record.anchor, {
@@ -2376,18 +2532,19 @@ function initializeHomeMotion(container, footerDecorations = null) {
       const isLeft = footer
         ? node.classList.contains("home-watermark-footer-left")
         : shape === "eekhoorn";
+      const isCenter = footer && node.classList.contains("home-watermark-footer-center");
       const isTop = !footer && shape !== "eekhoorn";
       const preferredWidth = footer
-        ? (isLeft ? (wide ? 128 : 80) : (wide ? 96 : 64))
-        : shape === "grutto" ? (wide ? 256 : 192)
+        ? (isCenter ? (wide ? 104 : 72)
+          : isLeft ? (wide ? 128 : 80) : (wide ? 144 : 96))
+        : shape === "grutto" ? (wide ? 208 : 160)
         : shape === "eekhoorn" ? (wide ? 224 : 176)
-        : (wide ? 176 : 128);
+        : (wide ? 144 : 112);
       const xGap = footer ? 24
-        : shape === "grutto" ? (wide ? 48 : 16)
-        : shape === "eekhoorn" ? (wide ? 40 : 16)
-        : (wide ? 32 : 8);
-      const yGap = footer ? 16
-        : shape === "grutto" ? 48 : shape === "eekhoorn" ? 32 : 40;
+        : shape === "grutto" ? (wide ? 48 : 24)
+        : shape === "eekhoorn" ? (wide ? 24 : 8)
+        : (wide ? 32 : 16);
+      const yGap = footer ? 16 : 40;
       const viewBox = HOME_WATERMARK_SHAPES[shape].viewBox.split(" ").map(Number);
       const ratio = viewBox[3] / viewBox[2];
       let placement = null;
@@ -2410,12 +2567,16 @@ function initializeHomeMotion(container, footerDecorations = null) {
                 const angle = (rotation + 2) * Math.PI / 180;
                 const dx = (width * Math.cos(angle) + height * Math.sin(angle) - width) / 2 + horizontal;
                 const dy = (height * Math.cos(angle) + width * Math.sin(angle) - height) / 2 + 8;
-                const x = isLeft ? Math.max(xGap, dx + 2)
+                const x = isCenter ? (W - width) / 2
+                  : isLeft ? Math.max(xGap, dx + 2)
                   : W - Math.max(xGap, dx + 2) - width;
                 const lowY = movement + dy + 2;
                 const highY = H - height - movement - dy - 2;
                 if (highY < lowY) continue;
                 const desiredY = isTop ? edgeGap : H - edgeGap - height;
+                if (!footer && edgeGap === yGap &&
+                    (shape === "grutto" || shape === "eekhoorn") &&
+                    (desiredY < lowY || desiredY > highY)) continue;
                 const y = Math.max(lowY, Math.min(highY, desiredY));
                 const swept = {
                   left: x - dx, right: x + width + dx,
