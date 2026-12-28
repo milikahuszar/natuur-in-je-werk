@@ -2073,6 +2073,81 @@
       #ecosystemDialog .ecosystem-share-link { max-width: none; }
     }
 
+
+    /* Marineblauwe Projectstart-pagina; kaarten en dialogs blijven licht. */
+    @media screen {
+      html {
+        background: #1B364C;
+      }
+
+      body {
+        min-height: 100vh;
+        background: #1B364C;
+        color: #E2E8F0;
+      }
+
+      body > .topbar {
+        background: #FFFFFF;
+      }
+
+      #main-content,
+      #ambassadeurskaarten {
+        background: transparent;
+      }
+
+      .page-intro h1 {
+        color: #FFFFFF;
+      }
+
+      .page-intro .intro {
+        color: #E2E8F0;
+      }
+
+      .ambassador-card {
+        background: #FFFFFF;
+        color: #1B364C;
+        box-shadow: 0 4px 12px rgb(0 0 0 / 14%);
+      }
+
+      .ambassador-card:hover {
+        box-shadow: 0 12px 28px rgb(0 0 0 / 24%);
+      }
+
+      .practice-overview-note,
+      .practice-overview-note a {
+        color: #E2E8F0;
+      }
+
+      .practice-overview-note a {
+        text-decoration-color: rgb(226 232 240 / 55%);
+      }
+
+      .practice-overview-note a:hover {
+        color: #FFFFFF;
+        text-decoration-color: #FFFFFF;
+      }
+
+      .site-footer {
+        color: #CBD5E1;
+      }
+
+      .ambassador-card:focus-visible,
+      #surpriseButton:focus-visible,
+      #ambassadeurskaarten:focus-visible,
+      .practice-overview-note a:focus-visible {
+        outline-color: #DDF067;
+      }
+
+      #voorbeelden > h2,
+      #voorbeelden > a {
+        color: #FFFFFF;
+      }
+
+      #voorbeelden > .small {
+        color: #CBD5E1;
+      }
+    }
+
   </style>
 </head>
 
