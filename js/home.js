@@ -1,6 +1,7 @@
 /*
  * NATUUR IN JE WERK — HOMEPAGE
- * Vier blokken; de bestaande footer blijft in index.html.
+ * Vijf blokken, inclusief uitleg en roadmap onder de hero.
+ * De bestaande footer blijft in index.html.
  */
 
 import { getFeaturedProjects } from "./data.js";
@@ -94,6 +95,8 @@ function ensureHomeStyles() {
       box-sizing: border-box;
     }
 
+    #view-home:not([hidden]) { display: block; }
+    #view-home[hidden],
     #view-home [hidden] { display: none !important; }
 
     #view-home .home-inner {
@@ -291,7 +294,127 @@ function ensureHomeStyles() {
       white-space: nowrap;
     }
 
-    /* 2. Ambassadeurs. */
+    /* 2. Uitleg en roadmap, direct onder de hero. */
+    #view-home > .home-roadmap {
+      display: block;
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      padding: 64px 0;
+      border: 0;
+      border-radius: 0;
+      background: var(--home-white);
+      color: var(--home-navy);
+    }
+
+    #view-home .home-roadmap > .home-inner {
+      max-width: 1024px;
+    }
+
+    #view-home .home-roadmap-heading {
+      margin: 0;
+      text-align: center;
+    }
+
+    #view-home .home-roadmap-eyebrow {
+      display: inline-block;
+      margin: 0 0 18px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--home-lime);
+      color: var(--home-navy);
+      font: 700 0.625rem/1.5 var(--font-body, system-ui, sans-serif);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    #view-home .home-roadmap-title {
+      max-width: 900px;
+      margin: 0 auto 16px;
+      color: var(--home-navy);
+      font-size: clamp(1.75rem, 3.2vw, 2.25rem);
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.025em;
+      text-wrap: balance;
+    }
+
+    #view-home .home-roadmap-intro {
+      max-width: 820px;
+      margin: 0 auto;
+      color: var(--home-muted);
+      font-size: 1rem;
+      line-height: 1.75;
+      text-wrap: pretty;
+    }
+
+    #view-home .home-roadmap-steps {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: start;
+      gap: 32px;
+      margin: 44px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    #view-home .home-roadmap-steps::before {
+      content: "";
+      position: absolute;
+      top: 28px;
+      right: 16.6667%;
+      left: 16.6667%;
+      height: 1px;
+      background: rgb(27 54 76 / 16%);
+      pointer-events: none;
+    }
+
+    #view-home .home-roadmap-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 0;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+
+    #view-home .home-roadmap-number {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      flex: 0 0 56px;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--home-lime);
+      color: var(--home-navy);
+      box-shadow: 0 0 0 8px var(--home-white);
+      font: 700 1rem/1 var(--font-body, system-ui, sans-serif);
+      font-variant-numeric: tabular-nums;
+    }
+
+    #view-home .home-roadmap-step-title {
+      margin: 20px 0 8px;
+      color: var(--home-navy);
+      font-family: var(--font-body, system-ui, sans-serif);
+      font-size: 1.0625rem;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    #view-home .home-roadmap-step-text {
+      max-width: 260px;
+      margin: 0;
+      color: var(--home-muted);
+      font-size: 0.9375rem;
+      line-height: 1.7;
+      text-wrap: pretty;
+    }
+
+    /* 3. Ambassadeurs. */
     #view-home > .home-ambassador-teaser {
       width: 100%;
       max-width: none;
@@ -464,7 +587,7 @@ function ensureHomeStyles() {
       text-decoration-thickness: 1px;
     }
 
-    /* Waardestrip als onderdeel van het ambassadeursblok. */
+    /* Eén waardestrip, onderaan het lichte roadmap-blok. */
     #view-home .home-value-strip {
       display: flex;
       flex-wrap: nowrap;
@@ -473,13 +596,14 @@ function ensureHomeStyles() {
       gap: 24px 40px;
       width: 100%;
       margin: 40px 0 0;
-      padding: 32px 0 0;
-      border-top: 1px solid rgb(255 255 255 / 10%);
+      padding: 24px 0 0;
+      border-top: 1px solid #E2E8F0;
       list-style: none;
-      color: var(--home-on-dark);
+      color: var(--home-muted);
     }
 
     #view-home .home-value-item {
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -495,14 +619,21 @@ function ensureHomeStyles() {
       white-space: nowrap;
     }
 
+    #view-home .home-value-item + .home-value-item::before {
+      content: "·";
+      position: absolute;
+      left: -22px;
+      color: var(--home-muted);
+    }
+
     #view-home .home-value-check {
       flex: 0 0 auto;
-      color: var(--home-lime);
+      color: var(--home-navy);
       font-size: 0.875rem;
       line-height: 1;
     }
 
-    /* 3. Praktijkvoorbeelden op zacht lichtgrijs. */
+    /* 4. Praktijkvoorbeelden op zacht lichtgrijs. */
     #view-home > .home-featured {
       width: 100%;
       max-width: none;
@@ -607,8 +738,9 @@ function ensureHomeStyles() {
       line-height: 1.7;
     }
 
-    /* 4. Gecentreerde CTA binnen dezelfde buitencontainer. */
+    /* 5. CTA: volledige buitenste sectie, gecentreerde binnenkaart. */
     #view-home > .home-share {
+      display: block;
       width: 100%;
       max-width: none;
       margin: 0;
@@ -619,14 +751,27 @@ function ensureHomeStyles() {
       color: var(--home-navy);
     }
 
+    #view-home > .home-share > .home-inner {
+      display: block;
+      float: none;
+      width: 100%;
+      max-width: 1152px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
     #view-home .home-share-card {
+      position: relative;
+      inset: auto;
+      float: none;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 28px 40px;
       width: 100%;
       max-width: 1024px;
-      margin-inline: auto;
+      margin: 0 auto;
+      transform: none;
       padding: clamp(32px, 4.5vw, 48px);
       border-radius: 24px;
       background: var(--home-lime);
@@ -723,6 +868,20 @@ function ensureHomeStyles() {
         gap: 16px;
       }
       #view-home .home-value-item { white-space: normal; }
+      #view-home .home-value-item + .home-value-item::before {
+        content: none;
+      }
+    }
+
+    @media (max-width: 760px) {
+      #view-home .home-roadmap-steps {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 32px;
+        margin-top: 36px;
+      }
+      #view-home .home-roadmap-steps::before { display: none; }
+      #view-home .home-roadmap-step-title { margin-top: 16px; }
+      #view-home .home-roadmap-step-text { max-width: 340px; }
     }
 
     @media (max-width: 640px) {
@@ -785,6 +944,7 @@ function ensureHomeStyles() {
       #view-home .home-video-controls { display: none; }
       #view-home .home-video-content h1,
       #view-home .home-video-intro { color: #1B364C; }
+      #view-home > .home-roadmap,
       #view-home > .home-ambassador-teaser,
       #view-home > .home-featured,
       #view-home > .home-share {
@@ -805,7 +965,8 @@ function ensureHomeStyles() {
         box-shadow: none;
         break-inside: avoid;
       }
-      #view-home .home-share-card { break-inside: avoid; }
+      #view-home .home-share-card,
+      #view-home .home-roadmap-step { break-inside: avoid; }
     }
   `;
 }
@@ -996,6 +1157,76 @@ function createHero(projects) {
   return { section, initialize };
 }
 
+function createRoadmapSection() {
+  const section = createElement("section", "home-roadmap");
+  section.setAttribute("aria-labelledby", "home-roadmap-title");
+  const inner = createElement("div", "home-inner");
+  const heading = createElement("div", "home-roadmap-heading");
+  const title = createElement(
+    "h2", "home-roadmap-title",
+    "In 5 minuten van blinde vlek naar trots resultaat"
+  );
+  title.id = "home-roadmap-title";
+
+  heading.append(
+    createElement("p", "home-roadmap-eyebrow", "HOE & WAAROM"),
+    title,
+    createElement(
+      "p", "home-roadmap-intro",
+      "Dit platform is gemaakt zodat je aan het begin van elk project " +
+      "makkelijk een kans voor de natuur meeneemt — zonder dikke " +
+      "rapporten, inlog of ecologische voorkennis."
+    )
+  );
+
+  const steps = createElement("ol", "home-roadmap-steps");
+  [
+    {
+      title: "Kies een landschap",
+      text: "Pak een kaart die past bij de omgeving van jouw plan."
+    },
+    {
+      title: "Stel de ijsbreker",
+      text: "Bespreek in 5 minuten de kernvraag met je team."
+    },
+    {
+      title: "Leg 1 actiepunt vast",
+      text: "Zet één concrete afspraak in jullie eigen agenda of notulen."
+    }
+  ].forEach((step, index) => {
+    const item = createElement("li", "home-roadmap-step");
+    const number = createElement(
+      "span", "home-roadmap-number", String(index + 1).padStart(2, "0")
+    );
+    number.setAttribute("aria-hidden", "true");
+    item.append(
+      number,
+      createElement("h3", "home-roadmap-step-title", step.title),
+      createElement("p", "home-roadmap-step-text", step.text)
+    );
+    steps.append(item);
+  });
+
+  const values = createElement("ul", "home-value-strip");
+  values.setAttribute("aria-label", "Praktisch aan de slag");
+
+  [
+    "Geen inlog of nieuwe software",
+    "Klaar in 5 minuten",
+    "Direct bruikbaar in Teams of op tafel"
+  ].forEach(text => {
+    const item = createElement("li", "home-value-item");
+    const check = createElement("span", "home-value-check", "✓");
+    check.setAttribute("aria-hidden", "true");
+    item.append(check, createElement("span", "", text));
+    values.append(item);
+  });
+
+  inner.append(heading, steps, values);
+  section.append(inner);
+  return section;
+}
+
 function createAmbassadorTeaserSection() {
   const section = createElement("section", "home-ambassador-teaser");
   section.setAttribute("aria-labelledby", "home-ambassador-title");
@@ -1058,22 +1289,7 @@ function createAmbassadorTeaserSection() {
     )
   );
 
-  const values = createElement("ul", "home-value-strip");
-  values.setAttribute("aria-label", "Praktisch aan de slag");
-
-  [
-    "Geen inlog of nieuwe software",
-    "Klaar in 5 minuten",
-    "Direct bruikbaar in Teams of op tafel"
-  ].forEach(text => {
-    const item = createElement("li", "home-value-item");
-    const check = createElement("span", "home-value-check", "✓");
-    check.setAttribute("aria-hidden", "true");
-    item.append(check, createElement("span", "", text));
-    values.append(item);
-  });
-
-  inner.append(heading, grid, links, values);
+  inner.append(heading, grid, links);
   section.append(inner);
   return section;
 }
@@ -1218,10 +1434,10 @@ export function renderHome() {
 
   container.replaceChildren(
     hero.section,
+    createRoadmapSection(),
     createAmbassadorTeaserSection(),
     createFeaturedSection(projects),
     createSubmissionSection()
   );
   cleanupHero = hero.initialize(container);
 }
-
