@@ -58,6 +58,18 @@ function createLink(text, href, className = "") {
   return link;
 }
 
+function createEditorialHeading(id, strongText, lightText, className = "") {
+  const heading = createElement(
+    "h2", `${className} home-editorial-title`.trim()
+  );
+  heading.id = id;
+  heading.append(
+    createElement("span", "home-title-strong", strongText + " "),
+    createElement("span", "home-title-light", lightText)
+  );
+  return heading;
+}
+
 function ensureHomeStyles() {
   const styleId = "home-ambassador-teaser-styles";
   let style = document.getElementById(styleId);
@@ -116,7 +128,7 @@ function ensureHomeStyles() {
       max-width: 100%;
       padding: 13px 22px;
       border: 1px solid transparent;
-      border-radius: 12px;
+      border-radius: 4px;
       font-family: var(--font-body, system-ui, sans-serif);
       font-size: 0.9375rem;
       font-weight: 650;
@@ -177,23 +189,29 @@ function ensureHomeStyles() {
       position: relative;
       isolation: isolate;
       display: grid;
-      align-items: center;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto 1fr 1fr;
+      align-items: stretch;
       width: 100%;
       max-width: none;
-      min-height: clamp(540px, 76vh, 760px);
+      min-height: 0;
       margin: 0;
-      padding: 96px 0;
-      overflow: hidden;
+      padding: 0;
+      overflow: visible;
       border: 0;
       border-radius: 0;
-      background: var(--home-navy);
+      background: var(--home-white);
       color: var(--home-white);
     }
 
     #view-home .home-video-media {
-      position: absolute;
-      inset: 0;
+      position: relative;
+      inset: auto;
+      grid-column: 1;
+      grid-row: 1 / 3;
+      align-self: stretch;
       z-index: 0;
+      width: 100%;
       overflow: hidden;
       background: var(--home-navy);
     }
@@ -229,8 +247,14 @@ function ensureHomeStyles() {
 
     #view-home .home-video-content {
       position: relative;
+      grid-column: 1;
+      grid-row: 1;
       z-index: 1;
-      padding-block: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: clamp(380px, 52vh, 560px);
+      padding: 96px 24px 72px;
     }
 
     #view-home .home-video-content h1 {
@@ -244,11 +268,12 @@ function ensureHomeStyles() {
     }
 
     #view-home .home-video-intro {
-      max-width: 730px;
-      margin: 26px 0 0;
-      color: var(--home-on-dark);
-      font-size: clamp(1.0625rem, 1.8vw, 1.25rem);
-      line-height: 1.75;
+      max-width: 100%;
+      margin: 0;
+      color: var(--home-navy);
+      font-family: var(--font-body, system-ui, sans-serif);
+      font-size: 1.0625rem;
+      line-height: 1.7;
       text-wrap: pretty;
     }
 
@@ -257,17 +282,20 @@ function ensureHomeStyles() {
       flex-wrap: wrap;
       align-items: center;
       justify-content: flex-start;
-      gap: 14px;
-      margin: 32px 0 0;
+      gap: 12px;
+      margin: 22px 0 0;
       padding: 0;
     }
 
     #view-home .home-video-controls {
-      position: absolute;
-      right: var(--home-gutter);
-      bottom: 20px;
+      position: relative;
+      inset: auto;
+      grid-column: 1;
+      grid-row: 1 / 3;
+      justify-self: start;
+      align-self: end;
       z-index: 2;
-      margin: 0;
+      margin: 0 0 20px max(24px, calc(50% - 552px));
       padding: 0;
     }
 
@@ -308,7 +336,7 @@ function ensureHomeStyles() {
     }
 
     #view-home .home-roadmap > .home-inner {
-      max-width: 1024px;
+      max-width: 1152px;
     }
 
     #view-home .home-roadmap-heading {
@@ -670,8 +698,8 @@ function ensureHomeStyles() {
       margin: 0;
       padding: 24px;
       overflow: hidden;
-      border: 1px solid rgb(27 54 76 / 6%);
-      border-radius: 16px;
+      border: 1px solid rgb(27 54 76 / 8%);
+      border-radius: 4px;
       background: var(--home-white);
       box-shadow: 0 8px 24px rgb(27 54 76 / 9%);
     }
@@ -683,7 +711,7 @@ function ensureHomeStyles() {
       margin: 0;
       padding: 0;
       overflow: hidden;
-      border-radius: 10px;
+      border-radius: 2px;
       background: var(--home-canvas);
     }
 
@@ -773,7 +801,7 @@ function ensureHomeStyles() {
       margin: 0 auto;
       transform: none;
       padding: clamp(32px, 4.5vw, 48px);
-      border-radius: 24px;
+      border-radius: 4px;
       background: var(--home-lime);
       color: var(--home-navy);
       text-align: left;
@@ -844,6 +872,134 @@ function ensureHomeStyles() {
       }
     }
 
+    /* Redactionele accenten; het eigen kleurenpalet blijft leidend. */
+    #view-home .home-hero-accent-row {
+      position: relative;
+      grid-column: 1;
+      grid-row: 2 / 4;
+      align-self: stretch;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    #view-home .home-hero-accent {
+      width: 100%;
+      max-width: 560px;
+      margin: 0 0 0 auto;
+      padding: 32px;
+      border: 0;
+      border-radius: 0;
+      background: var(--home-lime);
+      color: var(--home-navy);
+      pointer-events: auto;
+    }
+
+    #view-home .home-action-outline-navy {
+      border-color: var(--home-navy);
+      background: transparent;
+      color: var(--home-navy);
+    }
+
+    #view-home .home-action-outline-navy:hover {
+      background: rgb(27 54 76 / 6%);
+      color: var(--home-navy);
+    }
+
+    #view-home .home-hero-accent a:focus-visible {
+      outline-color: var(--home-navy);
+    }
+
+    #view-home .home-editorial-title {
+      position: relative;
+      display: block;
+      width: fit-content;
+      max-width: 100%;
+      padding: 0 0 0 64px;
+      font-family: var(--font-body, system-ui, sans-serif);
+      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+      font-weight: 400;
+      line-height: 1.12;
+      letter-spacing: -0.035em;
+      text-align: left;
+    }
+
+    #view-home .home-editorial-title::before {
+      content: "";
+      position: absolute;
+      top: 0.55em;
+      left: 0;
+      width: 40px;
+      height: 2px;
+      background: var(--home-navy);
+    }
+
+    #view-home .home-title-strong,
+    #view-home .home-title-light {
+      display: block;
+      font-size: inherit;
+      line-height: inherit;
+    }
+
+    #view-home .home-title-strong { font-weight: 750; }
+    #view-home .home-title-light { font-weight: 300; }
+
+    #view-home .home-roadmap-heading .home-editorial-title {
+      margin: 0 auto 20px;
+    }
+
+    #view-home .home-ambassador-heading .home-editorial-title,
+    #view-home .home-featured-heading .home-editorial-title {
+      margin: 0 0 20px;
+    }
+
+    #view-home .home-ambassador-heading .home-editorial-title::before {
+      background: var(--home-lime);
+    }
+
+    #view-home .home-share-title.home-editorial-title {
+      margin: 0;
+      font-size: clamp(1.375rem, 2.7vw, 2rem);
+    }
+
+    #view-home > .home-roadmap,
+    #view-home > .home-featured {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+    }
+
+    #view-home .home-roadmap > .home-inner,
+    #view-home .home-featured > .home-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    #view-home .home-roadmap::after,
+    #view-home .home-featured::after {
+      content: "";
+      position: absolute;
+      z-index: 0;
+      width: 220px;
+      height: 280px;
+      opacity: 0.055;
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: contain;
+      pointer-events: none;
+    }
+
+    #view-home .home-roadmap::after {
+      right: max(8px, calc(50% - 650px));
+      bottom: 24px;
+      background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20260%20320%22%3E%3Cpath%20fill%3D%22%231B364C%22%20d%3D%22M31%2062l105%2011c11-15%2033-18%2046-5%208%208%2010%2020%205%2030l-11%2020%2027%2052c14%2027%209%2057-15%2073l-21%2012-1%2048h-6l-4-48-18-1-18%2049h-7l15-55c-27-13-39-33-36-58%203-23%2023-42%2045-47l13-35%209-14-128-25z%22%2F%3E%3C%2Fsvg%3E");
+    }
+
+    #view-home .home-featured::after {
+      top: 18px;
+      right: max(8px, calc(50% - 650px));
+      background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20300%20340%22%3E%3Cg%20fill%3D%22%231B364C%22%3E%3Cpath%20d%3D%22M144%20319c-4-72%209-153%2039-224l7%203c-27%2079-37%20149-35%20221z%22%2F%3E%3Cpath%20d%3D%22M173%20166c-6-69%2027-118%2091-143%204%2072-25%20122-91%20143z%22%2F%3E%3Cpath%20d%3D%22M153%20229C90%20205%2053%20156%2047%2085c72%2014%20112%2062%20106%20144z%22%2F%3E%3Cpath%20d%3D%22M155%20274c30-58%2074-82%20133-80-21%2062-63%2087-133%2080z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+    }
+
     @media (max-width: 1100px) {
       #view-home .home-ambassador-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -887,18 +1043,32 @@ function ensureHomeStyles() {
     @media (max-width: 640px) {
       #view-home { --home-space: 48px; }
       #view-home > .home-video-hero {
-        min-height: 540px;
-        padding: 72px 0 88px;
+        min-height: 0;
+        padding: 0;
+      }
+      #view-home .home-video-content {
+        min-height: 360px;
+        padding: 64px 24px;
       }
       #view-home .home-video-content h1 {
         font-size: clamp(2.125rem, 8vw, 3rem);
         line-height: 1.12;
       }
       #view-home .home-video-intro {
-        margin-top: 22px;
+        margin: 0;
         font-size: 1rem;
       }
       #view-home .home-video-actions { gap: 10px; }
+      #view-home .home-hero-accent { padding: 26px 24px; }
+      #view-home .home-video-controls { grid-row: 1; }
+      #view-home .home-editorial-title { padding-left: 48px; }
+      #view-home .home-editorial-title::before { width: 32px; }
+      #view-home .home-roadmap::after,
+      #view-home .home-featured::after {
+        width: 150px;
+        height: 200px;
+        opacity: 0.05;
+      }
       #view-home .home-video-actions .home-action {
         padding: 12px 16px;
         font-size: 0.875rem;
@@ -912,7 +1082,7 @@ function ensureHomeStyles() {
       #view-home .home-project-body { padding: 24px 0 0; }
       #view-home .home-share-card {
         padding: 30px 24px;
-        border-radius: 20px;
+        border-radius: 4px;
       }
       #view-home .home-ambassador-links { gap: 4px 24px; }
     }
@@ -936,10 +1106,20 @@ function ensureHomeStyles() {
 
     @media print {
       #view-home > .home-video-hero {
+        display: block;
         min-height: 0;
         padding-block: 24px;
         background: #FFFFFF;
       }
+      #view-home .home-video-content {
+        display: block;
+        min-height: 0;
+        padding-block: 0;
+      }
+      #view-home .home-hero-accent-row { padding-top: 24px; }
+      #view-home .home-hero-accent { max-width: none; }
+      #view-home .home-roadmap::after,
+      #view-home .home-featured::after { display: none; }
       #view-home .home-video-media,
       #view-home .home-video-controls { display: none; }
       #view-home .home-video-content h1,
@@ -1017,25 +1197,29 @@ function createHero(projects) {
   );
   title.id = "home-title";
 
+  const accentRow = createElement("div", "home-inner home-hero-accent-row");
+  const accent = createElement("aside", "home-hero-accent");
+  accent.setAttribute("aria-label", "Begin met Projectstart");
   const introduction = createElement(
-    "p",
-    "home-video-intro",
+    "p", "home-video-intro",
     "Ontdek in 5 minuten hoe jouw plan en de natuur elkaar versterken. " +
-    "Zonder dikke rapporten, inlog of nieuwe software."
+    "Zonder inlog of kennis van de natuur."
   );
 
   const actions = createElement("div", "home-video-actions");
   actions.append(
     createLink(
       "Projectstart →", PROJECT_CARDS_URL,
-      "home-action home-action-lime"
+      "home-action home-action-navy"
     ),
     createLink(
       "Spiek bij andere projecten →", "#projects",
-      "home-action home-action-outline"
+      "home-action home-action-outline-navy"
     )
   );
-  content.append(title, introduction, actions);
+  content.append(title);
+  accent.append(introduction, actions);
+  accentRow.append(accent);
 
   const controls = createElement("div", "home-video-controls");
   const toggleButton = createElement(
@@ -1048,7 +1232,7 @@ function createHero(projects) {
   const status = createElement("p", "home-video-status");
   status.setAttribute("role", "status");
   status.setAttribute("aria-live", "polite");
-  section.append(media, content, controls, status);
+  section.append(media, content, accentRow, controls, status);
 
   function initialize(container) {
     const reducedMotion = window.matchMedia(
@@ -1162,11 +1346,9 @@ function createRoadmapSection() {
   section.setAttribute("aria-labelledby", "home-roadmap-title");
   const inner = createElement("div", "home-inner");
   const heading = createElement("div", "home-roadmap-heading");
-  const title = createElement(
-    "h2", "home-roadmap-title",
-    "In 5 minuten van blinde vlek naar trots resultaat"
+  const title = createEditorialHeading(
+    "home-roadmap-title", "Hoe & waarom", "in 5 minuten", "home-roadmap-title"
   );
-  title.id = "home-roadmap-title";
 
   heading.append(
     createElement("p", "home-roadmap-eyebrow", "HOE & WAAROM"),
@@ -1232,8 +1414,9 @@ function createAmbassadorTeaserSection() {
   section.setAttribute("aria-labelledby", "home-ambassador-title");
   const inner = createElement("div", "home-inner");
   const heading = createElement("div", "home-ambassador-heading");
-  const title = createElement("h2", "", "Kies jouw ambassadeur");
-  title.id = "home-ambassador-title";
+  const title = createEditorialHeading(
+    "home-ambassador-title", "Projectstart", "met de natuur"
+  );
 
   heading.append(
     createElement(
@@ -1359,10 +1542,9 @@ function createFeaturedSection(projects) {
   section.setAttribute("aria-labelledby", "featured-projects-title");
   const inner = createElement("div", "home-inner");
   const heading = createElement("div", "home-featured-heading");
-  const title = createElement(
-    "h2", "", "Kijk eens wat anderen al hebben gemaakt!"
+  const title = createEditorialHeading(
+    "featured-projects-title", "Kijk eens", "wat anderen maakten"
   );
-  title.id = "featured-projects-title";
   heading.append(title);
   inner.append(heading);
 
@@ -1387,10 +1569,9 @@ function createSubmissionSection() {
   const inner = createElement("div", "home-inner");
   const card = createElement("div", "home-share-card");
   const copy = createElement("div", "home-share-copy");
-  const title = createElement(
-    "h2", "home-share-title", "Heb jij al een slimme oplossing?"
+  const title = createEditorialHeading(
+    "share-project-title", "Heb jij al een", "slimme oplossing?", "home-share-title"
   );
-  title.id = "share-project-title";
 
   copy.append(
     title,
@@ -1441,4 +1622,3 @@ export function renderHome() {
   );
   cleanupHero = hero.initialize(container);
 }
-
