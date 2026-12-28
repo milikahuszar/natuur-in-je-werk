@@ -2,7 +2,7 @@
  * NATUUR IN JE WERK — HOMEPAGE
  * Vijf blokken, inclusief uitleg en roadmap onder de hero.
  * De bestaande footer blijft in index.html.
- * Versie: verfijnde SVG-contouren; aparte parallax-wrapper en slowFloat-SVG.
+ * Versie: diagonale CTA-looproute met afzonderlijke poten en staart.
  */
 
 import { getFeaturedProjects } from "./data.js";
@@ -46,6 +46,7 @@ const FEATURED_AMBASSADORS = [
 
 let cleanupHero = null;
 let cleanupHomeMotion = null;
+let cleanupWalkingLizard = null;
 
 const HOME_WATERMARK_SHAPES = {
   "grutto": {
@@ -204,6 +205,93 @@ function createWatermark(name, options = {}) {
   }
   svg.append(defs, art);
   wrapper.append(svg);
+  return wrapper;
+}
+
+function createWalkingLizard() {
+  const ns = "http://www.w3.org/2000/svg";
+  const svgNode = (tag, attributes = {}) => {
+    const node = document.createElementNS(ns, tag);
+    Object.entries(attributes).forEach(([name, value]) => {
+      node.setAttribute(name, String(value));
+    });
+    return node;
+  };
+  const wrapper = createElement(
+    "div", "home-watermark home-watermark-zandhagedis home-walking-lizard"
+  );
+  wrapper.setAttribute("aria-hidden", "true");
+  wrapper.setAttribute("data-home-shape", "zandhagedis");
+  const bearing = createElement("div", "home-lizard-bearing");
+  const svg = svgNode("svg", {
+    class: "home-walking-lizard-art", viewBox: "0 0 360 180",
+    fill: "currentColor", "aria-hidden": "true", focusable: "false"
+  });
+
+  const maskId = `home-lizard-detail-${++watermarkSequence}`;
+  const defs = svgNode("defs");
+  const mask = svgNode("mask", {
+    id: maskId, maskUnits: "userSpaceOnUse",
+    x: 0, y: 0, width: 360, height: 180
+  });
+  mask.append(svgNode("rect", { width: 360, height: 180, fill: "white" }));
+  for (const data of HOME_WATERMARK_SHAPES.zandhagedis.details) {
+    mask.append(svgNode("path", {
+      d: data, fill: "none", stroke: "black", "stroke-width": 1.8,
+      "stroke-linecap": "round", "stroke-linejoin": "round"
+    }));
+  }
+  defs.append(mask);
+  svg.append(defs);
+
+  const bodySway = svgNode("g", { class: "home-lizard-body" });
+  const legs = [
+    {
+      name: "leg-front-left", phase: "home-lizard-step-a", origin: "214px 84px",
+      path: "M205 84C216 74 214 61 226 53L239 44L245 26L251 27L248 49L232 61C225 68 228 80 218 91Z",
+      toes: "M245 28L242 20M246 28L251 20M248 30L257 26"
+    },
+    {
+      name: "leg-back-right", phase: "home-lizard-step-a", origin: "163px 91px",
+      path: "M173 93C169 105 158 118 144 121L124 128L114 149L108 148L115 123L138 112C146 107 148 97 153 89Z",
+      toes: "M114 146L110 157M115 146L119 155M112 144L103 150"
+    },
+    {
+      name: "leg-front-right", phase: "home-lizard-step-b", origin: "223px 85px",
+      path: "M219 79C230 87 228 105 240 111L255 119L271 140L267 145L251 127L231 119C221 113 219 100 210 93Z",
+      toes: "M268 140L279 143M267 142L275 151M266 142L265 152"
+    },
+    {
+      name: "leg-back-left", phase: "home-lizard-step-b", origin: "166px 83px",
+      path: "M176 80C163 71 161 56 149 52L128 45L115 26L110 29L120 50L142 60C151 65 151 78 160 89Z",
+      toes: "M115 29L109 20M116 29L119 19M113 31L103 27"
+    }
+  ];
+  for (const leg of legs) {
+    const group = svgNode("g", { class: `${leg.name} ${leg.phase}` });
+    group.style.transformOrigin = leg.origin;
+    group.append(
+      svgNode("path", { d: leg.path }),
+      svgNode("path", {
+        d: leg.toes, fill: "none", stroke: "currentColor",
+        "stroke-width": 2.2, "stroke-linecap": "round"
+      })
+    );
+    bodySway.append(group);
+  }
+
+  const tail = svgNode("g", { class: "home-lizard-tail" });
+  tail.append(svgNode("path", {
+    d: "M173 80C153 73 135 69 117 77C99 85 89 101 74 115C57 132 35 140 13 130C34 145 59 144 81 128C97 117 106 103 123 97C139 91 153 95 170 99Z"
+  }));
+  const body = svgNode("g", { mask: `url(#${maskId})` });
+  body.append(svgNode("path", {
+    d: "M163 79C187 84 212 80 228 71C241 57 260 53 277 58C287 61 298 68 312 77C299 85 286 94 273 96C255 99 241 94 228 90C207 101 184 102 163 96C155 92 155 85 163 79Z"
+  }));
+  bodySway.append(tail, body);
+  svg.append(bodySway);
+  bearing.append(svg);
+  wrapper.append(bearing);
   return wrapper;
 }
 
@@ -1559,6 +1647,138 @@ function ensureHomeStyles() {
         transform: none !important;
       }
     }
+
+    /* De CTA-hagedis heeft een eigen route, los van scroll-parallax. */
+    #view-home .home-share-card {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    #view-home .home-share-card > .home-share-copy,
+    #view-home .home-share-card > .home-share-action {
+      position: relative;
+      z-index: 10;
+    }
+
+    @keyframes lizardRoute {
+      0% {
+        transform: translate3d(0, 0, 0);
+        opacity: 0;
+      }
+      6% { opacity: 0.1; }
+      92% { opacity: 0.1; }
+      100% {
+        transform: translate3d(
+          var(--lizard-route-x, 0px), var(--lizard-route-y, 0px), 0
+        );
+        opacity: 0;
+      }
+    }
+
+    @keyframes walkStep {
+      0% { transform: rotate(-18deg); }
+      100% { transform: rotate(18deg); }
+    }
+
+    @keyframes lizardTailSway {
+      0% { transform: rotate(-4deg); }
+      100% { transform: rotate(4deg); }
+    }
+
+    @keyframes lizardBodySway {
+      0% { transform: rotate(-4deg); }
+      100% { transform: rotate(4deg); }
+    }
+
+    #view-home .home-share-card > .home-walking-lizard {
+      position: absolute;
+      z-index: 0;
+      left: -10%;
+      right: auto;
+      bottom: 6%;
+      top: auto;
+      width: 208px;
+      max-width: none;
+      color: #1B364C;
+      opacity: 0;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-select: none;
+      transform-origin: center;
+      animation: lizardRoute 20s linear infinite;
+      animation-play-state: paused;
+    }
+
+    #view-home .home-lizard-bearing {
+      width: 100%;
+      transform: rotate(-14deg);
+      transform-origin: center;
+    }
+
+    #view-home .home-walking-lizard-art {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    #view-home .home-lizard-body {
+      transform-box: view-box;
+      transform-origin: 190px 86px;
+      animation: lizardBodySway 1.2s ease-in-out infinite alternate;
+      animation-play-state: paused;
+    }
+
+    #view-home .home-lizard-tail {
+      transform-box: view-box;
+      transform-origin: 168px 89px;
+      animation: lizardTailSway 0.9s ease-in-out infinite alternate;
+      animation-play-state: paused;
+    }
+
+    #view-home .home-lizard-step-a,
+    #view-home .home-lizard-step-b {
+      transform-box: view-box;
+      animation: walkStep 0.6s ease-in-out infinite alternate;
+      animation-play-state: paused;
+    }
+
+    #view-home .home-lizard-step-b { animation-direction: alternate-reverse; }
+
+    #view-home .home-walking-lizard.home-lizard-running,
+    #view-home .home-lizard-running .home-lizard-body,
+    #view-home .home-lizard-running .home-lizard-tail,
+    #view-home .home-lizard-running .home-lizard-step-a,
+    #view-home .home-lizard-running .home-lizard-step-b {
+      animation-play-state: running;
+    }
+
+    @media (max-width: 640px) {
+      #view-home .home-share-card > .home-walking-lizard { width: 160px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #view-home .home-share-card > .home-walking-lizard {
+        left: auto;
+        right: 16px;
+        top: auto;
+        bottom: 12px;
+        opacity: 0.1 !important;
+      }
+      #view-home .home-walking-lizard,
+      #view-home .home-walking-lizard * {
+        animation: none !important;
+        transform: none !important;
+        will-change: auto !important;
+      }
+    }
+
+    @media print {
+      #view-home .home-walking-lizard { display: none !important; }
+    }
   `;
 }
 
@@ -1996,7 +2216,7 @@ function createSubmissionSection() {
     )
   );
   card.append(
-    createWatermark("zandhagedis"),
+    createWalkingLizard(),
     copy,
     createLink(
       "Zet jouw project erbij →", "#submit",
@@ -2461,12 +2681,71 @@ function initializeHomeMotion(container, footerDecorations = null) {
   };
 }
 
+function initializeWalkingLizard(container) {
+  const walker = container.querySelector(".home-walking-lizard");
+  const card = walker?.closest(".home-share-card");
+  if (!walker || !card) return () => {};
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let inView = !("IntersectionObserver" in window);
+  let disposed = false;
+
+  function updatePlayback() {
+    if (disposed) return;
+    const visible = !container.hidden && !document.hidden &&
+      container.isConnected && container.getClientRects().length > 0;
+    walker.classList.toggle(
+      "home-lizard-running", visible && inView && !reducedMotion.matches
+    );
+  }
+
+  function updateRoute() {
+    if (disposed || !card.clientWidth || !card.clientHeight) return;
+    walker.style.setProperty("--lizard-route-x", (card.clientWidth * 1.12) + "px");
+    walker.style.setProperty("--lizard-route-y", (-card.clientHeight * 0.62) + "px");
+  }
+
+  const viewportObserver = "IntersectionObserver" in window
+    ? new IntersectionObserver(entries => {
+        inView = entries.some(entry => entry.isIntersecting);
+        updatePlayback();
+      }, { rootMargin: "80px 0px", threshold: 0.01 }) : null;
+  const sizeObserver = "ResizeObserver" in window
+    ? new ResizeObserver(updateRoute) : null;
+  const visibilityObserver = new MutationObserver(updatePlayback);
+  visibilityObserver.observe(container, {
+    attributes: true, attributeFilter: ["hidden", "class", "style"]
+  });
+  viewportObserver?.observe(card);
+  sizeObserver?.observe(card);
+  window.addEventListener("resize", updateRoute, { passive: true });
+  document.addEventListener("visibilitychange", updatePlayback);
+  reducedMotion.addEventListener("change", updatePlayback);
+  updateRoute();
+  updatePlayback();
+
+  return function cleanup() {
+    disposed = true;
+    viewportObserver?.disconnect();
+    sizeObserver?.disconnect();
+    visibilityObserver.disconnect();
+    window.removeEventListener("resize", updateRoute);
+    document.removeEventListener("visibilitychange", updatePlayback);
+    reducedMotion.removeEventListener("change", updatePlayback);
+    walker.classList.remove("home-lizard-running");
+  };
+}
+
 export function renderHome() {
   const container = document.getElementById("view-home");
   if (!container) {
     throw new Error(
       "De homepage kan niet worden opgebouwd: #view-home ontbreekt."
     );
+  }
+
+  if (typeof cleanupWalkingLizard === "function") {
+    cleanupWalkingLizard();
+    cleanupWalkingLizard = null;
   }
 
   if (typeof cleanupHomeMotion === "function") {
@@ -2496,4 +2775,5 @@ export function renderHome() {
   cleanupHero = hero.initialize(container);
   const footerDecorations = createFooterWatermarks();
   cleanupHomeMotion = initializeHomeMotion(container, footerDecorations);
+  cleanupWalkingLizard = initializeWalkingLizard(container);
 }
