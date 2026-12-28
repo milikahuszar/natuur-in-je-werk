@@ -1175,7 +1175,7 @@ function createRoadmapSection() {
       "p", "home-roadmap-intro",
       "Dit platform is gemaakt zodat je aan het begin van elk project " +
       "makkelijk een kans voor de natuur meeneemt — zonder dikke " +
-      "rapporten, inlog of ecologische voorkennis."
+      "rapporten, inlog of kennis van de natuur."
     )
   );
 
@@ -1183,15 +1183,15 @@ function createRoadmapSection() {
   [
     {
       title: "Kies een landschap",
-      text: "Pak een kaart die past bij de omgeving van jouw plan."
+      text: "Pak de kaart die past bij de plek van jouw plan."
     },
     {
-      title: "Stel de ijsbreker",
-      text: "Bespreek in 5 minuten de kernvraag met je team."
+      title: "Kies jouw moment",
+      text: "Algemeen, subsidie of aanbesteding? Zie direct waar je het verschil maakt."
     },
     {
-      title: "Leg 1 actiepunt vast",
-      text: "Zet één concrete afspraak in jullie eigen agenda of notulen."
+      title: "Spreek 1 ding af",
+      text: "Kopieer je aantekeningen direct naar je eigen agenda of notulen."
     }
   ].forEach((step, index) => {
     const item = createElement("li", "home-roadmap-step");
