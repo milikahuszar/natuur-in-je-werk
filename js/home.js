@@ -2,7 +2,7 @@
  * NATUUR IN JE WERK — HOMEPAGE
  * Vijf blokken, inclusief uitleg en roadmap onder de hero.
  * De bestaande footer blijft in index.html.
- * Versie: rustige buitenranden, parallax 35px en vaste footerfiguren.
+ * Versie: verfijnde SVG-contouren; aparte parallax-wrapper en slowFloat-SVG.
  */
 
 import { getFeaturedProjects } from "./data.js";
@@ -51,75 +51,160 @@ const HOME_WATERMARK_SHAPES = {
   "grutto": {
     "viewBox": "0 0 280 320",
     "paths": [
-      "M146 118C119 113 91 127 79 149C65 175 75 201 104 212C132 223 160 209 168 185C177 157 166 134 146 118Z",
-      "M139 135C152 114 154 94 151 73C150 62 155 52 166 49C177 46 188 52 190 62L266 66L190 70C186 81 177 84 171 78C174 102 171 126 159 149Z",
-      "M84 160L43 166L78 178Z",
-      "M107 203L104 286L92 294L91 299L113 295L116 207Z",
-      "M137 208L148 255L174 278L177 275L156 250L149 204Z"
+      "M146 119C127 114 105 120 90 134C75 148 69 168 75 184C81 202 99 213 118 214C139 215 159 203 167 186C178 163 167 136 146 119Z",
+      "M139 135C150 116 156 98 152 77C149 65 152 55 162 50C173 44 185 48 190 58L271 65L191 69C188 78 179 82 172 78C175 100 171 126 159 149Z",
+      "M81 157C67 158 54 162 39 170L78 178Z",
+      "M106 204C106 226 106 255 103 284L90 296L91 299L109 292L119 292L119 289L112 286L116 207Z",
+      "M135 208L146 251C147 256 159 266 172 277L178 277L160 259L154 250L146 206Z"
+    ],
+    "details": [
+      "M92 154C108 132 140 134 153 153C146 174 124 185 98 182",
+      "M99 164C116 148 136 149 148 156",
+      "M105 174C120 162 133 161 143 163",
+      "M160 65C165 60 171 58 177 60",
+      "M159 86C163 103 158 121 150 136",
+      "M87 188C103 201 127 203 143 192",
+      "M185 63L239 65"
     ]
   },
   "eekhoorn": {
     "viewBox": "0 0 360 280",
     "paths": [
-      "M18 238C107 224 215 228 341 202L343 212C218 239 114 235 18 250Z",
-      "M242 224L275 188L280 190L256 222Z",
-      "M166 204C104 216 55 189 52 144C48 108 70 76 101 75C134 73 153 99 147 125C145 142 133 152 119 151C105 150 98 141 100 130C102 120 111 117 117 122C118 113 112 107 103 107C86 106 75 123 79 143C84 169 111 180 140 169Z",
-      "M139 210C126 189 136 160 158 146C169 139 180 136 190 137C183 127 184 117 193 110L190 86L204 101C219 101 229 108 231 119L250 129L230 139L217 157C208 169 208 186 216 201L234 218L226 227L196 211L180 192L165 214L178 224L170 233L146 223Z",
-      "M208 155L239 163L246 154L252 160L245 174L210 168Z"
+      "M17 240C81 227 131 231 186 226C242 222 293 215 343 203L345 211C292 225 242 234 189 236C133 240 80 238 17 251Z",
+      "M247 224C257 212 264 201 275 187L280 190L259 225Z",
+      "M157 209C126 214 93 210 72 194C48 176 40 148 47 122C54 95 75 78 98 78C122 76 144 92 148 112C153 133 141 151 126 154C110 158 96 147 99 133C102 122 111 120 118 125C118 115 111 109 102 110C87 111 77 126 80 142C84 166 107 180 136 174L157 181Z",
+      "M138 213C126 195 132 173 146 157C158 144 176 138 189 140C183 130 185 118 194 111L191 86C198 90 203 97 206 103C219 103 229 111 232 121L250 130L233 138C228 148 219 154 216 163C211 175 213 188 221 201L236 217L228 227L208 218L189 195L170 213L181 225L172 234L149 225Z",
+      "M211 155C221 158 232 164 239 161L245 153L251 158L247 171C236 175 225 171 212 169Z"
+    ],
+    "details": [
+      "M66 142C62 117 79 95 99 96C122 96 134 112 131 126",
+      "M64 160C78 186 103 195 129 193",
+      "M78 171C87 179 98 183 111 184",
+      "M90 95L84 108M105 92L103 105M118 99L113 110",
+      "M161 159C147 173 148 195 163 203C176 207 185 197 184 187C182 174 170 170 161 176",
+      "M200 119C207 112 217 115 222 122",
+      "M223 132L235 132",
+      "M214 144C221 145 228 146 234 149",
+      "M204 146L202 161",
+      "M35 241C99 233 165 236 214 229"
     ]
   },
   "eikenblad": {
     "viewBox": "0 0 240 320",
     "paths": [
-      "M113 257C82 250 64 238 72 225C50 224 43 210 58 200C34 189 37 170 58 166C36 152 42 132 64 132C48 110 61 91 82 100C75 79 89 65 105 80C102 56 119 47 130 63C138 34 162 25 169 52C190 42 204 62 189 77C215 78 219 100 199 110C224 123 216 144 194 147C213 165 205 183 183 181C199 203 183 219 163 212C167 237 144 250 126 254L116 298L105 295Z"
+      "M111 259C91 255 73 247 70 235C68 228 73 223 78 221C60 220 47 212 48 203C49 195 57 192 63 191C45 182 38 171 44 162C48 155 56 154 64 156C47 142 44 128 53 121C60 116 68 120 74 123C62 106 65 92 75 88C84 85 91 93 96 99C88 77 96 62 108 65C117 67 121 77 124 84C124 60 137 40 149 42C164 45 166 60 161 77C176 62 191 64 196 75C199 85 191 94 181 101C201 96 214 105 211 116C208 126 196 130 185 133C207 135 216 146 209 157C204 166 192 168 179 168C199 179 201 192 191 199C182 205 171 203 161 198C172 218 164 231 151 231C145 231 139 228 134 223C138 242 130 253 122 257L116 299L106 297Z"
+    ],
+    "details": [
+      "M111 277C114 231 127 169 145 68",
+      "M120 239C101 237 86 230 78 222",
+      "M124 216C105 212 76 200 62 192",
+      "M128 190C101 180 75 167 62 155",
+      "M132 167C106 151 89 136 74 121",
+      "M139 131C118 119 103 107 96 96",
+      "M143 105C132 92 128 84 126 75",
+      "M122 229C139 219 150 209 158 198",
+      "M128 201C151 190 169 178 179 168",
+      "M133 174C154 160 176 142 187 133",
+      "M139 142C157 127 171 112 181 101",
+      "M143 112C154 96 158 83 161 75"
     ]
   },
   "zandhagedis": {
     "viewBox": "0 0 360 180",
     "paths": [
-      "M228 70C242 54 268 53 287 61L311 76L286 90C268 99 243 97 229 88C208 99 183 102 158 96C129 89 108 92 88 109C63 131 35 135 12 124C43 125 64 112 79 94C101 67 127 65 157 72C182 78 207 79 228 70Z",
-      "M160 85L144 57L119 45L111 22L117 20L131 38L158 46L177 78Z",
-      "M218 80L236 111L261 120L272 144L266 147L250 130L221 123L204 93Z",
-      "M199 80L215 53L237 40L245 19L252 22L247 48L228 63L216 87Z",
-      "M172 94L153 120L122 129L110 153L104 149L112 119L140 108L151 89Z"
+      "M227 71C241 57 260 53 277 58C287 61 298 68 312 77C299 85 286 94 273 96C255 99 241 94 228 90C207 101 184 102 163 96C145 91 129 91 114 100C98 110 86 125 67 134C47 143 27 140 13 130C38 136 57 127 72 112C87 96 99 80 121 75C142 70 159 77 178 80C196 83 214 80 227 71Z",
+      "M163 83C153 72 154 59 141 56L121 49L111 29L115 24L130 43L151 46C167 49 170 64 180 78Z",
+      "M202 81C214 70 212 57 225 49L239 40L246 22L252 24L248 47L232 59C223 66 225 80 217 89Z",
+      "M174 94C168 107 158 120 143 123L123 130L113 151L107 149L114 124L137 113C146 108 148 97 152 90Z",
+      "M217 88C224 97 224 112 237 117L254 125L269 145L274 142L262 119L244 109C235 103 236 93 231 83Z"
+    ],
+    "details": [
+      "M233 75C248 65 270 65 290 76",
+      "M247 82C262 84 278 82 288 79",
+      "M168 86C184 91 203 90 220 83",
+      "M157 87C135 82 118 88 102 101",
+      "M124 91C105 98 96 111 83 120",
+      "M186 84L189 89M196 82L199 88M207 80L210 86",
+      "M250 72L254 71",
+      "M126 45L122 36M240 43L249 35M121 128L112 130M254 125L265 124"
     ]
   },
   "bever": {
     "viewBox": "0 0 360 220",
     "paths": [
-      "M108 152C77 119 35 119 17 141C-5 167 20 195 59 193C83 190 101 177 115 165Z",
-      "M105 159C99 129 116 96 149 81C180 67 216 72 240 91C249 76 274 76 288 88L304 106L336 117L323 133L294 139C289 169 263 182 229 181L211 193L181 193L185 181L154 180L140 191L112 190L120 177Z"
+      "M108 153C88 131 58 124 36 133C17 140 8 155 15 170C23 190 46 197 69 190C87 185 101 175 116 164Z",
+      "M109 158C104 136 113 113 130 97C154 74 187 70 215 80C226 84 234 90 242 95C250 82 269 78 281 85C285 78 293 80 296 87C306 93 310 102 311 111L337 119L324 133L296 139C289 164 268 179 239 182L217 193L191 194L188 187L195 180L158 180L142 192L117 191L121 181Z"
+    ],
+    "details": [
+      "M29 151L81 180M23 162L62 187M43 138L95 167M72 138L30 176M91 148L48 188",
+      "M129 124C140 101 169 89 194 93",
+      "M138 149C151 138 173 139 182 153C191 168 182 179 168 180",
+      "M252 102C263 94 279 99 282 109",
+      "M286 119L307 123",
+      "M295 130L318 128",
+      "M275 117L278 116",
+      "M304 124L326 118M304 127L328 130",
+      "M202 168L211 182M222 167L227 179"
     ]
   }
 };
+let watermarkSequence = 0;
 
 function createWatermark(name, options = {}) {
   const shape = HOME_WATERMARK_SHAPES[name];
-  const namespace = "http://www.w3.org/2000/svg";
-  const svg = document.createElementNS(namespace, "svg");
-  const footerClass = options.footer
-    ? ` home-watermark-footer home-watermark-footer-${options.side}` : "";
-  svg.setAttribute("class", `home-watermark home-watermark-${name}${footerClass}`);
+  const ns = "http://www.w3.org/2000/svg";
+  const wrapper = createElement("div", `home-watermark home-watermark-${name}` +
+    (options.footer ? ` home-watermark-footer home-watermark-footer-${options.side}` : ""));
+  wrapper.setAttribute("aria-hidden", "true");
+  wrapper.setAttribute("data-home-shape", name);
+  wrapper.setAttribute("data-home-parallax", "30");
+  wrapper.setAttribute("data-home-direction", String(options.direction ??
+    (name === "eekhoorn" || name === "zandhagedis" ? -1 : 1)));
+  const organic = name === "grutto" || name === "eikenblad";
+  wrapper.setAttribute("data-home-rotation", organic ? "4" : "0");
+  wrapper.setAttribute("data-home-horizontal", organic ? "15" : "0");
+
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("class", "home-watermark-art");
   svg.setAttribute("viewBox", shape.viewBox);
-  svg.setAttribute("fill", options.footer ? "#FFFFFF" : "#1B364C");
   svg.setAttribute("aria-hidden", "true");
   svg.setAttribute("focusable", "false");
-  svg.setAttribute("data-home-shape", name);
-  const range = options.footer ? 0
-    : (name === "grutto" || name === "eekhoorn" ? 35 : 40);
-  svg.setAttribute("data-home-parallax", String(range));
-  svg.setAttribute("data-home-direction", String(
-    options.direction ?? (name === "eekhoorn" || name === "zandhagedis" ? -1 : 1)
-  ));
-  svg.setAttribute("data-home-rotation", String(
-    !options.footer && name === "eikenblad" ? 4 : 0
-  ));
-  for (const data of shape.paths) {
-    const path = document.createElementNS(namespace, "path");
-    path.setAttribute("d", data);
-    svg.append(path);
+  svg.setAttribute("fill", "currentColor");
+  const maskId = `home-watermark-detail-${++watermarkSequence}`;
+  const dims = shape.viewBox.split(" ").map(Number);
+  const defs = document.createElementNS(ns, "defs");
+  const mask = document.createElementNS(ns, "mask");
+  mask.setAttribute("id", maskId);
+  mask.setAttribute("maskUnits", "userSpaceOnUse");
+  mask.setAttribute("x", "0"); mask.setAttribute("y", "0");
+  mask.setAttribute("width", String(dims[2]));
+  mask.setAttribute("height", String(dims[3]));
+  const paper = document.createElementNS(ns, "rect");
+  paper.setAttribute("width", String(dims[2]));
+  paper.setAttribute("height", String(dims[3]));
+  paper.setAttribute("fill", "white");
+  mask.append(paper);
+  for (const data of shape.details) {
+    const detail = document.createElementNS(ns, "path");
+    detail.setAttribute("d", data);
+    detail.setAttribute("fill", "none");
+    detail.setAttribute("stroke", "black");
+    detail.setAttribute("stroke-width", "1.8");
+    detail.setAttribute("stroke-linecap", "round");
+    detail.setAttribute("stroke-linejoin", "round");
+    mask.append(detail);
   }
-  return svg;
+  defs.append(mask);
+  const art = document.createElementNS(ns, "g");
+  art.setAttribute("mask", `url(#${maskId})`);
+  for (const data of shape.paths) {
+    const path = document.createElementNS(ns, "path");
+    path.setAttribute("d", data);
+    art.append(path);
+  }
+  svg.append(defs, art);
+  wrapper.append(svg);
+  return wrapper;
 }
 
 function createFooterWatermarks() {
@@ -1243,7 +1328,7 @@ function ensureHomeStyles() {
       top: 40px;
       right: 32px;
       width: 176px;
-      opacity: 0.06;
+      opacity: 0.07;
     }
 
     #view-home .home-watermark-zandhagedis {
@@ -1309,7 +1394,7 @@ function ensureHomeStyles() {
       bottom: 16px;
       color: #FFFFFF;
       fill: #FFFFFF;
-      opacity: 0.06;
+      opacity: 0.07;
     }
 
     body > .site-footer .home-watermark-footer-left {
@@ -1414,7 +1499,7 @@ function ensureHomeStyles() {
         will-change: auto !important;
       }
       #view-home .home-watermark { opacity: 0.07 !important; }
-      #view-home .home-watermark-eikenblad { opacity: 0.06 !important; }
+      #view-home .home-watermark-eikenblad { opacity: 0.07 !important; }
       #view-home .home-watermark-zandhagedis { opacity: 0.1 !important; }
       body > .site-footer .home-footer-decorations [data-home-parallax] {
         transform: none !important;
@@ -1433,6 +1518,45 @@ function ensureHomeStyles() {
         opacity: 1 !important;
         transform: none !important;
         transition: none !important;
+      }
+    }
+
+    @keyframes slowFloat {
+      0% { transform: translateY(0px) rotate(0deg); }
+      100% { transform: translateY(-8px) rotate(2deg); }
+    }
+
+    #view-home .home-watermark > .home-watermark-art,
+    body > .site-footer .home-footer-decorations .home-watermark-art {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+      transform-origin: center;
+      pointer-events: none;
+      user-select: none;
+      animation: slowFloat 8s ease-in-out infinite alternate;
+      animation-play-state: paused;
+    }
+
+    #view-home .home-parallax-active > .home-watermark-art,
+    body > .site-footer .home-footer-decorations .home-parallax-active > .home-watermark-art {
+      animation-play-state: running;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #view-home .home-watermark-art,
+      body > .site-footer .home-footer-decorations .home-watermark-art {
+        animation: none !important;
+        transform: none !important;
+      }
+    }
+
+    @media print {
+      #view-home .home-watermark-art,
+      body > .site-footer .home-footer-decorations .home-watermark-art {
+        animation: none !important;
+        transform: none !important;
       }
     }
   `;
@@ -1903,6 +2027,10 @@ function initializeHomeMotion(container, footerDecorations = null) {
     direction: Number(node.getAttribute("data-home-direction")) || 1,
     rotation: Number(node.getAttribute("data-home-rotation")) || 0,
     effectiveRotation: Number(node.getAttribute("data-home-rotation")) || 0,
+    horizontal: Number(node.getAttribute("data-home-horizontal")) || 0,
+    effectiveHorizontal: Number(node.getAttribute("data-home-horizontal")) || 0,
+    currentX: null,
+    lastX: null,
     currentOffset: null,
     currentRotation: null,
     lastOffset: null,
@@ -2044,23 +2172,24 @@ function initializeHomeMotion(container, footerDecorations = null) {
       const ratio = viewBox[3] / viewBox[2];
       let placement = null;
 
-      for (const minimum of [48, 24]) {
+      for (const minimum of [48, 24, 12]) {
         for (const edgeGap of [...new Set([yGap, Math.min(yGap, 8)])]) {
           const movements = [...new Set([
-            record.range, 32, 24, 16, 8, 4, 0
-          ])].filter(value => value <= record.range);
+            record.range, 24, 16, 8, 4
+          ])].filter(value => value <= record.range && value > 0);
           for (const movement of movements) {
             const widths = [...new Set([
               preferredWidth, 224, 192, 176, 160, 144, 128, 112,
-              96, 80, 64, 56, 48, 40, 32, 24
+              96, 80, 64, 56, 48, 40, 32, 24, 16, 12
             ])].filter(width => width <= preferredWidth && width >= minimum)
               .sort((a, b) => b - a);
             for (const rotation of [...new Set([record.rotation, 0])]) {
               for (const width of widths) {
                 const height = width * ratio;
-                const angle = rotation * Math.PI / 180;
-                const dx = (width * Math.cos(angle) + height * Math.sin(angle) - width) / 2;
-                const dy = (height * Math.cos(angle) + width * Math.sin(angle) - height) / 2;
+                const horizontal = rotation ? record.horizontal : 0;
+                const angle = (rotation + 2) * Math.PI / 180;
+                const dx = (width * Math.cos(angle) + height * Math.sin(angle) - width) / 2 + horizontal;
+                const dy = (height * Math.cos(angle) + width * Math.sin(angle) - height) / 2 + 8;
                 const x = isLeft ? Math.max(xGap, dx + 2)
                   : W - Math.max(xGap, dx + 2) - width;
                 const lowY = movement + dy + 2;
@@ -2075,7 +2204,7 @@ function initializeHomeMotion(container, footerDecorations = null) {
                 if (swept.left < 0 || swept.right > W || swept.top < 0 || swept.bottom > H) continue;
                 if (scene.obstacles.some(rect => intersects(swept, rect))) continue;
                 if (scene.used.some(rect => intersects(swept, rect))) continue;
-                placement = { x, y, width, movement, rotation, swept };
+                placement = { x, y, width, movement, rotation, horizontal, swept };
                 break;
               }
               if (placement) break;
@@ -2108,6 +2237,8 @@ function initializeHomeMotion(container, footerDecorations = null) {
       node.setAttribute("data-home-effective-range", String(placement.movement));
       record.effectiveRange = placement.movement;
       record.effectiveRotation = placement.rotation;
+      record.effectiveHorizontal = placement.horizontal;
+      node.setAttribute("data-home-effective-horizontal", String(placement.horizontal));
       node.setAttribute("data-home-effective-rotation", String(placement.rotation));
       if (record.currentOffset !== null) {
         record.currentOffset = Math.max(-record.effectiveRange,
@@ -2123,6 +2254,13 @@ function initializeHomeMotion(container, footerDecorations = null) {
         node.style.setProperty("--home-parallax-rotation", value);
         record.lastRotation = value;
       }
+      if (record.currentX !== null) {
+        record.currentX = Math.max(-record.effectiveHorizontal,
+          Math.min(record.effectiveHorizontal, record.currentX));
+      }
+      record.lastOffset = null;
+      record.lastRotation = null;
+      record.lastX = null;
     }
   }
 
@@ -2145,8 +2283,11 @@ function initializeHomeMotion(container, footerDecorations = null) {
       const rect = bounds.get(record.anchor);
       let signed;
       if (record.node.hasAttribute("data-home-shape")) {
+        const travel = record.anchor.classList.contains("site-footer")
+          ? Math.max(1, Math.min(window.innerHeight, rect.height))
+          : window.innerHeight + rect.height;
         const progress = Math.max(0, Math.min(1,
-          (window.innerHeight - rect.top) / (window.innerHeight + rect.height)
+          (window.innerHeight - rect.top) / travel
         ));
         signed = (progress * 2 - 1) * record.direction;
       } else {
@@ -2155,25 +2296,34 @@ function initializeHomeMotion(container, footerDecorations = null) {
       }
       const desiredY = signed * record.effectiveRange;
       const desiredRotation = signed * record.effectiveRotation;
+      const desiredX = signed * record.effectiveHorizontal;
+      if (record.currentX === null) record.currentX = desiredX;
+      record.currentX += (desiredX - record.currentX) * easing;
       if (record.currentOffset === null) record.currentOffset = desiredY;
       if (record.currentRotation === null) record.currentRotation = desiredRotation;
       record.currentOffset += (desiredY - record.currentOffset) * easing;
       record.currentRotation += (desiredRotation - record.currentRotation) * easing;
-      if (Math.abs(desiredY - record.currentOffset) > 0.025 ||
+      if (Math.abs(desiredX - record.currentX) > 0.025 ||
+          Math.abs(desiredY - record.currentOffset) > 0.025 ||
           Math.abs(desiredRotation - record.currentRotation) > 0.01) settling = true;
       else {
+        record.currentX = desiredX;
         record.currentOffset = desiredY;
         record.currentRotation = desiredRotation;
       }
       const y = record.currentOffset.toFixed(2) + "px";
       const rotation = record.currentRotation.toFixed(2) + "deg";
-      if (y !== record.lastOffset || rotation !== record.lastRotation) {
-        writes.push([record, y, rotation]);
+      const x = record.currentX.toFixed(2) + "px";
+      if (x !== record.lastX || y !== record.lastOffset || rotation !== record.lastRotation) {
+        writes.push([record, x, y, rotation]);
       }
     }
 
-    for (const [record, y, rotation] of writes) {
+    for (const [record, x, y, rotation] of writes) {
+      record.node.style.transform = `translate3d(${x}, ${y}, 0) rotate(${rotation})`;
+      record.node.style.setProperty("--home-parallax-x", x);
       record.node.style.setProperty("--home-parallax-y", y);
+      record.lastX = x;
       record.node.style.setProperty("--home-parallax-rotation", rotation);
       record.lastOffset = y;
       record.lastRotation = rotation;
@@ -2198,7 +2348,11 @@ function initializeHomeMotion(container, footerDecorations = null) {
     active.clear();
     lastFrameTime = 0;
     for (const record of records) {
+      record.node.style.removeProperty("transform");
+      record.node.style.removeProperty("--home-parallax-x");
       record.node.style.removeProperty("--home-parallax-y");
+      record.currentX = null;
+      record.lastX = null;
       record.node.style.removeProperty("--home-parallax-rotation");
       record.node.classList.remove("home-parallax-active");
       record.lastOffset = null;
