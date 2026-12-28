@@ -36,25 +36,29 @@ const FEATURED_AMBASSADORS = [
     id: "eekhoorn",
     name: "De Eekhoorn",
     habitat: "Bossen & houtwallen",
-    image: "./images/Eekhoorn.jpg"
+    image: "./images/Eekhoorn.jpg",
+    trigger: "Oude bomen? Check voor je kapt."
   },
   {
     id: "bever",
     name: "De Bever",
     habitat: "Rivieren, beken & uiterwaarden",
-    image: "./images/Bever.jpg"
+    image: "./images/Bever.jpg",
+    trigger: "Water in je plan? Voorkom gedoe."
   },
   {
     id: "grutto",
     name: "De Grutto",
     habitat: "Natte graslanden & veenweiden",
-    image: "./images/Grutto.jpg"
+    image: "./images/Grutto.jpg",
+    trigger: "Open terrein? Check broedrust."
   },
   {
     id: "zandhagedis",
     name: "De Zandhagedis",
     habitat: "Heide & zandgronden",
-    image: "./images/Zandhagedis.jpg"
+    image: "./images/Zandhagedis.jpg",
+    trigger: "Zand of warmte? Check risico's."
   }
 ];
 
@@ -95,6 +99,7 @@ function createLink(text, href, className = "") {
  * - Marineblauwe achtergrond rond het limoengele kaartje.
  * - Naadloze aansluiting op de ambassadeursteaser.
  * - Bestaande vormgeving van de vier teaserkaarten.
+ * - Eén subtiele triggerregel per ambassadeurskaart.
  * - Marineblauwe footer, uitsluitend op de homepage.
  */
 function ensureAmbassadorTeaserStyles() {
@@ -193,6 +198,8 @@ function ensureAmbassadorTeaserStyles() {
     }
 
     #view-home .home-ambassador-card {
+      position: relative;
+
       display: flex;
       flex-direction: column;
 
@@ -272,6 +279,34 @@ function ensureAmbassadorTeaserStyles() {
       font-size: 0.7rem;
       font-weight: 500;
       line-height: 1.6;
+    }
+
+    /*
+     * Eén subtiele trigger in de bestaande onderruimte.
+     * De kaart en illustratie krijgen geen extra hoogte.
+     */
+
+    #view-home .home-ambassador-trigger {
+      position: absolute;
+      right: 12px;
+      bottom: 2px;
+      left: 12px;
+
+      display: block;
+      margin: 0;
+      padding: 0;
+
+      overflow: hidden;
+
+      color: #475569;
+      font-family: var(--font-body, system-ui, sans-serif);
+      font-size: 11px;
+      font-weight: 400;
+      line-height: 12px;
+      letter-spacing: normal;
+      text-align: center;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     #view-home .home-ambassador-teaser a:focus-visible {
@@ -1308,6 +1343,8 @@ function createProjectStartBand() {
 
 /*
  * Marineblauwe teaser met vier ambassadeurskaarten.
+ *
+ * Onder elk leefgebied-label staat één korte trigger.
  */
 function createAmbassadorTeaserSection() {
   const section = createElement(
@@ -1346,8 +1383,8 @@ function createAmbassadorTeaserSection() {
   const introduction = createElement(
     "p",
     "home-ambassador-intro",
-    "Bekijk je project door de ogen van een dier " +
-    "en ontdek kansen voor het ecosysteem."
+    "Welk landschap raakt jouw plan? Klik op een kaart " +
+    "voor een 5-minuten blinde-vlek-check."
   );
 
   headingCopy.append(
@@ -1384,7 +1421,7 @@ function createAmbassadorTeaserSection() {
 
     card.setAttribute(
       "aria-label",
-      `${animal.name} — open de ambassadeurskaart`
+      `${animal.name} — ${animal.trigger} Open de ambassadeurskaart.`
     );
 
     const image = createElement(
@@ -1414,6 +1451,11 @@ function createAmbassadorTeaserSection() {
         "span",
         "home-ambassador-habitat",
         animal.habitat
+      ),
+      createElement(
+        "span",
+        "home-ambassador-trigger",
+        animal.trigger
       )
     );
 
