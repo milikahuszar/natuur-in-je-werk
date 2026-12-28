@@ -2074,20 +2074,22 @@
     }
 
 
-    /* Marineblauwe Projectstart-pagina; kaarten en dialogs blijven licht. */
+    /* Donkere overzichtspagina; lichte kaarten en werkvensters behouden. */
     @media screen {
-      html {
+      html:root,
+      html body {
+        min-height: 100%;
         background: #1B364C;
       }
 
-      body {
+      html body {
         min-height: 100vh;
-        background: #1B364C;
         color: #E2E8F0;
       }
 
       body > .topbar {
         background: #FFFFFF;
+        color: #1B364C;
       }
 
       #main-content,
@@ -2095,28 +2097,26 @@
         background: transparent;
       }
 
-      .page-intro h1 {
-        color: #FFFFFF;
-      }
-
-      .page-intro .intro {
-        color: #E2E8F0;
-      }
+      .page-intro h1 { color: #FFFFFF; }
+      .page-intro .intro { color: #E2E8F0; }
 
       .ambassador-card {
         background: #FFFFFF;
         color: #1B364C;
-        box-shadow: 0 4px 12px rgb(0 0 0 / 14%);
+        box-shadow: 0 6px 18px rgb(0 0 0 / 14%);
       }
 
       .ambassador-card:hover {
-        box-shadow: 0 12px 28px rgb(0 0 0 / 24%);
+        box-shadow: 0 14px 28px rgb(0 0 0 / 24%);
+      }
+
+      .animal-pill {
+        background: #DDF067;
+        color: #1B364C;
       }
 
       .practice-overview-note,
-      .practice-overview-note a {
-        color: #E2E8F0;
-      }
+      .practice-overview-note a { color: #E2E8F0; }
 
       .practice-overview-note a {
         text-decoration-color: rgb(226 232 240 / 55%);
@@ -2128,7 +2128,8 @@
       }
 
       .site-footer {
-        color: #CBD5E1;
+        background: #1B364C;
+        color: #E2E8F0;
       }
 
       .ambassador-card:focus-visible,
@@ -2139,16 +2140,153 @@
       }
 
       #voorbeelden > h2,
-      #voorbeelden > a {
-        color: #FFFFFF;
-      }
+      #voorbeelden > a { color: #FFFFFF; }
+      #voorbeelden > .small { color: #E2E8F0; }
 
-      #voorbeelden > .small {
-        color: #CBD5E1;
+      /* Dialogs behouden lichte vlakken en donkere tekst. */
+      #ambassadorDialog { background: #F4F6F5; }
+      #ecosystemDialog { background: #FFFFFF; }
+    }
+
+
+    /* Overzichtskaarten: dezelfde kaartopmaak als op de homepage. */
+    #ambassadorGrid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-auto-rows: 1fr;
+      align-items: stretch;
+      gap: 24px;
+      width: 100%;
+      max-width: 1104px;
+      margin-inline: auto;
+    }
+
+    #ambassadorGrid > .ambassador-card {
+      display: flex;
+      flex-direction: column;
+      align-self: stretch;
+      width: 100%;
+      min-width: 0;
+      height: 100%;
+      margin: 0;
+      padding: 10px 10px 0;
+      overflow: hidden;
+      border: 1px solid rgb(255 255 255 / 70%);
+      border-radius: 16px;
+      background: #FFFFFF;
+      color: #1B364C;
+      text-align: center;
+      text-decoration: none;
+      box-shadow: 0 6px 18px rgb(0 0 0 / 10%);
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    #ambassadorGrid > .ambassador-card:hover {
+      transform: translateY(-4px);
+      background: #FFFFFF;
+      color: #1B364C;
+      box-shadow: 0 16px 30px rgb(0 0 0 / 20%);
+    }
+
+    #ambassadorGrid .art-frame {
+      display: block;
+      flex-shrink: 0;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      border-radius: 12px;
+      background: #F4F6F5;
+    }
+
+    #ambassadorGrid .art-frame img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      background: #F4F6F5;
+    }
+
+    #ambassadorGrid .ambassador-card-body {
+      display: flex;
+      flex: 1 1 auto;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      min-width: 0;
+      padding: 16px 16px 24px;
+    }
+
+    #ambassadorGrid .animal-name {
+      display: block;
+      margin: 0 0 6px;
+      color: #1B364C;
+      font-family: var(--font-body, system-ui, sans-serif);
+      font-size: 1.125rem;
+      font-weight: 700;
+      line-height: 1.35;
+      letter-spacing: -0.02em;
+    }
+
+    #ambassadorGrid .animal-pill {
+      display: inline-block;
+      flex-shrink: 0;
+      max-width: 100%;
+      margin: 0;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #DDF067;
+      color: #1B364C;
+      font-size: 0.7rem;
+      font-weight: 500;
+      line-height: 1.6;
+    }
+
+    #ambassadorGrid .animal-trigger {
+      position: static;
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      margin: 10px 0 0;
+      padding: 0;
+      overflow: hidden;
+      color: #475569;
+      font-family: var(--font-body, system-ui, sans-serif);
+      font-size: 0.75rem;
+      font-weight: 400;
+      line-height: 1.375;
+      letter-spacing: normal;
+      text-align: center;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 1160px) {
+      #ambassadorGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
+    @media (max-width: 600px) {
+      #ambassadorGrid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 22px;
+      }
+      #ambassadorGrid > .ambassador-card {
+        max-width: 380px;
+        margin-inline: auto;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #ambassadorGrid > .ambassador-card { transition: none; }
+      #ambassadorGrid > .ambassador-card:hover { transform: none; }
+    }
+
   </style>
+  <link rel="stylesheet" href="./css/site-palette.css">
 </head>
 
 <body>
@@ -2516,6 +2654,7 @@
         role: "De bosverzamelaar",
         habitat: "Bossen & houtwallen",
         image: "./images/Eekhoorn.jpg",
+        trigger: "Oude bomen? Check voor je kapt.",
         avatarZoom: {
           origin: "40% 56%",
           scale: 2.4
@@ -2559,6 +2698,7 @@
         role: "De duinbewoner",
         habitat: "Duinen & droge graslanden",
         image: "./images/Am-Konijn.jpg",
+        trigger: "Duinen of taluds? Check vergraving.",
         avatarZoom: {
           origin: "32% 52%",
           scale: 2.3
@@ -2601,6 +2741,7 @@
         role: "De natuurlijke waterbouwer",
         habitat: "Rivieren, beken & uiterwaarden",
         image: "./images/Bever.jpg",
+        trigger: "Water in je plan? Voorkom gedoe.",
         avatarZoom: {
           origin: "45% 58%",
           scale: 2.1
@@ -2644,6 +2785,7 @@
         role: "De polderprins",
         habitat: "Natte graslanden & veenweiden",
         image: "./images/Grutto.jpg",
+        trigger: "Open terrein? Check broedrust.",
         avatarZoom: {
           origin: "42% 48%",
           scale: 2.2
@@ -2686,6 +2828,7 @@
         role: "De kleine moeraszwemmer",
         habitat: "Moerassen & rietlanden",
         image: "./images/Noordsewoelmuis.jpg",
+        trigger: "Riet of moeras? Check leefgebied.",
         avatarZoom: {
           origin: "72% 56%",
           scale: 2.4
@@ -2728,6 +2871,7 @@
         role: "De minidraak van de hei",
         habitat: "Heide & zandgronden",
         image: "./images/Zandhagedis.jpg",
+        trigger: "Zand of warmte? Check risico's.",
         avatarZoom: {
           origin: "54% 48%",
           scale: 2.3
@@ -2771,6 +2915,7 @@
         role: "De wachter van het wad",
         habitat: "Waddenzee & kustwateren",
         image: "./images/Zeehond.jpg",
+        trigger: "Kust of water? Check rusttijden.",
         avatarZoom: {
           origin: "40% 52%",
           scale: 2.2
@@ -2814,6 +2959,7 @@
         role: "De nachtelijke tuinwachter",
         habitat: "Tuinen, parken & hagen",
         image: "./images/Egel.jpg",
+        trigger: "Heg of tuin? Bouw doorgangen.",
         avatarZoom: {
           origin: "35% 62%",
           scale: 2.3
@@ -3968,22 +4114,26 @@
 
       for (const animal of ANIMALS) {
         const card = button("", "ambassador-card");
-
         card.setAttribute("aria-haspopup", "dialog");
-
         card.setAttribute(
           "aria-label",
-          animal.name + " — " + animal.role + " — maak kennis"
+          animal.name + " — " + animal.role + " — " +
+          animal.trigger + " — maak kennis"
         );
 
         const frame = el("span", undefined, "art-frame");
         frame.append(animalImage(animal, "", true));
 
-        card.append(
-          frame,
+        const body = el("span", undefined, "ambassador-card-body");
+        const trigger = el("span", animal.trigger, "animal-trigger");
+        trigger.title = animal.trigger;
+
+        body.append(
           el("span", animal.name, "animal-name"),
-          el("span", animal.habitat, "animal-pill")
+          el("span", animal.habitat, "animal-pill"),
+          trigger
         );
+        card.append(frame, body);
 
         card.addEventListener("click", () => {
           openAnimal(animal, card, "basis");
