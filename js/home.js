@@ -2,7 +2,7 @@
  * NATUUR IN JE WERK — HOMEPAGE
  * Vijf blokken, inclusief uitleg en roadmap onder de hero.
  * De bestaande footer blijft in index.html.
- * Versie: buitenranden, footer-silhouetten en soepele parallax.
+ * Versie: rustige buitenranden, parallax 35px en vaste footerfiguren.
  */
 
 import { getFeaturedProjects } from "./data.js";
@@ -105,12 +105,14 @@ function createWatermark(name, options = {}) {
   svg.setAttribute("aria-hidden", "true");
   svg.setAttribute("focusable", "false");
   svg.setAttribute("data-home-shape", name);
-  svg.setAttribute("data-home-parallax", "40");
+  const range = options.footer ? 0
+    : (name === "grutto" || name === "eekhoorn" ? 35 : 40);
+  svg.setAttribute("data-home-parallax", String(range));
   svg.setAttribute("data-home-direction", String(
     options.direction ?? (name === "eekhoorn" || name === "zandhagedis" ? -1 : 1)
   ));
   svg.setAttribute("data-home-rotation", String(
-    name === "grutto" || name === "eikenblad" ? 4 : 0
+    !options.footer && name === "eikenblad" ? 4 : 0
   ));
   for (const data of shape.paths) {
     const path = document.createElementNS(namespace, "path");
@@ -1227,14 +1229,14 @@ function ensureHomeStyles() {
 
     #view-home .home-watermark-grutto {
       top: 48px;
-      right: 40px;
+      right: 48px;
       width: 256px;
     }
 
     #view-home .home-watermark-eekhoorn {
       bottom: 32px;
-      left: 32px;
-      width: 208px;
+      left: 40px;
+      width: 224px;
     }
 
     #view-home .home-watermark-eikenblad {
@@ -1304,19 +1306,19 @@ function ensureHomeStyles() {
     }
 
     body > .site-footer .home-footer-decorations .home-watermark.home-watermark-footer {
-      bottom: 24px;
+      bottom: 16px;
       color: #FFFFFF;
       fill: #FFFFFF;
       opacity: 0.06;
     }
 
     body > .site-footer .home-watermark-footer-left {
-      left: 32px;
+      left: 24px;
       width: 128px;
     }
 
     body > .site-footer .home-watermark-footer-right {
-      right: 32px;
+      right: 24px;
       width: 96px;
     }
 
@@ -1386,16 +1388,16 @@ function ensureHomeStyles() {
 
     @media (max-width: 767px) {
       #view-home .home-watermark-grutto { width: 192px; right: 16px; }
-      #view-home .home-watermark-eekhoorn { width: 160px; left: 8px; }
+      #view-home .home-watermark-eekhoorn { width: 176px; left: 16px; }
       #view-home .home-watermark-eikenblad { width: 128px; right: 8px; }
       body > .site-footer .home-watermark-footer-left {
-        left: 8px;
-        bottom: 8px;
+        left: 24px;
+        bottom: 16px;
         width: 80px;
       }
       body > .site-footer .home-watermark-footer-right {
-        right: 8px;
-        bottom: 8px;
+        right: 24px;
+        bottom: 16px;
         width: 64px;
       }
       #view-home .home-watermark-zandhagedis { width: 160px; }
@@ -1896,8 +1898,8 @@ function initializeHomeMotion(container, footerDecorations = null) {
     anchor: node.closest(
       ".home-roadmap, .home-featured, .home-share-card, .home-video-hero, .site-footer"
     ),
-    range: Number(node.getAttribute("data-home-parallax")) || 40,
-    effectiveRange: Number(node.getAttribute("data-home-parallax")) || 40,
+    range: Math.max(0, Number(node.getAttribute("data-home-parallax")) || 0),
+    effectiveRange: Math.max(0, Number(node.getAttribute("data-home-parallax")) || 0),
     direction: Number(node.getAttribute("data-home-direction")) || 1,
     rotation: Number(node.getAttribute("data-home-rotation")) || 0,
     effectiveRotation: Number(node.getAttribute("data-home-rotation")) || 0,
@@ -2030,11 +2032,13 @@ function initializeHomeMotion(container, footerDecorations = null) {
       const preferredWidth = footer
         ? (isLeft ? (wide ? 128 : 80) : (wide ? 96 : 64))
         : shape === "grutto" ? (wide ? 256 : 192)
-        : shape === "eekhoorn" ? (wide ? 208 : 160)
+        : shape === "eekhoorn" ? (wide ? 224 : 176)
         : (wide ? 176 : 128);
-      const xGap = wide ? (shape === "grutto" && !footer ? 40 : 32)
-        : (shape === "grutto" && !footer ? 16 : 8);
-      const yGap = footer ? (wide ? 24 : 8)
+      const xGap = footer ? 24
+        : shape === "grutto" ? (wide ? 48 : 16)
+        : shape === "eekhoorn" ? (wide ? 40 : 16)
+        : (wide ? 32 : 8);
+      const yGap = footer ? 16
         : shape === "grutto" ? 48 : shape === "eekhoorn" ? 32 : 40;
       const viewBox = HOME_WATERMARK_SHAPES[shape].viewBox.split(" ").map(Number);
       const ratio = viewBox[3] / viewBox[2];
@@ -2042,7 +2046,10 @@ function initializeHomeMotion(container, footerDecorations = null) {
 
       for (const minimum of [48, 24]) {
         for (const edgeGap of [...new Set([yGap, Math.min(yGap, 8)])]) {
-          for (const movement of [40, 32, 24, 16, 8, 4, 0]) {
+          const movements = [...new Set([
+            record.range, 32, 24, 16, 8, 4, 0
+          ])].filter(value => value <= record.range);
+          for (const movement of movements) {
             const widths = [...new Set([
               preferredWidth, 224, 192, 176, 160, 144, 128, 112,
               96, 80, 64, 56, 48, 40, 32, 24
