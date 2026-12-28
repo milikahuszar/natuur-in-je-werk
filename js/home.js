@@ -1,21 +1,20 @@
 /*
- * NATUUR IN JE WERK — HOMEPAGE MET VIDEO
+ * NATUUR IN JE WERK — HOMEPAGE
+ *
+ * Vier blokken:
+ * 1. Videohero met één primaire Projectstart-knop.
+ * 2. Vier ambassadeurskaarten.
+ * 3. Drie uitgelichte praktijkvoorbeelden.
+ * 4. Rustige uitnodiging om een project te delen.
+ *
+ * De bestaande footer wordt vanuit index.html behouden.
  *
  * Gebruikt:
  * - ./data.js
  * - ../css/style.css, geladen vanuit index.html
- *
- * Video:
- * ./videos/hero-natuur.mp4.mov
- *
- * Projectstart-koppelingen:
- * ./projectstart.html#ambassadeurskaarten
- * ./projectstart.html?kaart=willekeurig#ambassadeurskaarten
- * ./projectstart.html?kaart=DIER-ID#ambassadeurskaarten
  */
 
 import {
-  SITE_CONFIG,
   getFeaturedProjects
 } from "./data.js";
 
@@ -67,7 +66,8 @@ let cleanupHero = null;
 
 
 /*
- * Tekst wordt als tekst geplaatst, niet als HTML.
+ * Veilige DOM-hulpfuncties.
+ * Tekst wordt niet als HTML geïnterpreteerd.
  */
 function createElement(tag, className = "", text = "") {
   const element = document.createElement(tag);
@@ -94,17 +94,12 @@ function createLink(text, href, className = "") {
 
 
 /*
- * Homepagevormgeving:
+ * Homepagevormgeving.
  *
- * - Marineblauwe achtergrond rond het limoengele kaartje.
- * - Naadloze aansluiting op de ambassadeursteaser.
- * - Vier gelijkhoge, witte ambassadeurskaarten.
- * - Ruime tekstvlakken en subtiele triggerregels.
- * - Marineblauwe footer, uitsluitend op de homepage.
- *
- * Het bestaande stijlblok wordt bij opnieuw renderen bijgewerkt.
+ * Het eerdere stijlblok wordt vervangen, zodat oude
+ * ambassadeursopmaak niet naast de nieuwe blijft staan.
  */
-function ensureAmbassadorTeaserStyles() {
+function ensureHomeStyles() {
   const styleId = "home-ambassador-teaser-styles";
 
   let style = document.getElementById(styleId);
@@ -117,54 +112,314 @@ function ensureAmbassadorTeaserStyles() {
 
   style.textContent = `
     /*
-     * Ambassadeursteaser.
+     * Basis en gedeelde afmetingen.
+     */
+
+    #view-home {
+      --home-navy: #1B364C;
+      --home-white: #FFFFFF;
+      --home-lime: #DDF067;
+      --home-lime-soft: #F3F8D8;
+      --home-text: #0F172A;
+      --home-muted: #475569;
+      --home-light-text: #E2E8F0;
+
+      --home-content-width: var(--container-width, 1152px);
+      --home-gutter: var(--page-gutter, 20px);
+      --home-section-space: 80px;
+
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      padding: 0;
+
+      background: var(--home-white);
+      color: var(--home-navy);
+    }
+
+    #view-home,
+    #view-home *,
+    #view-home *::before,
+    #view-home *::after {
+      box-sizing: border-box;
+    }
+
+    #view-home [hidden] {
+      display: none !important;
+    }
+
+    #view-home .home-inner {
+      width: min(
+        calc(100% - var(--home-gutter) - var(--home-gutter)),
+        var(--home-content-width)
+      );
+
+      min-width: 0;
+      max-width: none;
+      margin-inline: auto;
+    }
+
+    /*
+     * Gedeelde knoppen.
+     */
+
+    #view-home .home-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 1 auto;
+      gap: 8px;
+
+      min-height: 48px;
+      max-width: 100%;
+      padding: 12px 20px;
+
+      border: 1px solid transparent;
+      border-radius: 12px;
+
+      font-family: var(--font-body, system-ui, sans-serif);
+      font-size: 0.9375rem;
+      font-weight: 650;
+      line-height: 1.5;
+      text-align: center;
+      text-decoration: none;
+
+      transition:
+        background-color 160ms ease,
+        border-color 160ms ease,
+        box-shadow 160ms ease;
+    }
+
+    #view-home .home-action-lime {
+      border-color: var(--home-lime);
+      background: var(--home-lime);
+      color: var(--home-navy);
+    }
+
+    #view-home .home-action-lime:hover {
+      border-color: var(--home-lime);
+      background: var(--home-lime);
+      color: var(--home-navy);
+
+      box-shadow: 0 4px 14px rgb(27 54 76 / 14%);
+    }
+
+    #view-home .home-action-outline {
+      border-color: rgb(255 255 255 / 55%);
+      background: transparent;
+      color: var(--home-white);
+    }
+
+    #view-home .home-action-outline:hover {
+      border-color: var(--home-white);
+      background: rgb(255 255 255 / 8%);
+      color: var(--home-white);
+    }
+
+    #view-home .home-action-navy {
+      border-color: var(--home-navy);
+      background: var(--home-navy);
+      color: var(--home-white);
+    }
+
+    #view-home .home-action-navy:hover {
+      border-color: var(--home-navy);
+      background: var(--home-navy);
+      color: var(--home-white);
+
+      box-shadow: 0 4px 14px rgb(27 54 76 / 16%);
+    }
+
+    #view-home a:focus-visible,
+    #view-home button:focus-visible {
+      outline: 3px solid var(--home-navy);
+      outline-offset: 5px;
+    }
+
+    #view-home .home-video-hero a:focus-visible,
+    #view-home .home-video-hero button:focus-visible,
+    #view-home .home-ambassador-teaser a:focus-visible {
+      outline-color: var(--home-lime);
+    }
+
+    /*
+     * 1. Hero.
+     */
+
+    #view-home > .home-video-hero {
+      position: relative;
+      isolation: isolate;
+
+      display: grid;
+      align-items: center;
+
+      width: 100%;
+      max-width: none;
+      min-height: clamp(500px, 72vh, 720px);
+      margin: 0;
+      padding: 88px 0;
+
+      overflow: hidden;
+
+      border: 0;
+      border-radius: 0;
+
+      background: var(--home-navy);
+      color: var(--home-white);
+    }
+
+    #view-home .home-video-media {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+
+      overflow: hidden;
+
+      background: var(--home-navy);
+    }
+
+    #view-home .home-video-fallback,
+    #view-home .home-video-background {
+      position: absolute;
+      inset: 0;
+
+      display: block;
+
+      width: 100%;
+      height: 100%;
+      max-width: none;
+
+      object-fit: cover;
+      object-position: center;
+    }
+
+    #view-home .home-video-overlay {
+      position: absolute;
+      inset: 0;
+
+      background: linear-gradient(
+        90deg,
+        rgb(27 54 76 / 94%) 0%,
+        rgb(27 54 76 / 84%) 48%,
+        rgb(27 54 76 / 64%) 100%
+      );
+    }
+
+    #view-home .home-video-content {
+      position: relative;
+      z-index: 1;
+
+      padding: 0;
+    }
+
+    #view-home .home-video-content h1 {
+      max-width: 920px;
+      margin: 0;
+
+      color: var(--home-white);
+      font-size: clamp(2.25rem, 5vw, 4rem);
+      line-height: 1.1;
+      letter-spacing: -0.035em;
+    }
+
+    #view-home .home-video-intro {
+      max-width: 760px;
+      margin: 24px 0 0;
+
+      color: var(--home-light-text);
+      font-size: clamp(1.0625rem, 1.8vw, 1.25rem);
+      line-height: 1.7;
+      text-wrap: pretty;
+    }
+
+    #view-home .home-video-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 12px;
+
+      margin: 30px 0 0;
+      padding: 0;
+    }
+
+    #view-home .home-video-controls {
+      position: absolute;
+      right: var(--home-gutter);
+      bottom: 20px;
+      z-index: 2;
+
+      display: flex;
+      align-items: center;
+
+      margin: 0;
+      padding: 0;
+    }
+
+    #view-home .home-video-toggle {
+      min-height: 38px;
+      padding: 8px 12px;
+
+      border: 1px solid rgb(255 255 255 / 35%);
+      border-radius: 9px;
+
+      background: rgb(27 54 76 / 60%);
+      color: var(--home-white);
+
+      font: 400 0.75rem/1.5
+        var(--font-body, system-ui, sans-serif);
+
+      cursor: pointer;
+    }
+
+    #view-home .home-video-toggle:hover {
+      border-color: rgb(255 255 255 / 70%);
+      background: rgb(27 54 76 / 85%);
+    }
+
+    #view-home .home-video-status {
+      position: absolute;
+
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+
+      overflow: hidden;
+      clip-path: inset(50%);
+
+      border: 0;
+      white-space: nowrap;
+    }
+
+    /*
+     * 2. Ambassadeurs.
+     * Direct onder de hero, zonder tussenliggend uitlegblok.
      */
 
     #view-home > .home-ambassador-teaser {
       width: 100%;
       max-width: none;
-      padding-block: 64px;
+      margin: 0;
+      padding: var(--home-section-space) 0;
 
       border: 0;
       border-radius: 0;
 
-      background: #1B364C;
-      color: #FFFFFF;
+      background: var(--home-navy);
+      color: var(--home-white);
     }
-
-    #view-home .home-ambassador-inner {
-      width: min(
-        calc(100% - var(--page-gutter, 20px) - var(--page-gutter, 20px)),
-        var(--container-width, 1152px)
-      );
-
-      min-width: 0;
-      margin-inline: auto;
-    }
-
-    /*
-     * Ruime kopregel.
-     */
 
     #view-home .home-ambassador-heading {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 24px;
-
-      margin-bottom: 32px;
+      display: block;
+      margin: 0 0 32px;
     }
 
-    #view-home .home-ambassador-heading-copy {
-      flex: 1 1 auto;
-      min-width: 0;
-    }
-
-    #view-home .home-ambassador-teaser h2 {
-      max-width: 780px;
+    #view-home .home-ambassador-heading h2 {
+      max-width: none;
       margin: 0 0 14px;
 
-      color: #FFFFFF;
+      color: var(--home-white);
     }
 
     #view-home .home-ambassador-intro {
@@ -172,37 +427,11 @@ function ensureAmbassadorTeaserStyles() {
       max-width: none;
       margin: 0;
 
-      color: #CBD5E1;
+      color: var(--home-light-text);
       font-size: 1rem;
       line-height: 1.65;
       text-wrap: pretty;
     }
-
-    #view-home .home-ambassador-all-link {
-      display: inline-flex;
-      align-items: center;
-      flex-shrink: 0;
-
-      min-height: 44px;
-      padding-block: 8px;
-
-      color: #DDF067;
-      font-size: 0.9rem;
-      font-weight: 650;
-      line-height: 1.5;
-      text-decoration: none;
-      text-underline-offset: 4px;
-    }
-
-    #view-home .home-ambassador-all-link:hover {
-      color: #DDF067;
-      text-decoration: underline;
-      text-decoration-thickness: 1px;
-    }
-
-    /*
-     * Gelijkhoge kaarten.
-     */
 
     #view-home .home-ambassador-grid {
       display: grid;
@@ -217,19 +446,24 @@ function ensureAmbassadorTeaserStyles() {
       flex-direction: column;
       align-self: stretch;
 
+      width: 100%;
       min-width: 0;
       height: 100%;
+      margin: 0;
       padding: 10px 10px 0;
+
       overflow: hidden;
 
       border: 1px solid rgb(255 255 255 / 70%);
       border-radius: 16px;
 
-      background: #FFFFFF;
-      color: #1B364C;
+      background: var(--home-white);
+      color: var(--home-navy);
 
       text-align: center;
       text-decoration: none;
+
+      box-shadow: 0 4px 12px rgb(0 0 0 / 8%);
 
       transition:
         transform 180ms ease,
@@ -237,12 +471,12 @@ function ensureAmbassadorTeaserStyles() {
     }
 
     #view-home .home-ambassador-card:hover {
-      transform: translateY(-4px);
+      transform: translateY(-3px);
 
-      background: #FFFFFF;
-      color: #1B364C;
+      background: var(--home-white);
+      color: var(--home-navy);
 
-      box-shadow: 0 14px 28px rgb(0 0 0 / 20%);
+      box-shadow: 0 12px 26px rgb(0 0 0 / 18%);
     }
 
     #view-home .home-ambassador-image {
@@ -260,12 +494,6 @@ function ensureAmbassadorTeaserStyles() {
       object-position: center;
     }
 
-    /*
-     * Tekstgedeelte:
-     * 16px boven en aan de zijkanten.
-     * 24px onder de triggerzin.
-     */
-
     #view-home .home-ambassador-card-body {
       display: flex;
       flex: 1 1 auto;
@@ -279,7 +507,7 @@ function ensureAmbassadorTeaserStyles() {
     #view-home .home-ambassador-name {
       margin: 0 0 6px;
 
-      color: #0F172A;
+      color: var(--home-text);
       font-family: var(--font-body, system-ui, sans-serif);
       font-size: 1.125rem;
       font-weight: 700;
@@ -292,22 +520,17 @@ function ensureAmbassadorTeaserStyles() {
       flex-shrink: 0;
 
       max-width: 100%;
-      margin: 0 0 10px;
+      margin: 0;
       padding: 5px 10px;
 
       border-radius: 999px;
-      background: #F3F8D8;
-      color: #1B364C;
+      background: var(--home-lime-soft);
+      color: var(--home-navy);
 
       font-size: 0.7rem;
       font-weight: 500;
       line-height: 1.6;
     }
-
-    /*
-     * De trigger staat in de normale documentstroom.
-     * Geen absolute positionering en geen afgekapte tekst.
-     */
 
     #view-home .home-ambassador-trigger {
       position: static;
@@ -315,73 +538,215 @@ function ensureAmbassadorTeaserStyles() {
       display: block;
       width: 100%;
       max-width: 100%;
-      margin: 0;
+      margin: 10px 0 0;
       padding: 0;
 
-      overflow: visible;
+      overflow: hidden;
 
-      color: #475569;
+      color: var(--home-muted);
       font-family: var(--font-body, system-ui, sans-serif);
       font-size: 0.75rem;
       font-weight: 400;
       line-height: 1.375;
       letter-spacing: normal;
       text-align: center;
-      text-overflow: clip;
-      white-space: normal;
-      text-wrap: pretty;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
-    #view-home .home-ambassador-teaser a:focus-visible {
-      outline: 3px solid #DDF067;
-      outline-offset: 5px;
+    #view-home .home-ambassador-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px 30px;
+
+      margin: 28px 0 0;
+      padding: 0;
+    }
+
+    #view-home .home-ambassador-text-link {
+      display: inline-flex;
+      align-items: center;
+
+      min-height: 44px;
+      max-width: 100%;
+      padding: 8px 0;
+
+      color: var(--home-light-text);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      line-height: 1.5;
+      text-decoration: none;
+      text-underline-offset: 4px;
+    }
+
+    #view-home .home-ambassador-text-link:hover {
+      color: var(--home-white);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
     }
 
     /*
-     * Marineblauwe band rond het bestaande limoengele kaartje.
-     * De kaart zelf behoudt de oorspronkelijke vormgeving.
+     * 3. Praktijkvoorbeelden.
+     */
+
+    #view-home > .home-featured {
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      padding: var(--home-section-space) 0;
+
+      border: 0;
+      border-radius: 0;
+
+      background: var(--home-white);
+      color: var(--home-navy);
+    }
+
+    #view-home .home-featured-heading {
+      margin: 0 0 32px;
+    }
+
+    #view-home .home-featured-heading h2 {
+      max-width: 900px;
+      margin: 0;
+
+      color: var(--home-navy);
+    }
+
+    #view-home .home-projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: stretch;
+      gap: 24px;
+    }
+
+    #view-home .home-featured-card {
+      display: flex;
+      flex-direction: column;
+
+      min-width: 0;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+
+      overflow: hidden;
+
+      border: 1px solid #E2E8F0;
+      border-radius: 16px;
+
+      background: var(--home-white);
+      box-shadow: none;
+    }
+
+    #view-home .home-project-figure {
+      flex-shrink: 0;
+
+      width: 100%;
+      margin: 0;
+
+      overflow: hidden;
+
+      background: #F1F5F9;
+    }
+
+    #view-home .home-project-image {
+      display: block;
+
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 10;
+
+      object-fit: cover;
+      object-position: center;
+    }
+
+    #view-home .home-project-body {
+      display: flex;
+      flex: 1 1 auto;
+      flex-direction: column;
+      align-items: flex-start;
+
+      min-width: 0;
+      padding: 24px;
+    }
+
+    #view-home .home-project-title {
+      margin: 0 0 12px;
+
+      color: var(--home-navy);
+      font-size: 1.375rem;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+    }
+
+    #view-home .home-project-description {
+      margin: 0 0 24px;
+
+      color: var(--home-muted);
+      font-size: 0.9375rem;
+      line-height: 1.7;
+    }
+
+    #view-home .home-project-button {
+      align-self: flex-start;
+      margin-top: auto;
+    }
+
+    #view-home .home-projects-empty {
+      margin: 0;
+      color: var(--home-muted);
+      line-height: 1.7;
+    }
+
+    /*
+     * 4. Rustige afsluiter.
+     */
+
+    #view-home > .home-share {
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      padding: var(--home-section-space) 0;
+
+      border: 0;
+      border-top: 1px solid #E2E8F0;
+      border-radius: 0;
+
+      background: var(--home-white);
+      color: var(--home-navy);
+    }
+
+    #view-home .home-share-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px 40px;
+    }
+
+    #view-home .home-share-title {
+      max-width: 720px;
+      margin: 0;
+
+      color: var(--home-navy);
+      text-wrap: pretty;
+    }
+
+    #view-home .home-share-action {
+      flex-shrink: 0;
+    }
+
+    /*
+     * Bestaande footer.
+     * Geen extra footer toevoegen vanuit deze module.
      */
 
     @media screen {
-      #view-home > .home-start-band {
-        width: 100%;
-        max-width: none;
-
-        margin-top: 0;
-        margin-inline: 0;
-        padding-top: 64px;
-
-        border: 0;
-        border-radius: 0;
-
-        background: #1B364C;
-      }
-
-      #view-home .home-start-band > .home-start {
-        width: min(
-          calc(100% - var(--page-gutter, 20px) - var(--page-gutter, 20px)),
-          var(--container-width, 1152px)
-        );
-
-        margin-block: 0;
-        margin-inline: auto;
-      }
-
-      /*
-       * Geen witte marge tussen de band en de teaser.
-       */
-
-      #view-home > .home-start-band + .home-ambassador-teaser {
-        margin-top: 0;
-      }
-
-      /*
-       * Marineblauwe footer uitsluitend op de homepage.
-       */
-
       body:has(#view-home:not([hidden])) > .site-footer {
         width: 100%;
         max-width: none;
+        margin-top: 0;
 
         border-top: 1px solid rgb(255 255 255 / 10%);
 
@@ -402,13 +767,13 @@ function ensureAmbassadorTeaserStyles() {
       }
 
       body:has(#view-home:not([hidden]))
-        > .site-footer .footer-nav a {
-        color: #FFFFFF;
+        > .site-footer a {
+        color: #E2E8F0;
       }
 
       body:has(#view-home:not([hidden]))
-        > .site-footer .footer-nav a:hover {
-        color: #DDF067;
+        > .site-footer a:hover {
+        color: #FFFFFF;
         text-decoration: underline;
         text-underline-offset: 4px;
       }
@@ -421,65 +786,105 @@ function ensureAmbassadorTeaserStyles() {
     }
 
     /*
-     * Geef de ondertitel op kleinere schermen meer breedte
-     * door de overzichtslink op een eigen regel te zetten.
+     * Tablet.
      */
 
     @media (max-width: 1100px) {
-      #view-home .home-ambassador-heading {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 14px;
-      }
-
-      #view-home .home-ambassador-heading-copy {
-        width: 100%;
+      #view-home .home-ambassador-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
     @media (max-width: 960px) {
-      #view-home .home-ambassador-grid {
+      #view-home {
+        --home-section-space: 64px;
+      }
+
+      #view-home .home-projects-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 22px;
+      }
+
+      #view-home .home-share-inner {
+        flex-direction: column;
+        align-items: flex-start;
       }
     }
 
+    /*
+     * Mobiel.
+     */
+
     @media (max-width: 640px) {
-      #view-home > .home-ambassador-teaser {
-        padding-block: 48px;
+      #view-home {
+        --home-section-space: 48px;
       }
 
-      #view-home .home-ambassador-heading {
-        margin-bottom: 24px;
+      #view-home > .home-video-hero {
+        min-height: 540px;
+        padding: 64px 0 88px;
       }
 
-      #view-home .home-ambassador-intro {
+      #view-home .home-video-content h1 {
+        font-size: clamp(2rem, 8vw, 2.75rem);
+        line-height: 1.12;
+      }
+
+      #view-home .home-video-intro {
+        margin-top: 20px;
         font-size: 1rem;
       }
 
-      #view-home .home-ambassador-grid {
-        gap: 16px;
+      #view-home .home-video-actions {
+        gap: 10px;
+        margin-top: 24px;
       }
 
-      #view-home .home-ambassador-card {
-        padding: 8px 8px 0;
+      #view-home .home-video-actions .home-action {
+        padding: 12px 16px;
+        font-size: 0.875rem;
       }
-    }
 
-    @media screen and (max-width: 640px) {
-      #view-home > .home-start-band {
-        padding-top: 48px;
+      #view-home .home-ambassador-heading,
+      #view-home .home-featured-heading {
+        margin-bottom: 24px;
       }
-    }
 
-    @media (max-width: 380px) {
       #view-home .home-ambassador-grid {
         grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+      }
+
+      #view-home .home-ambassador-card {
+        max-width: 380px;
+        margin-inline: auto;
+      }
+
+      #view-home .home-ambassador-links {
+        gap: 4px 24px;
+        margin-top: 24px;
+      }
+
+      #view-home .home-projects-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+      }
+
+      #view-home .home-project-body {
+        padding: 22px;
+      }
+
+      #view-home .home-share-inner {
+        gap: 24px;
       }
     }
 
+    /*
+     * Minder beweging.
+     */
+
     @media (prefers-reduced-motion: reduce) {
-      #view-home .home-ambassador-card {
+      #view-home .home-ambassador-card,
+      #view-home .home-action {
         transition: none;
       }
 
@@ -488,25 +893,51 @@ function ensureAmbassadorTeaserStyles() {
       }
     }
 
+    /*
+     * Afdrukken.
+     */
+
     @media print {
-      #view-home > .home-ambassador-teaser {
+      #view-home > .home-video-hero {
+        min-height: 0;
         padding-block: 24px;
+
         background: #FFFFFF;
         color: #000000;
       }
 
-      #view-home .home-ambassador-teaser h2,
-      #view-home .home-ambassador-intro,
-      #view-home .home-ambassador-all-link {
+      #view-home .home-video-media,
+      #view-home .home-video-controls {
+        display: none;
+      }
+
+      #view-home .home-video-content h1,
+      #view-home .home-video-intro {
         color: #000000;
       }
 
-      #view-home .home-ambassador-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        grid-auto-rows: auto;
+      #view-home > .home-ambassador-teaser,
+      #view-home > .home-featured,
+      #view-home > .home-share {
+        padding-block: 24px;
+
+        background: #FFFFFF;
+        color: #000000;
       }
 
-      #view-home .home-ambassador-card {
+      #view-home .home-ambassador-heading h2,
+      #view-home .home-ambassador-intro,
+      #view-home .home-ambassador-text-link {
+        color: #000000;
+      }
+
+      #view-home .home-ambassador-grid,
+      #view-home .home-projects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      #view-home .home-ambassador-card,
+      #view-home .home-featured-card {
         border-color: #CBD5E1;
         box-shadow: none;
         break-inside: avoid;
@@ -517,12 +948,7 @@ function ensureAmbassadorTeaserStyles() {
 
 
 /*
- * Grote video-opening.
- *
- * De donkere laag krijgt vormgeving in style.css.
- * De tekst blijft echte HTML boven de video.
- *
- * Als terugvalbeeld wordt een bestaande projectfoto gebruikt.
+ * 1. Videohero.
  */
 function createHero(projects) {
   const section = createElement(
@@ -530,10 +956,7 @@ function createHero(projects) {
     "home-video-hero"
   );
 
-  section.setAttribute(
-    "aria-labelledby",
-    "home-title"
-  );
+  section.setAttribute("aria-labelledby", "home-title");
 
   const media = createElement(
     "div",
@@ -548,10 +971,8 @@ function createHero(projects) {
     project.hoofdfoto.url.trim()
   ));
 
-  let fallbackImage = null;
-
   if (fallbackProject) {
-    fallbackImage = createElement(
+    const fallbackImage = createElement(
       "img",
       "home-video-fallback"
     );
@@ -604,19 +1025,13 @@ function createHero(projects) {
 
   const content = createElement(
     "div",
-    "home-video-content"
-  );
-
-  const eyebrow = createElement(
-    "p",
-    "home-eyebrow",
-    "GROEN DOEN OP JE WERK"
+    "home-inner home-video-content"
   );
 
   const title = createElement(
     "h1",
     "",
-    "Geef de natuur een plekje op je werk."
+    "Voorkom dure verrassingen bij je projectstart."
   );
 
   title.id = "home-title";
@@ -624,30 +1039,26 @@ function createHero(projects) {
   const introduction = createElement(
     "p",
     "home-video-intro",
-    "Meer groen, meer bijen en minder saaie stenen. " +
-    "Kijk hoe anderen dat gewoon hebben gedaan — " +
-    "en begin vandaag in 5 minuten."
+    "Een 5-minuten blinde-vlek-check zonder ecologische voorkennis. " +
+    "Direct bruikbaar in jullie eigen overleg, " +
+    "zonder inlog of nieuwe software."
   );
 
   const actions = createElement(
     "div",
-    "button-row home-video-actions"
+    "home-video-actions"
   );
 
   const projectstartButton = createLink(
     "Projectstart →",
     PROJECT_CARDS_URL,
-    "button home-button-lime"
+    "home-action home-action-lime"
   );
-
-  projectstartButton.style.background = "#DDF067";
-  projectstartButton.style.borderColor = "#DDF067";
-  projectstartButton.style.color = "#1B364C";
 
   const projectsButton = createLink(
     "Spiek bij andere projecten →",
     "#projects",
-    "button home-button-light-outline"
+    "home-action home-action-outline"
   );
 
   actions.append(
@@ -656,7 +1067,6 @@ function createHero(projects) {
   );
 
   content.append(
-    eyebrow,
     title,
     introduction,
     actions
@@ -682,7 +1092,7 @@ function createHero(projects) {
 
   const status = createElement(
     "p",
-    "sr-only"
+    "home-video-status"
   );
 
   status.setAttribute("role", "status");
@@ -907,468 +1317,7 @@ function createHero(projects) {
 
 
 /*
- * Uitgelichte projectkaart.
- *
- * De oorspronkelijke projectgegevens blijven behouden.
- */
-function createFeaturedCard(project) {
-  const article = createElement(
-    "article",
-    "project-card home-featured-card"
-  );
-
-  const projectTitle = project.titel || "Project";
-
-  const detailUrl =
-    `#detail/${encodeURIComponent(project.id)}`;
-
-  if (project.hoofdfoto && project.hoofdfoto.url) {
-    const figure = createElement(
-      "figure",
-      "project-card-figure"
-    );
-
-    const image = createElement(
-      "img",
-      "project-card-image"
-    );
-
-    image.alt = project.hoofdfoto.alt || "";
-    image.loading = "lazy";
-    image.decoding = "async";
-
-    image.addEventListener(
-      "error",
-      () => figure.remove(),
-      { once: true }
-    );
-
-    image.src = project.hoofdfoto.url;
-
-    figure.append(image);
-
-    if (project.hoofdfoto.onderschrift) {
-      figure.append(
-        createElement(
-          "figcaption",
-          "project-card-caption",
-          project.hoofdfoto.onderschrift
-        )
-      );
-    }
-
-    article.append(figure);
-  }
-
-  const body = createElement(
-    "div",
-    "project-card-body"
-  );
-
-  if (project.projectfase) {
-    body.append(
-      createElement(
-        "p",
-        "home-project-phase",
-        project.projectfase
-      )
-    );
-  }
-
-  const title = createElement(
-    "h3",
-    "project-card-title"
-  );
-
-  title.append(
-    createLink(
-      projectTitle,
-      detailUrl
-    )
-  );
-
-  body.append(title);
-
-  const metadata = [
-    project.organisatie,
-    project.locatie
-  ].filter(Boolean).join(" · ");
-
-  if (metadata) {
-    body.append(
-      createElement(
-        "p",
-        "project-card-meta",
-        metadata
-      )
-    );
-  }
-
-  if (project.samenvatting) {
-    body.append(
-      createElement(
-        "p",
-        "project-card-description",
-        project.samenvatting
-      )
-    );
-  }
-
-  if (
-    Array.isArray(project.ankers) &&
-    project.ankers.length > 0
-  ) {
-    const anchorLabels = {
-      "restruimte & groen als leefgebied":
-        "Groene hoekjes voor dieren",
-
-      "bodem als vertrekpunt":
-        "Gezonde grond onder je voeten",
-
-      "natuurlijke bouwstenen & materialen":
-        "Natuurvriendelijk bouwen",
-
-      "water vasthouden in het landschap":
-        "Water opvangen in het groen"
-    };
-
-    const badges = createElement(
-      "div",
-      "badges home-project-anchors"
-    );
-
-    project.ankers.forEach(anchor => {
-      const originalLabel = String(anchor);
-
-      const normalizedLabel = originalLabel
-        .trim()
-        .replace(/\s+/g, " ")
-        .toLowerCase();
-
-      const displayLabel =
-        Object.prototype.hasOwnProperty.call(
-          anchorLabels,
-          normalizedLabel
-        )
-          ? anchorLabels[normalizedLabel]
-          : originalLabel;
-
-      badges.append(
-        createElement(
-          "span",
-          "badge",
-          displayLabel
-        )
-      );
-    });
-
-    body.append(badges);
-  }
-
-  const detailLink = createLink(
-    "Hoe deden ze dat? →",
-    detailUrl,
-    "project-card-link"
-  );
-
-  detailLink.setAttribute(
-    "aria-label",
-    `Hoe deden ze dat? Bekijk het project: ${projectTitle}`
-  );
-
-  body.append(detailLink);
-  article.append(body);
-
-  return article;
-}
-
-
-/*
- * Uitgelichte projecten.
- */
-function createFeaturedSection(projects) {
-  const section = createElement(
-    "section",
-    "home-featured home-featured-editorial"
-  );
-
-  section.setAttribute(
-    "aria-labelledby",
-    "featured-projects-title"
-  );
-
-  const heading = createElement(
-    "div",
-    "section-heading"
-  );
-
-  const headingText = createElement(
-    "div",
-    "home-featured-heading-text"
-  );
-
-  const title = createElement(
-    "h2",
-    "",
-    "Kijk eens wat anderen al hebben gemaakt!"
-  );
-
-  title.id = "featured-projects-title";
-
-  headingText.append(
-    createElement(
-      "p",
-      "home-eyebrow",
-      "KIJK EN DOE MEE"
-    ),
-    title,
-    createElement(
-      "p",
-      "home-section-intro",
-      "Geen dikke plannen, maar echte voorbeelden. " +
-      "Wat werkte goed, wat ging er mis en wat kun jij meteen nadoen?"
-    )
-  );
-
-  heading.append(
-    headingText,
-    createLink(
-      "Bekijk alle voorbeelden →",
-      "#projects",
-      "section-link"
-    )
-  );
-
-  section.append(heading);
-
-  if (SITE_CONFIG.contentNotice) {
-    section.append(
-      createElement(
-        "p",
-        "notice",
-        "Dit zijn de eerste 3 voorbeelden om je op weg te helpen. " +
-        "Binnenkort komen er meer bij!"
-      )
-    );
-  }
-
-  if (projects.length === 0) {
-    const emptyState = createElement(
-      "div",
-      "empty-state"
-    );
-
-    emptyState.append(
-      createElement(
-        "p",
-        "",
-        "Er zijn momenteel geen uitgelichte projecten."
-      ),
-      createLink(
-        "Bekijk de projectenbibliotheek",
-        "#projects",
-        "button button-outline"
-      )
-    );
-
-    section.append(emptyState);
-
-    return section;
-  }
-
-  const grid = createElement(
-    "div",
-    "projects-grid"
-  );
-
-  projects.forEach(project => {
-    grid.append(createFeaturedCard(project));
-  });
-
-  section.append(grid);
-
-  return section;
-}
-
-
-/*
- * Bestaande limoengele Projectstart-kaart.
- *
- * Teksten, kleuren, stappen en links blijven behouden.
- */
-function createProjectStartSection() {
-  const section = createElement(
-    "section",
-    "home-start"
-  );
-
-  section.setAttribute(
-    "aria-labelledby",
-    "home-start-title"
-  );
-
-  section.style.background = "#DDF067";
-  section.style.color = "#1B364C";
-
-  const content = createElement(
-    "div",
-    "home-start-content"
-  );
-
-  const title = createElement(
-    "h2",
-    "",
-    "Nieuw plan? Vergeet de natuur niet!"
-  );
-
-  title.id = "home-start-title";
-
-  const introduction = createElement(
-    "p",
-    "",
-    "Praat er 5 minuten over vóórdat alles al vaststaat. " +
-    "Kies een kaartje als gespreksstarter en doorloop samen " +
-    "de 3 stappen tijdens jullie overleg."
-  );
-
-  const actions = createElement(
-    "div",
-    "home-start-actions"
-  );
-
-  actions.style.display = "flex";
-  actions.style.flexWrap = "wrap";
-  actions.style.alignItems = "center";
-  actions.style.gap = "0.75rem 1.25rem";
-
-  const startButton = createLink(
-    "Projectstart →",
-    PROJECT_CARDS_URL,
-    "button home-button-navy"
-  );
-
-  startButton.style.background = "#1B364C";
-  startButton.style.borderColor = "#1B364C";
-  startButton.style.color = "#FFFFFF";
-
-  const surpriseLink = createLink(
-    "Of laat je verrassen →",
-    PROJECT_RANDOM_CARD_URL,
-    "home-start-surprise-link"
-  );
-
-  surpriseLink.style.display = "inline-block";
-  surpriseLink.style.background = "transparent";
-  surpriseLink.style.color = "#1B364C";
-  surpriseLink.style.font = "inherit";
-  surpriseLink.style.textDecoration = "underline";
-  surpriseLink.style.textUnderlineOffset = "0.2em";
-
-  actions.append(
-    startButton,
-    surpriseLink
-  );
-
-  content.append(
-    createElement(
-      "p",
-      "home-eyebrow",
-      "PROJECTSTART MET DE NATUUR"
-    ),
-    title,
-    introduction,
-    actions,
-    createElement(
-      "p",
-      "home-start-note",
-      "Gewoon een hulpje voor jullie gesprek. " +
-      "Niemand anders kan meelezen."
-    )
-  );
-
-  const steps = createElement(
-    "ol",
-    "home-start-steps"
-  );
-
-  [
-    {
-      title: "Kijk om je heen",
-      text:
-        "Zoom in op de kaart en ontdek welke plek er is " +
-        "voor groen, water en medebewoners."
-    },
-    {
-      title: "Kies een kans om trots op te zijn",
-      text:
-        "Volg de roadmap (Algemeen, Subsidie of Aanbesteding) " +
-        "en prik het beste moment."
-    },
-    {
-      title: "Spreek af wie wat doet",
-      text:
-        "Noteer jullie afspraken direct bij de gekozen stap " +
-        "en kopieer ze voor de agenda of kick-off."
-    }
-  ].forEach((step, index) => {
-    const item = createElement("li");
-
-    const number = createElement(
-      "span",
-      "home-start-number",
-      String(index + 1).padStart(2, "0")
-    );
-
-    number.setAttribute("aria-hidden", "true");
-
-    const text = createElement("div");
-
-    text.append(
-      createElement("h3", "", step.title),
-      createElement("p", "", step.text)
-    );
-
-    item.append(number, text);
-    steps.append(item);
-  });
-
-  section.append(content, steps);
-
-  section.querySelectorAll("h2, h3, p").forEach(element => {
-    element.style.color = "#1B364C";
-  });
-
-  section.querySelectorAll(".home-start-number").forEach(element => {
-    element.style.background = "#F3F8D8";
-    element.style.color = "#1B364C";
-  });
-
-  return section;
-}
-
-
-/*
- * Schermbrede achtergrond rond de bestaande kaart.
- *
- * De binnenste .home-start blijft de limoengele kaart.
- * Alleen deze buitenste band is marineblauw.
- */
-function createProjectStartBand() {
-  const band = createElement(
-    "div",
-    "home-start-band"
-  );
-
-  band.append(createProjectStartSection());
-
-  return band;
-}
-
-
-/*
- * Marineblauwe teaser met vier ambassadeurskaarten.
- *
- * Onder elk leefgebied-label staat één korte trigger.
+ * 2. Ambassadeurskaarten.
  */
 function createAmbassadorTeaserSection() {
   const section = createElement(
@@ -1383,17 +1332,12 @@ function createAmbassadorTeaserSection() {
 
   const inner = createElement(
     "div",
-    "home-ambassador-inner"
+    "home-inner"
   );
 
   const heading = createElement(
     "div",
     "home-ambassador-heading"
-  );
-
-  const headingCopy = createElement(
-    "div",
-    "home-ambassador-heading-copy"
   );
 
   const title = createElement(
@@ -1411,20 +1355,9 @@ function createAmbassadorTeaserSection() {
     "voor een snelle blinde-vlek-check."
   );
 
-  headingCopy.append(
+  heading.append(
     title,
     introduction
-  );
-
-  const allCardsLink = createLink(
-    "Bekijk alle 8 kaarten →",
-    PROJECT_CARDS_URL,
-    "home-ambassador-all-link"
-  );
-
-  heading.append(
-    headingCopy,
-    allCardsLink
   );
 
   const grid = createElement(
@@ -1491,9 +1424,33 @@ function createAmbassadorTeaserSection() {
     grid.append(card);
   });
 
+  const links = createElement(
+    "nav",
+    "home-ambassador-links"
+  );
+
+  links.setAttribute(
+    "aria-label",
+    "Meer ambassadeurskaarten"
+  );
+
+  links.append(
+    createLink(
+      "Bekijk alle 8 kaarten →",
+      PROJECT_CARDS_URL,
+      "home-ambassador-text-link"
+    ),
+    createLink(
+      "Of laat je verrassen →",
+      PROJECT_RANDOM_CARD_URL,
+      "home-ambassador-text-link"
+    )
+  );
+
   inner.append(
     heading,
-    grid
+    grid,
+    links
   );
 
   section.append(inner);
@@ -1503,94 +1460,204 @@ function createAmbassadorTeaserSection() {
 
 
 /*
- * Leren van de projectenbibliotheek.
+ * Eén korte beschrijving per project.
+ *
+ * Gebruikt de eerste zin uit de bestaande samenvatting.
+ * Zeer lange zinnen worden op een woordgrens ingekort.
  */
-function createHowItWorks() {
+function getShortProjectDescription(project) {
+  const text = typeof project.samenvatting === "string"
+    ? project.samenvatting.replace(/\s+/g, " ").trim()
+    : "";
+
+  if (!text) {
+    return "Bekijk dit praktijkvoorbeeld.";
+  }
+
+  const firstSentence = text.match(
+    /^.*?[.!?](?=\s|$)/u
+  );
+
+  const sentence = firstSentence
+    ? firstSentence[0]
+    : text;
+
+  const maxLength = 170;
+
+  if (sentence.length <= maxLength) {
+    return sentence;
+  }
+
+  const fragment = sentence.slice(0, maxLength - 1);
+
+  const lastSpace = fragment.lastIndexOf(" ");
+
+  const shortened = lastSpace > 0
+    ? fragment.slice(0, lastSpace)
+    : fragment;
+
+  return shortened.replace(/[,:;.!?…-]+$/u, "") + "…";
+}
+
+
+/*
+ * Uitgelichte projectkaart.
+ *
+ * Alleen:
+ * - Afbeelding.
+ * - Titel.
+ * - Eén korte beschrijving.
+ * - Eén knop.
+ *
+ * Titel en afbeelding krijgen geen extra link.
+ */
+function createFeaturedCard(project) {
+  const article = createElement(
+    "article",
+    "home-featured-card"
+  );
+
+  const projectTitle = project.titel || "Project";
+
+  const detailUrl =
+    `#detail/${encodeURIComponent(project.id)}`;
+
+  if (project.hoofdfoto && project.hoofdfoto.url) {
+    const figure = createElement(
+      "figure",
+      "home-project-figure"
+    );
+
+    const image = createElement(
+      "img",
+      "home-project-image"
+    );
+
+    image.alt = project.hoofdfoto.alt || "";
+    image.loading = "lazy";
+    image.decoding = "async";
+
+    image.addEventListener(
+      "error",
+      () => figure.remove(),
+      { once: true }
+    );
+
+    image.src = project.hoofdfoto.url;
+
+    figure.append(image);
+    article.append(figure);
+  }
+
+  const body = createElement(
+    "div",
+    "home-project-body"
+  );
+
+  const title = createElement(
+    "h3",
+    "home-project-title",
+    projectTitle
+  );
+
+  const description = createElement(
+    "p",
+    "home-project-description",
+    getShortProjectDescription(project)
+  );
+
+  const detailButton = createLink(
+    "Bekijk project →",
+    detailUrl,
+    "home-action home-action-lime home-project-button"
+  );
+
+  detailButton.setAttribute(
+    "aria-label",
+    `Bekijk project: ${projectTitle}`
+  );
+
+  body.append(
+    title,
+    description,
+    detailButton
+  );
+
+  article.append(body);
+
+  return article;
+}
+
+
+/*
+ * 3. Praktijkvoorbeelden.
+ *
+ * Geen extra uitleg, badges, metadata of dubbele links.
+ */
+function createFeaturedSection(projects) {
   const section = createElement(
     "section",
-    "home-how"
+    "home-featured"
   );
 
   section.setAttribute(
     "aria-labelledby",
-    "how-it-works-title"
+    "featured-projects-title"
+  );
+
+  const inner = createElement(
+    "div",
+    "home-inner"
+  );
+
+  const heading = createElement(
+    "div",
+    "home-featured-heading"
   );
 
   const title = createElement(
     "h2",
     "",
-    "Beter goed gejat dan slecht bedacht."
+    "Kijk eens wat anderen al hebben gemaakt!"
   );
 
-  title.id = "how-it-works-title";
+  title.id = "featured-projects-title";
 
-  const grid = createElement(
-    "div",
-    "steps-grid"
-  );
+  heading.append(title);
+  inner.append(heading);
 
-  [
-    {
-      number: "01",
-      title: "Zoek een leuk idee",
-      description:
-        "Kies een voorbeeld dat past bij jouw gebouw, tuin of straat."
-    },
-    {
-      number: "02",
-      title: "Kijk hoe het echt ging",
-      description:
-        "Lees de slimme tips en valkuilen van de makers."
-    },
-    {
-      number: "03",
-      title: "Doe het zelf",
-      description:
-        "Kies je eerste kleine stap en ga gewoon beginnen."
-    }
-  ].forEach(step => {
-    const article = createElement(
-      "article",
-      "step-card"
-    );
-
-    article.append(
-      createElement(
-        "span",
-        "step-number",
-        step.number
-      ),
-      createElement(
-        "h3",
-        "",
-        step.title
-      ),
+  if (projects.length === 0) {
+    inner.append(
       createElement(
         "p",
-        "",
-        step.description
+        "home-projects-empty",
+        "Er zijn momenteel geen uitgelichte projecten."
       )
     );
 
-    grid.append(article);
+    section.append(inner);
+
+    return section;
+  }
+
+  const grid = createElement(
+    "div",
+    "home-projects-grid"
+  );
+
+  projects.forEach(project => {
+    grid.append(createFeaturedCard(project));
   });
 
-  section.append(
-    createElement(
-      "p",
-      "home-eyebrow",
-      "AFKIJKEN MAG"
-    ),
-    title,
-    grid
-  );
+  inner.append(grid);
+  section.append(inner);
 
   return section;
 }
 
 
 /*
- * Bestaande projecten beschrijven.
+ * 4. Rustige afsluiter.
  */
 function createSubmissionSection() {
   const section = createElement(
@@ -1603,50 +1670,31 @@ function createSubmissionSection() {
     "share-project-title"
   );
 
-  const content = createElement("div");
+  const inner = createElement(
+    "div",
+    "home-inner home-share-inner"
+  );
 
   const title = createElement(
     "h2",
-    "",
-    "Heb jij al iets groens gemaakt? Laat het zien!"
+    "home-share-title",
+    "Heb jij al een slimme oplossing?"
   );
 
   title.id = "share-project-title";
 
-  content.append(
-    createElement(
-      "p",
-      "home-eyebrow",
-      "HEB JIJ OOK EEN MOOI VOORBEELD?"
-    ),
+  const submitButton = createLink(
+    "Zet jouw project erbij →",
+    "#submit",
+    "home-action home-action-navy home-share-action"
+  );
+
+  inner.append(
     title,
-    createElement(
-      "p",
-      "",
-      "Vertel hoe jullie het hebben aangepakt. " +
-      "Ook als het nog een klein begin is — of als er iets mislukte!"
-    )
+    submitButton
   );
 
-  const actions = createElement(
-    "div",
-    "home-share-actions"
-  );
-
-  actions.append(
-    createLink(
-      "Zet jouw project erbij →",
-      "#submit",
-      "button home-button-navy"
-    ),
-    createElement(
-      "p",
-      "home-share-note",
-      "Je tekst wordt eerst veilig op je eigen computer bewaard."
-    )
-  );
-
-  section.append(content, actions);
+  section.append(inner);
 
   return section;
 }
@@ -1655,13 +1703,8 @@ function createSubmissionSection() {
 /*
  * Publieke functie voor app.js.
  *
- * Volgorde:
- * 1. Videohero.
- * 2. Marineblauwe band met het limoengele Projectstart-kaartje.
- * 3. Aansluitende marineblauwe ambassadeursteaser.
- * 4. Uitgelichte praktijkvoorbeelden.
- * 5. Afkijkstappen.
- * 6. Projectdeelblok.
+ * Uitsluitend deze vier blokken worden opgebouwd.
+ * De footer blijft de bestaande footer uit index.html.
  */
 export function renderHome() {
   const container = document.getElementById("view-home");
@@ -1677,19 +1720,23 @@ export function renderHome() {
     cleanupHero = null;
   }
 
-  ensureAmbassadorTeaserStyles();
+  ensureHomeStyles();
 
   const featured = getFeaturedProjects(3);
-  const projects = Array.isArray(featured) ? featured : [];
+
+  const projects = Array.isArray(featured)
+    ? featured.filter(project => (
+        project &&
+        typeof project === "object"
+      ))
+    : [];
 
   const hero = createHero(projects);
 
   container.replaceChildren(
     hero.section,
-    createProjectStartBand(),
     createAmbassadorTeaserSection(),
     createFeaturedSection(projects),
-    createHowItWorks(),
     createSubmissionSection()
   );
 
