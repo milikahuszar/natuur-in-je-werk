@@ -2,6 +2,7 @@
  * NATUUR IN JE WERK — HOMEPAGE
  * Vijf blokken, inclusief uitleg en roadmap onder de hero.
  * De bestaande footer blijft in index.html.
+ * Versie: buitenranden, footer-silhouetten en soepele parallax.
  */
 
 import { getFeaturedProjects } from "./data.js";
@@ -82,25 +83,55 @@ const HOME_WATERMARK_SHAPES = {
       "M199 80L215 53L237 40L245 19L252 22L247 48L228 63L216 87Z",
       "M172 94L153 120L122 129L110 153L104 149L112 119L140 108L151 89Z"
     ]
+  },
+  "bever": {
+    "viewBox": "0 0 360 220",
+    "paths": [
+      "M108 152C77 119 35 119 17 141C-5 167 20 195 59 193C83 190 101 177 115 165Z",
+      "M105 159C99 129 116 96 149 81C180 67 216 72 240 91C249 76 274 76 288 88L304 106L336 117L323 133L294 139C289 169 263 182 229 181L211 193L181 193L185 181L154 180L140 191L112 190L120 177Z"
+    ]
   }
 };
 
-function createWatermark(name) {
+function createWatermark(name, options = {}) {
   const shape = HOME_WATERMARK_SHAPES[name];
   const namespace = "http://www.w3.org/2000/svg";
   const svg = document.createElementNS(namespace, "svg");
-  svg.setAttribute("class", `home-watermark home-watermark-${name}`);
+  const footerClass = options.footer
+    ? ` home-watermark-footer home-watermark-footer-${options.side}` : "";
+  svg.setAttribute("class", `home-watermark home-watermark-${name}${footerClass}`);
   svg.setAttribute("viewBox", shape.viewBox);
-  svg.setAttribute("fill", "#1B364C");
+  svg.setAttribute("fill", options.footer ? "#FFFFFF" : "#1B364C");
   svg.setAttribute("aria-hidden", "true");
   svg.setAttribute("focusable", "false");
-  svg.setAttribute("data-home-parallax", "25");
+  svg.setAttribute("data-home-shape", name);
+  svg.setAttribute("data-home-parallax", "40");
+  svg.setAttribute("data-home-direction", String(
+    options.direction ?? (name === "eekhoorn" || name === "zandhagedis" ? -1 : 1)
+  ));
+  svg.setAttribute("data-home-rotation", String(
+    name === "grutto" || name === "eikenblad" ? 4 : 0
+  ));
   for (const data of shape.paths) {
     const path = document.createElementNS(namespace, "path");
     path.setAttribute("d", data);
     svg.append(path);
   }
   return svg;
+}
+
+function createFooterWatermarks() {
+  const footer = document.querySelector("body > .site-footer");
+  if (!footer) return null;
+  footer.querySelector(".home-footer-decorations")?.remove();
+  const layer = createElement("div", "home-footer-decorations");
+  layer.setAttribute("aria-hidden", "true");
+  layer.append(
+    createWatermark("bever", { footer: true, side: "left", direction: 1 }),
+    createWatermark("grutto", { footer: true, side: "right", direction: -1 })
+  );
+  footer.append(layer);
+  return { footer, layer };
 }
 
 function createElement(tag, className = "", text = "") {
@@ -1175,8 +1206,9 @@ function ensureHomeStyles() {
 
     #view-home > .home-video-hero { z-index: 2; }
 
-    /* Vier decoratieve SVG's: geen invloed op interactie of documentflow. */
-    #view-home .home-watermark {
+    /* Decoratieve SVG's: geen invloed op interactie of documentflow. */
+    #view-home .home-watermark,
+    body > .site-footer .home-footer-decorations .home-watermark {
       position: absolute;
       z-index: 0;
       display: block;
@@ -1188,24 +1220,26 @@ function ensureHomeStyles() {
       pointer-events: none;
       user-select: none;
       -webkit-user-select: none;
-      transform: translate3d(0, var(--home-parallax-y, 0px), 0);
+      transform: translate3d(0, var(--home-parallax-y, 0px), 0)
+        rotate(var(--home-parallax-rotation, 0deg));
+      transform-origin: center;
     }
 
     #view-home .home-watermark-grutto {
-      top: 28px;
-      right: max(8px, calc(50% - 650px));
+      top: 48px;
+      right: 40px;
       width: 256px;
     }
 
     #view-home .home-watermark-eekhoorn {
-      bottom: 12px;
-      left: max(8px, calc(50% - 650px));
+      bottom: 32px;
+      left: 32px;
       width: 208px;
     }
 
     #view-home .home-watermark-eikenblad {
-      top: 24px;
-      right: max(8px, calc(50% - 650px));
+      top: 40px;
+      right: 32px;
       width: 176px;
       opacity: 0.06;
     }
@@ -1232,7 +1266,59 @@ function ensureHomeStyles() {
       transform: translate3d(0, var(--home-parallax-y, 0px), 0);
     }
 
-    #view-home .home-parallax-active { will-change: transform; }
+    #view-home .home-parallax-active,
+    body > .site-footer .home-footer-decorations .home-parallax-active {
+      will-change: transform;
+    }
+
+    body > .site-footer > .home-footer-decorations {
+      display: none;
+    }
+
+    body:has(#view-home:not([hidden])) > .site-footer {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+    }
+
+    body:has(#view-home:not([hidden])) > .site-footer
+      > .home-footer-decorations {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    body:has(#view-home:not([hidden])) > .site-footer
+      > :not(.home-footer-decorations) {
+      position: relative;
+      z-index: 1;
+    }
+
+    body > .site-footer .home-footer-decorations .home-watermark.home-watermark-footer {
+      bottom: 24px;
+      color: #FFFFFF;
+      fill: #FFFFFF;
+      opacity: 0.06;
+    }
+
+    body > .site-footer .home-watermark-footer-left {
+      left: 32px;
+      width: 128px;
+    }
+
+    body > .site-footer .home-watermark-footer-right {
+      right: 32px;
+      width: 96px;
+    }
 
     /* Reveals worden pas door de observer geactiveerd. */
     #view-home [data-home-reveal] {
@@ -1299,9 +1385,19 @@ function ensureHomeStyles() {
     }
 
     @media (max-width: 767px) {
-      #view-home .home-watermark-grutto { width: 192px; }
-      #view-home .home-watermark-eekhoorn { width: 160px; }
-      #view-home .home-watermark-eikenblad { width: 128px; }
+      #view-home .home-watermark-grutto { width: 192px; right: 16px; }
+      #view-home .home-watermark-eekhoorn { width: 160px; left: 8px; }
+      #view-home .home-watermark-eikenblad { width: 128px; right: 8px; }
+      body > .site-footer .home-watermark-footer-left {
+        left: 8px;
+        bottom: 8px;
+        width: 80px;
+      }
+      body > .site-footer .home-watermark-footer-right {
+        right: 8px;
+        bottom: 8px;
+        width: 64px;
+      }
       #view-home .home-watermark-zandhagedis { width: 160px; }
     }
 
@@ -1318,10 +1414,18 @@ function ensureHomeStyles() {
       #view-home .home-watermark { opacity: 0.07 !important; }
       #view-home .home-watermark-eikenblad { opacity: 0.06 !important; }
       #view-home .home-watermark-zandhagedis { opacity: 0.1 !important; }
+      body > .site-footer .home-footer-decorations [data-home-parallax] {
+        transform: none !important;
+        transition: none !important;
+        will-change: auto !important;
+      }
     }
 
     @media print {
-      #view-home .home-watermark { display: none !important; }
+      #view-home .home-watermark,
+      body > .site-footer > .home-footer-decorations {
+        display: none !important;
+      }
       #view-home [data-home-parallax],
       #view-home [data-home-reveal] {
         opacity: 1 !important;
@@ -1778,21 +1882,36 @@ function createSubmissionSection() {
   return section;
 }
 
-function initializeHomeMotion(container) {
+function initializeHomeMotion(container, footerDecorations = null) {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const revealTargets = [...container.querySelectorAll(
     ".home-editorial-title, .home-ambassador-card, .home-featured-card"
   )];
-  const records = [...container.querySelectorAll("[data-home-parallax]")]
-    .map(node => ({
-      node,
-      anchor: node.closest(
-        ".home-roadmap, .home-featured, .home-share-card, .home-video-hero"
-      ),
-      range: Number(node.getAttribute("data-home-parallax")) || 25,
-      lastOffset: null
-    })).filter(record => record.anchor);
-  const recordsByNode = new Map(records.map(record => [record.node, record]));
+  const parallaxNodes = [
+    ...container.querySelectorAll("[data-home-parallax]"),
+    ...(footerDecorations?.layer.querySelectorAll("[data-home-parallax]") || [])
+  ];
+  const records = parallaxNodes.map(node => ({
+    node,
+    anchor: node.closest(
+      ".home-roadmap, .home-featured, .home-share-card, .home-video-hero, .site-footer"
+    ),
+    range: Number(node.getAttribute("data-home-parallax")) || 40,
+    effectiveRange: Number(node.getAttribute("data-home-parallax")) || 40,
+    direction: Number(node.getAttribute("data-home-direction")) || 1,
+    rotation: Number(node.getAttribute("data-home-rotation")) || 0,
+    effectiveRotation: Number(node.getAttribute("data-home-rotation")) || 0,
+    currentOffset: null,
+    currentRotation: null,
+    lastOffset: null,
+    lastRotation: null,
+    fitVisible: true
+  })).filter(record => record.anchor);
+  const recordsByAnchor = new Map();
+  for (const record of records) {
+    if (!recordsByAnchor.has(record.anchor)) recordsByAnchor.set(record.anchor, []);
+    recordsByAnchor.get(record.anchor).push(record);
+  }
   const active = new Set();
   const revealed = new WeakSet();
   const revealTimers = new Map();
@@ -1801,6 +1920,8 @@ function initializeHomeMotion(container) {
   let frame = 0;
   let revealObserver = null;
   let parallaxObserver = null;
+  let layoutDirty = true;
+  let lastFrameTime = 0;
 
   function showTarget(target, immediate = false) {
     revealed.add(target);
@@ -1826,32 +1947,236 @@ function initializeHomeMotion(container) {
     revealTargets.forEach(target => showTarget(target, true));
   }
 
-  function updateFrame() {
+  function localRect(rect, origin, gap = 4) {
+    return {
+      left: rect.left - origin.left - gap,
+      right: rect.right - origin.left + gap,
+      top: rect.top - origin.top - gap,
+      bottom: rect.bottom - origin.top + gap
+    };
+  }
+
+  function readProtectedRects(anchor, origin) {
+    const rects = [];
+    const walker = document.createTreeWalker(anchor, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        if (!node.textContent.trim() || node.parentElement?.closest(
+          ".home-watermark, .home-footer-decorations, .home-featured-card, script, style"
+        )) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    while (walker.nextNode()) {
+      const range = document.createRange();
+      range.selectNodeContents(walker.currentNode);
+      const revealParent = walker.currentNode.parentElement?.closest("[data-home-reveal]");
+      const shift = revealParent
+        ? new DOMMatrixReadOnly(getComputedStyle(revealParent).transform).m42 : 0;
+      for (const rect of range.getClientRects()) {
+        if (rect.width && rect.height) {
+          const box = localRect(rect, origin);
+          box.top -= shift;
+          box.bottom -= shift;
+          rects.push(box);
+        }
+      }
+    }
+    for (const element of anchor.querySelectorAll(
+      ".home-featured-card, a, button, input, textarea, select"
+    )) {
+      if (element.closest(".home-footer-decorations")) continue;
+      if (element.closest(".home-featured-card") &&
+          !element.matches(".home-featured-card")) continue;
+      const rect = element.getBoundingClientRect();
+      if (rect.width && rect.height) {
+        const box = localRect(rect, origin);
+        if (element.matches(".home-featured-card")) {
+          const shift = new DOMMatrixReadOnly(getComputedStyle(element).transform).m42;
+          box.top -= shift;
+          box.bottom -= shift;
+        }
+        rects.push(box);
+      }
+    }
+    return rects;
+  }
+
+  function fitWatermarks() {
+    layoutDirty = false;
+    const wide = window.innerWidth >= 768;
+    const scenes = new Map();
+    const placements = [];
+    const intersects = (a, b) => a.left < b.right && a.right > b.left &&
+      a.top < b.bottom && a.bottom > b.top;
+
+    for (const record of records) {
+      const node = record.node;
+      const shape = node.getAttribute("data-home-shape");
+      if (!shape || shape === "zandhagedis") continue;
+      if (!scenes.has(record.anchor)) {
+        const box = record.anchor.getBoundingClientRect();
+        scenes.set(record.anchor, {
+          box, obstacles: readProtectedRects(record.anchor, box), used: []
+        });
+      }
+      const scene = scenes.get(record.anchor);
+      const W = scene.box.width, H = scene.box.height;
+      if (!W || !H) continue;
+      const footer = node.classList.contains("home-watermark-footer");
+      const isLeft = footer
+        ? node.classList.contains("home-watermark-footer-left")
+        : shape === "eekhoorn";
+      const isTop = !footer && shape !== "eekhoorn";
+      const preferredWidth = footer
+        ? (isLeft ? (wide ? 128 : 80) : (wide ? 96 : 64))
+        : shape === "grutto" ? (wide ? 256 : 192)
+        : shape === "eekhoorn" ? (wide ? 208 : 160)
+        : (wide ? 176 : 128);
+      const xGap = wide ? (shape === "grutto" && !footer ? 40 : 32)
+        : (shape === "grutto" && !footer ? 16 : 8);
+      const yGap = footer ? (wide ? 24 : 8)
+        : shape === "grutto" ? 48 : shape === "eekhoorn" ? 32 : 40;
+      const viewBox = HOME_WATERMARK_SHAPES[shape].viewBox.split(" ").map(Number);
+      const ratio = viewBox[3] / viewBox[2];
+      let placement = null;
+
+      for (const minimum of [48, 24]) {
+        for (const edgeGap of [...new Set([yGap, Math.min(yGap, 8)])]) {
+          for (const movement of [40, 32, 24, 16, 8, 4, 0]) {
+            const widths = [...new Set([
+              preferredWidth, 224, 192, 176, 160, 144, 128, 112,
+              96, 80, 64, 56, 48, 40, 32, 24
+            ])].filter(width => width <= preferredWidth && width >= minimum)
+              .sort((a, b) => b - a);
+            for (const rotation of [...new Set([record.rotation, 0])]) {
+              for (const width of widths) {
+                const height = width * ratio;
+                const angle = rotation * Math.PI / 180;
+                const dx = (width * Math.cos(angle) + height * Math.sin(angle) - width) / 2;
+                const dy = (height * Math.cos(angle) + width * Math.sin(angle) - height) / 2;
+                const x = isLeft ? Math.max(xGap, dx + 2)
+                  : W - Math.max(xGap, dx + 2) - width;
+                const lowY = movement + dy + 2;
+                const highY = H - height - movement - dy - 2;
+                if (highY < lowY) continue;
+                const desiredY = isTop ? edgeGap : H - edgeGap - height;
+                const y = Math.max(lowY, Math.min(highY, desiredY));
+                const swept = {
+                  left: x - dx, right: x + width + dx,
+                  top: y - movement - dy, bottom: y + height + movement + dy
+                };
+                if (swept.left < 0 || swept.right > W || swept.top < 0 || swept.bottom > H) continue;
+                if (scene.obstacles.some(rect => intersects(swept, rect))) continue;
+                if (scene.used.some(rect => intersects(swept, rect))) continue;
+                placement = { x, y, width, movement, rotation, swept };
+                break;
+              }
+              if (placement) break;
+            }
+            if (placement) break;
+          }
+          if (placement) break;
+        }
+        if (placement) break;
+      }
+      if (placement) scene.used.push(placement.swept);
+      placements.push([record, placement]);
+    }
+
+    for (const [record, placement] of placements) {
+      const node = record.node;
+      record.fitVisible = Boolean(placement);
+      node.style.visibility = placement ? "visible" : "hidden";
+      if (!placement) {
+        node.classList.remove("home-parallax-active");
+        node.removeAttribute("data-home-effective-range");
+        continue;
+      }
+      if (active.has(record)) node.classList.add("home-parallax-active");
+      node.style.width = placement.width + "px";
+      node.style.left = placement.x.toFixed(2) + "px";
+      node.style.top = placement.y.toFixed(2) + "px";
+      node.style.right = "auto";
+      node.style.bottom = "auto";
+      node.setAttribute("data-home-effective-range", String(placement.movement));
+      record.effectiveRange = placement.movement;
+      record.effectiveRotation = placement.rotation;
+      node.setAttribute("data-home-effective-rotation", String(placement.rotation));
+      if (record.currentOffset !== null) {
+        record.currentOffset = Math.max(-record.effectiveRange,
+          Math.min(record.effectiveRange, record.currentOffset));
+        const value = record.currentOffset.toFixed(2) + "px";
+        node.style.setProperty("--home-parallax-y", value);
+        record.lastOffset = value;
+      }
+      if (record.currentRotation !== null) {
+        record.currentRotation = Math.max(-record.effectiveRotation,
+          Math.min(record.effectiveRotation, record.currentRotation));
+        const value = record.currentRotation.toFixed(2) + "deg";
+        node.style.setProperty("--home-parallax-rotation", value);
+        record.lastRotation = value;
+      }
+    }
+  }
+
+  function updateFrame(timestamp) {
     frame = 0;
     if (!enabled || disposed || document.hidden || reducedMotion.matches) return;
-    const viewportCenter = window.innerHeight / 2;
+    if (layoutDirty) fitWatermarks();
+    const dt = lastFrameTime ? Math.min(64, timestamp - lastFrameTime) : 16;
+    lastFrameTime = timestamp;
+    const easing = 1 - Math.exp(-dt / 90);
     const bounds = new Map();
     const writes = [];
+    let settling = false;
 
     for (const record of active) {
+      if (!record.fitVisible) continue;
       if (!bounds.has(record.anchor)) {
         bounds.set(record.anchor, record.anchor.getBoundingClientRect());
       }
       const rect = bounds.get(record.anchor);
-      const distance = (viewportCenter - rect.top - rect.height / 2) * 0.08;
-      const offset = Math.max(-record.range, Math.min(record.range, distance));
-      const value = offset.toFixed(2) + "px";
-      if (value !== record.lastOffset) writes.push([record, value]);
+      let signed;
+      if (record.node.hasAttribute("data-home-shape")) {
+        const progress = Math.max(0, Math.min(1,
+          (window.innerHeight - rect.top) / (window.innerHeight + rect.height)
+        ));
+        signed = (progress * 2 - 1) * record.direction;
+      } else {
+        const distance = (window.innerHeight / 2 - rect.top - rect.height / 2) * 0.08;
+        signed = Math.max(-1, Math.min(1, distance / record.range));
+      }
+      const desiredY = signed * record.effectiveRange;
+      const desiredRotation = signed * record.effectiveRotation;
+      if (record.currentOffset === null) record.currentOffset = desiredY;
+      if (record.currentRotation === null) record.currentRotation = desiredRotation;
+      record.currentOffset += (desiredY - record.currentOffset) * easing;
+      record.currentRotation += (desiredRotation - record.currentRotation) * easing;
+      if (Math.abs(desiredY - record.currentOffset) > 0.025 ||
+          Math.abs(desiredRotation - record.currentRotation) > 0.01) settling = true;
+      else {
+        record.currentOffset = desiredY;
+        record.currentRotation = desiredRotation;
+      }
+      const y = record.currentOffset.toFixed(2) + "px";
+      const rotation = record.currentRotation.toFixed(2) + "deg";
+      if (y !== record.lastOffset || rotation !== record.lastRotation) {
+        writes.push([record, y, rotation]);
+      }
     }
 
-    for (const [record, value] of writes) {
-      record.node.style.setProperty("--home-parallax-y", value);
-      record.lastOffset = value;
+    for (const [record, y, rotation] of writes) {
+      record.node.style.setProperty("--home-parallax-y", y);
+      record.node.style.setProperty("--home-parallax-rotation", rotation);
+      record.lastOffset = y;
+      record.lastRotation = rotation;
     }
+    if (settling) scheduleFrame();
+    else lastFrameTime = 0;
   }
 
   function scheduleFrame() {
-    if (!enabled || disposed || frame || !active.size || document.hidden) return;
+    if (!enabled || disposed || frame || (!active.size && !layoutDirty) || document.hidden) return;
     frame = window.requestAnimationFrame(updateFrame);
   }
 
@@ -1864,16 +2189,22 @@ function initializeHomeMotion(container) {
     revealObserver = null;
     parallaxObserver = null;
     active.clear();
+    lastFrameTime = 0;
     for (const record of records) {
       record.node.style.removeProperty("--home-parallax-y");
+      record.node.style.removeProperty("--home-parallax-rotation");
       record.node.classList.remove("home-parallax-active");
       record.lastOffset = null;
+      record.lastRotation = null;
+      record.currentOffset = null;
+      record.currentRotation = null;
     }
     showAll();
   }
 
   function startMotion() {
     if (enabled || disposed) return;
+    fitWatermarks();
     if (!("IntersectionObserver" in window)) {
       showAll();
       return;
@@ -1899,19 +2230,19 @@ function initializeHomeMotion(container) {
     parallaxObserver = new IntersectionObserver(entries => {
       if (!enabled) return;
       for (const entry of entries) {
-        const record = recordsByNode.get(entry.target);
-        if (!record) continue;
-        if (entry.isIntersecting) {
-          active.add(record);
-          record.node.classList.add("home-parallax-active");
-        } else {
-          active.delete(record);
-          record.node.classList.remove("home-parallax-active");
+        for (const record of recordsByAnchor.get(entry.target) || []) {
+          if (entry.isIntersecting) {
+            active.add(record);
+            if (record.fitVisible) record.node.classList.add("home-parallax-active");
+          } else {
+            active.delete(record);
+            record.node.classList.remove("home-parallax-active");
+          }
         }
       }
       scheduleFrame();
     }, { rootMargin: "150px 0px", threshold: 0 });
-    records.forEach(record => parallaxObserver.observe(record.node));
+    recordsByAnchor.forEach((items, anchor) => parallaxObserver.observe(anchor));
   }
 
   function syncMotion() {
@@ -1920,7 +2251,10 @@ function initializeHomeMotion(container) {
       container.isConnected && container.getClientRects().length > 0;
     if (visible && !reducedMotion.matches) startMotion();
     else if (enabled) stopMotion();
-    else if (reducedMotion.matches) showAll();
+    else if (reducedMotion.matches) {
+      fitWatermarks();
+      showAll();
+    }
   }
 
   function handleFocus(event) {
@@ -1933,13 +2267,19 @@ function initializeHomeMotion(container) {
     attributes: true,
     attributeFilter: ["hidden", "class", "style"]
   });
+  function handleResize() {
+    layoutDirty = true;
+    if (enabled) scheduleFrame();
+    else if (!container.hidden) fitWatermarks();
+  }
+
   const sizeObserver = "ResizeObserver" in window
-    ? new ResizeObserver(scheduleFrame) : null;
+    ? new ResizeObserver(handleResize) : null;
   new Set(records.map(record => record.anchor))
     .forEach(anchor => sizeObserver?.observe(anchor));
 
   window.addEventListener("scroll", scheduleFrame, { passive: true });
-  window.addEventListener("resize", scheduleFrame, { passive: true });
+  window.addEventListener("resize", handleResize, { passive: true });
   document.addEventListener("visibilitychange", syncMotion);
   reducedMotion.addEventListener("change", syncMotion);
   container.addEventListener("focusin", handleFocus);
@@ -1950,12 +2290,13 @@ function initializeHomeMotion(container) {
     visibilityObserver.disconnect();
     sizeObserver?.disconnect();
     window.removeEventListener("scroll", scheduleFrame);
-    window.removeEventListener("resize", scheduleFrame);
+    window.removeEventListener("resize", handleResize);
     document.removeEventListener("visibilitychange", syncMotion);
     reducedMotion.removeEventListener("change", syncMotion);
     container.removeEventListener("focusin", handleFocus);
     stopMotion();
     revealTargets.forEach(target => target.removeAttribute("data-home-reveal"));
+    footerDecorations?.layer.remove();
   };
 }
 
@@ -1992,5 +2333,6 @@ export function renderHome() {
     createSubmissionSection()
   );
   cleanupHero = hero.initialize(container);
-  cleanupHomeMotion = initializeHomeMotion(container);
+  const footerDecorations = createFooterWatermarks();
+  cleanupHomeMotion = initializeHomeMotion(container, footerDecorations);
 }
