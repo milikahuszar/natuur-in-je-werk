@@ -1441,3 +1441,4 @@ export function renderHome() {
   );
   cleanupHero = hero.initialize(container);
 }
+
