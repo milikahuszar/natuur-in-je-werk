@@ -44,6 +44,64 @@ const FEATURED_AMBASSADORS = [
 ];
 
 let cleanupHero = null;
+let cleanupHomeMotion = null;
+
+const HOME_WATERMARK_SHAPES = {
+  "grutto": {
+    "viewBox": "0 0 280 320",
+    "paths": [
+      "M146 118C119 113 91 127 79 149C65 175 75 201 104 212C132 223 160 209 168 185C177 157 166 134 146 118Z",
+      "M139 135C152 114 154 94 151 73C150 62 155 52 166 49C177 46 188 52 190 62L266 66L190 70C186 81 177 84 171 78C174 102 171 126 159 149Z",
+      "M84 160L43 166L78 178Z",
+      "M107 203L104 286L92 294L91 299L113 295L116 207Z",
+      "M137 208L148 255L174 278L177 275L156 250L149 204Z"
+    ]
+  },
+  "eekhoorn": {
+    "viewBox": "0 0 360 280",
+    "paths": [
+      "M18 238C107 224 215 228 341 202L343 212C218 239 114 235 18 250Z",
+      "M242 224L275 188L280 190L256 222Z",
+      "M166 204C104 216 55 189 52 144C48 108 70 76 101 75C134 73 153 99 147 125C145 142 133 152 119 151C105 150 98 141 100 130C102 120 111 117 117 122C118 113 112 107 103 107C86 106 75 123 79 143C84 169 111 180 140 169Z",
+      "M139 210C126 189 136 160 158 146C169 139 180 136 190 137C183 127 184 117 193 110L190 86L204 101C219 101 229 108 231 119L250 129L230 139L217 157C208 169 208 186 216 201L234 218L226 227L196 211L180 192L165 214L178 224L170 233L146 223Z",
+      "M208 155L239 163L246 154L252 160L245 174L210 168Z"
+    ]
+  },
+  "eikenblad": {
+    "viewBox": "0 0 240 320",
+    "paths": [
+      "M113 257C82 250 64 238 72 225C50 224 43 210 58 200C34 189 37 170 58 166C36 152 42 132 64 132C48 110 61 91 82 100C75 79 89 65 105 80C102 56 119 47 130 63C138 34 162 25 169 52C190 42 204 62 189 77C215 78 219 100 199 110C224 123 216 144 194 147C213 165 205 183 183 181C199 203 183 219 163 212C167 237 144 250 126 254L116 298L105 295Z"
+    ]
+  },
+  "zandhagedis": {
+    "viewBox": "0 0 360 180",
+    "paths": [
+      "M228 70C242 54 268 53 287 61L311 76L286 90C268 99 243 97 229 88C208 99 183 102 158 96C129 89 108 92 88 109C63 131 35 135 12 124C43 125 64 112 79 94C101 67 127 65 157 72C182 78 207 79 228 70Z",
+      "M160 85L144 57L119 45L111 22L117 20L131 38L158 46L177 78Z",
+      "M218 80L236 111L261 120L272 144L266 147L250 130L221 123L204 93Z",
+      "M199 80L215 53L237 40L245 19L252 22L247 48L228 63L216 87Z",
+      "M172 94L153 120L122 129L110 153L104 149L112 119L140 108L151 89Z"
+    ]
+  }
+};
+
+function createWatermark(name) {
+  const shape = HOME_WATERMARK_SHAPES[name];
+  const namespace = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(namespace, "svg");
+  svg.setAttribute("class", `home-watermark home-watermark-${name}`);
+  svg.setAttribute("viewBox", shape.viewBox);
+  svg.setAttribute("fill", "#1B364C");
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("focusable", "false");
+  svg.setAttribute("data-home-parallax", "25");
+  for (const data of shape.paths) {
+    const path = document.createElementNS(namespace, "path");
+    path.setAttribute("d", data);
+    svg.append(path);
+  }
+  return svg;
+}
 
 function createElement(tag, className = "", text = "") {
   const element = document.createElement(tag);
@@ -974,32 +1032,6 @@ function ensureHomeStyles() {
       z-index: 1;
     }
 
-    #view-home .home-roadmap::after,
-    #view-home .home-featured::after {
-      content: "";
-      position: absolute;
-      z-index: 0;
-      width: 220px;
-      height: 280px;
-      opacity: 0.055;
-      background-repeat: no-repeat;
-      background-position: center;
-      background-size: contain;
-      pointer-events: none;
-    }
-
-    #view-home .home-roadmap::after {
-      right: max(8px, calc(50% - 650px));
-      bottom: 24px;
-      background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20260%20320%22%3E%3Cpath%20fill%3D%22%231B364C%22%20d%3D%22M31%2062l105%2011c11-15%2033-18%2046-5%208%208%2010%2020%205%2030l-11%2020%2027%2052c14%2027%209%2057-15%2073l-21%2012-1%2048h-6l-4-48-18-1-18%2049h-7l15-55c-27-13-39-33-36-58%203-23%2023-42%2045-47l13-35%209-14-128-25z%22%2F%3E%3C%2Fsvg%3E");
-    }
-
-    #view-home .home-featured::after {
-      top: 18px;
-      right: max(8px, calc(50% - 650px));
-      background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20300%20340%22%3E%3Cg%20fill%3D%22%231B364C%22%3E%3Cpath%20d%3D%22M144%20319c-4-72%209-153%2039-224l7%203c-27%2079-37%20149-35%20221z%22%2F%3E%3Cpath%20d%3D%22M173%20166c-6-69%2027-118%2091-143%204%2072-25%20122-91%20143z%22%2F%3E%3Cpath%20d%3D%22M153%20229C90%20205%2053%20156%2047%2085c72%2014%20112%2062%20106%20144z%22%2F%3E%3Cpath%20d%3D%22M155%20274c30-58%2074-82%20133-80-21%2062-63%2087-133%2080z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
-    }
-
     @media (max-width: 1100px) {
       #view-home .home-ambassador-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1063,12 +1095,6 @@ function ensureHomeStyles() {
       #view-home .home-video-controls { grid-row: 1; }
       #view-home .home-editorial-title { padding-left: 48px; }
       #view-home .home-editorial-title::before { width: 32px; }
-      #view-home .home-roadmap::after,
-      #view-home .home-featured::after {
-        width: 150px;
-        height: 200px;
-        opacity: 0.05;
-      }
       #view-home .home-video-actions .home-action {
         padding: 12px 16px;
         font-size: 0.875rem;
@@ -1118,8 +1144,6 @@ function ensureHomeStyles() {
       }
       #view-home .home-hero-accent-row { padding-top: 24px; }
       #view-home .home-hero-accent { max-width: none; }
-      #view-home .home-roadmap::after,
-      #view-home .home-featured::after { display: none; }
       #view-home .home-video-media,
       #view-home .home-video-controls { display: none; }
       #view-home .home-video-content h1,
@@ -1147,6 +1171,163 @@ function ensureHomeStyles() {
       }
       #view-home .home-share-card,
       #view-home .home-roadmap-step { break-inside: avoid; }
+    }
+
+    #view-home > .home-video-hero { z-index: 2; }
+
+    /* Vier decoratieve SVG's: geen invloed op interactie of documentflow. */
+    #view-home .home-watermark {
+      position: absolute;
+      z-index: 0;
+      display: block;
+      height: auto;
+      max-width: none;
+      color: #1B364C;
+      fill: #1B364C;
+      opacity: 0.07;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-select: none;
+      transform: translate3d(0, var(--home-parallax-y, 0px), 0);
+    }
+
+    #view-home .home-watermark-grutto {
+      top: 28px;
+      right: max(8px, calc(50% - 650px));
+      width: 256px;
+    }
+
+    #view-home .home-watermark-eekhoorn {
+      bottom: 12px;
+      left: max(8px, calc(50% - 650px));
+      width: 208px;
+    }
+
+    #view-home .home-watermark-eikenblad {
+      top: 24px;
+      right: max(8px, calc(50% - 650px));
+      width: 176px;
+      opacity: 0.06;
+    }
+
+    #view-home .home-watermark-zandhagedis {
+      right: 12px;
+      bottom: 4px;
+      width: 208px;
+      opacity: 0.1;
+    }
+
+    #view-home .home-share-card {
+      isolation: isolate;
+      overflow: hidden;
+    }
+
+    #view-home .home-share-copy,
+    #view-home .home-share-action {
+      position: relative;
+      z-index: 1;
+    }
+
+    #view-home .home-hero-accent {
+      transform: translate3d(0, var(--home-parallax-y, 0px), 0);
+    }
+
+    #view-home .home-parallax-active { will-change: transform; }
+
+    /* Reveals worden pas door de observer geactiveerd. */
+    #view-home [data-home-reveal] {
+      --home-reveal-y: 0px;
+      --home-hover-y: 0px;
+      opacity: 1;
+      transform: translate3d(
+        0,
+        calc(var(--home-reveal-y, 0px) + var(--home-hover-y, 0px)),
+        0
+      );
+      transition: opacity 500ms ease-out, transform 500ms ease-out;
+    }
+
+    #view-home [data-home-reveal="pending"] {
+      --home-reveal-y: 16px;
+      opacity: 0;
+    }
+
+    #view-home .home-ambassador-card[data-home-reveal],
+    #view-home .home-featured-card[data-home-reveal] {
+      transform: translate3d(
+        0,
+        calc(var(--home-reveal-y, 0px) + var(--home-hover-y, 0px)),
+        0
+      );
+      transition: opacity 500ms ease-out, transform 500ms ease-out,
+                  box-shadow 300ms ease-out;
+    }
+
+    #view-home .home-featured-card {
+      transition: transform 300ms ease-out, box-shadow 300ms ease-out;
+    }
+
+    #view-home .home-featured-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgb(27 54 76 / 13%);
+    }
+
+    #view-home .home-ambassador-card:hover,
+    #view-home .home-featured-card:hover {
+      --home-hover-y: -4px;
+    }
+
+    #view-home .home-ambassador-card[data-home-reveal]:hover,
+    #view-home .home-featured-card[data-home-reveal]:hover {
+      transform: translate3d(
+        0,
+        calc(var(--home-reveal-y, 0px) + var(--home-hover-y, 0px)),
+        0
+      );
+    }
+
+    #view-home .home-ambassador-card[data-home-reveal="visible"],
+    #view-home .home-featured-card[data-home-reveal="visible"] {
+      transition: opacity 500ms ease-out, transform 300ms ease-out,
+                  box-shadow 300ms ease-out;
+    }
+
+    #view-home [data-home-reveal]:focus-within {
+      opacity: 1;
+      transform: translate3d(0, var(--home-hover-y, 0px), 0);
+      transition: none;
+    }
+
+    @media (max-width: 767px) {
+      #view-home .home-watermark-grutto { width: 192px; }
+      #view-home .home-watermark-eekhoorn { width: 160px; }
+      #view-home .home-watermark-eikenblad { width: 128px; }
+      #view-home .home-watermark-zandhagedis { width: 160px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #view-home [data-home-parallax],
+      #view-home [data-home-reveal],
+      #view-home .home-ambassador-card:hover,
+      #view-home .home-featured-card:hover {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+        will-change: auto !important;
+      }
+      #view-home .home-watermark { opacity: 0.07 !important; }
+      #view-home .home-watermark-eikenblad { opacity: 0.06 !important; }
+      #view-home .home-watermark-zandhagedis { opacity: 0.1 !important; }
+    }
+
+    @media print {
+      #view-home .home-watermark { display: none !important; }
+      #view-home [data-home-parallax],
+      #view-home [data-home-reveal] {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
     }
   `;
 }
@@ -1200,6 +1381,7 @@ function createHero(projects) {
   const accentRow = createElement("div", "home-inner home-hero-accent-row");
   const accent = createElement("aside", "home-hero-accent");
   accent.setAttribute("aria-label", "Begin met Projectstart");
+  accent.setAttribute("data-home-parallax", "15");
   const introduction = createElement(
     "p", "home-video-intro",
     "Ontdek in 5 minuten hoe jouw plan en de natuur elkaar versterken. " +
@@ -1405,7 +1587,7 @@ function createRoadmapSection() {
   });
 
   inner.append(heading, steps, values);
-  section.append(inner);
+  section.append(createWatermark("grutto"), inner);
   return section;
 }
 
@@ -1559,7 +1741,9 @@ function createFeaturedSection(projects) {
     ));
   }
 
-  section.append(inner);
+  section.append(
+    createWatermark("eekhoorn"), createWatermark("eikenblad"), inner
+  );
   return section;
 }
 
@@ -1582,6 +1766,7 @@ function createSubmissionSection() {
     )
   );
   card.append(
+    createWatermark("zandhagedis"),
     copy,
     createLink(
       "Zet jouw project erbij →", "#submit",
@@ -1593,12 +1778,198 @@ function createSubmissionSection() {
   return section;
 }
 
+function initializeHomeMotion(container) {
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const revealTargets = [...container.querySelectorAll(
+    ".home-editorial-title, .home-ambassador-card, .home-featured-card"
+  )];
+  const records = [...container.querySelectorAll("[data-home-parallax]")]
+    .map(node => ({
+      node,
+      anchor: node.closest(
+        ".home-roadmap, .home-featured, .home-share-card, .home-video-hero"
+      ),
+      range: Number(node.getAttribute("data-home-parallax")) || 25,
+      lastOffset: null
+    })).filter(record => record.anchor);
+  const recordsByNode = new Map(records.map(record => [record.node, record]));
+  const active = new Set();
+  const revealed = new WeakSet();
+  const revealTimers = new Map();
+  let enabled = false;
+  let disposed = false;
+  let frame = 0;
+  let revealObserver = null;
+  let parallaxObserver = null;
+
+  function showTarget(target, immediate = false) {
+    revealed.add(target);
+    revealObserver?.unobserve(target);
+    const previous = target.getAttribute("data-home-reveal");
+    if (immediate || reducedMotion.matches || !enabled) {
+      if (revealTimers.has(target)) {
+        window.clearTimeout(revealTimers.get(target));
+        revealTimers.delete(target);
+      }
+      target.setAttribute("data-home-reveal", "visible");
+      return;
+    }
+    if (previous === "visible" || previous === "revealing") return;
+    target.setAttribute("data-home-reveal", "revealing");
+    revealTimers.set(target, window.setTimeout(() => {
+      target.setAttribute("data-home-reveal", "visible");
+      revealTimers.delete(target);
+    }, 500));
+  }
+
+  function showAll() {
+    revealTargets.forEach(target => showTarget(target, true));
+  }
+
+  function updateFrame() {
+    frame = 0;
+    if (!enabled || disposed || document.hidden || reducedMotion.matches) return;
+    const viewportCenter = window.innerHeight / 2;
+    const bounds = new Map();
+    const writes = [];
+
+    for (const record of active) {
+      if (!bounds.has(record.anchor)) {
+        bounds.set(record.anchor, record.anchor.getBoundingClientRect());
+      }
+      const rect = bounds.get(record.anchor);
+      const distance = (viewportCenter - rect.top - rect.height / 2) * 0.08;
+      const offset = Math.max(-record.range, Math.min(record.range, distance));
+      const value = offset.toFixed(2) + "px";
+      if (value !== record.lastOffset) writes.push([record, value]);
+    }
+
+    for (const [record, value] of writes) {
+      record.node.style.setProperty("--home-parallax-y", value);
+      record.lastOffset = value;
+    }
+  }
+
+  function scheduleFrame() {
+    if (!enabled || disposed || frame || !active.size || document.hidden) return;
+    frame = window.requestAnimationFrame(updateFrame);
+  }
+
+  function stopMotion() {
+    if (frame) window.cancelAnimationFrame(frame);
+    frame = 0;
+    enabled = false;
+    revealObserver?.disconnect();
+    parallaxObserver?.disconnect();
+    revealObserver = null;
+    parallaxObserver = null;
+    active.clear();
+    for (const record of records) {
+      record.node.style.removeProperty("--home-parallax-y");
+      record.node.classList.remove("home-parallax-active");
+      record.lastOffset = null;
+    }
+    showAll();
+  }
+
+  function startMotion() {
+    if (enabled || disposed) return;
+    if (!("IntersectionObserver" in window)) {
+      showAll();
+      return;
+    }
+    enabled = true;
+    revealObserver = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.2) {
+          showTarget(entry.target);
+        }
+      }
+    }, { threshold: 0.2 });
+
+    for (const target of revealTargets) {
+      if (revealed.has(target) || target.getBoundingClientRect().bottom <= 0) {
+        showTarget(target, true);
+      } else {
+        target.setAttribute("data-home-reveal", "pending");
+        revealObserver.observe(target);
+      }
+    }
+
+    parallaxObserver = new IntersectionObserver(entries => {
+      if (!enabled) return;
+      for (const entry of entries) {
+        const record = recordsByNode.get(entry.target);
+        if (!record) continue;
+        if (entry.isIntersecting) {
+          active.add(record);
+          record.node.classList.add("home-parallax-active");
+        } else {
+          active.delete(record);
+          record.node.classList.remove("home-parallax-active");
+        }
+      }
+      scheduleFrame();
+    }, { rootMargin: "150px 0px", threshold: 0 });
+    records.forEach(record => parallaxObserver.observe(record.node));
+  }
+
+  function syncMotion() {
+    if (disposed) return;
+    const visible = !container.hidden && !document.hidden &&
+      container.isConnected && container.getClientRects().length > 0;
+    if (visible && !reducedMotion.matches) startMotion();
+    else if (enabled) stopMotion();
+    else if (reducedMotion.matches) showAll();
+  }
+
+  function handleFocus(event) {
+    const target = event.target.closest?.("[data-home-reveal]");
+    if (target && container.contains(target)) showTarget(target, true);
+  }
+
+  const visibilityObserver = new MutationObserver(syncMotion);
+  visibilityObserver.observe(container, {
+    attributes: true,
+    attributeFilter: ["hidden", "class", "style"]
+  });
+  const sizeObserver = "ResizeObserver" in window
+    ? new ResizeObserver(scheduleFrame) : null;
+  new Set(records.map(record => record.anchor))
+    .forEach(anchor => sizeObserver?.observe(anchor));
+
+  window.addEventListener("scroll", scheduleFrame, { passive: true });
+  window.addEventListener("resize", scheduleFrame, { passive: true });
+  document.addEventListener("visibilitychange", syncMotion);
+  reducedMotion.addEventListener("change", syncMotion);
+  container.addEventListener("focusin", handleFocus);
+  syncMotion();
+
+  return function cleanup() {
+    disposed = true;
+    visibilityObserver.disconnect();
+    sizeObserver?.disconnect();
+    window.removeEventListener("scroll", scheduleFrame);
+    window.removeEventListener("resize", scheduleFrame);
+    document.removeEventListener("visibilitychange", syncMotion);
+    reducedMotion.removeEventListener("change", syncMotion);
+    container.removeEventListener("focusin", handleFocus);
+    stopMotion();
+    revealTargets.forEach(target => target.removeAttribute("data-home-reveal"));
+  };
+}
+
 export function renderHome() {
   const container = document.getElementById("view-home");
   if (!container) {
     throw new Error(
       "De homepage kan niet worden opgebouwd: #view-home ontbreekt."
     );
+  }
+
+  if (typeof cleanupHomeMotion === "function") {
+    cleanupHomeMotion();
+    cleanupHomeMotion = null;
   }
 
   if (typeof cleanupHero === "function") {
@@ -1621,4 +1992,5 @@ export function renderHome() {
     createSubmissionSection()
   );
   cleanupHero = hero.initialize(container);
+  cleanupHomeMotion = initializeHomeMotion(container);
 }
