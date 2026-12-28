@@ -98,20 +98,22 @@ function createLink(text, href, className = "") {
  *
  * - Marineblauwe achtergrond rond het limoengele kaartje.
  * - Naadloze aansluiting op de ambassadeursteaser.
- * - Bestaande vormgeving van de vier teaserkaarten.
- * - Eén subtiele triggerregel per ambassadeurskaart.
+ * - Vier gelijkhoge, witte ambassadeurskaarten.
+ * - Ruime tekstvlakken en subtiele triggerregels.
  * - Marineblauwe footer, uitsluitend op de homepage.
+ *
+ * Het bestaande stijlblok wordt bij opnieuw renderen bijgewerkt.
  */
 function ensureAmbassadorTeaserStyles() {
   const styleId = "home-ambassador-teaser-styles";
 
-  if (document.getElementById(styleId)) {
-    return;
+  let style = document.getElementById(styleId);
+
+  if (!style) {
+    style = document.createElement("style");
+    style.id = styleId;
+    document.head.append(style);
   }
-
-  const style = document.createElement("style");
-
-  style.id = styleId;
 
   style.textContent = `
     /*
@@ -140,16 +142,21 @@ function ensureAmbassadorTeaserStyles() {
       margin-inline: auto;
     }
 
+    /*
+     * Ruime kopregel.
+     */
+
     #view-home .home-ambassador-heading {
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
       gap: 24px;
 
-      margin-bottom: 30px;
+      margin-bottom: 32px;
     }
 
     #view-home .home-ambassador-heading-copy {
+      flex: 1 1 auto;
       min-width: 0;
     }
 
@@ -161,12 +168,14 @@ function ensureAmbassadorTeaserStyles() {
     }
 
     #view-home .home-ambassador-intro {
-      max-width: 660px;
+      width: 100%;
+      max-width: none;
       margin: 0;
 
       color: #CBD5E1;
-      font-size: 1.05rem;
-      line-height: 1.75;
+      font-size: 1rem;
+      line-height: 1.65;
+      text-wrap: pretty;
     }
 
     #view-home .home-ambassador-all-link {
@@ -191,20 +200,26 @@ function ensureAmbassadorTeaserStyles() {
       text-decoration-thickness: 1px;
     }
 
+    /*
+     * Gelijkhoge kaarten.
+     */
+
     #view-home .home-ambassador-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-auto-rows: 1fr;
+      align-items: stretch;
       gap: 24px;
     }
 
     #view-home .home-ambassador-card {
-      position: relative;
-
       display: flex;
       flex-direction: column;
+      align-self: stretch;
 
       min-width: 0;
-      padding: 10px 10px 18px;
+      height: 100%;
+      padding: 10px 10px 0;
       overflow: hidden;
 
       border: 1px solid rgb(255 255 255 / 70%);
@@ -232,6 +247,7 @@ function ensureAmbassadorTeaserStyles() {
 
     #view-home .home-ambassador-image {
       display: block;
+      flex-shrink: 0;
 
       width: 100%;
       height: auto;
@@ -244,22 +260,28 @@ function ensureAmbassadorTeaserStyles() {
       object-position: center;
     }
 
+    /*
+     * Tekstgedeelte:
+     * 16px boven en aan de zijkanten.
+     * 24px onder de triggerzin.
+     */
+
     #view-home .home-ambassador-card-body {
       display: flex;
-      flex: 1;
+      flex: 1 1 auto;
       flex-direction: column;
       align-items: center;
 
       min-width: 0;
-      padding: 16px 6px 0;
+      padding: 16px 16px 24px;
     }
 
     #view-home .home-ambassador-name {
-      margin: 0 0 10px;
+      margin: 0 0 6px;
 
-      color: #1B364C;
+      color: #0F172A;
       font-family: var(--font-body, system-ui, sans-serif);
-      font-size: 1.05rem;
+      font-size: 1.125rem;
       font-weight: 700;
       line-height: 1.35;
       letter-spacing: -0.02em;
@@ -267,9 +289,10 @@ function ensureAmbassadorTeaserStyles() {
 
     #view-home .home-ambassador-habitat {
       display: inline-block;
+      flex-shrink: 0;
 
       max-width: 100%;
-      margin-top: auto;
+      margin: 0 0 10px;
       padding: 5px 10px;
 
       border-radius: 999px;
@@ -282,31 +305,31 @@ function ensureAmbassadorTeaserStyles() {
     }
 
     /*
-     * Eén subtiele trigger in de bestaande onderruimte.
-     * De kaart en illustratie krijgen geen extra hoogte.
+     * De trigger staat in de normale documentstroom.
+     * Geen absolute positionering en geen afgekapte tekst.
      */
 
     #view-home .home-ambassador-trigger {
-      position: absolute;
-      right: 12px;
-      bottom: 2px;
-      left: 12px;
+      position: static;
 
       display: block;
+      width: 100%;
+      max-width: 100%;
       margin: 0;
       padding: 0;
 
-      overflow: hidden;
+      overflow: visible;
 
       color: #475569;
       font-family: var(--font-body, system-ui, sans-serif);
-      font-size: 11px;
+      font-size: 0.75rem;
       font-weight: 400;
-      line-height: 12px;
+      line-height: 1.375;
       letter-spacing: normal;
       text-align: center;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+      text-overflow: clip;
+      white-space: normal;
+      text-wrap: pretty;
     }
 
     #view-home .home-ambassador-teaser a:focus-visible {
@@ -346,7 +369,6 @@ function ensureAmbassadorTeaserStyles() {
 
       /*
        * Geen witte marge tussen de band en de teaser.
-       * De bestaande padding in de teaser zorgt voor ademruimte.
        */
 
       #view-home > .home-start-band + .home-ambassador-teaser {
@@ -354,8 +376,7 @@ function ensureAmbassadorTeaserStyles() {
       }
 
       /*
-       * Marineblauwe footer uitsluitend wanneer de homepage
-       * zichtbaar is. Andere views behouden hun bestaande footer.
+       * Marineblauwe footer uitsluitend op de homepage.
        */
 
       body:has(#view-home:not([hidden])) > .site-footer {
@@ -399,6 +420,23 @@ function ensureAmbassadorTeaserStyles() {
       }
     }
 
+    /*
+     * Geef de ondertitel op kleinere schermen meer breedte
+     * door de overzichtslink op een eigen regel te zetten.
+     */
+
+    @media (max-width: 1100px) {
+      #view-home .home-ambassador-heading {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+      }
+
+      #view-home .home-ambassador-heading-copy {
+        width: 100%;
+      }
+    }
+
     @media (max-width: 960px) {
       #view-home .home-ambassador-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -412,10 +450,6 @@ function ensureAmbassadorTeaserStyles() {
       }
 
       #view-home .home-ambassador-heading {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 14px;
-
         margin-bottom: 24px;
       }
 
@@ -428,16 +462,7 @@ function ensureAmbassadorTeaserStyles() {
       }
 
       #view-home .home-ambassador-card {
-        padding: 8px 8px 16px;
-      }
-
-      #view-home .home-ambassador-name {
-        font-size: 0.95rem;
-      }
-
-      #view-home .home-ambassador-habitat {
-        padding: 4px 8px;
-        font-size: 0.65rem;
+        padding: 8px 8px 0;
       }
     }
 
@@ -478,6 +503,7 @@ function ensureAmbassadorTeaserStyles() {
 
       #view-home .home-ambassador-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: auto;
       }
 
       #view-home .home-ambassador-card {
@@ -487,8 +513,6 @@ function ensureAmbassadorTeaserStyles() {
       }
     }
   `;
-
-  document.head.append(style);
 }
 
 
@@ -1327,7 +1351,7 @@ function createProjectStartSection() {
  * Schermbrede achtergrond rond de bestaande kaart.
  *
  * De binnenste .home-start blijft de limoengele kaart.
- * Alleen deze nieuwe buitenste band is marineblauw.
+ * Alleen deze buitenste band is marineblauw.
  */
 function createProjectStartBand() {
   const band = createElement(
@@ -1383,8 +1407,8 @@ function createAmbassadorTeaserSection() {
   const introduction = createElement(
     "p",
     "home-ambassador-intro",
-    "Welk landschap raakt jouw plan? Klik op een kaart " +
-    "voor een 5-minuten blinde-vlek-check."
+    "Welk landschap raakt jouw plan? Kies een kaart " +
+    "voor een snelle blinde-vlek-check."
   );
 
   headingCopy.append(
