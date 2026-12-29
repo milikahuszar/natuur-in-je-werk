@@ -2203,16 +2203,342 @@
 
   </style>
   <link rel="stylesheet" href="./css/site-palette.css">
+
+  <style id="projectstart-editorial-style">
+    /* Redactionele overzichtspagina; kaartinhoud, dialogen en opslag blijven intact. */
+    body.projectstart-editorial {
+      min-width: 0;
+      margin: 0;
+      background: #1B364C;
+      color: #FFFFFF;
+      font-family: var(--font-body, system-ui, sans-serif);
+    }
+    #projectstart-site-header,
+    #projectstart-site-header *,
+    #projectstart-site-footer,
+    #projectstart-site-footer * { box-sizing: border-box; }
+    #projectstart-site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      border-bottom: 1px solid rgb(27 54 76 / 10%);
+      border-radius: 0;
+      background: rgb(255 255 255 / 94%);
+      color: #1B364C;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    #projectstart-site-header[data-editorial-scrolled="true"] {
+      background: #FFFFFF;
+      box-shadow: 0 2px 8px rgb(27 54 76 / 8%);
+    }
+    #projectstart-site-header [hidden] { display: none !important; }
+    #projectstart-site-header .editorial-topbar {
+      height: 10px;
+      border-bottom: 1px solid rgb(27 54 76 / 7%);
+      background: #FFFFFF;
+    }
+    #projectstart-site-header .editorial-mainrow {
+      position: relative;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 24px;
+      max-width: 1152px;
+      min-height: 76px;
+      margin: 0 auto;
+      padding: 10px 24px;
+    }
+    #projectstart-site-header .site-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      max-width: 240px;
+      margin: 0;
+      color: #1B364C;
+      font-size: 17px;
+      font-weight: 750;
+      line-height: 1.2;
+      text-decoration: none;
+    }
+    #projectstart-site-header .site-logo svg { flex: 0 0 30px; width: 30px; height: 30px; }
+    #projectstart-site-header .editorial-navigation {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: nowrap;
+      gap: 4px 18px;
+      min-width: 0;
+      margin: 0;
+      padding: 0;
+    }
+    #projectstart-site-header .editorial-navigation a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      margin: 0;
+      padding: 8px 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      color: #1B364C;
+      font: 400 14px/1.4 var(--font-body, system-ui, sans-serif);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    #projectstart-site-header .editorial-navigation a:hover {
+      text-decoration: underline;
+      text-underline-offset: 6px;
+    }
+    #projectstart-site-header .editorial-start {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: auto;
+      min-height: 44px;
+      margin: 0;
+      padding: 11px 18px;
+      border: 1px solid #1B364C;
+      border-radius: 0;
+      background: #1B364C;
+      color: #FFFFFF;
+      font: 600 13px/1.4 var(--font-body, system-ui, sans-serif);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    #projectstart-site-header .editorial-start:hover { filter: brightness(1.12); }
+    #projectstart-site-header :focus-visible {
+      outline: 2px solid #1B364C;
+      outline-offset: 4px;
+    }
+    #projectstart-site-header .editorial-menu-toggle {
+      min-height: 44px;
+      margin: 0;
+      padding: 8px 10px;
+      border: 1px solid rgb(27 54 76 / 30%);
+      border-radius: 0;
+      background: #FFFFFF;
+      color: #1B364C;
+      font: 400 13px/1.4 var(--font-body, system-ui, sans-serif);
+      cursor: pointer;
+    }
+    body.projectstart-editorial #main-content {
+      width: 100%;
+      max-width: 1152px;
+      margin: 0 auto;
+      padding: 64px 24px 72px;
+      background: transparent;
+    }
+    #main-content > .page-intro { margin: 0; text-align: left; }
+    #main-content .projectstart-editorial-title {
+      position: relative;
+      max-width: 100%;
+      margin: 0;
+      padding-left: 64px;
+      color: #FFFFFF;
+      font-family: var(--font-body, system-ui, sans-serif);
+      font-size: clamp(2.25rem, 4vw, 3.5rem);
+      font-weight: 400;
+      line-height: 1.12;
+      letter-spacing: -0.035em;
+      text-align: left;
+    }
+    #main-content .projectstart-editorial-title::before {
+      position: absolute;
+      top: 0.55em;
+      left: 0;
+      width: 40px;
+      height: 2px;
+      background: #DDF067;
+      content: "";
+    }
+    #main-content .editorial-title-strong,
+    #main-content .editorial-title-light { display: block; font-size: inherit; line-height: inherit; }
+    #main-content .editorial-title-strong { font-weight: 750; }
+    #main-content .editorial-title-light { font-weight: 300; }
+    #main-content > .page-intro .intro {
+      max-width: 760px;
+      margin: 18px 0 0 64px;
+      color: rgb(255 255 255 / 85%);
+      font-size: 1rem;
+      line-height: 1.75;
+      text-align: left;
+    }
+    #main-content > .chooser-bar {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      margin: 24px 0 40px 64px;
+      padding: 0;
+      border: 0;
+    }
+    #main-content #surpriseButton {
+      min-height: 48px;
+      margin: 0;
+      padding: 13px 22px;
+      border: 1px solid #DDF067;
+      border-radius: 0;
+      background: #DDF067;
+      color: #1B364C;
+      box-shadow: none;
+      font-size: 14px;
+      font-weight: 650;
+      transition: transform 300ms ease, box-shadow 300ms ease;
+    }
+    #main-content #surpriseButton:hover { box-shadow: 0 5px 16px rgb(0 0 0 / 15%); }
+    #main-content #ambassadeurskaarten { scroll-margin-top: 112px; }
+    #ambassadorGrid.ambassador-grid { gap: 24px; }
+    #ambassadorGrid.ambassador-grid .ambassador-card {
+      border-radius: 0;
+      background: #FFFFFF;
+      color: #1B364C;
+      box-shadow: 0 4px 14px rgb(0 0 0 / 9%);
+      transition: transform 300ms ease, box-shadow 300ms ease;
+    }
+    #ambassadorGrid.ambassador-grid .ambassador-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgb(0 0 0 / 17%);
+    }
+    #ambassadorGrid.ambassador-grid .art-frame,
+    #ambassadorGrid.ambassador-grid .art-frame img {
+      border-radius: 0;
+      background: #F4F6F5;
+    }
+    #ambassadorGrid.ambassador-grid .animal-pill {
+      border-radius: 0;
+      background: #DDF067;
+      color: #1B364C;
+    }
+    #main-content > .practice-overview-note {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      margin: 40px 0 0;
+      padding: 24px 0 0;
+      border-top: 1px solid rgb(255 255 255 / 20%);
+      color: rgb(255 255 255 / 85%);
+      font-size: 14px;
+      line-height: 1.75;
+      text-align: left;
+    }
+    #main-content > .practice-overview-note a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 8px 0;
+      border-bottom: 1px solid rgb(255 255 255 / 40%);
+      color: #FFFFFF;
+      text-decoration: none;
+    }
+    #main-content > .practice-overview-note a:hover { border-bottom-color: #DDF067; }
+    #projectstart-site-footer {
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      padding: 40px 24px;
+      border-top: 1px solid rgb(255 255 255 / 10%);
+      border-radius: 0;
+      background: #1B364C;
+      color: rgb(255 255 255 / 85%);
+      text-align: left;
+      font-family: var(--font-body, system-ui, sans-serif);
+    }
+    #projectstart-site-footer .footer-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+      align-items: start;
+      gap: 28px 40px;
+      width: 100%;
+      max-width: 1104px;
+      margin: 0 auto;
+      padding: 0;
+    }
+    #projectstart-site-footer .footer-title { margin: 0 0 6px; color: #FFFFFF; font-size: 15px; font-weight: 700; }
+    #projectstart-site-footer .footer-description { margin: 0; color: inherit; font-size: 13px; }
+    #projectstart-site-footer .footer-nav {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 8px 24px;
+      margin: 0;
+      padding: 0;
+    }
+    #projectstart-site-footer .footer-nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 8px 0;
+      border-radius: 0;
+      color: inherit;
+      font-size: 13px;
+      text-decoration: none;
+    }
+    #projectstart-site-footer .footer-nav a:hover {
+      color: #FFFFFF;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+    #projectstart-site-footer a:focus-visible { outline: 3px solid #DDF067; outline-offset: 4px; }
+    @media (max-width: 900px) {
+      #projectstart-site-header .editorial-mainrow {
+        grid-template-columns: minmax(0, 1fr) auto auto;
+        gap: 8px;
+        padding: 10px 16px;
+      }
+      #projectstart-site-header .site-logo { grid-column: 1; grid-row: 1; font-size: 14px; }
+      #projectstart-site-header .site-logo span { white-space: normal; }
+      #projectstart-site-header .editorial-menu-toggle { grid-column: 2; grid-row: 1; }
+      #projectstart-site-header .editorial-start {
+        grid-column: 3;
+        grid-row: 1;
+        padding: 10px 12px;
+        font-size: 12px;
+      }
+      #projectstart-site-header .editorial-navigation {
+        grid-column: 1 / -1;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 12px 0;
+        border-top: 1px solid rgb(27 54 76 / 12%);
+      }
+    }
+    @media (max-width: 600px) {
+      body.projectstart-editorial #main-content { padding: 44px 24px 48px; }
+      #main-content .projectstart-editorial-title { font-size: 2rem; }
+      #projectstart-site-footer .footer-inner { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+      #projectstart-site-footer .footer-nav { justify-content: flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #ambassadorGrid.ambassador-grid .ambassador-card,
+      #main-content #surpriseButton { transition: none !important; }
+      #ambassadorGrid.ambassador-grid .ambassador-card:hover,
+      #main-content #surpriseButton:hover { transform: none !important; }
+    }
+    @media print {
+      #projectstart-site-header,
+      #projectstart-site-footer { display: none !important; }
+    }
+  </style>
+
 </head>
 
-<body>
+<body class="projectstart-editorial">
   <a class="skip-link" href="#main-content">
     Direct naar de inhoud
   </a>
 
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="./index.html#home">
+  <header id="projectstart-site-header" class="topbar site-header" data-home-editorial="true">
+    <div class="editorial-topbar" aria-hidden="true"></div>
+    <div class="editorial-mainrow">
+      <a class="brand site-logo" href="./index.html#home">
         <svg
           width="28"
           height="28"
@@ -2227,24 +2553,19 @@
             stroke-linecap="round"
             stroke-linejoin="round"
           />
-        </svg>
-
-        Natuur in je Werk
-      </a>
-
-      <nav aria-label="Navigatie Projectstart">
+        </svg><span>Natuur in je Werk</span></a>
+      <button class="editorial-menu-toggle" type="button" aria-controls="projectstart-main-nav" aria-expanded="false" hidden>Menu</button>
+      <nav id="projectstart-main-nav" class="editorial-navigation" aria-label="Hoofdnavigatie">
         <a href="./index.html#home">Home</a>
         <a href="./index.html#projects">Projecten</a>
-        <a href="./projectstart.html" aria-current="page">
-          Projectstart
-        </a>
       </nav>
+      <a class="editorial-start" href="./projectstart.html" aria-current="page">Projectstart →</a>
     </div>
   </header>
 
   <main id="main-content">
     <header class="page-intro">
-      <h1>Projectstart met de Natuur</h1>
+      <h1 class="projectstart-editorial-title"><span class="editorial-title-strong">Projectstart</span> <span class="editorial-title-light">met de natuur</span></h1>
 
       <p class="intro">
         Kies een dier en zie in 1 minuut hoe jouw project
@@ -2479,8 +2800,18 @@
     <pre id="printText"></pre>
   </article>
 
-  <footer class="site-footer">
-    Natuur in je Werk · Gesprekssteun, geen aanmeldformulier
+  <footer id="projectstart-site-footer" class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <p class="footer-title">Natuur in je Werk</p>
+        <p class="footer-description">Gesprekssteun, geen aanmeldformulier</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footernavigatie">
+        <a href="./index.html#home">Home</a>
+        <a href="./index.html#projects">Projecten</a>
+        <a href="./projectstart.html" aria-current="page">Projectstart</a>
+      </nav>
+    </div>
   </footer>
 
   <script>
@@ -5457,5 +5788,49 @@
     handleHomepageEntry();
     window.addEventListener("hashchange", handleHomepageEntry);
   </script>
+
+<script id="projectstart-editorial-menu">
+(() => {
+  "use strict";
+  const header = document.getElementById("projectstart-site-header");
+  const menu = document.getElementById("projectstart-main-nav");
+  const toggle = header.querySelector(".editorial-menu-toggle");
+  const compact = window.matchMedia("(max-width: 900px)");
+  function setOpen(open = false) {
+    menu.hidden = compact.matches && !open;
+    toggle.hidden = !compact.matches;
+    toggle.setAttribute("aria-expanded", String(compact.matches && open));
+  }
+  toggle.addEventListener("click", () => setOpen(menu.hidden));
+  header.addEventListener("keydown", event => {
+    if (event.key === "Escape" && compact.matches && !menu.hidden) {
+      event.preventDefault();
+      setOpen();
+      toggle.focus();
+    }
+  });
+  header.addEventListener("click", event => {
+    if (event.target.closest("a[href]")) setOpen();
+  });
+  document.addEventListener("pointerdown", event => {
+    if (!header.contains(event.target)) setOpen();
+  });
+  header.addEventListener("focusout", () => queueMicrotask(() => {
+    if (!header.contains(document.activeElement)) setOpen();
+  }));
+  compact.addEventListener("change", () => setOpen());
+  let frame = 0;
+  function updateScroll() {
+    frame = 0;
+    header.setAttribute("data-editorial-scrolled", String(window.scrollY > 12));
+  }
+  window.addEventListener("scroll", () => {
+    if (!frame) frame = requestAnimationFrame(updateScroll);
+  }, { passive: true });
+  setOpen();
+  updateScroll();
+})();
+</script>
+
 </body>
 </html>
