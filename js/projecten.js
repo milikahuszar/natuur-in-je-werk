@@ -26,6 +26,7 @@ import {
  * Zo blijven ze behouden als je terugkomt van een projectdetail.
  */
 const filterState = {
+  ambassadeur: "",
   search: "",
   anker: "",
   omgeving: "",
@@ -125,6 +126,10 @@ function filterProjects(projects) {
       searchWords.length > 0 &&
       !searchWords.every(word => searchableText(project).includes(word))
     ) {
+      return false;
+    }
+
+    if (filterState.ambassadeur && !projectMatchesAmbassador(project, filterState.ambassadeur)) {
       return false;
     }
 
@@ -229,6 +234,12 @@ function createProjectCard(project) {
 
   const body = createElement("div", "project-card-body");
   const badges = createElement("div", "badges");
+
+  AMBASSADORS.filter(item => projectMatchesAmbassador(project, item.id)).forEach(item => {
+    const badge = createElement("span", "badge ambassador-badge", item.label);
+    badge.dataset.ambassadeur = item.id;
+    badges.append(badge);
+  });
 
   project.ankers.forEach(anchor => {
     badges.append(
@@ -357,331 +368,156 @@ function createSelectFilter({
  * Opnieuw aanroepen vervangt de bestaande inhoud.
  * De gekozen filters blijven in filterState behouden.
  */
+
+// Gebruik dezelfde ids en koppelingen in Projectstart zodra die module beschikbaar is.
+// Alleen expliciete velden en hele anker-/omgevingswaarden tellen mee;
+// vrije projecttekst wordt niet gebruikt om ecologische relaties te verzinnen.
+export const AMBASSADORS = Object.freeze([
+  { id: "eekhoorn", label: "Eekhoorn · Bos", terms: ["eekhoorn", "bos"] },
+  { id: "bever", label: "Bever · Water", terms: ["bever", "water"] },
+  { id: "grutto", label: "Grutto · Grasland", terms: ["grutto", "grasland"] },
+  { id: "zandhagedis", label: "Zandhagedis · Heide", terms: ["zandhagedis", "heide"] },
+  { id: "konijn", label: "Konijn · Duinen", terms: ["konijn", "duinen"] },
+  { id: "noordse-woelmuis", label: "Noordse woelmuis · Riet", terms: ["noordse woelmuis", "noordse-woelmuis", "riet"] },
+  { id: "zeehond", label: "Zeehond · Kust", terms: ["zeehond", "kust"] },
+  { id: "egel", label: "Egel · Tuin/Erf", terms: ["egel", "tuin/erf", "tuin", "erf"] }
+]);
+
+function projectMatchesAmbassador(project, id) {
+  const ambassador = AMBASSADORS.find(item => item.id === id);
+  if (!ambassador) return false;
+  const values = [project.ambassadeurId, project.ambassadeur, project.landschap,
+    ...(Array.isArray(project.ambassadeurs) ? project.ambassadeurs : []),
+    ...(project.ankers || []), ...(project.omgevingen || [])]
+    .flat().filter(value => typeof value === "string").map(normalizeSearch);
+  return values.some(value => value === ambassador.id ||
+    value === normalizeSearch(ambassador.label) || ambassador.terms.includes(value));
+}
+
 export function renderProjects() {
   const container = document.getElementById("view-projects");
-
-  if (!container) {
-    throw new Error(
-      "De projectenbibliotheek kan niet worden opgebouwd: " +
-      "#view-projects ontbreekt."
-    );
-  }
-
+  if (!container) throw new Error("#view-projects ontbreekt.");
+  container.classList.add("naturalis-projects");
+  container.setAttribute("aria-labelledby", "projects-title");
   const projects = getPublishedProjects();
   const options = getProjectFilterOptions();
-
-  /*
-   * Paginatitel
-   */
-  const header = createElement("header", "page-header");
-
-  const title = createElement(
-    "h1",
-    "",
-    "Spiekbriefjes uit de praktijk"
-  );
-
+  const hero = createElement("section", "projects-hero");
+  const inner = createElement("div", "projects-inner");
+  const header = createElement("header", "projects-heading");
+  const title = createElement("h1", "projects-title");
   title.id = "projects-title";
-
-  container.setAttribute(
-    "aria-labelledby",
-    "projects-title"
-  );
-
-  const introduction = createElement(
-    "p",
-    "",
-    "Waarom het wiel opnieuw uitvinden? " +
-    "Kijk hoe anderen meer groen, water en beestjes op hun werk " +
-    "hebben geregeld — inclusief hun slimme tips."
-  );
-
-  header.append(title, introduction);
-
-  /*
-   * Filterpaneel
-   */
-  const filters = createElement(
-    "section",
-    "filters projects-lime-filters"
-  );
-
-  filters.setAttribute(
-    "aria-labelledby",
-    "projects-filters-title"
-  );
-
-  const filtersTitle = createElement(
-    "h2",
-    "sr-only",
-    "Zoek iets dat bij jouw plek past"
-  );
-
+  const dash = createElement("span", "projects-title-dash");
+  dash.setAttribute("aria-hidden", "true");
+  const titleText = createElement("span", "projects-title-text");
+  titleText.append(createElement("strong", "", "Spiekbriefjes"),
+    document.createTextNode(" "), createElement("span", "", "uit de praktijk"));
+  title.append(dash, titleText);
+  header.append(title, createElement("p", "projects-intro",
+    "Waarom het wiel opnieuw uitvinden? Kijk hoe anderen meer groen, water en beestjes op hun werk hebben geregeld — inclusief hun slimme tips."));
+  inner.append(header);
+  if (SITE_CONFIG.contentNotice) {
+    inner.append(createElement("p", "projects-notice",
+      "Dit zijn de eerste 3 voorbeelden om je op weg te helpen. Binnenkort komen er nog veel meer bij!"));
+  }
+  const filters = createElement("section", "projects-filters");
+  filters.setAttribute("aria-labelledby", "projects-filters-title");
+  const filtersTitle = createElement("h2", "projects-filter-heading", "Filter op Ambassadeur / Landschap");
   filtersTitle.id = "projects-filters-title";
+  const ambassadorButtons = createElement("div", "projects-ambassadors");
+  ambassadorButtons.setAttribute("role", "group");
+  ambassadorButtons.setAttribute("aria-labelledby", filtersTitle.id);
+  const buttons = [];
+  [{ id: "", label: "Alles" }, ...AMBASSADORS].forEach(item => {
+    const button = createElement("button", "projects-ambassador", item.label);
+    button.type = "button";
+    button.dataset.ambassadeur = item.id;
+    button.setAttribute("aria-controls", "projects-results");
+    button.addEventListener("click", () => {
+      filterState.ambassadeur = item.id;
+      updateResults();
+    });
+    buttons.push(button);
+    ambassadorButtons.append(button);
+  });
+  const basic = createElement("div", "projects-basic-filters");
+  const searchWrapper = createElement("div", "filter-field");
+  const searchLabel = createElement("label", "", "Zoek op trefwoord");
+  searchLabel.htmlFor = "projects-filter-search";
+  const searchInput = createElement("input");
+  Object.assign(searchInput, { id: "projects-filter-search", name: "search", type: "search",
+    placeholder: "Titel, organisatie, locatie of aanpak", value: filterState.search });
+  searchInput.setAttribute("aria-controls", "projects-results");
+  searchInput.addEventListener("input", () => { filterState.search = searchInput.value; updateResults(); });
+  searchWrapper.append(searchLabel, searchInput);
+  basic.append(searchWrapper);
+  const more = createElement("details", "projects-more");
+  const summary = createElement("summary", "projects-more-toggle", "+ Meer filters");
+  const advanced = createElement("div", "projects-advanced-filters");
+  more.append(summary, advanced);
+  const definitions = [
+    { key: "omgeving", label: "Omgevingstype", emptyLabel: "Alle omgevingstypen", options: options.omgevingen },
+    { key: "projectfase", label: "Projectfase", emptyLabel: "Alle fasen",
+      options: [...new Set(["In uitvoering", "Afgerond", ...(options.projectfase || [])])] },
+    { key: "anker", label: "Ecologisch praktijkanker", emptyLabel: "Alle praktijkankers", options: options.ankers },
+    { key: "thema", label: "Thema", emptyLabel: "Alle thema’s", options: options.thema },
+    { key: "startdrempelEnSchaal", label: "Werkdrempel en schaal", emptyLabel: "Alle schalen", options: options.startdrempelEnSchaal },
+    { key: "typeOrganisatie", label: "Type organisatie", emptyLabel: "Alle organisatietypen", options: options.typeOrganisatie }
+  ];
+  definitions.forEach((definition, index) => {
+    const field = createSelectFilter({ ...definition, options: definition.options || [], onChange: updateResults });
+    field.querySelector("select").setAttribute("aria-controls", "projects-results");
+    (index < 2 ? basic : advanced).append(field);
+  });
+  more.open = definitions.slice(2).some(item => Boolean(filterState[item.key]));
+  more.addEventListener("toggle", updateSummary);
+  const actions = createElement("div", "projects-filter-actions");
+  const count = createElement("p", "projects-results-count");
+  count.id = "projects-results-count";
+  count.setAttribute("role", "status");
+  count.setAttribute("aria-live", "polite");
+  count.setAttribute("aria-atomic", "true");
+  const reset = createElement("button", "projects-reset", "Filters wissen");
+  reset.type = "button";
+  reset.addEventListener("click", clearFilters);
+  actions.append(count, reset);
+  filters.append(filtersTitle, ambassadorButtons, basic, more, actions);
+  inner.append(filters);
+  hero.append(inner);
+  const results = createElement("section", "projects-results-section");
+  results.setAttribute("aria-label", "Praktijkvoorbeelden");
+  const resultsInner = createElement("div", "projects-inner");
+  const grid = createElement("div", "projects-grid");
+  grid.id = "projects-results";
+  const empty = createElement("div", "projects-empty");
+  empty.append(createElement("h2", "", "Geen projecten gevonden"),
+    createElement("p", "", "Probeer een andere zoekterm of wis de filters."));
+  const emptyReset = createElement("button", "projects-empty-reset", "Filters wissen");
+  emptyReset.type = "button";
+  emptyReset.addEventListener("click", () => { clearFilters(); searchInput.focus(); });
+  empty.append(emptyReset);
+  resultsInner.append(grid, empty);
+  results.append(resultsInner);
+  container.replaceChildren(hero, results);
 
-  const filterDropdown = createElement(
-    "details",
-    "project-filter-dropdown"
-  );
-
-  const filterSummary = createElement(
-    "summary",
-    "project-filter-summary"
-  );
-
-  const filterSummaryText = createElement(
-    "span",
-    "",
-    "Zoek iets dat bij jouw plek past"
-  );
-
-  const filterSummaryIcon = createElement(
-    "span",
-    "project-filter-icon",
-    "⌄"
-  );
-
-  filterSummaryIcon.setAttribute("aria-hidden", "true");
-
-  filterSummary.append(
-    filterSummaryText,
-    filterSummaryIcon
-  );
-
-  const filtersGrid = createElement("div", "filters-grid");
-
-  filterDropdown.append(filterSummary, filtersGrid);
-
-  /*
-   * Resultatengebied
-   */
-  const resultsGrid = createElement("div", "projects-grid");
-  resultsGrid.id = "projects-results";
-
-  const emptyState = createElement("div", "empty-state");
-
-  emptyState.append(
-    createElement(
-      "h2",
-      "",
-      "Geen projecten gevonden"
-    ),
-    createElement(
-      "p",
-      "",
-      "Probeer een andere zoekterm of wis de filters."
-    )
-  );
-
-  const resultsCount = createElement(
-    "p",
-    "results-count"
-  );
-
-  resultsCount.id = "projects-results-count";
-  resultsCount.setAttribute("role", "status");
-  resultsCount.setAttribute("aria-live", "polite");
-  resultsCount.setAttribute("aria-atomic", "true");
-
-  /*
-   * Alleen de resultaten bijwerken.
-   * Het zoekveld blijft daardoor zijn focus behouden.
-   */
+  function updateSummary() {
+    const active = definitions.slice(2).filter(item => filterState[item.key]).length;
+    summary.textContent = `${more.open ? '−' : '+'} Meer filters${active ? ` (${active} actief)` : ''}`;
+  }
   function updateResults() {
     const filtered = filterProjects(projects);
-
-    resultsGrid.replaceChildren(
-      ...filtered.map(createProjectCard)
-    );
-
-    const hasResults = filtered.length > 0;
-
-    resultsGrid.hidden = !hasResults;
-    emptyState.hidden = hasResults;
-
-    resultsCount.textContent =
-      `Je bekijkt nu ${filtered.length} van de ` +
-      `${projects.length} voorbeelden`;
+    grid.replaceChildren(...filtered.map(createProjectCard));
+    grid.hidden = !filtered.length;
+    empty.hidden = Boolean(filtered.length);
+    count.textContent = `Je bekijkt nu ${filtered.length} van de ${projects.length} voorbeelden`;
+    buttons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.ambassadeur === filterState.ambassadeur)));
+    updateSummary();
   }
-
-  /*
-   * Zoekveld — label en placeholder ongewijzigd.
-   */
-  const searchWrapper = createElement("div", "filter-field");
-
-  const searchLabel = createElement(
-    "label",
-    "",
-    "Zoek op trefwoord"
-  );
-
-  searchLabel.htmlFor = "projects-filter-search";
-
-  const searchInput = document.createElement("input");
-
-  searchInput.id = "projects-filter-search";
-  searchInput.name = "search";
-  searchInput.type = "search";
-
-  searchInput.placeholder =
-    "Titel, organisatie, locatie of aanpak";
-
-  searchInput.value = filterState.search;
-
-  searchInput.setAttribute(
-    "aria-controls",
-    resultsGrid.id
-  );
-
-  searchInput.addEventListener("input", () => {
-    filterState.search = searchInput.value;
-    updateResults();
-  });
-
-  searchWrapper.append(searchLabel, searchInput);
-  filtersGrid.append(searchWrapper);
-
-  /*
-   * Keuzefilters — labels en opties ongewijzigd.
-   */
-  const filterDefinitions = [
-    {
-      key: "anker",
-      label: "Ecologisch praktijkanker",
-      emptyLabel: "Alle praktijkankers",
-      options: options.ankers
-    },
-
-    {
-      key: "omgeving",
-      label: "Omgevingstype",
-      emptyLabel: "Alle omgevingstypen",
-      options: options.omgevingen
-    },
-
-    {
-      key: "thema",
-      label: "Thema",
-      emptyLabel: "Alle thema’s",
-      options: options.thema
-    },
-
-    {
-      key: "projectfase",
-      label: "Projectfase",
-      emptyLabel: "Alle projectfasen",
-      options: options.projectfase
-    },
-
-    {
-      key: "startdrempelEnSchaal",
-      label: "Startdrempel en schaal",
-      emptyLabel: "Alle schalen",
-      options: options.startdrempelEnSchaal
-    },
-
-    {
-      key: "typeOrganisatie",
-      label: "Type organisatie",
-      emptyLabel: "Alle organisatietypen",
-      options: options.typeOrganisatie
-    }
-  ];
-
-  filterDefinitions.forEach(definition => {
-    const field = createSelectFilter({
-      ...definition,
-      onChange: updateResults
-    });
-
-    field.querySelector("select").setAttribute(
-      "aria-controls",
-      resultsGrid.id
-    );
-
-    filtersGrid.append(field);
-  });
-
-  /*
-   * Alle filters terugzetten.
-   */
   function clearFilters() {
-    Object.keys(filterState).forEach(key => {
-      filterState[key] = "";
-    });
-
+    Object.keys(filterState).forEach(key => { filterState[key] = ""; });
     searchInput.value = "";
-
-    filtersGrid.querySelectorAll("select").forEach(select => {
-      select.value = "";
-    });
-
+    filters.querySelectorAll("select").forEach(select => { select.value = ""; });
+    more.open = false;
     updateResults();
   }
-
-  const filterActions = createElement(
-    "div",
-    "filter-actions"
-  );
-
-  const resetButton = createElement(
-    "button",
-    "link-button",
-    "Opnieuw beginnen"
-  );
-
-  resetButton.type = "button";
-  resetButton.addEventListener("click", clearFilters);
-
-  filterActions.append(resultsCount, resetButton);
-
-  filters.append(
-    filtersTitle,
-    filterDropdown,
-    filterActions
-  );
-
-  /*
-   * Extra resetknop bij nul resultaten.
-   */
-  const emptyResetButton = createElement(
-    "button",
-    "button button-outline",
-    "Opnieuw beginnen"
-  );
-
-  emptyResetButton.type = "button";
-
-  emptyResetButton.addEventListener("click", () => {
-    clearFilters();
-    searchInput.focus();
-  });
-
-  emptyState.append(emptyResetButton);
-
-  /*
-   * Pagina plaatsen
-   */
-  const pageContent = [header];
-
-  if (SITE_CONFIG.contentNotice) {
-    pageContent.push(
-      createElement(
-        "p",
-        "notice",
-        "🌱 Dit zijn de eerste 3 voorbeelden om je op weg te helpen. " +
-        "Binnenkort komen er nog veel meer bij!"
-      )
-    );
-  }
-
-  pageContent.push(
-    filters,
-    resultsGrid,
-    emptyState
-  );
-
-  container.replaceChildren(...pageContent);
-
   updateResults();
 }
