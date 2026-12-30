@@ -369,9 +369,8 @@ function createSelectFilter({
  * De gekozen filters blijven in filterState behouden.
  */
 
-// Gebruik dezelfde ids en koppelingen in Projectstart zodra die module beschikbaar is.
-// Alleen expliciete velden en hele anker-/omgevingswaarden tellen mee;
-// vrije projecttekst wordt niet gebruikt om ecologische relaties te verzinnen.
+// Ambassadeurs worden afgeleid uit expliciete koppelingen en landschapstermen.
+// De brondata worden niet gewijzigd; vrije projectbeschrijvingen tellen niet mee.
 export const AMBASSADORS = Object.freeze([
   { id: "eekhoorn", label: "Eekhoorn · Bos", terms: ["eekhoorn", "bos"] },
   { id: "bever", label: "Bever · Water", terms: ["bever", "water"] },
@@ -379,19 +378,38 @@ export const AMBASSADORS = Object.freeze([
   { id: "zandhagedis", label: "Zandhagedis · Heide", terms: ["zandhagedis", "heide"] },
   { id: "konijn", label: "Konijn · Duinen", terms: ["konijn", "duinen"] },
   { id: "noordse-woelmuis", label: "Noordse woelmuis · Riet", terms: ["noordse woelmuis", "noordse-woelmuis", "riet"] },
-  { id: "zeehond", label: "Zeehond · Kust", terms: ["zeehond", "kust"] },
+  { id: "zeehond", label: "Gewone zeehond · Kust", terms: ["zeehond", "kust"] },
   { id: "egel", label: "Egel · Tuin/Erf", terms: ["egel", "tuin/erf", "tuin", "erf"] }
 ]);
+
+const LANDSCAPE_TERMS = Object.freeze({
+  eekhoorn: ["bos", "bossen", "bosrand", "bosgebied", "boom", "bomen", "bomenrij", "boomgaard"],
+  bever: ["water", "oever", "oevers", "sloot", "sloten", "vijver", "beek", "rivier", "watergang"],
+  grutto: ["grasland", "graslanden", "weide", "weiden", "weiland", "weilanden"],
+  zandhagedis: ["heide", "heidegebied", "zand", "zandgrond", "zandvlakte"],
+  konijn: ["duin", "duinen", "duingebied", "duinlandschap"],
+  "noordse-woelmuis": ["riet", "rietland", "rietveld", "rietmoeras", "moeras", "moerassen", "moerasgebied"],
+  zeehond: ["kust", "kustgebied", "kustlandschap", "strand", "zee"],
+  egel: ["tuin", "tuinen", "erf", "erven", "stad", "stedelijk", "stedelijke", "stadsnatuur", "stadstuin", "binnentuin"]
+});
 
 function projectMatchesAmbassador(project, id) {
   const ambassador = AMBASSADORS.find(item => item.id === id);
   if (!ambassador) return false;
-  const values = [project.ambassadeurId, project.ambassadeur, project.landschap,
-    ...(Array.isArray(project.ambassadeurs) ? project.ambassadeurs : []),
-    ...(project.ankers || []), ...(project.omgevingen || [])]
+  const explicit = [project.ambassadeurId, project.ambassadeur,
+    ...(Array.isArray(project.ambassadeurs) ? project.ambassadeurs : [])]
     .flat().filter(value => typeof value === "string").map(normalizeSearch);
-  return values.some(value => value === ambassador.id ||
-    value === normalizeSearch(ambassador.label) || ambassador.terms.includes(value));
+  const labels = [ambassador.id, normalizeSearch(ambassador.label),
+    normalizeSearch(ambassador.label.split(" · ")[0]),
+    ...(id === "zeehond" ? ["gewone zeehond"] : [])];
+  if (explicit.some(value => labels.includes(value))) return true;
+  const environments = [project.landschap, ...(project.omgevingen || []), ...(project.ankers || [])]
+    .filter(value => typeof value === "string").map(normalizeSearch);
+  const terms = [...LANDSCAPE_TERMS[id], ...labels];
+  return environments.some(value => {
+    const words = value.split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+    return terms.some(term => value === term || words.includes(term));
+  });
 }
 
 export function renderProjects() {
@@ -470,6 +488,7 @@ export function renderProjects() {
   });
   more.open = definitions.slice(2).some(item => Boolean(filterState[item.key]));
   more.addEventListener("toggle", updateSummary);
+  const bottom = createElement("div", "projects-filter-bottom");
   const actions = createElement("div", "projects-filter-actions");
   const count = createElement("p", "projects-results-count");
   count.id = "projects-results-count";
@@ -480,7 +499,8 @@ export function renderProjects() {
   reset.type = "button";
   reset.addEventListener("click", clearFilters);
   actions.append(count, reset);
-  filters.append(filtersTitle, ambassadorButtons, basic, more, actions);
+  bottom.append(more, actions);
+  filters.append(filtersTitle, ambassadorButtons, basic, bottom);
   inner.append(filters);
   hero.append(inner);
   const results = createElement("section", "projects-results-section");
